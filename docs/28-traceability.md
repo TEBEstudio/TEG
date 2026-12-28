@@ -192,3 +192,98 @@ Status: statyczne powiązania robocze, nie dowód pełnego pokrycia. Mapowanie 1
 | GAP-09 | ARCH | Przegląd zależności/SDK/DI i warstw, migracje, brak telemetrii i sekretów, dokładna kompresja/limit, retencja, instalacja świadoma, SemVer i obowiązkowa aktualizacja. |
 | GAP-10 | CROSS | Brak rankingu, kieszonkowego, kar i funkcji etapu II; odporność na modyfikację APK, niepełną synchronizację i powtórzenie operacji. |
 Wymagania U o braku kieszonkowego i kosztach dodatkowo: BR-BANK-01, NFR-COST-01, GAP-01/10. Brak pełnej specyfikacji etapu II jest celowy. Macierz nie awansuje P do U. Szczegółowe przypadki testowe po decyzjach OD i P0.
+
+## Macierz ankiety nr 6 (90 dodatkowych wierszy)
+176 wcześniejszych ID + 90 BR6 = 266 wierszy śledzenia; odpowiedzi ankiet = 260. Starsze statusy OPEN dotyczące rozstrzygniętych reguł czytać według aktualnego 29 i niniejszego aneksu; nie są aktualnym wykazem niezatwierdzonych decyzji. Żaden test nie jest zaliczony. Wszystkie BR6 mają przypisanie do testu; nie oznacza to pełnego pokrycia.
+| ID | Źródło | Specyfikacja | Test | Pakiet | Status |
+|---|---|---|---|---|---|
+| BR6-01 | OD-01 / 30 | 31 | AC-BR6-01 | P0-04, M1-05, M3-02 | U / NOT RUN |
+| BR6-02 | OD-01 / 30 | 31 | AC-BR6-01 | P0-04, M1-05, M3-02 | U / NOT RUN |
+| BR6-03 | OD-02 / 30 | 31 | AC-BR6-02 | P0-04, M1-05, M3-02 | U / NOT RUN |
+| BR6-04 | OD-02 / 30 | 31 | AC-BR6-02 | P0-04, M1-05, M3-02 | U / NOT RUN |
+| BR6-05 | OD-02 / 30 | 31 | AC-BR6-03 | P0-04, M1-05, M3-02 | U / NOT RUN |
+| BR6-06 | OD-02 / 30 | 31 | AC-BR6-03 | P0-04, M1-05, M3-02 | U / NOT RUN |
+| BR6-07 | OD-02 / 30 | 31 | AC-BR6-04 | P0-04, M1-05, M3-02 | U / NOT RUN |
+| BR6-08 | OD-03 / 30 | 31 | AC-BR6-05 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-09 | OD-03 / 30 | 31 | AC-BR6-06 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-10 | OD-03 / 30 | 31 | AC-BR6-06 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-11 | OD-03 / 30 | 31 | AC-BR6-06 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-12 | OD-03 / 30 | 31 | AC-BR6-07 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-13 | OD-03 / 30 | 31 | AC-BR6-07 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-14 | OD-03 / 30 | 31 | AC-BR6-08 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-15 | OD-03 / 30 | 31 | AC-BR6-09 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-16 | OD-03 / 30 | 31 | AC-BR6-10 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-17 | OD-03 / 30 | 31 | AC-BR6-11 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-18 | OD-03 / 30 | 31 | AC-BR6-12 | P0-04, M2-01–03 | U / NOT RUN |
+| BR6-19 | OD-04 / 30 | 32 | AC-BR6-13 | P0-05, M3-04 | U / NOT RUN |
+| BR6-20 | OD-04 / 30 | 32 | AC-BR6-13 | P0-05, M3-04 | U / NOT RUN |
+| BR6-21 | OD-04 / 30 | 32 | AC-BR6-13 | P0-05, M3-04 | U / NOT RUN |
+| BR6-22 | OD-04 / 30 | 32 | AC-BR6-14 | P0-05, M3-04 | U / NOT RUN |
+| BR6-23 | OD-04 / 30 | 32 | AC-BR6-14 | P0-05, M3-04 | U / NOT RUN |
+| BR6-24 | OD-04 / 30 | 32 | AC-BR6-15 | P0-05, M3-04 | U / NOT RUN |
+| BR6-25 | OD-04 / 30 | 32 | AC-BR6-15 | P0-05, M3-04 | U / NOT RUN |
+| BR6-26 | OD-04 / 30 | 32 | AC-BR6-16 | P0-05, M3-04 | U / NOT RUN |
+| BR6-27 | OD-04 / 30 | 32 | AC-BR6-16 | P0-05, M3-04 | U / NOT RUN |
+| BR6-28 | OD-05 / 30 | 32 | AC-BR6-17 | P0-05, M3-05 | U / NOT RUN |
+| BR6-29 | OD-05 / 30 | 32 | AC-BR6-17 | P0-05, M3-05 | U / NOT RUN |
+| BR6-30 | OD-05 / 30 | 32 | AC-BR6-17 | P0-05, M3-05 | U / NOT RUN |
+| BR6-31 | OD-05 / 30 | 32 | AC-BR6-18 | P0-05, M3-05 | U / NOT RUN |
+| BR6-32 | OD-05 / 30 | 32 | AC-BR6-19 | P0-05, M3-05 | U / NOT RUN |
+| BR6-33 | OD-05 / 30 | 32 | AC-BR6-19 | P0-05, M3-05 | U / NOT RUN |
+| BR6-34 | OD-05 / 30 | 32 | AC-BR6-19 | P0-05, M3-05 | U / NOT RUN |
+| BR6-35 | OD-05 / 30 | 32 | AC-BR6-19 | P0-05, M3-05 | U / NOT RUN |
+| BR6-36 | OD-05 / 30 | 32 | AC-BR6-20 | P0-05, M3-05 | U / NOT RUN |
+| BR6-37 | OD-05 / 30 | 32 | AC-BR6-20 | P0-05, M3-05 | U / NOT RUN |
+| BR6-38 | OD-05 / 30 | 32 | AC-BR6-21 | P0-05, M3-05 | U / NOT RUN |
+| BR6-39 | OD-05 / 30 | 32 | AC-BR6-21 | P0-05, M3-05 | U / NOT RUN |
+| BR6-40 | OD-05 / 30 | 32 | AC-BR6-22 | P0-05, M3-05 | U / NOT RUN |
+| BR6-41 | OD-06 / 30 | 32 | AC-BR6-23 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-42 | OD-06 / 30 | 32 | AC-BR6-23 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-43 | OD-06 / 30 | 32 | AC-BR6-23 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-44 | OD-06 / 30 | 32 | AC-BR6-23 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-45 | OD-06 / 30 | 32 | AC-BR6-24 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-46 | OD-06 / 30 | 32 | AC-BR6-24 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-47 | OD-06 / 30 | 32 | AC-BR6-25 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-48 | OD-06 / 30 | 32 | AC-BR6-25 | P0-04, M3-03/05 | U / NOT RUN |
+| BR6-49 | OD-07 / 30 | 32 | AC-BR6-26 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-50 | OD-07 / 30 | 32 | AC-BR6-26 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-51 | OD-07 / 30 | 32 | AC-BR6-27 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-52 | OD-07 / 30 | 32 | AC-BR6-27 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-53 | OD-07 / 30 | 32 | AC-BR6-27 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-54 | OD-07 / 30 | 32 | AC-BR6-28 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-55 | OD-07 / 30 | 32 | AC-BR6-11, AC-BR6-28 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-56 | OD-07 / 30 | 32 | AC-BR6-28 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-57 | OD-07 / 30 | 32 | AC-BR6-29 | M1-04, M2-02, M3-01–05 | U / NOT RUN |
+| BR6-58 | OD-08 / 30 | 31 | AC-BR6-30 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-59 | OD-08 / 30 | 31 | AC-BR6-30 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-60 | OD-08 / 30 | 31 | AC-BR6-31 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-61 | OD-08 / 30 | 31 | AC-BR6-32 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-62 | OD-08 / 30 | 31 | AC-BR6-33 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-63 | OD-08 / 30 | 31 | AC-BR6-33 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-64 | OD-08 / 30 | 31 | AC-BR6-31 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-65 | OD-08 / 30 | 31 | AC-BR6-31 | P0-06/07, M1-05, M2-04 | U / NOT RUN |
+| BR6-66 | OD-09 / 30 | 31 | AC-BR6-34 | M4-01 | U / NOT RUN |
+| BR6-67 | OD-09 / 30 | 31 | AC-BR6-34 | M4-01 | U / NOT RUN |
+| BR6-68 | OD-09 / 30 | 31 | AC-BR6-34 | M4-01 | U / NOT RUN |
+| BR6-69 | OD-09 / 30 | 31 | AC-BR6-35 | M4-01 | U / NOT RUN |
+| BR6-70 | OD-09 / 30 | 31 | AC-BR6-35 | M4-01 | U / NOT RUN |
+| BR6-71 | OD-10 / 30 | 31 | AC-BR6-36 | P0-05, M4-02 | U / NOT RUN |
+| BR6-72 | OD-10 / 30 | 31 | AC-BR6-36 | P0-05, M4-02 | U / NOT RUN |
+| BR6-73 | OD-10 / 30 | 31 | AC-BR6-36 | P0-05, M4-02 | U / NOT RUN |
+| BR6-74 | OD-10 / 30 | 31 | AC-BR6-37 | P0-05, M4-02 | U / NOT RUN |
+| BR6-75 | OD-10 / 30 | 31 | AC-BR6-37 | P0-05, M4-02 | U / NOT RUN |
+| BR6-76 | OD-10 / 30 | 31 | AC-BR6-38 | P0-05, M4-02 | U / NOT RUN |
+| BR6-77 | OD-10 / 30 | 31 | AC-BR6-38 | P0-05, M4-02 | U / NOT RUN |
+| BR6-78 | OD-11 / 30 | 31 | AC-BR6-39 | P0-10, M1-04 | U / NOT RUN |
+| BR6-79 | OD-11 / 30 | 31 | AC-BR6-39 | P0-10, M1-04 | U / NOT RUN |
+| BR6-80 | OD-11 / 30 | 31 | AC-BR6-39 | P0-10, M1-04 | U / NOT RUN |
+| BR6-81 | OD-11 / 30 | 31 | AC-BR6-39 | P0-10, M1-04 | U / NOT RUN |
+| BR6-82 | OD-11 / 30 | 31 | AC-BR6-39 | P0-10, M1-04 | U / NOT RUN |
+| BR6-83 | OD-12 / 30 | 31 | AC-BR6-40 | P0-03/09, M1-04 | U / NOT RUN |
+| BR6-84 | OD-12 / 30 | 31 | AC-BR6-40 | P0-03/09, M1-04 | U / NOT RUN |
+| BR6-85 | OD-12 / 30 | 31 | AC-BR6-40 | P0-03/09, M1-04 | U / NOT RUN |
+| BR6-86 | OD-12 / 30 | 31 | AC-BR6-41 | P0-03/09, M1-04 | U / NOT RUN |
+| BR6-87 | OD-13 / 30 | 31 | AC-BR6-42 | P0-08, przed zależnym M | U / NOT RUN |
+| BR6-88 | OD-14 / 30 | 31 | AC-BR6-42 | M1-02, M5-01 | U / NOT RUN |
+| BR6-89 | OD-14 / 30 | 31 | AC-BR6-43 | P0-07, M5-02 | U / NOT RUN |
+| BR6-90 | OD-14 / 30 | 31 | AC-BR6-44 | P0-08 | U / NOT RUN |

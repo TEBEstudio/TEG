@@ -36,3 +36,6 @@ ID i cel; wymagania U i zaakceptowane P; zakres/poza zakresem; dokładne ścież
 
 ## Zależności i pokrycie
 29 pakietów. P0-08 jest bramką końcową pomimo numeru; P0-09 i P0-10 wykonuje się przed nią. G14 jest warunkiem GO, a nie funkcją opcjonalną. M1-05: kopie prototypować na danych syntetycznych, pełny restore i spójność księgi ponownie w M5-02 po BANK. Macierz 28-traceability.md uzupełnia odwołania w wierszach; przy podziale na małe PR przenieść powiązane testy i otwarte luki. Otwarte decyzje 29-open-decisions.md blokują zależne pakiety. Nie oznaczać P jako U i nie uruchamiać prototypu bez polecenia.
+
+## Rozszerzenie odbioru po ankiecie nr 6
+29 pakietów zachowanych. Wymagania BR6 i testy AC-BR6 obowiązkowo dodać do zadań zgodnie z 28 (90 wierszy). P0-04: AC-BR6-01–12,23–29 w zakresie G06; P0-05: 13–22,36–38, FV i G07/G13; P0-06: 30–31,33 w zakresie G08/G09; P0-07: 32,43 w G10/G11; P0-03: 41; P0-09: 40; P0-10: 39; P0-08: 42,44 w zakresie bramki i planu, nie gotowego UI. M4-01: 34–35. Wszystkie 44 AC w regresji M5, 42 obejmuje przegląd po P0 i przed UI. G12 skala 100 wykonań, 50 operacji dziennie, 10 dzieci/6 dorosłych/5 urządzeń per profil, rezerwa 50%, per projekt rodziny. G14: proces konfiguracji, przewodnik tylko po odrębnej akceptacji. Właściwa implementacja zależna od GO oraz uzgodnienia OD-R i kontraktów; wszystkie TODO/NOT RUN.

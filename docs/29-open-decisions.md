@@ -1,19 +1,32 @@
-# Rejestr nierozstrzygniętych kwestii po audycie
-Status: OPEN; pytania do kolejnej ankiety lub prototypu, nie nowe decyzje. Nie powtarzać 170 odpowiedzi. Każde rozstrzygnięcie ma być zapisane w 10-decisions i odpowiednim UC.
-| ID | Audyt | Co wymaga decyzji | Zależność |
-|---|---|---|---|
-| OD-01 | AUD-04 | Co z oczekującymi wnioskami po wyłączeniu funkcji, osobno wymiana/przelew/pożyczka/osiągnięcie; rezerwacje i istniejące długi | FAMILY/BANK |
-| OD-02 | AUD-11 | Zakres progu podwójnej zgody, zmiana polityki i roli, rozbijanie wniosków, cofnięcie zgody przy gotówce | G06 |
-| OD-03 | AUD-12 | Blokada zadania przy poprawce, okres limitu i moment rezerwacji/zwolnienia, praca bez nagrody, równoległe zadania dziecka, wygaśnięcie przy braku urządzeń | TASK |
-| OD-04 | AUD-14 | ACT/ACT, saldo dnia, HALF_UP, daty efektywne, zmiana stopy/strefy, zaległe miesiące i korekty | G07 |
-| OD-05 | AUD-15 | Raty, odsetki pożyczki, częściowa/wcześniejsza spłata, zaległość, automatyczne potrącenia, aneks i anulowanie | G07 |
-| OD-06 | AUD-16 | Alokacja i zwolnienie celu, wypłata celu, jednostki przelewów, dezaktywowany odbiorca, korekta bez środków | BANK |
-| OD-07 | AUD-17 | Waluty, wartości graniczne punktów/kwot/stóp/pakietów/czasów i długości pól, wartości domyślne | BANK/TASK |
-| OD-08 | AUD-18/27 | Retencja zdjęć, kopii, skrzynki i cache; likwidacja rodziny, usuwanie/pseudonimizacja, odzyskanie klucza, incydenty | FAMILY/Drive |
-| OD-09 | AUD-20 | Dokładne metryki, daty efektywne, historyczne alokacje i długi | REPORTS |
-| OD-10 | AUD-21 | Kryteria osiągnięć, XP, nagrody, zmiany definicji i wyłączenia | G13 |
-| OD-11 | AUD-25 | Skala pojedynczej rodziny: liczba dzieci/opiekunów/urządzeń, wolumen dzienny, retencja, rezerwa limitów | G12/G14 |
-| OD-12 | AUD-05–10/31 | Bezpieczny bootstrap własnego projektu rodzica, stopień automatyzacji i akceptowalne ręczne kroki, login, sesje, ACL, zaufane obliczenia, backup i transfer infrastruktury; model zaufania wobec właściciela | G02–09/G14 |
-| OD-13 | AUD-13/19/28 | Kontrakty komend, kody błędów, kompletność księgi, outbox/projekcje, typy/indeksy i migracje po P0 | architektura |
-| OD-14 | AUD-22/23/26 | Trasy wyjątkowe, finalny znak, kontrast, aktualizacja APK i procedura utraty podpisu | UI/G11 |
-Nie rozstrzygać tych kwestii przez arbitralne wartości w kodzie. W pierwszej kolejności decyzje biznesowe OD-01–11, następnie proces i dowody P0. OD-12–14 częściowo zależą od wyników prototypu; nie żądać od użytkownika zatwierdzenia rozwiązania, którego wykonalności jeszcze nie wykazano.
+# Rejestr nierozstrzygniętych kwestii po ankiecie 6
+90 odpowiedzi zatwierdzono w 30-survey-6.md. OD-01–14 pozostają identyfikatorami historycznymi; nie powtarzać ankiety. Zatwierdzone reguły biznesowe są U, szczegółowe P i techniczne dowody pozostają otwarte. Nie nadawać statusu PASS na podstawie dokumentacji.
+| OD | Rozstrzygnięcie BR6 | Status dalszy |
+|---|---|---|
+| OD-01 | 01–02 | reguła U; szczegóły w 31 |
+| OD-02 | 03–07 | U; OD-R01 |
+| OD-03 | 08–18,55 | U; OD-R02 |
+| OD-04 | 19–27 | U; OD-R08, G07 |
+| OD-05 | 28–40 | U; OD-R09, G07 |
+| OD-06 | 41–48 | U; OD-R10 |
+| OD-07 | 49–57 | U; OD-R03 |
+| OD-08 | 58–65 | U; OD-R04/05, G08/09 |
+| OD-09 | 66–70 | U; OD-R06 |
+| OD-10 | 71–77 | U; OD-R07, G13 |
+| OD-11 | 78–82 | U; G12 NOT RUN |
+| OD-12 | 83–86 | kierunek U; G02–09/G14 NOT RUN; przewodnik konsoli po zatwierdzeniu |
+| OD-13 | 87 | P0 potem kontrakty/ADR i akceptacja |
+| OD-14 | 88–90 | harmonogram i procedura U; logo/ekrany/G11 nadal otwarte |
+## Pozostałe szczegóły wykonawcze
+| ID | Kwestia do uzgodnienia / dowodu | Zależność |
+|---|---|---|
+| OD-R01 | Zakres dziennej agregacji i próg, zmiana polityki przy wnioskach, potrącenia vs podwójna zgoda, odwołanie praw po rzeczywistym wydaniu gotówki | G06 |
+| OD-R02 | Definicja aktywnego slotu przy oczekiwaniu/poprawce, łączny czy pojedynczy czas prób, granica wygaśnięcia, anulowanie SUBMITTED i przedłużenia | TASK/G06 |
+| OD-R03 | Maks. saldo walutowe, maks. nagroda punktowa i liczba pakietów, granice kapitalizacji, definicja znaku i walidacja arytmetyczna | BANK/G06/G07 |
+| OD-R04 | Konflikt miejsca z 7 kopiami, data startu retencji, cache, klucz/KDF i fizyczne usunięcie zdjęć/kopii | G08/G09 |
+| OD-R05 | Procedury usuwania/pseudonimizacji, incydentów i sprzeciwu w 72 h; ocena prywatności i zgodności przed wydaniem | FAMILY/G05 |
+| OD-R06 | Historia wersji raportów, rekonstrukcja alokacji i zadłużenia, daty dla zdarzeń | REPORTS |
+| OD-R07 | Zamknięty katalog kryteriów, moment oceny flag i obsługa nagrody oczekującej po wyłączeniu | G13 |
+| OD-R08 | Efektywna data kapitalizacji, granice stref i chronologia spóźnionych zapisów | G07 |
+| OD-R09 | Konwencja/zaokrąglenie odsetek pożyczkowych, reszta rat, kotwica dnia i nadpłata, rozliczenie narosłych odsetek | G07 |
+| OD-R10 | Korekty częściowe, suma korekt, rezerwacja wypłaty z celu, raportowanie korekt | G06 |
+Wszystkie powyższe to otwarte doprecyzowania, nie nowe wymagania. Weryfikacja Firebase, Auth, Drive i zaufanych obliczeń pozostaje odrębna. Żadnego kodu/prototypu bez polecenia. 

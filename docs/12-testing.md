@@ -106,3 +106,6 @@ Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, s
 
 ## Status
 115 istniejących scenariuszy AC (11 TASK, 24 BANK, 80 w tym pliku) oraz 14 G = 129 planowanych pozycji. Wszystkie NOT RUN. AC-EX-01 rozszerzony o dwa pełne pakiety; nie zwiększa liczby ID. Testy per rodzina, G14 również dwa niezależne projekty.
+
+## Ankieta nr 6
+[33-edge-tests.md](33-edge-tests.md): 44 nowe scenariusze AC-BR6-01–44; 18 wektorów FV w 32 jako dane testowe. Wszystkie NOT RUN. Dotychczas 115 AC + 44 nowe AC + 14 G = 173 pozycje planu (nie doliczać FV osobno). Brak uruchomienia.
