@@ -35,7 +35,7 @@ Status: plan, testy jeszcze niewykonane. U = oczekiwane wymaganie, P = proponowa
 TASK: AC-TASK-01–11 w [03-requirements.md](03-requirements.md). BANK: AC-EX, AC-BANK, AC-INT, AC-GROW, AC-TR, AC-LOAN, AC-COR, AC-REP, AC-SEC w [05-finances.md](05-finances.md).
 P: testy jednostkowe reguł i kalkulacji, integracyjne reguł dostępu w emulatorze i na darmowej konfiguracji, testy współbieżności i retry, E2E na co najmniej dwóch urządzeniach Android, offline i odtworzenie. Dane syntetyczne. Każdy test wiąże identyfikator wymagania, wynik, wersję i dowód; brak wykonanych testów nie oznacza zaliczenia.
 ## Bramka architektoniczna
-Przed implementacją domeny udowodnić bez płatnego billing: bezpieczne parowanie, logowanie nazwą i reset, odwoływalne sesje, izolację rodzin, podwójną zgodę, prywatny Drive w tym przypadek współdzielonego konta Google, kopię/odtworzenie, powiadomienia i naliczanie okresowe. Jeśli nie, zgłosić konflikt wymagań i alternatywę.
+Przed implementacją domeny udowodnić bez płatnego billing: bezpieczne parowanie, logowanie nazwą i reset, odwoływalne sesje, izolację rodzin, podwójną zgodę, prywatny Drive z własnymi kontami Google użytkowników plików; współdzielone konto wyłącznie negatywny przypadek bezpieczeństwa, kopię/odtworzenie, powiadomienia i naliczanie okresowe. Jeśli nie, zgłosić konflikt wymagań i alternatywę.
 
 ## Ankieta nr 3 — testy NOTIFICATIONS, REPORTS, GROW
 | ID | Scenariusz | Oczekiwany wynik |
@@ -101,5 +101,8 @@ Testy są planem, nie wynikami. Testować również brak opłat przy limitach, b
 | AC-UI-24 | Offline, brak cache, niepełny raport | Widoczna aktualność, brak fałszywego zera i sukcesu |
 Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, stanów, akcji i walidacji; nie uznawać testów za wykonane. Kryteria A11Y w 20-accessibility.md.
 
-## Ankieta nr 5 — bramka architektoniczna
-13 eksperymentów G01–G13, procedura i kryteria PASS w [22-feasibility-gate.md](22-feasibility-gate.md). Wszystkie NOT RUN. Testować bezpośrednie żądania z niezaufanego klienta, nie tylko UI. Emulator nie zastępuje testu Spark, Drive i fizycznych urządzeń. Wynik FAIL/BLOCKED wymaga alternatywy i decyzji; bez billing. Po GO realizować testy domenowe z backlogu 25. 
+## Ankieta nr 5 i korekta DEC-027 — bramka architektoniczna
+14 eksperymentów G01–G14, procedura i kryteria PASS w [22-feasibility-gate.md](22-feasibility-gate.md). Wszystkie NOT RUN. Testować bezpośrednie żądania z niezaufanego klienta, nie tylko UI. Emulator nie zastępuje testu Spark, Drive i fizycznych urządzeń. Wynik FAIL/BLOCKED wymaga alternatywy i decyzji; bez billing. Po GO realizować testy domenowe z backlogu 25. 
+
+## Status
+115 istniejących scenariuszy AC (11 TASK, 24 BANK, 80 w tym pliku) oraz 14 G = 129 planowanych pozycji. Wszystkie NOT RUN. AC-EX-01 rozszerzony o dwa pełne pakiety; nie zwiększa liczby ID. Testy per rodzina, G14 również dwa niezależne projekty.

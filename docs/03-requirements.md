@@ -3,9 +3,9 @@
 Status: robocza specyfikacja SRS, 2026-12-28. U = ustalone w rozmowie; P = propozycja projektowa do przeglądu. Nie rozpoczynać implementacji przed zatwierdzeniem specyfikacji i architektury.
 
 ## Zakres i role
-- U: każda rodzina ma odizolowane dane; aplikacja na urządzeniach rodziców i dzieci. Rodzice zarządzają, dzieci przeglądają własne dane i składają zgłoszenia.
+- U: każda rodzina ma własną niezależną bazę na koncie głównego rodzica (DEC-027); aplikacja na urządzeniach rodziców i dzieci. Rodzice zarządzają, dzieci przeglądają własne dane i składają zgłoszenia.
 - P: właściciel rodziny zaprasza opiekunów i dzieci, zarządza uprawnieniami oraz odwołuje dostęp; co najmniej jeden właściciel pozostaje aktywny. Kod zaproszenia jednorazowy i wygasający. Kontrola dostępu również w warstwie danych.
-- U: konfiguracja domyślna rodziny z możliwością indywidualizacji parametrów. Google Drive jest kandydatem, nie decyzją techniczną.
+- U: konfiguracja domyślna rodziny z możliwością indywidualizacji parametrów. Google Drive jest zatwierdzony do prywatnych zdjęć i kopii, Firestore Spark warunkowo do danych strukturalnych w odrębnym projekcie rodziny.
 
 ## Task — MVP
 | ID | Wymaganie | Status |
@@ -16,9 +16,9 @@ Status: robocza specyfikacja SRS, 2026-12-28. U = ustalone w rozmowie; P = propo
 | FR-TASK-04 | Rezygnacja dziecka, anulowanie przez rodzica, automatyczne zwolnienie po czasie | U |
 | FR-TASK-05 | Zgłoszenie z komentarzem i zdjęciami; zdjęcie wymagane/opcjonalne/wyłączone według definicji | U |
 | FR-TASK-06 | Rodzic akceptuje (może zmienić punkty), odrzuca lub zwraca do poprawy | U |
-| FR-TASK-07 | Historia zgłoszeń i poprawek, jednokrotne księgowanie po ostatecznej akceptacji | P |
+| FR-TASK-07 | P: szczegółowa historia prób; U: atomowe jednokrotne księgowanie po ostatecznej akceptacji (AR-32/37) | U/P |
 | FR-TASK-08 | Dziecko proponuje własną pracę i stawkę, rodzic przyjmuje, zmienia stawkę lub odrzuca | U |
-| FR-TASK-09 | Archiwizacja zamiast usuwania historii; filtrowanie katalogu, historia dziecka i kolejka rodzica | P |
+| FR-TASK-09 | P: archiwizacja zamiast usuwania historii; U: filtrowanie katalogu i kolejka rodzica (FR-UI-12/21); historia dziecka zgodnie z domeną | U/P |
 
 ### UC-TASK-001: realizacja zadania
 Aktor: dziecko, rodzic, system. Warunki: aktywne członkostwo, dostępna definicja, dopuszczalny limit i równoległość.

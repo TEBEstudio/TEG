@@ -8,7 +8,7 @@ Status: wymagania U zatwierdzone przez użytkownika 2026-12-28; P = szczegół p
 |---|---|
 | FR-BANK-01 | Jedna waluta rodziny wybierana przez rodzica; każde dziecko ma rachunek punktowy i pieniężny. |
 | FR-EX-01 | Wymiana wyłącznie punktów na pieniądze, zawsze zatwierdzana przez rodzica. |
-| FR-EX-02 | Stały pakiet punktów o ustalonej wartości pieniężnej, edytowalny przez rodzica; konfiguracja domyślna i indywidualna. Nie jest to minimum pozwalające na dowolną liczbę punktów. |
+| FR-EX-02 | Stały pakiet punktów o ustalonej wartości pieniężnej, edytowalny przez rodzica; konfiguracja domyślna i indywidualna. Dziecko wybiera dodatnią całkowitą liczbę pełnych pakietów (FR-UI-18); nie jest to minimum pozwalające na dowolną liczbę punktów. |
 | FR-EX-03 | Kurs i wielkość pakietu obowiązujące w chwili złożenia wniosku pozostają niezmienne dla tego wniosku. |
 | FR-BANK-02 | Wpłata z inicjatywy rodzica lub na wniosek dziecka. |
 | FR-BANK-03 | Wypłata na wniosek dziecka, z potwierdzeniem faktycznego przekazania przez rodzica. |
@@ -29,11 +29,11 @@ Księga append-only, saldo wyliczalne z wpisów; cache salda aktualizowany atomo
 
 ## 3. UC-EX-001 — kantor
 Aktorzy: dziecko, rodzic. Warunki: aktywny profil, kurs i pakiet > 0, wystarczające dostępne punkty.
-1. Dziecko wybiera pełny pakiet. P: może wybrać całkowitą liczbę pakietów n >= 1; nigdy część pakietu. Jeśli preferowane jest dokładnie jedno opakowanie na wniosek, ograniczyć n=1.
+1. U: dziecko wybiera całkowitą liczbę pełnych pakietów n >= 1 (FR-UI-18); nigdy część pakietu. Górna granica techniczna do zatwierdzenia.
 2. System pokazuje n * packetPoints oraz n * packetMoneyMinor, zapisuje migawkę kursu i rezerwuje punkty atomowo.
 3. Rodzic akceptuje albo odrzuca; dziecko może wycofać oczekujący wniosek (P).
 4. Akceptacja obciąża punkty, uznaje rachunek pieniężny i usuwa rezerwację w jednym zatwierdzeniu. Odrzucenie/anulowanie zwalnia rezerwację bez księgowania.
-Wyjątki: zmiana kursu nie zmienia wniosku; brak środków lub niepełny pakiet blokuje złożenie; ponowienie nie duplikuje transakcji. Przykład: pakiet 1000 pkt = 200 PLN, saldo 1111 pkt: wymiana 1000, pozostaje 111 pkt; nie wolno wymienić 1111. Dwa pakiety = 2000 pkt i 400 PLN (P).
+Wyjątki: zmiana kursu nie zmienia wniosku; brak środków lub niepełny pakiet blokuje złożenie; ponowienie nie duplikuje transakcji. Przykład: pakiet 1000 pkt = 200 PLN, saldo 1111 pkt: wymiana 1000, pozostaje 111 pkt; nie wolno wymienić 1111. Dwa pakiety = 2000 pkt i 400 PLN, jeśli dostępne jest co najmniej 2000 pkt.
 Stan końcowy: APPROVED/REJECTED/CANCELLED, historia i powiadomienie.
 
 ## 4. UC-BANK-001 — wpłata
@@ -62,7 +62,7 @@ Polityki zaległości (P): przypomnienie; automatyczne potrącenie do wysokości
 Rodzic wybiera wpis, podaje uzasadnienie, system pokazuje skutki i tworzy powiązaną transakcję odwrotną lub wyrównawczą; brak edycji/usuwania oryginału. P: korekty wymiany/przelewu dotyczą wszystkich powiązanych wpisów atomowo; jeśli brak dostępnych środków, blokada i jawna procedura wyjaśnienia, bez ukrytego debetu. Korekta pożyczki tylko z zachowaniem spójności harmonogramu. Każda korekta audytowana; brak wielokrotnego odwrócenia tego samego wpisu bez kolejnej jawnej korekty.
 
 ## 12. UC-BANK-006 — historia i eksport
-Dziecko widzi własne rachunki, salda, rezerwacje, cele, pożyczki, wnioski i operacje; rodzic według uprawnień rodziny. Filtry typu i daty, miesięczne zestawienie z saldem otwarcia, sumami uznań/obciążeń według typu, saldem zamknięcia i odsetkami. P: eksport CSV UTF-8 z ochroną przed formułami arkusza, oddzielne jednostki, daty ISO, identyfikatory transakcji; PDF opcjonalnie później. Eksport prywatny, bez danych innych rodzin.
+Dziecko widzi własne rachunki, salda, rezerwacje, cele, pożyczki, wnioski i operacje; rodzic według uprawnień rodziny. Filtry typu i daty, miesięczne zestawienie z saldem otwarcia, sumami uznań/obciążeń według typu, saldem zamknięcia i odsetkami. U: eksport CSV oraz lokalnie generowany PDF (FR-REP-08). P: CSV UTF-8 z ochroną przed formułami arkusza, oddzielne jednostki, daty ISO, identyfikatory transakcji. Eksport prywatny, bez danych innych rodzin.
 
 ## 13. Dane logiczne (P)
 Account(id,familyId,childId,unit,currency,balance,version); LedgerOperation(id,type,actorId,sourceId,postedAt,effectiveAt,reversalOf); LedgerEntry(id,operationId,accountId,delta,unit); Reservation(id,accountId,requestId,amount,status); FinancialRequest(id,type,childId,amount,status,policySnapshot,reviewerId,decisionAt); ExchangePolicy(packetPoints,packetMoneyMinor,version); InterestPolicy(rateBps,effectiveDate); InterestPeriod(accountId,month,status,operationId); Goal(id,childId,mode,targetMinor,allocatedMinor,status); Loan(id,childId,principalMinor,outstandingMinor,rateBps,termsSnapshot,status); Installment(id,loanId,dueDate,principalDue,paidPrincipal,paidInterest); Repayment(id,loanId,operationId,principal,interest). Każdy rekord izolowany przez familyId; stany i uprawnienia egzekwowane poza UI. Typy i pola to model logiczny, nie gotowy schemat Firestore.
@@ -70,7 +70,7 @@ Account(id,familyId,childId,unit,currency,balance,version); LedgerOperation(id,t
 ## 14. Testy akceptacyjne
 | ID | Scenariusz | Oczekiwany wynik |
 |---|---|---|
-| AC-EX-01 | 1111 pkt, pakiet 1000/200 PLN | tylko pełny pakiet; pozostaje 111 pkt |
+| AC-EX-01 | 1111 pkt, pakiet 1000/200 PLN | tylko pełny pakiet; pozostaje 111 pkt; dodatkowo saldo 2111 pkt pozwala wybrać 2 pakiety = 400 PLN, pozostaje 111 pkt |
 | AC-EX-02 | zmiana kursu po wniosku | zachowana migawka |
 | AC-EX-03 | równoczesne wnioski ponad saldo | najwyżej dostępna liczba pakietów |
 | AC-EX-04 | dwa zatwierdzenia/retry | jeden zapis wymiany |
@@ -96,7 +96,7 @@ Account(id,familyId,childId,unit,currency,balance,version); LedgerOperation(id,t
 | AC-SEC-02 | brak internetu lub przekroczony darmowy limit | brak pozornego sukcesu i płatnego przełączenia |
 
 ## 15. Zależności i decyzje do przeglądu
-Moduł zadań księguje nagrodę dokładnie raz przez wspólną księgę. Powiadomienia na podstawie potwierdzonych zdarzeń. NFR-COST-01 obowiązuje: Firebase Spark bez rozliczeń, tylko dane strukturalne; zdjęcia w prywatnym Google Drive, w bazie identyfikator/odnośnik. Bezpieczne parowanie, autoryzacja obliczeń, wykonanie automatycznych odsetek i potrąceń oraz powiadomienia w tle wymagają prototypu bez płatnych usług. Otwarte P: liczba pełnych pakietów na wniosek, konwencja odsetek i moment księgowania, harmonogram pożyczek, zasady alokacji celów, zakres przelewów, wartości startowe kursu i stóp. Nie rozpoczynać implementacji na podstawie samych propozycji.
+Moduł zadań księguje nagrodę dokładnie raz przez księgę danej rodziny (osobna baza na koncie rodzica). Powiadomienia na podstawie potwierdzonych zdarzeń. NFR-COST-01 obowiązuje: Firebase Spark bez rozliczeń, tylko dane strukturalne; zdjęcia w prywatnym Google Drive, w bazie identyfikator/odnośnik. Bezpieczne parowanie, autoryzacja obliczeń, wykonanie automatycznych odsetek i potrąceń oraz powiadomienia w tle wymagają prototypu bez płatnych usług. Otwarte P: techniczna górna granica liczby pakietów, konwencja odsetek i moment księgowania, harmonogram pożyczek, zasady alokacji celów, zakres przelewów, wartości startowe kursu i stóp. Nie rozpoczynać implementacji na podstawie samych propozycji.
 
 ## 16. Podwójna akceptacja i uprawnienia FAMILY (ankieta nr 2)
 U: konfigurowalne uprawnienia finansowe i opcjonalna podwójna akceptacja powyżej progu. Szczegóły P i zakres operacji: [UC-FAMILY-005](02-users.md#uc-family-005--podwójna-akceptacja). Reguła rozszerza wszystkie ręczne przypadki finansowe: pierwsza akceptacja nie księguje, druga musi pochodzić od innego uprawnionego członka; zmiana treści zeruje akceptacje, finalizacja sprawdza uprawnienia i saldo atomowo. Wypłata nadal wymaga potwierdzenia faktycznego wydania. Brak drugiej osoby nie znosi polityki. Flagi funkcji dziecka blokują nowe wnioski, nie usuwają historii ani długu. Widoczność finansów rodzeństwa domyślnie prywatna, udostępniane wyłącznie dozwolone projekcje. Testy AC-FAM-06/07/08 w 12-testing.md.

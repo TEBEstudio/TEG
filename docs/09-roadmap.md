@@ -4,7 +4,7 @@ Status: wstępna kolejność P, zakres U według ankiet. Brak implementacji.
 FAMILY (Android, APK, role, parowanie, urządzenia), TASK (katalog, wykonanie, akceptacja), BANK/EARN/EXCHANGE (księga, wymiana, rachunki, odsetki, pożyczki, cele), NOTIFICATIONS (skrzynka, warunkowo Android), REPORTS (raporty, CSV/PDF), GROW (osiągnięcia, premie, poziomy, edukacja kontekstowa, kalkulatory, informacja zwrotna), bezpieczeństwo i kopie.
 ## Kolejność P
 0. Przejrzeć specyfikację UI (07, 17–20), uzgodnić szczegóły P, finalny znak/logo, otwarte reguły i ADR.
-1. Prototyp darmowej infrastruktury, parowania, Drive, sesji i autoryzacji; brak płatnego billing.
+1. Prototyp osobnych baz rodzin na kontach rodziców, darmowej infrastruktury, parowania, Drive, sesji i autoryzacji; brak płatnego billing.
 2. Fundament aplikacji i testy FAMILY, synchronizacja, ustawienia, tokeny Material 3, komponenty, nawigacja, stany i dostępność.
 3. TASK i wspólna księga, skrzynka zdarzeń.
 4. BANK, EXCHANGE, odsetki, pożyczki, cele, podwójna zgoda.
@@ -13,4 +13,4 @@ FAMILY (Android, APK, role, parowanie, urządzenia), TASK (katalog, wykonanie, a
 ## Etap II (U)
 Przydzielanie zadań, terminy, monitorowanie terminowości, wyzwania, budżet, lekcje i quizy offline. Brak kar punktowych niezwiązanych z wykonaniem zadania. Szczegółowa specyfikacja później.
 ## Bramki
-Nie rozpoczynać implementacji domeny bez uzgodnienia specyfikacji i dowodu wykonalności bez opłat. Wymagania U, propozycje P, identyfikatory testów i decyzje śledzić w repozytorium. Kryteria odbioru: wykonane testy, dowody izolacji i poprawnej księgi, brak płatnych zależności, brak niezatwierdzonych zmian zakresu. Szczegółowy backlog: [25-codex-backlog.md](25-codex-backlog.md). Prototyp: [22-feasibility-gate.md](22-feasibility-gate.md), 13 bramek NOT RUN; wykonanie dopiero na osobne zlecenie. Właściwa implementacja po GO. Praca na gałęziach i PR zgodnie z AGENTS.md.
+Nie rozpoczynać implementacji domeny bez uzgodnienia specyfikacji i dowodu wykonalności bez opłat. Wymagania U, propozycje P, identyfikatory testów i decyzje śledzić w repozytorium. Kryteria odbioru: wykonane testy, dowody izolacji i poprawnej księgi, brak płatnych zależności, brak niezatwierdzonych zmian zakresu. Szczegółowy backlog: [25-codex-backlog.md](25-codex-backlog.md). Prototyp: [22-feasibility-gate.md](22-feasibility-gate.md), 14 bramek NOT RUN; wykonanie dopiero na osobne zlecenie. Właściwa implementacja po GO. Praca na gałęziach i PR zgodnie z AGENTS.md.
