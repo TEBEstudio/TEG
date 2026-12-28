@@ -1,6 +1,6 @@
 # Architektura TEG
 
-Status: propozycja do zatwierdzenia; 2026-12-28. Nie rozpoczynać implementacji na podstawie samego wyboru kandydata.
+Status: Firebase zaakceptowany jako preferowany kierunek MVP, 2026-12-28. Szczegóły techniczne i koszty wymagają weryfikacji prototypem. Nie rozpoczynać właściwej implementacji przed zakończeniem specyfikacji.
 
 ## Wymagania
 Jedna aplikacja, różne role, izolacja rodzin, parowanie nazwą i kodem, synchronizacja przez internet również poza domem (propozycja), bez utrzymywania własnego serwera. Telefon rodzica nie powinien musieć pozostawać włączony. Dane finansowe i zadania wymagają autoryzacji oraz spójności przy równoczesnych operacjach.
@@ -29,3 +29,6 @@ Bez zewnętrznej bazy, ale wymaga dostępności urządzenia nadrzędnego lub pro
 5. Zdjęcia, powiadomienia w tle, kopia/odtworzenie oraz kalkulacja kosztów.
 6. Dopiero po wynikach zatwierdzić ADR, platformy, stos mobilny, schemat danych i wdrożenie.
 Nie wybrano jeszcze konkretnego stosu aplikacji mobilnej, regionu danych ani planu rozliczeń.
+
+## Decyzja kierunkowa — 2026-12-28
+Użytkownik preferuje prostotę oraz Firebase zamiast własnego serwera lub roju P2P. Android/Google Play jest wskazanym kontekstem dystrybucji, nie wyklucza innych platform. Konto Google może służyć rodzicowi do logowania, ale konto używane przez Sklep Play nie nadaje automatycznie roli w TEG. Dziecko może używać urządzenia z kontem Google rodzica; jego tożsamość TEG musi pozostać odrębna, ustanawiana poprzez zaproszenie. Preferowany model: jedna aplikacja, zarządzana wspólna baza Firestore, izolacja rodzin, lokalna pamięć podręczna, bez własnego serwera i bez zależności od dostępności telefonu rodzica. P2P nie jest planowane w MVP. Google Drive pozostaje opcjonalnym miejscem eksportu/kopii zapasowych. Do weryfikacji: koszty, bezpieczne parowanie, powiadomienia, zdjęcia i naliczanie odsetek; nie gwarantować bezpłatności.
