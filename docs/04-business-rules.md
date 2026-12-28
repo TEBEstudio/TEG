@@ -32,4 +32,4 @@ Status: konsolidacja poaudytowa; U = zatwierdzone, P = proponowane. Nie ustanawi
 | BR-DATA-03 | U | Offline odczyt i szkice, krytyczne operacje online, limit bez opłat, lokalne logi bez danych prywatnych i brak telemetrii. | FR-FAM-23, AR-13/26/30–40 | AC-FAM-21/27, AC-SEC-02, G01/G12 |
 | BR-DEV-01 | U | Kotlin/Compose, Android 10+, jeden app, PR, podpisane APK, zero kosztów i GO przed domeną. | AR-01–06/41–54, NFR-COST-01 | G01/G11/G14 |
 ## Otwarte rozstrzygnięcia
-AUD-04/11–18/20/21/25 oraz AUD-31: patrz planowane 29-open-decisions.md. Status P utrzymany; nie wyznaczono domyślnych wartości kursów, stóp, kwot, harmonogramów, okresu ochronnego, algorytmu kluczy i retencji. Kontrakty operacji i fizyczne typy zostaną zatwierdzone po P0.
+AUD-04/11–18/20/21/25 oraz AUD-31: patrz 29-open-decisions.md. Status P utrzymany; nie wyznaczono domyślnych wartości kursów, stóp, kwot, harmonogramów, okresu ochronnego, algorytmu kluczy i retencji. Kontrakty operacji i fizyczne typy zostaną zatwierdzone po P0.

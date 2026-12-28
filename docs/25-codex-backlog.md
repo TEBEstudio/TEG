@@ -2,19 +2,20 @@
 Status: wszystkie TODO / właściwa implementacja zablokowana do GO. Po zatwierdzeniu dokumentacji rozpocząć wyłącznie P0 na osobnym branchu; nie rozpoczynać zadań M bez decyzji GO. Wiersze to pakiety robocze, przed wykonaniem rozdzielać na pojedyncze małe PR według szablonu. Ścieżki planowane, nie istniejące pliki.
 | ID | Zadanie | Wymagania | Obszar/pliki | Odbiór | Zależności |
 |---|---|---|---|---|---|
-| P0-01 | Bramka kosztów i narzędzia | AR-01–13,53 | 22,24; później spike/ | G01,G12 | brak |
+| P0-01 | Bramka kosztów i narzędzia | AR-01–13,53 | 22,24; później spike/ | G01; wstępny kosztorys G12, nie PASS | brak |
 | P0-02 | Parowanie i tożsamość dziecka | AR-14,17,36 | spike/auth, firebase/tests | G02 | P0-01 |
-| P0-03 | Login dorosłego i sesje | AR-15–20 | spike/auth, firebase/tests | G03,G04,G05 | P0-01 |
+| P0-03 | Login dorosłego i sesje | AR-15–20 | spike/auth, firebase/tests | G03,G04,G05 | P0-01, P0-02 |
 | P0-04 | Atomowe reguły TASK/BANK | AR-32,37 | spike/ledger, firebase/tests | G06 | P0-02,03 |
 | P0-05 | Odsetki, pożyczki, XP | AR-33,37 | spike/periods, firebase/tests | G07,G13 | P0-04 |
-| P0-06 | Drive i kopie | AR-21–29,35 | spike/drive | G08,G09 | P0-02,03 |
-| P0-07 | Tło i wydania | AR-30,31,34,41–45 | spike/android | G10,G11 | P0-01 |
+| P0-06 | Drive i kopie | AR-21–29,35 | spike/drive | G08,G09 | P0-02, P0-03, P0-04 |
+| P0-07 | Tło i wydania | AR-30,31,34,41–45 | spike/android | G10,G11 | P0-01, P0-04 |
 | P0-09 | Niezależne projekty rodzin, bootstrap i aktualizacje reguł | AR-08/09 | spike/provisioning, docs/08/22 | G14 | P0-01–03 |
-| P0-08 | Decyzja GO/STOP | AR-53,54 | docs/22,26 | wszystkie G01–14 + akceptacja | P0-01–07, P0-09 |
+| P0-10 | Pomiar limitów na gotowych spike, jedna rodzina per projekt | NFR-COST-01, AR-13/30/31/53 | spike/metrics, docs/22 | G12 | P0-04–07, P0-09 |
+| P0-08 | Decyzja GO/STOP | AR-53,54 | docs/22,26 | wszystkie G01–14 + akceptacja | P0-01–07, P0-09, P0-10 |
 | M1-01 | Szkielet Gradle, Hilt, testy CI | AR-01–06,46–52 | app, gradle, .github | build/lint/unit | P0-08 |
 | M1-02 | Design system i nawigacja | FR-UI-01–12,32–40 | designsystem, navigation | AC-UI-01/02/17–24 | M1-01 |
 | M1-03 | Dane lokalne i stany sync | AR-10–13,30–32 | data/local, core | AC-UI-16/24, AC-FAM-21 | M1-01 |
-| M1-04 | FAMILY onboarding i sesje | FR-FAM-01–04,10–22 | feature/family, data/auth | AC-FAM-01–05,12–20 | M1-01–03 |
+| M1-04 | FAMILY onboarding i sesje | FR-FAM-01–04,10–22, AR-08/09 | feature/family, data/auth | AC-FAM-01–05,12–20, G14 regresja | M1-01–03 |
 | M1-05 | Delegacje, flagi, kopie | FR-FAM-05–09,23–26 | feature/family, data/drive, firebase | AC-FAM-05–11,21–27 | M1-04 |
 | M2-01 | Katalog i propozycje TASK | FR-TASK-01–09 | feature/tasks, domain | AC-TASK-01/03/09 | M1-05 |
 | M2-02 | Start, limity, zdjęcia, poprawki | UC-TASK-001/002 | feature/tasks, data/drive | AC-TASK-02/05–08/10 | M2-01 |
@@ -25,10 +26,13 @@ Status: wszystkie TODO / właściwa implementacja zablokowana do GO. Po zatwierd
 | M3-03 | Cele i przelewy | FR-GROW-01, FR-BANK-05 | feature/bank, grow | AC-GROW-01, AC-TR-01/02 | M3-02 |
 | M3-04 | Odsetki i kalkulacje | FR-BANK-04 | domain, feature/bank | AC-INT-01–04 | M3-02 |
 | M3-05 | Pożyczki i korekty | FR-LOAN-01–03, FR-BANK-06 | domain, feature/bank | AC-LOAN-01–05, AC-COR-01 | M3-04 |
-| M4-01 | Raporty i eksport | FR-REP-01–09 | feature/reports | AC-REP3-01–09 | M3-05 |
+| M4-01 | Raporty i eksport | FR-REP-01–09, FR-BANK-07 | feature/reports | AC-REP-01, AC-REP3-01–09 | M3-05 |
 | M4-02 | Odznaki, premie, XP | FR-GROW-02–05,07–09 | feature/grow, domain | AC-GROW3-01–06 | M3-05 |
 | M4-03 | Edukacja i kalkulatory, feedback | FR-GROW-10–13,16–17 | feature/grow | AC-GROW3-07–12 | M3-05 |
 | M5-01 | Integracja UI i testy urządzeń | FR-UI-01–40 | app, androidTest | AC-UI-01–24, pełna regresja | M4-01–03 |
-| M5-02 | Odbiór bezpieczeństwa i release | NFR-COST-01, AR-41–45 | docs, release | G01–13 ponownie, podpis i restore | M5-01 |
+| M5-02 | Odbiór bezpieczeństwa i release | NFR-COST-01, AR-41–45 | docs, release | G01–14 ponownie, AC-SEC-02, podpis i restore | M5-01 |
 ## Szablon pojedynczego zadania
 ID i cel; wymagania U i zaakceptowane P; zakres/poza zakresem; dokładne ścieżki po inspekcji repo; warunki wstępne; kroki; testy pozytywne/negatywne i komendy; kryterium odbioru; koszt i prywatność; ryzyka/ADR; raport faktycznych wyników. Jeden mały PR, bez zmian niezwiązanych. Zatrzymać się przy sprzeczności lub BLOCKED; nie oznaczać PASS bez wykonania. Nie przydzielać etapu II do MVP (wyzwania, budżet, quizy, przydzielanie zadań i terminy). 
+
+## Zależności i pokrycie
+29 pakietów. P0-08 jest bramką końcową pomimo numeru; P0-09 i P0-10 wykonuje się przed nią. G14 jest warunkiem GO, a nie funkcją opcjonalną. M1-05: kopie prototypować na danych syntetycznych, pełny restore i spójność księgi ponownie w M5-02 po BANK. Macierz 28-traceability.md uzupełnia odwołania w wierszach; przy podziale na małe PR przenieść powiązane testy i otwarte luki. Otwarte decyzje 29-open-decisions.md blokują zależne pakiety. Nie oznaczać P jako U i nie uruchamiać prototypu bez polecenia.
