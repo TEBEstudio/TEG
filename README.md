@@ -54,3 +54,8 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 - [Wizja](docs/01-vision.md), [reguły biznesowe](docs/04-business-rules.md), [słownik](docs/13-glossary.md)
 - [Audyt](docs/27-final-audit.md), [macierz śledzenia](docs/28-traceability.md), [otwarte decyzje](docs/29-open-decisions.md)
 - 14 bramek NOT RUN, 29 pakietów backlogu; brak GO i brak implementacji.
+
+## Ankieta nr 6 — aktualny stan specyfikacji
+- [90 zatwierdzonych decyzji](docs/30-survey-6.md), [reguły wykonawcze](docs/31-business-spec.md), [algorytmy finansowe](docs/32-financial-algorithms.md), [testy graniczne](docs/33-edge-tests.md).
+- 260 odpowiedzi ankiet; 266 wierszy macierzy, 159 AC + 14 G = 173 planowane pozycje, 29 pakietów roboczych. Wszystkie testy NOT RUN. Liczniki wcześniejszych etapów mają charakter historyczny.
+- Niezależna baza na koncie głównego rodzica, zero kosztów, brak centralnego rejestru. Żadnej implementacji ani prototypu bez polecenia. Przed GO wymagane dowody G01–14, rozstrzygnięcie blockerów i jawna zgoda właściciela projektu.

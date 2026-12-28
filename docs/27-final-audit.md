@@ -227,3 +227,19 @@ Pierwotna rewizja audytu i jej liczniki pozostają historyczne. Użytkownik odrz
 
 ## Aneks — poprawki bezsporne
 AUD-01: uzupełniono 01/04/13. AUD-02/03: ujednolicono pakiety, PDF, Drive, szyfrowanie i lokalne alerty; pozostałe mechanizmy nadal P. AUD-24: poprawiono zależności i dodano P0-10, G14 w GO, AC-REP-01 i AC-SEC-02; macierz 28 wskazuje luki zamiast pozornego pokrycia. AUD-29: ujednolicono tabelę decyzji i liczniki. AUD-25/31: budżet per rodzina, G14 otwarty. Pozostałe AUD nie są zamknięte; rejestr OD w 29. Bieżące liczniki: 115 AC + 14 G = 129, 29 pakietów, wszystkie NOT RUN/TODO. Raport pierwotny zachowany historycznie. Nie wykonano testów ani implementacji.
+
+## Aneks — status po ankiecie nr 6
+90 odpowiedzi U (DEC-028), reguły 30–32, 44 dodatkowe AC w 33. Aktualne 260 odpowiedzi, 266 wierszy śledzenia, 159 AC + 14 G = 173 pozycje planu, wszystkie NOT RUN. Wcześniejsze liczniki historyczne.
+| AUD | Status po dokumentacji |
+|---|---|
+| 01–03,29 | poprawki dokumentacyjne wykonane w poprzednim etapie; starsze zapisy czytać z aktualizacjami normatywnymi |
+| 04 | reguła U BR6-01/02; implementacja/test niewykonane |
+| 11–12,14–18,20–21 | kierunki biznesowe zatwierdzone BR6-03–77; szczegóły OD-R01–10 nadal otwarte, dowody NOT RUN |
+| 24 | backlog i macierz rozszerzone, 90 nowych mapowań; kompletność testów nadal do przeglądu |
+| 25 | skala i rezerwa U BR6-78–82; G12 NOT RUN |
+| 05–10,31 | model zaufania i kierunek instalacji U BR6-83–86; bezpieczne rozwiązania techniczne niezweryfikowane, G02–09/G14 NOT RUN |
+| 13,19,28 | kontrakty i schemat po P0, ADR i akceptacja (BR6-87) |
+| 22–23 | logo i widoki wyjątkowe przed UI (BR6-88), nie wykonano |
+| 26–27 | kierunek procedur kopii/odzyskania i utraty podpisu U, szczegółowe procedury/zgodność/G11 otwarte |
+| 30 | BR6-90: STOP, 0/14 bramek wykonanych |
+Nie zamykać ustaleń technicznych na podstawie samych nowych decyzji. Dokument 29 jest aktualnym rejestrem pozostałych kwestii.

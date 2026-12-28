@@ -22,3 +22,6 @@ Nie projektuj centralnej bazy ani rejestru rodzin. Każda rodzina ma własną ba
 
 ## Po audycie
 Używaj docs/04-business-rules.md, docs/28-traceability.md i docs/29-open-decisions.md. Nie traktuj MAP jako dowodu pokrycia ani PASS. P0-10 mierzy G12 po spike, P0-08 kończy P0 po G01–14. Zależne OD muszą być rozstrzygnięte przed implementacją. Nie rozpoczynaj żadnego kodu bez polecenia.
+
+## Priorytet ankiety nr 6
+Obowiązujące BR6-01–90 w docs/30-survey-6.md; docs/31-business-spec.md i docs/32-financial-algorithms.md rozwijają reguły z oznaczeniem P dla niezatwierdzonych szczegółów. W razie sprzeczności z wcześniejszym zapisem stosuj najnowszą jawną decyzję U, nie arbitralne założenie. Zachowaj wszystkie niesprzeczne wymagania, DEC-027 i NFR-COST-01. Testy w docs/33-edge-tests.md, macierz docs/28-traceability.md, pozostałe OD-R w docs/29-open-decisions.md. Wstrzymaj zależne zadanie przy nierozstrzygniętym P lub braku dowodu. Nie rozpoczynaj P0 bez odrębnego polecenia. Po P0 dopracuj kontrakty i schemat z ADR oraz uzyskaj akceptację, przed UI finalne logo i brakujące widoki. GO nie jest skutkiem samej dokumentacji.
