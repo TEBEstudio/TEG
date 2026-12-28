@@ -9,7 +9,8 @@ Status: wszystkie TODO / właściwa implementacja zablokowana do GO. Po zatwierd
 | P0-05 | Odsetki, pożyczki, XP | AR-33,37 | spike/periods, firebase/tests | G07,G13 | P0-04 |
 | P0-06 | Drive i kopie | AR-21–29,35 | spike/drive | G08,G09 | P0-02,03 |
 | P0-07 | Tło i wydania | AR-30,31,34,41–45 | spike/android | G10,G11 | P0-01 |
-| P0-08 | Decyzja GO/STOP | AR-53,54 | docs/22,26 | wszystkie G + akceptacja | P0-01–07 |
+| P0-09 | Niezależne projekty rodzin, bootstrap i aktualizacje reguł | AR-08/09 | spike/provisioning, docs/08/22 | G14 | P0-01–03 |
+| P0-08 | Decyzja GO/STOP | AR-53,54 | docs/22,26 | wszystkie G01–14 + akceptacja | P0-01–07, P0-09 |
 | M1-01 | Szkielet Gradle, Hilt, testy CI | AR-01–06,46–52 | app, gradle, .github | build/lint/unit | P0-08 |
 | M1-02 | Design system i nawigacja | FR-UI-01–12,32–40 | designsystem, navigation | AC-UI-01/02/17–24 | M1-01 |
 | M1-03 | Dane lokalne i stany sync | AR-10–13,30–32 | data/local, core | AC-UI-16/24, AC-FAM-21 | M1-01 |

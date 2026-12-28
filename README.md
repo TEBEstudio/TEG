@@ -46,3 +46,6 @@ Rodzina ustala wynagrodzenia za prace domowe. Aplikacja rejestruje rozliczenia z
 ## Organizacja pracy
 
 Dokumenty uzupełniamy etapami. Zatwierdzone ustalenia zapisujemy w dokumentacji i rejestrze decyzji. Nie zapisujemy rzeczywistych danych dzieci, danych finansowych rodziny ani sekretów w repozytorium.
+
+## Własność danych (U)
+Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase warunkowo: osobny projekt Spark na rodzinę. Brak wspólnej bazy produkcyjnej, centralnego katalogu rodzin i dostępu administracyjnego TEBEstudio. Ten sam APK; sposób inicjalizacji wymaga prototypu.

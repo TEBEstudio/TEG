@@ -10,8 +10,8 @@ Status: 54 decyzje U z 2026-12-28. P = szczegóły projektowe do zatwierdzenia/p
 | AR-05 | Jeden moduł app, pakiety funkcjonalne |
 | AR-06 | Hilt DI |
 | AR-07 | Firestore Spark warunkowo po prototypie |
-| AR-08 | Oddzielne test/prod bez billing |
-| AR-09 | Wspólny projekt, izolacja rodzin |
+| AR-08 | Oddzielne środowisko testowe i indywidualne projekty produkcyjne rodzin, bez billing |
+| AR-09 | Osobny niezależny projekt/baza na rodzinę na koncie głównego rodzica; brak wspólnej bazy (korekta U) |
 | AR-10 | Cache Firestore i Room/SQLite lokalnie |
 | AR-11 | Firestore i niezmienna księga jako źródło prawdy |
 | AR-12 | Wersjonowane testowane migracje |
@@ -84,3 +84,8 @@ https://developer.android.com/develop/background-work/background-tasks/persisten
 https://developer.android.com/studio/publish/app-signing
 ## Dokumenty wykonawcze
 21-data-model.md, 22-feasibility-gate.md, 23-drive-backup.md, 24-development-release.md, 25-codex-backlog.md, ADR w 26-adr.md. Bramka niezaliczona; żaden test praktyczny nie wykonany.
+
+## Korekta właściciela projektu — 2026-12-28 (U)
+Każda rodzina instalująca TEG ma odrębną niezależną bazę na koncie głównego rodzica. Zastępuje AR-09 z ankiety nr 5: żadnego wspólnego projektu/bazy produkcyjnej dla wielu rodzin, centralnego katalogu rodzin ani centralnego rejestru użytkowników TEG. W przypadku Firebase oznacza to osobny projekt Spark będący własnością rodzica, z własnym Auth, Firestore, Rules i limitami; ten sam APK dla wszystkich. AR-07 pozostaje warunkowy. AR-08: środowisko deweloperskie/testowe oddzielone od indywidualnych projektów rodzin; bez billing. Zdjęcia i kopie nadal prywatnie na Drive. Dane rodzin nie trafiają do TEBEstudio.
+P: konfiguracja projektu dynamicznie w APK (FirebaseOptions); przy pierwszym uruchomieniu rodzic tworzy lub wskazuje własny projekt, konfiguruje Auth, Firestore, reguły i indeksy, a urządzenia dołączają z konfiguracją identyfikującą projekt oraz jednorazowym zaproszeniem. Konfiguracja klienta nie jest dowodem autoryzacji; weryfikować wiarygodność projektu, nie przekazywać kluczy administracyjnych, tokenów właściciela ani haseł w QR/APK. Automatyzacja tworzenia projektu, zgoda na warunki Firebase, OAuth Google dla identycznego APK, wdrażanie i aktualizacja Rules, odzyskanie konfiguracji po utracie urządzenia oraz transfer własności Google Cloud niezależnie od roli w TEG wymagają prototypu. Ręczna konfiguracja przez konsolę jest kandydatem, nie zaakceptowanym wymogiem dla użytkownika. Nie gwarantować pełnej automatyzacji. Rodzic będący właścicielem projektu ma techniczną możliwość obejścia Rules; model chroni przed nieuprawnionymi członkami, nie przed administratorem infrastruktury. Wymaga jawnego uzgodnienia zaufania i modelu audytu. Nadal STOP dla domeny, zero kosztów i brak centralnej bazy także w przypadku alternatywy technologicznej.
+Źródła: https://firebase.google.com/docs/projects/multiprojects ; https://firebase.google.com/docs/projects/api/workflow_set-up-and-manage-project ; https://firebase.google.com/docs/projects/learn-more ; https://firebase.google.com/support/faq ; https://firebase.google.com/docs/auth/android/google-signin .

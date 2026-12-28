@@ -47,3 +47,6 @@ P po ankiecie nr 5: model fizyczny, region, wersje zależności, namespace, kryp
 - Logowanie wyłącznie Google zastąpione dwiema metodami.
 
 - PDF raportów w MVP zamiast odłożenia; porównania opisowe dopuszczalne, rankingi niedopuszczalne.
+
+## DEC-027 — korekta AR-09 (U, 2026-12-28)
+Każda rodzina ma własną niezależną bazę na koncie głównego rodzica. Zastępuje wspólny projekt produkcyjny z ankiety nr 5. Firebase Spark warunkowo: projekt per rodzina, bez centralnego katalogu, jeden APK. Nie zatwierdza sposobu automatycznej inicjalizacji. Patrz 08 i G14 w 22.

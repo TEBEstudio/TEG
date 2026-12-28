@@ -11,3 +11,6 @@ Status: decyzje kierunkowe U; szczegóły P; walidacja praktyczna NOT RUN.
 | ADR-007 | P otwarty | region, wersje SDK, namespace, fizyczne indeksy, kryptografia backupu, okres ochronny odzyskania; rozstrzygnąć w P0 |
 | ADR-008 | otwarty | alternatywa bezpłatnego zaufanego wykonania jeśli Spark nie egzekwuje reguł; nie przyjęto dostawcy |
 Każdy kolejny ADR: kontekst, wymagania, alternatywy, decyzja, konsekwencje, dowody testów, koszt, data i akceptujący. Nie traktować statusu warunkowego jako GO.
+
+## ADR-009 — izolacja fizyczna (U, korekta AR-09)
+Odrębny projekt Spark i baza na koncie każdej rodziny, bez wspólnej produkcji; alternatywa wspólnego projektu odrzucona. Dynamiczna konfiguracja i onboarding P, G14 NOT RUN. Limity per projekt/rodzic; większa złożoność inicjalizacji, OAuth, aktualizacji Rules, transferu i odtwarzania. Właściciel projektu może zmieniać dane poza aplikacją; nie utożsamiać niezmienności aplikacyjnej z ochroną przed administratorem infrastruktury.

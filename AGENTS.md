@@ -16,3 +16,6 @@ Projekt TEG jest na etapie specyfikacji. Nie twórz właściwego kodu domeny prz
 5. Uzupełnij dokumentację/ADR, otwórz PR, nie scalaj bez przeglądu. Raport: zmienione pliki, wymagania, testy PASS/FAIL/NOT RUN, ryzyka, następny krok. Nie wykonuj kolejnego zadania bez zlecenia.
 ## Polecenia planowane
 Po utworzeniu projektu: ./gradlew lint test assembleDebug, ./gradlew connectedAndroidTest, testy emulatora Firebase wg docs/24-development-release.md. Obecnie brak kodu i wrappera; nie przedstawiaj tych poleceń jako wykonanych.
+
+## Korekta AR-09 (U)
+Nie projektuj centralnej bazy ani rejestru rodzin. Każda rodzina ma własną bazę na koncie rodzica, w wariancie Firebase osobny projekt Spark i dynamiczną konfigurację tego samego APK. Sprawdź G14 przed GO. Nie umieszczaj uprawnień administracyjnych w APK ani QR. Model zagrożeń uwzględnia właściciela infrastruktury i jego możliwość obejścia Rules; zgłoś ograniczenie zamiast obiecywać niezmienność wobec właściciela projektu.
