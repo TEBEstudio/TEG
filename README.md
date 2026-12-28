@@ -4,7 +4,7 @@ Task. Earn. Grow. – Rodzinny system zarządzania zadaniami, zarobkami i edukac
 
 ## Status projektu
 
-Etap koncepcyjny. Implementacja i wybór technologii jeszcze się nie rozpoczęły.
+Etap specyfikacji. Android oraz Firebase Spark/Google Drive to przyjęty kierunek warunkowy; szczegóły techniczne wymagają prototypu. Implementacja nie rozpoczęta.
 
 ## Założenie
 
@@ -25,6 +25,10 @@ Rodzina ustala wynagrodzenia za prace domowe. Aplikacja rejestruje rozliczenia z
 - [Bezpieczeństwo i prywatność](docs/11-security-privacy.md)
 - [Strategia testów](docs/12-testing.md)
 - [Słownik pojęć](docs/13-glossary.md)
+
+- [Powiadomienia](docs/14-notifications.md)
+- [Raporty i statystyki](docs/15-reports.md)
+- [Motywacja i edukacja finansowa](docs/16-grow.md)
 
 ## Organizacja pracy
 

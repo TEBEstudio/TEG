@@ -36,3 +36,38 @@ TASK: AC-TASK-01–11 w [03-requirements.md](03-requirements.md). BANK: AC-EX, A
 P: testy jednostkowe reguł i kalkulacji, integracyjne reguł dostępu w emulatorze i na darmowej konfiguracji, testy współbieżności i retry, E2E na co najmniej dwóch urządzeniach Android, offline i odtworzenie. Dane syntetyczne. Każdy test wiąże identyfikator wymagania, wynik, wersję i dowód; brak wykonanych testów nie oznacza zaliczenia.
 ## Bramka architektoniczna
 Przed implementacją domeny udowodnić bez płatnego billing: bezpieczne parowanie, logowanie nazwą i reset, odwoływalne sesje, izolację rodzin, podwójną zgodę, prywatny Drive w tym przypadek współdzielonego konta Google, kopię/odtworzenie, powiadomienia i naliczanie okresowe. Jeśli nie, zgłosić konflikt wymagań i alternatywę.
+
+## Ankieta nr 3 — testy NOTIFICATIONS, REPORTS, GROW
+| ID | Scenariusz | Oczekiwany wynik |
+|---|---|---|
+| AC-NOT-01 | Potwierdzona operacja i ponowienie synchronizacji | jedno zdarzenie na odbiorcę, brak podwójnego alertu na urządzeniu |
+| AC-NOT-02 | Rodzic bez delegacji, dziecko obcej rodziny, cofnięte prawa | brak dostępu do zdarzenia i szczegółu |
+| AC-NOT-03 | Wyłączona kategoria | brak alertu tej kategorii, historia operacji zachowana |
+| AC-NOT-04 | Cisza 22–07, zdarzenie o 23 | skrzynka aktualizowana, alert wyciszony |
+| AC-NOT-05 | Przypomnienia włączone, wniosek już rozpatrzony | brak kolejnego przypomnienia po weryfikacji stanu |
+| AC-NOT-06 | Przeczytanie na drugim telefonie | stan członka zsynchronizowany |
+| AC-NOT-07 | Zablokowany ekran, operacja finansowa | ogólny komunikat bez prywatnej treści |
+| AC-NOT-08 | Brak zgody Android, brak sieci lub limit | skrzynka odzyskuje historię po synchronizacji; brak płatnego fallbacku |
+| AC-REP3-01 | Zakres dnia, tygodnia, miesiąca, roku, własny, granica północy | poprawne przedziały w strefie rodziny |
+| AC-REP3-02 | Zadanie z dwiema poprawkami | jedno wykonanie, dwa zdarzenia zwrotu, czas bez oczekiwania |
+| AC-REP3-03 | Brak zaakceptowanych wykonań | brak średniej zamiast zera |
+| AC-REP3-04 | Wymiana, pożyczka, wypłata, przelew | prawidłowe kategorie, brak podwójnego liczenia i mieszania jednostek |
+| AC-REP3-05 | Rodzinny przelew wewnętrzny | nie zwiększa zewnętrznych przepływów rodziny |
+| AC-REP3-06 | Porównanie rodzeństwa i delegacja | brak rankingu, tylko uprawnione dane |
+| AC-REP3-07 | CSV i PDF, tekst zaczynający się od znaku formuły | lokalny eksport, bezpieczny CSV, zgodne sumy |
+| AC-REP3-08 | Dwa urządzenia po końcu miesiąca i późniejsza korekta | spójne podsumowanie, deduplikacja zdarzenia, jawna aktualizacja |
+| AC-REP3-09 | Niekompletny cache i niezaksięgowane odsetki | oznaczenie niepełności, brak pozornie pełnego wyciągu |
+| AC-GROW3-01 | Osiągnięcia wyłączone / własna definicja | brak nowych nagród przy wyłączeniu, poprawna konfiguracja |
+| AC-GROW3-02 | Dwa urządzenia wykrywają to samo osiągnięcie | jedna odznaka, najwyżej jeden wniosek o punkty |
+| AC-GROW3-03 | Odrzucenie nagrody / podwójna akceptacja punktów przez retry | brak wypłaty przy odmowie; jedna przy zgodzie |
+| AC-GROW3-04 | Premia bez uzasadnienia lub ujemna / poprawna premia | odmowa błędnej, poprawna z audytem i jednym wpisem |
+| AC-GROW3-05 | Wymiana punktów przy aktywnych poziomach | XP nie maleje, saldo oddzielne |
+| AC-GROW3-06 | Zmiana progu XP, wyłączenie poziomów | jawna zmiana, historia zachowana, brak rankingu |
+| AC-GROW3-07 | Zmiana trybu edukacji offline | właściwe wyjaśnienia bez zewnętrznej usługi |
+| AC-GROW3-08 | Kalkulator: saldo 1000, 5%, 30 dni w roku 365-dniowym | prognoza 4,11 przy założeniu BANK; brak księgowania |
+| AC-GROW3-09 | Cel nieosiągalny, brak przyszłych wpłat i stopa 0 | czytelny komunikat, brak błędów liczbowych |
+| AC-GROW3-10 | Kalkulator pożyczki 0% i oprocentowanej | zgodność z BANK, suma rat = kapitał + odsetki, brak uruchomienia |
+| AC-GROW3-11 | Szacowane odsetki przed i po kapitalizacji | oddzielne od salda dostępnego, zgodna aktualizacja okresu |
+| AC-GROW3-12 | Informacja zwrotna i próba odczytu przez rodzeństwo | prywatność, brak automatycznych punktów |
+
+Testy są planem, nie wynikami. Testować również brak opłat przy limitach, brak prywatnych danych w alertach i eksportach, brak sekretów FCM w APK. Wyzwania, budżet i quizy wykluczone z zakresu testów MVP poza sprawdzeniem ich braku w interfejsie.

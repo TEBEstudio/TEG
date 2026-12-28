@@ -65,11 +65,11 @@ Pełne wymagania FR-FAM-01–26 i przypadki użycia w [02-users.md](02-users.md)
 ## Earn / Exchange / Bank / Grow (U)
 Szczegółowe wymagania, algorytmy i testy w [05-finances.md](05-finances.md). Pełne pakiety wymiany, każdorazowa zgoda rodzica, migawka kursu, dzienne salda i miesięczne odsetki, jedna waluta, wpłaty/wypłaty, cele, przelewy, pożyczki i korekty. Brak kieszonkowego. Podwójna akceptacja zgodnie z FAMILY.
 
-## Powiadomienia i raporty (P)
-Skrzynka zdarzeń w aplikacji; powiadomienia o zgłoszeniu, decyzji, poprawce, wygaśnięciu i transakcjach. Powiadomienie nie jest źródłem prawdy; stan pobierany z danych. Historia audytowa, filtrowanie według dat i dziecka; ograniczony podgląd na ekranie blokady.
+## NOTIFICATIONS / REPORTS / GROW — ankieta nr 3 (U)
+Pełne wymagania FR-NOT-01–07, FR-REP-01–09, FR-GROW-02–17 odpowiednio w [14-notifications.md](14-notifications.md), [15-reports.md](15-reports.md), [16-grow.md](16-grow.md). Centrum powiadomień, preferencje, cisza, przypomnienia, Android bez kosztów jeśli wykonalne; raporty, porównania bez rankingów, CSV/PDF lokalnie; opcjonalne osiągnięcia i poziomy, premie z uzasadnieniem, edukacja, kalkulatory i informacja zwrotna. Brak kar punktowych niezwiązanych z wykonaniem zadania, brak rankingów. Szczegóły P nie są zatwierdzonymi regułami.
 
 ## Etap II (U)
-Przydzielanie zadań do dzieci, terminy, monitorowanie terminowości i ewentualne konsekwencje. P: harmonogramy cykliczne, przypomnienia, dodatkowe raporty. Nie implementować w MVP bez zmiany zakresu.
+Przydzielanie zadań, terminy i monitorowanie terminowości (konsekwencje nie mogą naruszać decyzji o braku kar punktowych niezwiązanych z wykonaniem zadania); wyzwania, budżet planowanych wydatków, lekcje i quizy offline. P: harmonogramy cykliczne i dodatkowe raporty. Nie implementować w MVP bez zmiany zakresu.
 
 ## Otwarte decyzje
 Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, moment zwalniania blokad i rozliczania limitów oraz propozycje algorytmów pożyczkowych. Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.

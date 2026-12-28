@@ -1,19 +1,16 @@
 # Plan realizacji
-
-**Status:** do opracowania
-
-## Zakres MVP
-
-_Do uzupełnienia._
-
-## Etapy i zależności
-
-_Do uzupełnienia._
-
-## Kryteria gotowości do implementacji
-
-_Do uzupełnienia._
-
-## Kryteria odbioru
-
-_Do uzupełnienia._
+Status: wstępna kolejność P, zakres U według ankiet. Brak implementacji.
+## MVP
+FAMILY (Android, APK, role, parowanie, urządzenia), TASK (katalog, wykonanie, akceptacja), BANK/EARN/EXCHANGE (księga, wymiana, rachunki, odsetki, pożyczki, cele), NOTIFICATIONS (skrzynka, warunkowo Android), REPORTS (raporty, CSV/PDF), GROW (osiągnięcia, premie, poziomy, edukacja kontekstowa, kalkulatory, informacja zwrotna), bezpieczeństwo i kopie.
+## Kolejność P
+0. Zamknąć specyfikację i UI, uzgodnić otwarte reguły i ADR.
+1. Prototyp darmowej infrastruktury, parowania, Drive, sesji i autoryzacji; brak płatnego billing.
+2. Fundament aplikacji i testy FAMILY, synchronizacja, ustawienia.
+3. TASK i wspólna księga, skrzynka zdarzeń.
+4. BANK, EXCHANGE, odsetki, pożyczki, cele, podwójna zgoda.
+5. REPORTS, GROW i lokalne eksporty; Android powiadomienia tylko zgodnie z wynikiem prototypu.
+6. Testy integracyjne, E2E, prywatność, odtworzenie i odbiór.
+## Etap II (U)
+Przydzielanie zadań, terminy, monitorowanie terminowości, wyzwania, budżet, lekcje i quizy offline. Brak kar punktowych niezwiązanych z wykonaniem zadania. Szczegółowa specyfikacja później.
+## Bramki
+Nie rozpoczynać implementacji domeny bez uzgodnienia specyfikacji i dowodu wykonalności bez opłat. Wymagania U, propozycje P, identyfikatory testów i decyzje śledzić w repozytorium. Kryteria odbioru: wykonane testy, dowody izolacji i poprawnej księgi, brak płatnych zależności, brak niezatwierdzonych zmian zakresu. Szczegółowy backlog Codexa po UI i architekturze.

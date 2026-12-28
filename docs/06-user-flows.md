@@ -17,3 +17,17 @@ Status: FAMILY opracowany; TASK/BANK szczegółowo w dokumentach domenowych.
 | FLOW-12 | zdjęcie → prywatny Drive → identyfikator w zgłoszeniu → odczyt przez rodzica | brak dostępu lub usunięcie: oznaczenie niedostępności | UC-FAMILY-008 |
 
 Szczegóły FAMILY: [02-users.md](02-users.md). Zadania, poprawki, rezerwacje: [03-requirements.md](03-requirements.md). Wpłaty, wypłaty, wymiana, oszczędzanie i pożyczki: [05-finances.md](05-finances.md). Nawigacja i makiety pozostają do opracowania.
+
+## Scenariusze ankiety nr 3
+| ID | Ścieżka podstawowa | Wyjątek | Specyfikacja |
+|---|---|---|---|
+| FLOW-13 | Zdarzenie → skrzynka → szczegół → przeczytane | brak dostępu: komunikat | UC-NOT-001/003 |
+| FLOW-14 | Preferencje → kategorie i cisza → przypomnienia | brak systemowych alertów: skrzynka działa | UC-NOT-002/004 |
+| FLOW-15 | Raport → zakres i metryki → tabela/wykres → eksport | niepełny cache oznaczony | UC-REP-001/002/003 |
+| FLOW-16 | Synchronizacja po miesiącu → podsumowanie | niekompletne dane oznaczone | UC-REP-004 |
+| FLOW-17 | Osiągnięcie → odznaka → opcjonalna zgoda na punkty | odmowa bez księgowania | UC-GROW-002 |
+| FLOW-18 | Rodzic → premia → uzasadnienie → potwierdzenie | błędne dane: odmowa | UC-GROW-003 |
+| FLOW-19 | Dziecko → postęp XP / wyjaśnienie | funkcja wyłączona: ukryta | UC-GROW-004/005 |
+| FLOW-20 | Kalkulator oszczędności/pożyczki → symulacja → opcjonalny wniosek | brak sieci: tylko symulacja | UC-GROW-006/007 |
+| FLOW-21 | Saldo → zaksięgowane i szacowane odsetki | nieaktualne dane oznaczone | UC-GROW-008 |
+| FLOW-22 | Rodzic → pochwała/uwaga → dziecko | brak delegacji: odmowa | UC-GROW-009 |

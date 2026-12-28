@@ -19,3 +19,6 @@ Nazwa dziecka, opcjonalny awatar i rok urodzenia; bez obowiązkowych pełnych da
 
 ## Zagrożenia do prototypu
 Zgadywanie kodów, przejęcie konta właściciela przez zastępcę, podrobione deviceId, odczyt cudzej rodziny, podwójne księgowanie, obejście progu, dostęp przez odziedziczone ACL Drive, wyciek cache lub kopii, nieautoryzowana aplikacja i odmowa usługi przez wyczerpanie limitów. Szczegóły: [02-users.md](02-users.md), [08-architecture.md](08-architecture.md), [12-testing.md](12-testing.md).
+
+## Ankieta nr 3 — dodatkowe kontrole
+Zdarzenia i raporty wyłącznie w uprawnionych projekcjach danych; po cofnięciu uprawnienia nie pobierać szczegółów. Powiadomienia systemowe ogólne, bez sald, zdjęć, danych finansowych, także w payloadzie na urządzeniu. Brak kluczy wysyłki push w APK. Eksporty CSV/PDF lokalne, świadomy wybór miejsca, ochrona CSV przed formułami, ostrzeżenie o prywatności; nie można zagwarantować cofnięcia dostępu do już wyeksportowanej kopii. Pochwały i uwagi prywatne; odznaki i XP bez rankingów. Premie wyłącznie dodatnie, uzasadnione i audytowane; korekta nie służy karaniu. Kalkulatory tylko lokalne, bez prawa księgowania. Testować wszystkie kontrole w warstwie danych, nie jedynie UI.
