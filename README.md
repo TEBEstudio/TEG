@@ -30,6 +30,11 @@ Rodzina ustala wynagrodzenia za prace domowe. Aplikacja rejestruje rozliczenia z
 - [Raporty i statystyki](docs/15-reports.md)
 - [Motywacja i edukacja finansowa](docs/16-grow.md)
 
+- [System projektowy](docs/17-design-system.md)
+- [Katalog ekranów](docs/18-screen-catalog.md)
+- [Nawigacja](docs/19-navigation.md)
+- [Dostępność](docs/20-accessibility.md)
+
 ## Organizacja pracy
 
 Dokumenty uzupełniamy etapami. Zatwierdzone ustalenia zapisujemy w dokumentacji i rejestrze decyzji. Nie zapisujemy rzeczywistych danych dzieci, danych finansowych rodziny ani sekretów w repozytorium.

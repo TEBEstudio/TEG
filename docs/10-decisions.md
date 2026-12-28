@@ -12,7 +12,6 @@ Status: aktualizacja 2026-12-28. U = zaakceptowane; P = do przeglądu.
 | DEC-008 | Delegacje, opcjonalna podwójna zgoda, konfigurowalna prywatność i flagi dzieci | FR-FAM-01–09 |
 | DEC-009 | Wiele urządzeń, indywidualne odłączenie, odzyskanie i transfer właściciela, dezaktywacja | FR-FAM-17–22 |
 | DEC-010 | Szkice offline, kopie Drive przy starcie i ręcznie, prywatne zdjęcia z retencją | FR-FAM-23–26 |
-
 | DEC-011 | Ankieta nr 3: 32 odpowiedzi FR-NOT-01–07, FR-REP-01–09, FR-GROW-02–17 | 14-notifications.md, 15-reports.md, 16-grow.md |
 | DEC-012 | Powiadomienia w aplikacji, Android tylko bez kosztów, konfiguracja i cisza, prywatny ekran blokady | 14-notifications.md |
 | DEC-013 | Raporty indywidualne i zbiorcze, porównania bez rankingów, lokalny CSV/PDF, miesięczne podsumowania | 15-reports.md |
@@ -20,10 +19,17 @@ Status: aktualizacja 2026-12-28. U = zaakceptowane; P = do przeglądu.
 | DEC-015 | Edukacja podstawowa/zaawansowana, kalkulatory, szacunek odsetek i informacja zwrotna | 16-grow.md |
 | DEC-016 | Wyzwania, budżet oraz lekcje i quizy offline w etapie II | 09-roadmap.md |
 
+| DEC-017 | Ankieta nr 4: 40 decyzji FR-UI-01–40 | 07-ui-ux.md |
+| DEC-018 | Hybrydowy styl, zieleń/grafit, logo symbol + TEG, bez maskotki, Material 3 | 17-design-system.md |
+| DEC-019 | Pięć zakładek wg roli, wspólna kolejka, indywidualne zatwierdzanie | 18-screen-catalog.md, 19-navigation.md |
+| DEC-020 | Personalizacja, TalkBack, skalowanie, polski, telefon pionowy i tablet responsywny | 20-accessibility.md |
+
 ## Propozycje i pytania otwarte
 P: szczegółowa macierz delegacji, zakres podwójnej akceptacji i ochrona przed obejściem, tryb odzyskania właściciela, reset logowania nazwą, model sesji, retencja i trwałe usuwanie, szyfrowanie/odtworzenie kopii, algorytmy finansowe, powiadomienia i techniczna wykonalność bez kosztów. Wszystkie wymagają przeglądu i/lub prototypu; brak zgody na płatny backend.
 
 P po ankiecie nr 3: dokładne metryki i okresy, retencja skrzynki, domyślne interwały przypomnień, mechanizm Android, kryteria osiągnięć, XP, reguły symulacji i zakres delegacji premii. Do przeglądu; nie uznawać prototypu za wykonany.
+
+P po ankiecie nr 4: dokładna paleta, typografia, komponenty, katalog i trasy ekranów, układ tabletów, stany, kryteria kontrastu i finalne logo. Nie uznawać makiet za gotową aplikację ani testów za wykonane.
 
 ## Decyzje zastąpione
 - P2P i wspólny plik bazy na Drive nie są kierunkiem MVP.

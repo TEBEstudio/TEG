@@ -22,3 +22,6 @@ Zgadywanie kodów, przejęcie konta właściciela przez zastępcę, podrobione d
 
 ## Ankieta nr 3 — dodatkowe kontrole
 Zdarzenia i raporty wyłącznie w uprawnionych projekcjach danych; po cofnięciu uprawnienia nie pobierać szczegółów. Powiadomienia systemowe ogólne, bez sald, zdjęć, danych finansowych, także w payloadzie na urządzeniu. Brak kluczy wysyłki push w APK. Eksporty CSV/PDF lokalne, świadomy wybór miejsca, ochrona CSV przed formułami, ostrzeżenie o prywatności; nie można zagwarantować cofnięcia dostępu do już wyeksportowanej kopii. Pochwały i uwagi prywatne; odznaki i XP bez rankingów. Premie wyłącznie dodatnie, uzasadnione i audytowane; korekta nie służy karaniu. Kalkulatory tylko lokalne, bez prawa księgowania. Testować wszystkie kontrole w warstwie danych, nie jedynie UI.
+
+## UI/UX — ankieta nr 4
+Ukrycie funkcji nie zastępuje autoryzacji. Każda trasa, link z powiadomienia, raport, zdjęcie i akcja finansowa sprawdza aktualny zakres uprawnień. Nie wyświetlać cudzych danych w stanach ładowania, błędu ani nieaktualnego cache po wykryciu cofnięcia uprawnień. PIN/biometria i potwierdzenia zgodnie z FAMILY, bez pozornej zgody przy błędzie sieci. Wbudowane awatary/inicjały zamiast zdjęć profilowych. Nie przechowywać kodów zaproszeń w historii nawigacji ani logach. Testy AC-UI w 12-testing.md.

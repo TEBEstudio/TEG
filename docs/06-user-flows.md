@@ -16,7 +16,7 @@ Status: FAMILY opracowany; TASK/BANK szczegółowo w dokumentach domenowych.
 | FLOW-11 | start rodzica/ręcznie → kopia Drive → status | brak uprawnień, miejsca, sieci: brak fałszywego sukcesu | UC-FAMILY-008 |
 | FLOW-12 | zdjęcie → prywatny Drive → identyfikator w zgłoszeniu → odczyt przez rodzica | brak dostępu lub usunięcie: oznaczenie niedostępności | UC-FAMILY-008 |
 
-Szczegóły FAMILY: [02-users.md](02-users.md). Zadania, poprawki, rezerwacje: [03-requirements.md](03-requirements.md). Wpłaty, wypłaty, wymiana, oszczędzanie i pożyczki: [05-finances.md](05-finances.md). Nawigacja i makiety pozostają do opracowania.
+Szczegóły FAMILY: [02-users.md](02-users.md). Zadania, poprawki, rezerwacje: [03-requirements.md](03-requirements.md). Wpłaty, wypłaty, wymiana, oszczędzanie i pożyczki: [05-finances.md](05-finances.md). Nawigacja i katalog ekranów w 18-screen-catalog.md i 19-navigation.md; makiety tekstowe koncepcyjne.
 
 ## Scenariusze ankiety nr 3
 | ID | Ścieżka podstawowa | Wyjątek | Specyfikacja |
@@ -31,3 +31,6 @@ Szczegóły FAMILY: [02-users.md](02-users.md). Zadania, poprawki, rezerwacje: [
 | FLOW-20 | Kalkulator oszczędności/pożyczki → symulacja → opcjonalny wniosek | brak sieci: tylko symulacja | UC-GROW-006/007 |
 | FLOW-21 | Saldo → zaksięgowane i szacowane odsetki | nieaktualne dane oznaczone | UC-GROW-008 |
 | FLOW-22 | Rodzic → pochwała/uwaga → dziecko | brak delegacji: odmowa | UC-GROW-009 |
+
+## Powiązanie z UI/UX
+FLOW-01–04: COM-01–06, COM-13, P-17/P-20. FLOW-05–09: P-16/P-18/P-19/P-08/P-09/P-21/P-22. FLOW-10–12: C-05/P-23. FLOW-13–16: COM-07/08/11/12. FLOW-17–22: C-20–25, P-24–26. Szczegółowe trasy i stany w 07, 18, 19. Zadania C-02–07/P-02–06; bank C-08–19/P-07–14/P-27.

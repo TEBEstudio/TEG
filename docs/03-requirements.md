@@ -68,6 +68,9 @@ Szczegółowe wymagania, algorytmy i testy w [05-finances.md](05-finances.md). P
 ## NOTIFICATIONS / REPORTS / GROW — ankieta nr 3 (U)
 Pełne wymagania FR-NOT-01–07, FR-REP-01–09, FR-GROW-02–17 odpowiednio w [14-notifications.md](14-notifications.md), [15-reports.md](15-reports.md), [16-grow.md](16-grow.md). Centrum powiadomień, preferencje, cisza, przypomnienia, Android bez kosztów jeśli wykonalne; raporty, porównania bez rankingów, CSV/PDF lokalnie; opcjonalne osiągnięcia i poziomy, premie z uzasadnieniem, edukacja, kalkulatory i informacja zwrotna. Brak kar punktowych niezwiązanych z wykonaniem zadania, brak rankingów. Szczegóły P nie są zatwierdzonymi regułami.
 
+## UI/UX (U)
+FR-UI-01–40 w [07-ui-ux.md](07-ui-ux.md): styl hybrydowy, zieleń/grafit, Material Design 3, pięć zakładek wg roli, indywidualne decyzje, wspólna kolejka, pełne pakiety, personalizacja i dostępność. Szczegóły wykonawcze P w 17–20. Interfejs nie zastępuje kontroli uprawnień ani księgowania.
+
 ## Etap II (U)
 Przydzielanie zadań, terminy i monitorowanie terminowości (konsekwencje nie mogą naruszać decyzji o braku kar punktowych niezwiązanych z wykonaniem zadania); wyzwania, budżet planowanych wydatków, lekcje i quizy offline. P: harmonogramy cykliczne i dodatkowe raporty. Nie implementować w MVP bez zmiany zakresu.
 

@@ -71,3 +71,32 @@ Przed implementacją domeny udowodnić bez płatnego billing: bezpieczne parowan
 | AC-GROW3-12 | Informacja zwrotna i próba odczytu przez rodzeństwo | prywatność, brak automatycznych punktów |
 
 Testy są planem, nie wynikami. Testować również brak opłat przy limitach, brak prywatnych danych w alertach i eksportach, brak sekretów FCM w APK. Wyzwania, budżet i quizy wykluczone z zakresu testów MVP poza sprawdzeniem ich braku w interfejsie.
+
+## Ankieta nr 4 — testy UI/UX (plan)
+| ID | Scenariusz | Oczekiwany wynik |
+|---|---|---|
+| AC-UI-01 | Motyw jasny/ciemny/systemowy, obie role | Wspólna identyfikacja, ustawienia działają, brak maskotki |
+| AC-UI-02 | Nawigacja obu ról | Pięć właściwych zakładek, dzwonek z licznikiem |
+| AC-UI-03 | Wyłączona pożyczka i aktywny dług | Brak nowego wniosku, dostępna historia i spłata |
+| AC-UI-04 | Filtry i wyszukiwanie zadań/operacji/wniosków | Poprawny zakres, reset i stan pusty |
+| AC-UI-05 | Start dziecka, kafelki i aktywne zadanie | Dane właściwego dziecka, dostępne kluczowe informacje |
+| AC-UI-06 | Start zadania, brak sieci, restart aplikacji | Czas z potwierdzonego startu; brak fałszywego zakończenia |
+| AC-UI-07 | Zakończenie, wymagane zdjęcie, upload nieudany | Szkic zachowany, brak wysłania bez wymaganego zdjęcia |
+| AC-UI-08 | Bank i kantor: saldo 1111, pakiet 1000 | Oddzielne rachunki, tylko całkowite pakiety, wynik i reszta |
+| AC-UI-09 | Kolejka rodzica i filtry zakresu | Tylko delegowane dzieci i wnioski |
+| AC-UI-10 | Ocena zadania z poprawką i zmianą punktów | Historia i szczegóły, pojedyncza decyzja wg reguł |
+| AC-UI-11 | Profil dziecka, delegacje, urządzenia | Pięć sekcji, tylko dozwolone akcje |
+| AC-UI-12 | Formularz zadania podstawowy/zaawansowany | Walidacja i zachowanie wszystkich ustawień |
+| AC-UI-13 | Finansowe potwierdzenie, podwójna zgoda, wydanie | Podgląd, właściwy etap, żadnego przedwczesnego księgowania |
+| AC-UI-14 | Próba zatwierdzenia zbiorczego lub ponownego tapnięcia | Brak zbiorczej akcji i duplikacji |
+| AC-UI-15 | Awatar, kolor, kafelki, tryb edukacji | Preferencje działają bez zmiany praw i ukrywania zobowiązań |
+| AC-UI-16 | Awaria, limit, konflikt, nieznany wynik, deep link po odwołaniu | Właściwy stan, retry istniejącej operacji, brak wycieku i opłat |
+| AC-UI-17 | Skala tekstu 100/150/200%, mały telefon | Czytelne kwoty, akcje i przewijanie |
+| AC-UI-18 | Kontrast obu motywów i kolory dzieci | Kryteria A11Y-01, statusy niezależne od koloru |
+| AC-UI-19 | TalkBack, fokus, klawiatura i dialog | Czytelne etykiety, logiczny fokus, licznik bez ciągłych komunikatów |
+| AC-UI-20 | Cele dotyku, wykresy i alternatywa tekstowa | 48 dp, tabela i opis |
+| AC-UI-21 | Wyłączone animacje/dźwięki/wibracje | Brak efektów, sukces nadal czytelny |
+| AC-UI-22 | Polski, dłuższe teksty, tablet | Lokalne formaty i responsywny układ bez ucięcia |
+| AC-UI-23 | Przewodnik pominięty, lokalna pomoc offline | Dostęp do funkcji po autoryzacji, pomoc dostępna |
+| AC-UI-24 | Offline, brak cache, niepełny raport | Widoczna aktualność, brak fałszywego zera i sukcesu |
+Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, stanów, akcji i walidacji; nie uznawać testów za wykonane. Kryteria A11Y w 20-accessibility.md.
