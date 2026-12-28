@@ -79,3 +79,5 @@ Przydzielanie zadań, terminy i monitorowanie terminowości (konsekwencje nie mo
 
 ## Otwarte decyzje
 Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, moment zwalniania blokad i rozliczania limitów oraz propozycje algorytmów pożyczkowych. Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.
+
+Rejestr reguł: [04-business-rules.md](04-business-rules.md). Macierz: [28-traceability.md](28-traceability.md). Otwarte decyzje: [29-open-decisions.md](29-open-decisions.md). 14 bramek NOT RUN; STOP dla domeny.

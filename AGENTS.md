@@ -19,3 +19,6 @@ Po utworzeniu projektu: ./gradlew lint test assembleDebug, ./gradlew connectedAn
 
 ## Korekta AR-09 (U)
 Nie projektuj centralnej bazy ani rejestru rodzin. Każda rodzina ma własną bazę na koncie rodzica, w wariancie Firebase osobny projekt Spark i dynamiczną konfigurację tego samego APK. Sprawdź G14 przed GO. Nie umieszczaj uprawnień administracyjnych w APK ani QR. Model zagrożeń uwzględnia właściciela infrastruktury i jego możliwość obejścia Rules; zgłoś ograniczenie zamiast obiecywać niezmienność wobec właściciela projektu.
+
+## Po audycie
+Używaj docs/04-business-rules.md, docs/28-traceability.md i docs/29-open-decisions.md. Nie traktuj MAP jako dowodu pokrycia ani PASS. P0-10 mierzy G12 po spike, P0-08 kończy P0 po G01–14. Zależne OD muszą być rozstrzygnięte przed implementacją. Nie rozpoczynaj żadnego kodu bez polecenia.

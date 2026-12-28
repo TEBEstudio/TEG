@@ -224,3 +224,6 @@ A: poprawki bez nowych decyzji (AUD-01/02/03/29 w części bezspornych treści);
 
 ## Aneks po audycie — korekta AR-09 (U)
 Pierwotna rewizja audytu i jej liczniki pozostają historyczne. Użytkownik odrzucił wspólną bazę dla wielu rodzin. Obowiązuje jedna niezależna baza na koncie rodzica per rodzina. AUD-25: skala dotyczy obciążenia jednej rodziny i limitów projektów na konto, nie sumowania wszystkich rodzin w jednej bazie. Nowe AUD-31 (K): inicjalizacja własnego projektu, dynamiczny APK, Auth/OAuth, aktualizacja Rules, odzyskanie i przekazanie własności, granica zaufania wobec administratora projektu. Zamknięcie: G14 PASS i akceptacja procesu. Obecnie 14 G NOT RUN; STOP bez zmian. Nie oznacza wykonania pozostałych poprawek audytu.
+
+## Aneks — poprawki bezsporne
+AUD-01: uzupełniono 01/04/13. AUD-02/03: ujednolicono pakiety, PDF, Drive, szyfrowanie i lokalne alerty; pozostałe mechanizmy nadal P. AUD-24: poprawiono zależności i dodano P0-10, G14 w GO, AC-REP-01 i AC-SEC-02; macierz 28 wskazuje luki zamiast pozornego pokrycia. AUD-29: ujednolicono tabelę decyzji i liczniki. AUD-25/31: budżet per rodzina, G14 otwarty. Pozostałe AUD nie są zamknięte; rejestr OD w 29. Bieżące liczniki: 115 AC + 14 G = 129, 29 pakietów, wszystkie NOT RUN/TODO. Raport pierwotny zachowany historycznie. Nie wykonano testów ani implementacji.

@@ -49,3 +49,8 @@ Dokumenty uzupełniamy etapami. Zatwierdzone ustalenia zapisujemy w dokumentacji
 
 ## Własność danych (U)
 Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase warunkowo: osobny projekt Spark na rodzinę. Brak wspólnej bazy produkcyjnej, centralnego katalogu rodzin i dostępu administracyjnego TEBEstudio. Ten sam APK; sposób inicjalizacji wymaga prototypu.
+
+## Dokumentacja po audycie
+- [Wizja](docs/01-vision.md), [reguły biznesowe](docs/04-business-rules.md), [słownik](docs/13-glossary.md)
+- [Audyt](docs/27-final-audit.md), [macierz śledzenia](docs/28-traceability.md), [otwarte decyzje](docs/29-open-decisions.md)
+- 14 bramek NOT RUN, 29 pakietów backlogu; brak GO i brak implementacji.

@@ -1,0 +1,194 @@
+# Macierz śledzenia wymagań
+Status: statyczne powiązania robocze, nie dowód pełnego pokrycia. Mapowanie 170 odpowiedzi na wymagania w 27-final-audit.md; korekta AR-09 w DEC-027 zastępuje poprzednią odpowiedź bez zwiększania liczby pytań. Poniżej 176 wierszy: wymagania domenowe i techniczne, TASK sprzed ankiet oraz NFR. MAP = istnieje powiązany test/odbiór, nie dowód kompletności; PARTIAL = potrzebne rozszerzenie; OPEN = zależność od decyzji; DEFERRED = etap II. Wszystkie testy NOT RUN. Skróty zakresów (np. AC-FAM-06–09 lub AC-UI-01/02) dziedziczą prefiks. Źródła to numery dokumentów. Wiersz wskazuje reprezentatywne testy i pakiety; przed każdym małym PR zweryfikować pełne pokrycie.
+| Wymaganie | Źródło | UC/kontrakt | Reguła/odniesienie | Test/odbiór | Backlog | Status |
+|---|---|---|---|---|---|---|
+| FR-BANK-01 | 05 | UC-BANK-006 | BR-BANK-01 | AC-UI-08, AC-INT-03 | M3-01 | PARTIAL: GAP-01 |
+| FR-EX-01 | 05 | UC-EX-001 | BR-BANK-02 | AC-EX-01–04 | M3-01 | MAP |
+| FR-EX-02 | 05 | UC-EX-001 | BR-BANK-02 | AC-EX-01, AC-UI-08 | M3-01 | MAP |
+| FR-EX-03 | 05 | UC-EX-001 | BR-BANK-02 | AC-EX-02 | M3-01 | MAP |
+| FR-BANK-02 | 05 | UC-BANK-001 | BR-BANK-03 | AC-BANK-01, AC-FAM-08 | M3-02 | PARTIAL: GAP-02 |
+| FR-BANK-03 | 05 | UC-BANK-002 | BR-BANK-03 | AC-BANK-02–04, AC-FAM-09 | M3-02 | MAP |
+| FR-BANK-04 | 05 | UC-BANK-003 | BR-BANK-04/05 | AC-INT-01–04, G07 | M3-04 | OPEN: OD-04 |
+| FR-GROW-01 | 05 | UC-GROW-001 | BR-BANK-06/08 | AC-GROW-01 | M3-03 | OPEN: OD-06 |
+| FR-BANK-05 | 05 | UC-BANK-004 | BR-BANK-06/08 | AC-TR-01/02 | M3-03 | OPEN: OD-01/06 |
+| FR-LOAN-01 | 05 | UC-LOAN-001 | BR-BANK-07/08 | AC-LOAN-01/02, G07 | M3-05 | OPEN: OD-05 |
+| FR-LOAN-02 | 05 | UC-LOAN-002 | BR-BANK-07/08 | AC-LOAN-02/03/05 | M3-05 | OPEN: OD-05 |
+| FR-LOAN-03 | 05 | UC-LOAN-002 | BR-BANK-07/08 | AC-LOAN-04, G07 | M3-05 | OPEN: OD-05 |
+| FR-BANK-06 | 05 | UC-BANK-005 | BR-BANK-09 | AC-COR-01, AC-SEC-01 | M3-05 | OPEN: OD-06 |
+| FR-BANK-07 | 05 | UC-BANK-006, UC-REP-003/004 | BR-REP-01 | AC-REP-01, AC-REP3-07/08 | M4-01 | MAP |
+| FR-FAM-01 | 02 | UC-FAMILY-004 | BR-FAM-02 | AC-FAM-05/26 | M1-05 | MAP |
+| FR-FAM-02 | 02 | UC-FAMILY-004 | BR-FAM-02 | AC-FAM-05/26 | M1-05 | MAP |
+| FR-FAM-03 | 02 | UC-FAMILY-001 | BR-FAM-01 | AC-FAM-16/26 | M1-04 | MAP |
+| FR-FAM-04 | 02 | UC-FAMILY-002 | BR-FAM-02 | AC-FAM-03 | M1-04 | PARTIAL: GAP-03 |
+| FR-FAM-05 | 02 | UC-FAMILY-004 | BR-FAM-02 | AC-FAM-05 | M1-05 | MAP |
+| FR-FAM-06 | 02 | UC-FAMILY-005 | BR-FAM-05/06 | AC-FAM-06–09 | M3-02 | OPEN: OD-02 |
+| FR-FAM-07 | 02 | UC-FAMILY-004 | BR-FAM-02 | AC-FAM-10 | M1-05 | MAP |
+| FR-FAM-08 | 02 | UC-FAMILY-004 | BR-FAM-02 | AC-FAM-10 | M1-05 | PARTIAL: GAP-03 |
+| FR-FAM-09 | 02 | UC-FAMILY-004 | BR-FAM-02 | AC-FAM-11 | M1-05 | OPEN: OD-01 |
+| FR-FAM-10 | 02 | UC-FAMILY-001 | BR-FAM-01 | AC-FAM-01 | M1-04 | MAP |
+| FR-FAM-11 | 02 | UC-FAMILY-001 | BR-FAM-01 | AC-FAM-01 | M1-04 | MAP |
+| FR-FAM-12 | 02 | UC-FAMILY-001 | BR-FAM-03 | AC-FAM-02 | M1-04 | MAP |
+| FR-FAM-13 | 02 | UC-FAMILY-002 | BR-FAM-03 | AC-FAM-03/04 | M1-04 | MAP |
+| FR-FAM-14 | 02 | UC-FAMILY-002 | BR-FAM-03 | AC-FAM-03/04 | M1-04 | MAP |
+| FR-FAM-15 | 02 | UC-FAMILY-003 | BR-FAM-03 | AC-FAM-15 | M1-04 | MAP |
+| FR-FAM-16 | 02 | UC-FAMILY-003 | BR-FAM-03 | AC-FAM-14 | M1-04 | MAP |
+| FR-FAM-17 | 02 | UC-FAMILY-003 | BR-FAM-03 | AC-FAM-12/13 | M1-04 | PARTIAL: GAP-04 |
+| FR-FAM-18 | 02 | UC-FAMILY-003 | BR-FAM-03 | AC-FAM-16 | M1-04 | MAP |
+| FR-FAM-19 | 02 | UC-FAMILY-003 | BR-FAM-03 | AC-FAM-12/13 | M1-04 | MAP |
+| FR-FAM-20 | 02 | UC-FAMILY-006 | BR-FAM-04 | AC-FAM-18 | M1-04 | OPEN: OD-12 |
+| FR-FAM-21 | 02 | UC-FAMILY-007 | BR-FAM-04 | AC-FAM-19/20 | M1-04 | OPEN: OD-08 |
+| FR-FAM-22 | 02 | UC-FAMILY-006 | BR-FAM-04 | AC-FAM-17 | M1-04 | OPEN: OD-12 |
+| FR-FAM-23 | 02 | UC-FAMILY-008 | BR-DATA-01–03 | AC-FAM-21 | M1-03 | MAP |
+| FR-FAM-24 | 02 | UC-FAMILY-008 | BR-DATA-01–03 | AC-FAM-22/23 | M1-05 | MAP |
+| FR-FAM-25 | 02 | UC-FAMILY-008 | BR-DATA-01–03 | AC-FAM-25 | M1-05 | OPEN: OD-08 |
+| FR-FAM-26 | 02 | UC-FAMILY-008 | BR-DATA-01–03 | AC-FAM-24/26 | M1-05 | OPEN: OD-12 |
+| FR-TASK-01 | 03 | UC-TASK-001 | BR-TASK-01 | AC-TASK-01/03 | M2-01 | MAP |
+| FR-TASK-02 | 03 | UC-TASK-001 | BR-TASK-02 | AC-TASK-02/10 | M2-02 | MAP |
+| FR-TASK-03 | 03 | UC-TASK-001 | BR-TASK-01/02 | AC-TASK-02/03 | M2-02 | MAP |
+| FR-TASK-04 | 03 | UC-TASK-001 | BR-TASK-02 | AC-TASK-05/10 | M2-02 | OPEN: OD-03 |
+| FR-TASK-05 | 03 | UC-TASK-001 | BR-TASK-03 | AC-TASK-06 | M2-02 | MAP |
+| FR-TASK-06 | 03 | UC-TASK-001 | BR-TASK-03/05 | AC-TASK-04/07/08 | M2-03 | MAP |
+| FR-TASK-07 | 03 | UC-TASK-001 | BR-TASK-05 | AC-TASK-04/07/11 | M2-03 | OPEN: OD-03 |
+| FR-TASK-08 | 03 | UC-TASK-002 | BR-TASK-04 | AC-TASK-09 | M2-01 | PARTIAL: GAP-05 |
+| FR-TASK-09 | 03 | UC-TASK-001/002 | BR-TASK-05 | AC-TASK-07/09, AC-UI-04/09 | M2-01 | PARTIAL: GAP-05 |
+| FR-NOT-01 | 14 | UC-NOT-001 | BR-NOT-01 | AC-NOT-01/07/08, G10 | M2-04 | MAP |
+| FR-NOT-02 | 14 | UC-NOT-002 | BR-NOT-01 | AC-NOT-03 | M2-04 | MAP |
+| FR-NOT-03 | 14 | UC-NOT-002 | BR-NOT-01 | AC-NOT-03 | M2-04 | MAP |
+| FR-NOT-04 | 14 | UC-NOT-002 | BR-NOT-01 | AC-NOT-04 | M2-04 | MAP |
+| FR-NOT-05 | 14 | UC-NOT-004 | BR-NOT-01 | AC-NOT-05 | M2-04 | PARTIAL: GAP-06 |
+| FR-NOT-06 | 14 | UC-NOT-003 | BR-NOT-01 | AC-NOT-06 | M2-04 | PARTIAL: GAP-06 |
+| FR-NOT-07 | 14 | UC-NOT-001 | BR-NOT-01 | AC-NOT-07 | M2-04 | MAP |
+| FR-REP-01 | 15 | UC-REP-001 | BR-REP-01 | AC-REP3-02/03/04/09 | M4-01 | MAP |
+| FR-REP-02 | 15 | UC-REP-001 | BR-REP-01 | AC-REP3-01 | M4-01 | MAP |
+| FR-REP-03 | 15 | UC-REP-002 | BR-REP-01 | AC-REP3-05/06 | M4-01 | MAP |
+| FR-REP-04 | 15 | UC-REP-002 | BR-REP-01 | AC-REP3-06 | M4-01 | MAP |
+| FR-REP-05 | 15 | UC-REP-001 | BR-REP-01 | AC-REP3-02/03 | M4-01 | PARTIAL: GAP-07 |
+| FR-REP-06 | 15 | UC-REP-001 | BR-REP-01 | AC-REP3-02 | M4-01 | PARTIAL: GAP-07 |
+| FR-REP-07 | 15 | UC-REP-001 | BR-REP-01 | AC-REP3-07 | M4-01 | PARTIAL: GAP-07 |
+| FR-REP-08 | 15 | UC-REP-003 | BR-REP-01 | AC-REP3-07 | M4-01 | MAP |
+| FR-REP-09 | 15 | UC-REP-004 | BR-REP-01 | AC-REP3-08/09 | M4-01 | MAP |
+| FR-GROW-02 | 16 | UC-GROW-002 | BR-GROW-01 | AC-GROW3-01/02 | M4-02 | MAP |
+| FR-GROW-03 | 16 | UC-GROW-002 | BR-GROW-01 | AC-GROW3-01 | M4-02 | PARTIAL: OD-10 / GAP-10 |
+| FR-GROW-04 | 16 | UC-GROW-002 | BR-GROW-01 | AC-GROW3-02/03 | M4-02 | MAP |
+| FR-GROW-05 | 16 | UC-GROW-003 | BR-GROW-01 | AC-GROW3-04 | M4-02 | MAP |
+| FR-GROW-06 | 16 | Etap II | BR-GROW-01 | kontrola braku w MVP | ETAP II | DEFERRED |
+| FR-GROW-07 | 16 | UC-GROW-004 | BR-GROW-01 | AC-GROW3-05/06 | M4-02 | PARTIAL: OD-10 / GAP-10 |
+| FR-GROW-08 | 16 | UC-GROW-004 | BR-GROW-01 | AC-GROW3-06 | M4-02 | PARTIAL: OD-10 / GAP-10 |
+| FR-GROW-09 | 16 | UC-GROW-003 | BR-GROW-01 | AC-GROW3-04 | M4-02 | PARTIAL: OD-10 / GAP-10 |
+| FR-GROW-10 | 16 | UC-GROW-005 | BR-GROW-02 | AC-GROW3-07 | M4-03 | MAP |
+| FR-GROW-11 | 16 | UC-GROW-005 | BR-GROW-02 | AC-GROW3-07 | M4-03 | MAP |
+| FR-GROW-12 | 16 | UC-GROW-006 | BR-GROW-02 | AC-GROW3-08/09 | M4-03 | MAP |
+| FR-GROW-13 | 16 | UC-GROW-007 | BR-GROW-02 | AC-GROW3-10 | M4-03 | MAP |
+| FR-GROW-14 | 16 | Etap II | BR-GROW-02 | kontrola braku w MVP | ETAP II | DEFERRED |
+| FR-GROW-15 | 16 | Etap II | BR-GROW-02 | kontrola braku w MVP | ETAP II | DEFERRED |
+| FR-GROW-16 | 16 | UC-GROW-008 | BR-GROW-02 | AC-GROW3-11 | M4-03 | MAP |
+| FR-GROW-17 | 16 | UC-GROW-009 | BR-GROW-02 | AC-GROW3-12 | M4-03 | MAP |
+| FR-UI-01 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-01 | M1-02, M5-01 | MAP |
+| FR-UI-02 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-01 | M1-02, M5-01 | MAP |
+| FR-UI-03 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-01 | M1-02, M5-01 | PARTIAL: GAP-08 |
+| FR-UI-04 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-01 | M1-02, M5-01 | MAP |
+| FR-UI-05 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-01 | M1-02, M5-01 | MAP |
+| FR-UI-06 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-01 | M1-02, M5-01 | MAP |
+| FR-UI-07 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-02 | M1-02, M5-01 | MAP |
+| FR-UI-08 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-02 | M1-02, M5-01 | MAP |
+| FR-UI-09 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-02 | M1-02, M5-01 | MAP |
+| FR-UI-10 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-03 | M1-02, M5-01 | MAP |
+| FR-UI-11 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-02 | M1-02, M5-01 | PARTIAL: GAP-08 |
+| FR-UI-12 | 07,17–20 | kontrakt UI/nawigacja | 07: zasady prezentacji i interakcji | AC-UI-04 | M1-02, M5-01 | MAP |
+| FR-UI-13 | 07,17–20 | C-01–19 | 07: zasady prezentacji i interakcji | AC-UI-05 | M5-01 | MAP |
+| FR-UI-14 | 07,17–20 | C-01–19 | 07: zasady prezentacji i interakcji | AC-UI-05 | M5-01 | PARTIAL: GAP-08 |
+| FR-UI-15 | 07,17–20 | C-01–19 | 07: zasady prezentacji i interakcji | AC-UI-06 | M5-01 | MAP |
+| FR-UI-16 | 07,17–20 | C-01–19 | 07: zasady prezentacji i interakcji | AC-UI-07 | M5-01 | MAP |
+| FR-UI-17 | 07,17–20 | C-01–19 | 07: zasady prezentacji i interakcji | AC-UI-08 | M5-01 | MAP |
+| FR-UI-18 | 07,17–20 | C-01–19 | 07: zasady prezentacji i interakcji | AC-UI-08 | M5-01 | MAP |
+| FR-UI-19 | 07,17–20 | C-01–19 | 07: zasady prezentacji i interakcji | AC-UI-21 | M5-01 | PARTIAL: GAP-08 |
+| FR-UI-20 | 07,17–20 | P-01–16 | 07: zasady prezentacji i interakcji | AC-UI-09 | M5-01 | PARTIAL: GAP-08 |
+| FR-UI-21 | 07,17–20 | P-01–16 | 07: zasady prezentacji i interakcji | AC-UI-09 | M5-01 | MAP |
+| FR-UI-22 | 07,17–20 | P-01–16 | 07: zasady prezentacji i interakcji | AC-UI-10 | M5-01 | MAP |
+| FR-UI-23 | 07,17–20 | P-01–16 | 07: zasady prezentacji i interakcji | AC-UI-11 | M5-01 | MAP |
+| FR-UI-24 | 07,17–20 | P-01–16 | 07: zasady prezentacji i interakcji | AC-UI-12 | M5-01 | MAP |
+| FR-UI-25 | 07,17–20 | P-01–16 | 07: zasady prezentacji i interakcji | AC-UI-13 | M5-01 | MAP |
+| FR-UI-26 | 07,17–20 | P-01–16 | 07: zasady prezentacji i interakcji | AC-UI-14 | M5-01 | MAP |
+| FR-UI-27 | 07,17–20 | COM-09 / P-19 | 07: zasady prezentacji i interakcji | AC-UI-15 | M5-01 | PARTIAL: GAP-08 |
+| FR-UI-28 | 07,17–20 | COM-09 / P-19 | 07: zasady prezentacji i interakcji | AC-UI-15 | M5-01 | PARTIAL: GAP-08 |
+| FR-UI-29 | 07,17–20 | COM-09 / P-19 | 07: zasady prezentacji i interakcji | AC-UI-15 | M5-01 | MAP |
+| FR-UI-30 | 07,17–20 | COM-09 / P-19 | 07: zasady prezentacji i interakcji | AC-UI-15 | M5-01 | MAP |
+| FR-UI-31 | 07,17–20 | COM-09 / P-19 | 07: zasady prezentacji i interakcji | AC-UI-21 | M5-01 | MAP |
+| FR-UI-32 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-17 | M1-02, M5-01 | MAP |
+| FR-UI-33 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-18/19/20 | M1-02, M5-01 | MAP |
+| FR-UI-34 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-22 | M1-02, M5-01 | MAP |
+| FR-UI-35 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-22 | M1-02, M5-01 | PARTIAL: GAP-08 |
+| FR-UI-36 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-22 | M1-02, M5-01 | PARTIAL: GAP-08 |
+| FR-UI-37 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-23 | M1-02, M5-01 | MAP |
+| FR-UI-38 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-24 | M1-02, M5-01 | MAP |
+| FR-UI-39 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-23 | M1-02, M5-01 | MAP |
+| FR-UI-40 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-01 | M1-02, M5-01 | PARTIAL: GAP-08 |
+| AR-01 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01 | P0-01; M1-01 | PARTIAL: GAP-09 |
+| AR-02 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01 | P0-01; M1-01 | PARTIAL: GAP-09 |
+| AR-03 | 08,21–26 | ADR / bramka | 08: decyzja AR | G11 | P0-07; M1-01 | MAP |
+| AR-04 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01 | P0-01; M1-01 | PARTIAL: GAP-09 |
+| AR-05 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01 | P0-01; M1-01 | PARTIAL: GAP-09 |
+| AR-06 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01 | P0-01; M1-01 | PARTIAL: GAP-09 |
+| AR-07 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01/G06/G07 | P0-01/04/05; M2-03 | MAP |
+| AR-08 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01/G14 | P0-01/09; M1-04 | MAP |
+| AR-09 | 08,21–26 | ADR / bramka | BR-FAM-01 | G14 | P0-09; M1-04 | MAP |
+| AR-10 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01/G09 | P0-01/06; M1-03 | PARTIAL: GAP-09 |
+| AR-11 | 08,21–26 | ADR / bramka | 08: decyzja AR | G06 | P0-04; M2-03 | MAP |
+| AR-12 | 08,21–26 | ADR / bramka | 08: decyzja AR | G09/G11 | P0-06/07; M1-03 | PARTIAL: GAP-09 |
+| AR-13 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01/G12 | P0-01/10; M1-03 | MAP |
+| AR-14 | 08,21–26 | ADR / bramka | 08: decyzja AR | G02 | P0-02; M1-04 | MAP |
+| AR-15 | 08,21–26 | ADR / bramka | 08: decyzja AR | G03 | P0-03; M1-04 | MAP |
+| AR-16 | 08,21–26 | ADR / bramka | 08: decyzja AR | G03 | P0-03; M1-04 | MAP |
+| AR-17 | 08,21–26 | ADR / bramka | 08: decyzja AR | G02 | P0-02; M1-04 | MAP |
+| AR-18 | 08,21–26 | ADR / bramka | 08: decyzja AR | G04 | P0-03; M1-04 | MAP |
+| AR-19 | 08,21–26 | ADR / bramka | 08: decyzja AR | G05 | P0-03; M1-04 | MAP |
+| AR-20 | 08,21–26 | ADR / bramka | 08: decyzja AR | G04/G09 | P0-03/06; M1-04 | PARTIAL: GAP-09 |
+| AR-21 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G08 | P0-06; M1-05 | MAP |
+| AR-22 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G08 | P0-06; M1-05 | MAP |
+| AR-23 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G08 | P0-06; M1-05 | MAP |
+| AR-24 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G08 | P0-06; M2-02 | PARTIAL: GAP-09 |
+| AR-25 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G08 | P0-06; M2-02 | PARTIAL: GAP-09 |
+| AR-26 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G08 | P0-06; M2-02 | MAP |
+| AR-27 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G09 | P0-06; M1-05 | MAP |
+| AR-28 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G09 | P0-06; M1-05 | PARTIAL: GAP-09 |
+| AR-29 | 08,21–26 | ADR / bramka | BR-DATA-01/02 | G08/G09 | P0-06; M1-05 | MAP |
+| AR-30 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G10/G12 | P0-07/10; M1-03 | PARTIAL: GAP-09 |
+| AR-31 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G10 | P0-07; M1-03 | MAP |
+| AR-32 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G06 | P0-04; M2-03 | MAP |
+| AR-33 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G07 | P0-05; M3-04 | MAP |
+| AR-34 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G10 | P0-07; M2-04 | MAP |
+| AR-35 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G08 | P0-06; M1-05 | MAP |
+| AR-36 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G02/G05/G06 | P0-02/03/04; M1-05 | MAP |
+| AR-37 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G06/G07/G13 | P0-04/05; M2-03 | MAP |
+| AR-38 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G01 | P0-01; M5-02 | PARTIAL: GAP-09 |
+| AR-39 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G01 | P0-01; M5-02 | PARTIAL: GAP-09 |
+| AR-40 | 08,21–26 | ADR / bramka | 08: reguły techniczne | G01/G11 | P0-01/07; M5-02 | PARTIAL: GAP-09 |
+| AR-41 | 08,21–26 | ADR / bramka | 08: decyzja AR | G11 | P0-07; M5-02 | MAP |
+| AR-42 | 08,21–26 | ADR / bramka | 08: decyzja AR | G11 | P0-07; M5-02 | PARTIAL: GAP-09 |
+| AR-43 | 08,21–26 | ADR / bramka | 08: decyzja AR | G11 | P0-07; M5-02 | PARTIAL: GAP-09 |
+| AR-44 | 08,21–26 | ADR / bramka | 08: decyzja AR | G11 | P0-07; M5-02 | MAP |
+| AR-45 | 08,21–26 | ADR / bramka | 08: decyzja AR | G11 | P0-07; M5-02 | PARTIAL: GAP-09 |
+| AR-46 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01 | P0-01; M1-01 | PARTIAL: GAP-09 |
+| AR-47 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01 | P0-01; M1-01 | PARTIAL: GAP-09 |
+| AR-48 | 08,21–26 | ADR / bramka | 08: decyzja AR | przegląd PR | P0-08; wszystkie | MAP |
+| AR-49 | 08,21–26 | ADR / bramka | 08: decyzja AR | przegląd PR | P0-08; wszystkie | MAP |
+| AR-50 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01/G12 | P0-01/10; M1-01 | PARTIAL: GAP-09 |
+| AR-51 | 08,21–26 | ADR / bramka | 08: decyzja AR | przegląd AGENTS | P0-08; wszystkie | MAP |
+| AR-52 | 08,21–26 | ADR / bramka | 08: decyzja AR | przegląd ADR | P0-08; wszystkie | MAP |
+| AR-53 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01–14 | P0-08; blokada M | MAP |
+| AR-54 | 08,21–26 | ADR / bramka | 08: decyzja AR | G01–14 | P0-08; blokada M | MAP |
+| NFR-COST-01 | 08 | G01/G12/G14 | BR-DEV-01 | G01/G12/G14, AC-SEC-02 | P0-01/09/10, M5-02 | BLOCKED: NOT RUN |
+## Luki testowe
+| ID | Zakres | Proponowane uzupełnienie (nie wykonano) |
+|---|---|---|
+| GAP-01 | BANK-01/04 | Konfiguracja jednej waluty, dwa rachunki przy tworzeniu profilu, brak odsetek punktowych i kieszonkowego. |
+| GAP-02 | BANK-02 | Wpłata bezpośrednia rodzica i wniosek dziecka, różnica kwoty i fizyczne przyjęcie. |
+| GAP-03 | FAMILY | Awatar i rok opcjonalny, widoczność wykonawcy zadania, zmieniona ważność zaproszenia, dodatkowa blokada rodzica. |
+| GAP-04 | FAMILY | Wiele urządzeń dorosłego, transfer infrastruktury, retencja i usuwanie, ponowne parowanie i niezależne projekty. |
+| GAP-05 | TASK | Zmiana stawki przez rodzica, akceptacja zmienionej propozycji (P), granice okresu, poprawki/wygaśnięcie i brak wynagrodzenia. |
+| GAP-06 | NOT | Częstotliwość przypomnień i cisza przez północ, trwałość historii i uprawnienia do odbiorców. |
+| GAP-07 | REPORTS | Średnia per typ, historia zmian, liczby decyzji i zwrotów, wykres/tabela/podsumowanie oraz niepełny zakres. |
+| GAP-08 | UI | Logo i brak maskotki, licznik dzwonka, kafelki, start rodzica, animacja, awatar i kolor, orientacja/tablet, Material 3. |
+| GAP-09 | ARCH | Przegląd zależności/SDK/DI i warstw, migracje, brak telemetrii i sekretów, dokładna kompresja/limit, retencja, instalacja świadoma, SemVer i obowiązkowa aktualizacja. |
+| GAP-10 | CROSS | Brak rankingu, kieszonkowego, kar i funkcji etapu II; odporność na modyfikację APK, niepełną synchronizację i powtórzenie operacji. |
+Wymagania U o braku kieszonkowego i kosztach dodatkowo: BR-BANK-01, NFR-COST-01, GAP-01/10. Brak pełnej specyfikacji etapu II jest celowy. Macierz nie awansuje P do U. Szczegółowe przypadki testowe po decyzjach OD i P0.
