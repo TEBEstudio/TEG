@@ -71,6 +71,9 @@ Pełne wymagania FR-NOT-01–07, FR-REP-01–09, FR-GROW-02–17 odpowiednio w [
 ## UI/UX (U)
 FR-UI-01–40 w [07-ui-ux.md](07-ui-ux.md): styl hybrydowy, zieleń/grafit, Material Design 3, pięć zakładek wg roli, indywidualne decyzje, wspólna kolejka, pełne pakiety, personalizacja i dostępność. Szczegóły wykonawcze P w 17–20. Interfejs nie zastępuje kontroli uprawnień ani księgowania.
 
+## ARCHITECTURE / SECURITY / DEV (U)
+54 decyzje AR-01–54 w [08-architecture.md](08-architecture.md), w tym NFR-COST-01. Model danych, bramka, Drive, wydania i backlog w 21–26. Firestore warunkowy, brak implementacji przed GO. Szczegóły P wymagają akceptacji.
+
 ## Etap II (U)
 Przydzielanie zadań, terminy i monitorowanie terminowości (konsekwencje nie mogą naruszać decyzji o braku kar punktowych niezwiązanych z wykonaniem zadania); wyzwania, budżet planowanych wydatków, lekcje i quizy offline. P: harmonogramy cykliczne i dodatkowe raporty. Nie implementować w MVP bez zmiany zakresu.
 

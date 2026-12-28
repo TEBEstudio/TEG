@@ -24,12 +24,21 @@ Status: aktualizacja 2026-12-28. U = zaakceptowane; P = do przeglądu.
 | DEC-019 | Pięć zakładek wg roli, wspólna kolejka, indywidualne zatwierdzanie | 18-screen-catalog.md, 19-navigation.md |
 | DEC-020 | Personalizacja, TalkBack, skalowanie, polski, telefon pionowy i tablet responsywny | 20-accessibility.md |
 
+| DEC-021 | Ankieta nr 5: 54 decyzje AR-01–54 | 08-architecture.md |
+| DEC-022 | Kotlin/Compose/Hilt, API29, MVVM i jeden app | 08-architecture.md |
+| DEC-023 | Firestore Spark warunkowo, osobne test/prod, Room i niezmienna księga | 21-data-model.md |
+| DEC-024 | Własny OAuth Drive, prywatne zdjęcia, szyfrowane kopie | 23-drive-backup.md |
+| DEC-025 | WorkManager i odsetki przy synchronizacji, bez opłat | 22-feasibility-gate.md |
+| DEC-026 | APK Releases, PR, darmowe CI, AGENTS.md i backlog | 24-development-release.md, 25-codex-backlog.md |
+
 ## Propozycje i pytania otwarte
 P: szczegółowa macierz delegacji, zakres podwójnej akceptacji i ochrona przed obejściem, tryb odzyskania właściciela, reset logowania nazwą, model sesji, retencja i trwałe usuwanie, szyfrowanie/odtworzenie kopii, algorytmy finansowe, powiadomienia i techniczna wykonalność bez kosztów. Wszystkie wymagają przeglądu i/lub prototypu; brak zgody na płatny backend.
 
 P po ankiecie nr 3: dokładne metryki i okresy, retencja skrzynki, domyślne interwały przypomnień, mechanizm Android, kryteria osiągnięć, XP, reguły symulacji i zakres delegacji premii. Do przeglądu; nie uznawać prototypu za wykonany.
 
 P po ankiecie nr 4: dokładna paleta, typografia, komponenty, katalog i trasy ekranów, układ tabletów, stany, kryteria kontrastu i finalne logo. Nie uznawać makiet za gotową aplikację ani testów za wykonane.
+
+P po ankiecie nr 5: model fizyczny, region, wersje zależności, namespace, kryptografia i odzyskanie klucza, mechanizmy loginu/sesji, okres ochronny, zaufane naliczanie i ACL Drive. Bramka NOT RUN. Nie wdrażać domeny bez dowodu i GO.
 
 ## Decyzje zastąpione
 - P2P i wspólny plik bazy na Drive nie są kierunkiem MVP.

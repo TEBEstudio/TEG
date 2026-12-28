@@ -4,7 +4,7 @@ Task. Earn. Grow. – Rodzinny system zarządzania zadaniami, zarobkami i edukac
 
 ## Status projektu
 
-Etap specyfikacji. Android oraz Firebase Spark/Google Drive to przyjęty kierunek warunkowy; szczegóły techniczne wymagają prototypu. Implementacja nie rozpoczęta.
+Etap specyfikacji. Kotlin/Compose/Android 10+, Firebase Spark warunkowo, Google Drive do plików. Bramka prototypu NOT RUN. Implementacja nie rozpoczęta.
 
 ## Założenie
 
@@ -34,6 +34,14 @@ Rodzina ustala wynagrodzenia za prace domowe. Aplikacja rejestruje rozliczenia z
 - [Katalog ekranów](docs/18-screen-catalog.md)
 - [Nawigacja](docs/19-navigation.md)
 - [Dostępność](docs/20-accessibility.md)
+
+- [Model danych](docs/21-data-model.md)
+- [Bramka wykonalności](docs/22-feasibility-gate.md)
+- [Drive i kopie](docs/23-drive-backup.md)
+- [Środowisko i wydania](docs/24-development-release.md)
+- [Backlog Codexa](docs/25-codex-backlog.md)
+- [ADR](docs/26-adr.md)
+- [Instrukcje AGENTS.md](AGENTS.md)
 
 ## Organizacja pracy
 
