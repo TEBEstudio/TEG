@@ -1,23 +1,21 @@
 # Bezpieczeństwo i prywatność
+Status: wymagania U i projekt kontroli P; nie jest to potwierdzenie zgodności ani audyt działającej aplikacji.
 
-**Status:** do opracowania
+## Minimalizacja i prywatność (U)
+Nazwa dziecka, opcjonalny awatar i rok urodzenia; bez obowiązkowych pełnych danych osobowych. Finanse rodzeństwa domyślnie prywatne, ustawienia jawne. Zdjęcia prywatne Drive z konfigurowalną retencją. Nie przechowywać realnych danych, zdjęć ani sekretów w publicznym repozytorium.
 
-## Dane dzieci i minimalizacja danych
+## Kontrole (P)
+- Domyślna odmowa w warstwie danych; role przypisuje uprawniony dorosły, nie klient. Sprawdzać członkostwo, familyId, zakres dziecka, status sesji i uprawnienie przy każdym krytycznym zapisie i odczycie.
+- Google lub nazwa/hasło: hasła wyłącznie w sprawdzonym mechanizmie uwierzytelnienia; nie własne skróty haseł w Firestore. Bezpieczny reset i brak enumeracji kont do prototypu.
+- Jednorazowe losowe zaproszenie, atomowe zużycie, ważność domyślnie 15 min, cofnięcie, ochrona przed próbami; QR traktować jak sekret. Nie logować kodów.
+- PIN/biometria lokalnie, Android Keystore, ograniczanie prób. Blokada UI nie zastępuje autoryzacji usługi. Odłączenie urządzenia nie gwarantuje usunięcia cache offline; ograniczać przechowywanie i czyścić po wylogowaniu.
+- Odrębne dokumenty/projekcje dla widoczności rodzeństwa; nie polegać na ukrywaniu pól UI. Nie ujawniać sald, zdjęć ani opisów w powiadomieniach na ekranie blokady.
+- Zdjęcia Drive: kontrola OAuth i ACL, brak publicznych linków i współdzielenia sekretów rodzica; weryfikacja dostępu po zmianie roli. Firebase tylko identyfikator/metadane. Dostęp przy współdzielonym koncie Google pozostaje ryzykiem architektonicznym.
+- Księga niezmienna, operacje atomowe i idempotentne, audyt aktora, wersji i czasu; podwójna zgoda od dwóch różnych osób, bez obejścia przez inne urządzenie lub zmianę wniosku.
+- Kopie prywatne, szyfrowane (P), integralność, wersjonowanie, kontrola dostępu i test odtworzenia. Nie przechowywać klucza obok kopii. Procedura odzyskiwania kluczy otwarta.
+- Dezaktywacja nie usuwa historii; trwałe usunięcie osobno z uwzględnieniem sald, długów, plików i kopii. Ustalić zakres pseudonimizacji, retencję, informację dla rodziny i możliwość wycofania zgody tam, gdzie ma zastosowanie.
+- Podpisany APK i aktualizacje tym samym kluczem; brak kluczy podpisu, tokenów i kont administracyjnych w repozytorium.
+- Zero kosztów: nie aktywować billing; niedostępność limitów obsłużyć jawnie i bez pozornego zatwierdzenia.
 
-_Do uzupełnienia._
-
-## Uwierzytelnianie i autoryzacja
-
-_Do uzupełnienia._
-
-## Izolacja rodzin
-
-_Do uzupełnienia._
-
-## Integralność rozliczeń i audyt
-
-_Do uzupełnienia._
-
-## Usuwanie danych i odzyskiwanie
-
-_Do uzupełnienia._
+## Zagrożenia do prototypu
+Zgadywanie kodów, przejęcie konta właściciela przez zastępcę, podrobione deviceId, odczyt cudzej rodziny, podwójne księgowanie, obejście progu, dostęp przez odziedziczone ACL Drive, wyciek cache lub kopii, nieautoryzowana aplikacja i odmowa usługi przez wyczerpanie limitów. Szczegóły: [02-users.md](02-users.md), [08-architecture.md](08-architecture.md), [12-testing.md](12-testing.md).

@@ -59,12 +59,11 @@ Każda operacja zawiera identyfikator, aktora i czas; nie przechowywać rzeczywi
 - AC-TASK-10: po wygaśnięciu lub anulowaniu zadanie można ponownie rozpocząć, jeśli limit pozwala.
 - AC-TASK-11: synchronizacja dwóch urządzeń nie duplikuje zgłoszeń ani powiadomień o rozliczeniu.
 
-## Earn — finanse (zakres i dalsza specyfikacja)
-U: dwa rachunki dziecka, punktowy bez odsetek i walutowy ewidencjonujący oszczędności. Wniosek o wymianę punktów na pieniądze; kurs domyślny edytowalny przez rodzica, możliwa konfiguracja indywidualna. Oprocentowanie rachunku walutowego w skali roku, naliczane miesięcznie; przykładowe wartości nie są domyślnymi parametrami.
-P: historia transakcji nieedytowalna, korekty przez transakcje przeciwstawne; wnioski o wpłaty/wypłaty, potwierdzenie fizycznego przekazania przez rodzica, rezerwacja środków na oczekujące wnioski, brak ujemnego salda bez odrębnej reguły. Wymiana atomowa (obciążenie punktów i uznanie waluty), kurs zapisany w transakcji. Kwoty pieniężne w najmniejszych jednostkach waluty, jawne zaokrąglenie. Szczegóły odsetek, moment kursu, pożyczki i spłaty wymagają odrębnych przypadków użycia.
+## FAMILY — użytkownicy i urządzenia (U)
+Pełne wymagania FR-FAM-01–26 i przypadki użycia w [02-users.md](02-users.md). Android/APK, Google lub nazwa i hasło, zaproszenie kodem/QR, delegacje, podwójna akceptacja finansowa, prywatność konfigurowalna, indywidualne flagi funkcji, wiele urządzeń, odzyskiwanie i transfer administracji, dezaktywacja, offline szkice, kopie Drive i retencja zdjęć. W razie rozbieżności specyfikacja FAMILY ma pierwszeństwo.
 
-## Grow — edukacja (P)
-Cele oszczędnościowe, postęp celu, historia zarobków, czytelne wyjaśnienie odsetek i wymiany, podsumowania. Bez publicznych rankingów dzieci domyślnie.
+## Earn / Exchange / Bank / Grow (U)
+Szczegółowe wymagania, algorytmy i testy w [05-finances.md](05-finances.md). Pełne pakiety wymiany, każdorazowa zgoda rodzica, migawka kursu, dzienne salda i miesięczne odsetki, jedna waluta, wpłaty/wypłaty, cele, przelewy, pożyczki i korekty. Brak kieszonkowego. Podwójna akceptacja zgodnie z FAMILY.
 
 ## Powiadomienia i raporty (P)
 Skrzynka zdarzeń w aplikacji; powiadomienia o zgłoszeniu, decyzji, poprawce, wygaśnięciu i transakcjach. Powiadomienie nie jest źródłem prawdy; stan pobierany z danych. Historia audytowa, filtrowanie według dat i dziecka; ograniczony podgląd na ekranie blokady.
@@ -73,4 +72,4 @@ Skrzynka zdarzeń w aplikacji; powiadomienia o zgłoszeniu, decyzji, poprawce, w
 Przydzielanie zadań do dzieci, terminy, monitorowanie terminowości i ewentualne konsekwencje. P: harmonogramy cykliczne, przypomnienia, dodatkowe raporty. Nie implementować w MVP bez zmiany zakresu.
 
 ## Otwarte decyzje
-Architektura i synchronizacja, zasady pracy offline i konfliktów, polityka przechowywania zdjęć, szczegółowe role opiekunów, moment zwalniania blokad i rozliczania limitów, zasady wymiany i odsetek, szczegółowy model pożyczek, kopie zapasowe i odzyskiwanie dostępu. Propozycje oznaczone P nie są zatwierdzonymi wymaganiami.
+Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, moment zwalniania blokad i rozliczania limitów oraz propozycje algorytmów pożyczkowych. Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.
