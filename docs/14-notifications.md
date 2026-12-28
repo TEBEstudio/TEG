@@ -48,3 +48,7 @@ Najpierw skrzynka Firestore i powiadomienia lokalne po synchronizacji. Sprawdzi�
 NotificationEvent(id,familyId,type,sourceId,sourceVersion,occurredAt); NotificationRecipient(eventId,memberId,readAt,visibilityScope); NotificationPreferences(memberId,categoryFlags,quietStart,quietEnd,reminderEnabled,reminderInterval); ReminderState(memberId,periodKey,lastAlertAt); LocalDelivery(deviceId,eventId,deliveredAt). Dostęp i retencja według FAMILY. 
 ## Testy
 AC-NOT-01–08 w 12-testing.md.
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-61: domyślna retencja centrum 90 dni; lokalny WorkManager bez płatnego harmonogramu; mechanizm usuwania i ochrony historii do potwierdzenia po P0.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.

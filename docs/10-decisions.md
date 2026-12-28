@@ -49,3 +49,6 @@ P po ankiecie nr 5: model fizyczny, region, wersje zależności, namespace, kryp
 
 ## DEC-027 — korekta AR-09 (U, 2026-12-28)
 Każda rodzina ma własną niezależną bazę na koncie głównego rodzica. Zastępuje wspólny projekt produkcyjny z ankiety nr 5. Firebase Spark warunkowo: projekt per rodzina, bez centralnego katalogu, jeden APK. Nie zatwierdza sposobu automatycznej inicjalizacji. Patrz 08 i G14 w 22.
+
+## DEC-028 — ankieta nr 6 (U)
+90 odpowiedzi BR6-01–90 w [30-survey-6.md](30-survey-6.md); łącznie 260 odpowiedzi. Starsze propozycje obowiązują tylko w części niesprzecznej z nowymi decyzjami. DEC-027 i NFR-COST-01 bez zmian. Szczegółowe P i kwestie techniczne pozostają w 29-open-decisions.md; brak GO. 

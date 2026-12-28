@@ -81,3 +81,7 @@ Przydzielanie zadań, terminy i monitorowanie terminowości (konsekwencje nie mo
 Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, moment zwalniania blokad i rozliczania limitów oraz propozycje algorytmów pożyczkowych. Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.
 
 Rejestr reguł: [04-business-rules.md](04-business-rules.md). Macierz: [28-traceability.md](28-traceability.md). Otwarte decyzje: [29-open-decisions.md](29-open-decisions.md). 14 bramek NOT RUN; STOP dla domeny.
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-08–18,55: jedno aktywne zadanie dziecka, rezerwacja limitu przy starcie i przypisanie do okresu startu (tydzień od poniedziałku), blokada wyłączna oraz rezerwacja zachowane podczas oceny/poprawki. Stan końcowy bez akceptacji zwalnia zasoby, bez nagrody. Bezpłatne wykonanie po wyczerpaniu limitu z wyraźną zgodą dziecka; czas pracy bez oczekiwania; wygaśnięcie online wg wiarygodnego czasu; zmieniona stawka propozycji wymaga akceptacji dziecka. Maks. aktywna praca 7 dni; krótszy limit rodzica. Tablica stanów 31.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.

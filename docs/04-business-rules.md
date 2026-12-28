@@ -33,3 +33,7 @@ Status: konsolidacja poaudytowa; U = zatwierdzone, P = proponowane. Nie ustanawi
 | BR-DEV-01 | U | Kotlin/Compose, Android 10+, jeden app, PR, podpisane APK, zero kosztów i GO przed domeną. | AR-01–06/41–54, NFR-COST-01 | G01/G11/G14 |
 ## Otwarte rozstrzygnięcia
 AUD-04/11–18/20/21/25 oraz AUD-31: patrz 29-open-decisions.md. Status P utrzymany; nie wyznaczono domyślnych wartości kursów, stóp, kwot, harmonogramów, okresu ochronnego, algorytmu kluczy i retencji. Kontrakty operacji i fizyczne typy zostaną zatwierdzone po P0.
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-01–90 stanowią normatywne rozszerzenie rejestru; wszystkie wcześniejsze propozycje rozstrzygnięte przez te decyzje są U w zakresie dokładnie zatwierdzonego znaczenia. Szczegółowe przejścia i obliczenia 31–32; pozostałe P i OD-R w 29.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.

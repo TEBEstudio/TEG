@@ -41,3 +41,7 @@ Po pierwszej synchronizacji po końcu miesiąca wygenerować podsumowanie lokaln
 ReportQuery(familyId,scope,from,to,timezone,metricVersion); ReportSummary(period,scope,dataRevision,computedAt,completeness,metrics); ReportExport(format,query,generatedAt); MonthlySummaryState(memberId,period,notifiedAt,revision). Raporty pochodne, preferowana lokalna pamięć podręczna, brak osobnej chmurowej kopii pełnych danych bez uzasadnienia. 
 ## Testy
 AC-REP3-01–09 w 12-testing.md; powiązane z AC-REP-01 w 05-finances.md.
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-66–70: punkty według daty efektywnej zaakceptowanej operacji, średni czas wyłącznie zaakceptowanych wykonań bez oczekiwania, osobno zdarzenia zwrotów i unikalne wykonania, eliminacja wewnętrznych przelewów z przepływów zewnętrznych, nowa wersja raportu z informacją o korektach. Patrz 31.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.

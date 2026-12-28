@@ -84,3 +84,7 @@ Szczegółowe testy w [12-testing.md](12-testing.md). Blokery: logowanie nazwą 
 
 ## Własność infrastruktury (U)
 DEC-027: osobna baza na koncie głównego rodzica; brak centralnego rejestru. Utworzenie rodziny i parowanie wymagają identyfikacji własnego projektu, G14. Transfer właściciela TEG i transfer infrastruktury to odrębne operacje; procedura P. Nie zakładać że rola TEG nadaje prawa Google Cloud/Drive. Własny OAuth użytkownika plików (AR-21).
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-01–07,58–65,78–80,83–86: istniejące wnioski rozpatrywane indywidualnie po wyłączeniu funkcji; zobowiązania nadal obsługiwane. Zgody konfigurowalne per typ operacji, brak drugiej osoby nie znosi wymogu; zmiana treści zeruje zgody, cofnięcie praw unieważnia zgodę przed finalizacją. Opcjonalny próg dzienny. Projektowe limity 10 dzieci, 6 dorosłych, 5 aktywnych urządzeń/profil. Awaryjne odzyskanie 72 h; transfer infrastruktury osobno. Szczegóły w 31.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.
