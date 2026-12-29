@@ -1,6 +1,6 @@
 # AGENTS.md — instrukcje dla Codexa i współpracowników
 ## Status i priorytety
-Projekt TEG jest na etapie specyfikacji. Nie twórz właściwego kodu domeny przed pisemną decyzją GO z 22-feasibility-gate.md. Prototyp tylko po osobnym poleceniu użytkownika. Źródła: docs/03-requirements.md, 02-users.md, 05-finances.md, 07-ui-ux.md, 14–20, 08-architecture.md, 21–26 oraz 10-decisions.md. U = zatwierdzone, P = propozycja; nie awansuj P samodzielnie. NFR-COST-01 ma pierwszeństwo. W razie sprzeczności zgłoś ją i wstrzymaj zależny zakres.
+SRS 1.0 TEG przyjęty warunkowo (DEC-033); etap przed P0. Nie twórz właściwego kodu domeny przed pisemną decyzją GO z 22-feasibility-gate.md. Prototyp tylko po osobnym poleceniu użytkownika. Źródła: docs/03-requirements.md, 02-users.md, 05-finances.md, 07-ui-ux.md, 14–20, 08-architecture.md, 21–26 oraz 10-decisions.md. U = zatwierdzone, P = propozycja; nie awansuj P samodzielnie. NFR-COST-01 ma pierwszeństwo. W razie sprzeczności zgłoś ją i wstrzymaj zależny zakres.
 ## Nienaruszalne zasady
 - Zero kosztów infrastruktury, brak billing/Blaze, własnego serwera, płatnych bibliotek i zewnętrznego śledzenia. Nie twórz kont ani zasobów chmurowych bez zgody.
 - Android/Kotlin/Compose/Material3, minSdk29, Hilt, MVVM UI/Domain/Data. Jeden app, podział pakietów, zależności przypięte.
@@ -30,7 +30,7 @@ Obowiązujące BR6-01–90 w docs/30-survey-6.md; docs/31-business-spec.md i doc
 Przed M1-02/M5-01 przeczytaj docs/35-visual-handoff.md oraz docs/34-ux-mockups.md; aktualne plansze docs/mockups/hifi/. Nie używaj małego PNG podglądu jako mastera. Wymagania U nadrzędne wobec copy i danych przykładowych. Sprawdź dostarczenie pełnych zasobów, osobne warianty ról, rozmiary dotyku, kontrast i wszystkie stany przed odbiorem. Bez GO żadnego UI ani prototypu bez polecenia.
 
 ## Status SRS 1.0 RC
-Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby dostarczono; statyczny odbiór renderów i ról COM-14 zakończony; dostępność i lokalizacja wymagają testów. PR #1 scalony; PR #2 skierowany na main, nie scalaj bez odrębnej zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.
+Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby dostarczono; statyczny odbiór renderów i ról COM-14 zakończony; dostępność i lokalizacja wymagają testów. PR #1 i #2 scalone za zgodą; kolejne PR wymagają odrębnej zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.
 
 ## DEC-029
 Stosuj zatwierdzone R01–R10 w docs/37-execution-rules.md wraz z wcześniejszymi U. Szczegóły algorytmów 31/32, testy 38, macierz 28. Nie traktuj historycznych OD-R jako braku zgody biznesowej; nierozstrzygnięte kontrakty i dowody nadal blokują zależne prace. Brak P0 bez odrębnego polecenia, brak domeny bez GO. NFR-COST-01 i DEC-027 bez zmian.
@@ -48,3 +48,6 @@ DEC-032: angielski domyślny/fallback, polski dodatkowy w MVP. Makiety pl są re
 
 ## Po RC-06
 PR #1/#2 scalono za zgodą; main aa1343f zweryfikowany. Stosuj plan GAP w 28 i kolejność P0 w 22/25. Przed każdym pakietem wymagaj odrębnej dyspozycji; nie twórz infrastruktury bez zgody. Nie interpretuj zatwierdzenia dokumentacji jako GO. 
+
+## DEC-033 — formalna akceptacja SRS 1.0
+DEC-033 (U): 2026-12-29 właściciel projektu formalnie przyjął SRS 1.0 jako specyfikację warunkową i zatwierdził scalenie PR #3. Akceptacja dotyczy dokumentacji, nie wykonalności technicznej, wydania APK ani GO. Zachowano 10 GAP z kryteriami odbioru, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO, otwarte kontrakty/ADR i przegląd prywatności. DEC-027, NFR-COST-01 i DEC-032 pozostają obowiązkowe. Prototyp i implementacja STOP do odrębnej jawnej dyspozycji; nie tworzyć infrastruktury ani billing. Żadna propozycja P nie staje się automatycznie U.

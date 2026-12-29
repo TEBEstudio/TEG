@@ -1,5 +1,5 @@
-# Raport gotowości SRS TEG 1.0 — kandydat do przeglądu
-Data: 2026-12-29. Rewizja bazowa audytu 3b93457; korekty 1070ebf i 8439459. Status: RC / NIE WYDANO / STOP dla implementacji. Audyt dokumentacyjny, nie dowód wykonalności.
+# Raport gotowości SRS TEG 1.0 — zatwierdzona specyfikacja warunkowa
+Data: 2026-12-29. Rewizja bazowa audytu 3b93457; korekty 1070ebf i 8439459. Status: SRS 1.0 ZATWIERDZONY (dokumentacja) / STOP dla P0 i implementacji. Audyt dokumentacyjny, nie dowód wykonalności.
 ## Zakres i wynik
 | Obszar | Wynik | Warunek zamknięcia |
 |---|---|---|
@@ -53,3 +53,7 @@ PR #1 scalony za zgodą właściciela, main 7f9fa1f; zachowano docs/architecture
 
 ## Zamknięcie RC-06 i plan odbioru SRS
 PR #2 scalony za jawną zgodą po potwierdzeniu mergeable/clean: aa1343fe02ef2f84a76b1944734abd4549876e08. Porównano wszystkie 84 bloby main z zatwierdzonym 7f7b23b: 0 różnic; obie gałęzie źródłowe zachowane. Wszystkie 35 wejść audytu wizualnego niezmienione. RC-06 CLOSED. W 28 doprecyzowano warianty odbioru 10 GAP, a w 22/25 uporządkowano plan P0; nie wykonano testów aplikacji ani prototypu. RC-02: plan luk uzupełniony, pełna weryfikacja semantyczna i runtime pozostają otwarte. SRS może być przyjęty jako specyfikacja z jawnymi warunkami, nie jako dowód wykonalności. Formalna akceptacja SRS 1.0 wymaga odrębnej decyzji właściciela; brak tagu wydania, status RC/STOP. 
+
+## Formalne przyjęcie SRS 1.0
+DEC-033 (U): 2026-12-29 właściciel projektu formalnie przyjął SRS 1.0 jako specyfikację warunkową i zatwierdził scalenie PR #3. Akceptacja dotyczy dokumentacji, nie wykonalności technicznej, wydania APK ani GO. Zachowano 10 GAP z kryteriami odbioru, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO, otwarte kontrakty/ADR i przegląd prywatności. DEC-027, NFR-COST-01 i DEC-032 pozostają obowiązkowe. Prototyp i implementacja STOP do odrębnej jawnej dyspozycji; nie tworzyć infrastruktury ani billing. Żadna propozycja P nie staje się automatycznie U.
+Wpisy historyczne RC i oczekiwania na akceptację nie są bieżącym statusem. RC-02 nadal częściowy w zakresie pełnego pokrycia semantycznego/runtime, RC-07 NOT RUN, RC-08 OPEN. 
