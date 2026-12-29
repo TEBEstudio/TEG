@@ -38,7 +38,7 @@ jobs:
           FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
         run: npx --no-install firebase emulators:exec --project demo-teg-p001 --only auth,firestore "node smoke.mjs"
   apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -57,7 +57,9 @@ jobs:
           cache-disabled: true
       - name: Build isolated debug APK
         run: |
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          SDKMANAGER="${ANDROID_HOME:?ANDROID_HOME missing}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
           gradle --no-daemon :app:assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
           sha256sum app/build/outputs/apk/debug/app-debug.apk
