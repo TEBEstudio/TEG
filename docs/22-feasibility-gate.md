@@ -37,3 +37,6 @@ Właściciel zezwolił na P0-01, bez tworzenia infrastruktury bez odrębnej zgod
 
 ## P0-01 — aktualizacja dowodów DEV 2026-12-29
 Projekt deweloperski Spark bez billing utworzony przez właściciela, Firestore Warszawa, deny-all, Auth Anonymous i Email/Password. CI 52628100056 na 1707822: emulator i APK z Firebase SDK SUCCESS. Zrzuty właściciela potwierdzają uruchomienie APK, wczytanie lokalnej konfiguracji, anonimowe Auth PASS, serwerowy odczyt i zapis odrzucone PASS. Dowód ekranowy, bez niezależnej weryfikacji logów serwera i hasha APK na telefonie. Nie publikować konfiguracji ani zrzutów. G01 nadal PARTIAL; brak A/B, kontrolowanej odmowy przy limicie, pomiarów zużycia i audytu zależności. G02–14 NOT RUN jako pełne bramki. Domena STOP.
+
+## P0-01 — potwierdzenie konsolą 2026-12-29/30
+Zrzuty właściciela: 1 użytkownik anonimowy, pusta baza, 2 odmowy Rules, 0 szczytowych połączeń/nasłuchów. Usage and Billing: Spark No-cost, wyświetlone liczniki 0/50000 odczytów, 0/20000 zapisów i 0/20000 usunięć dziennie. Progi 1 GB danych i 10 GB transferu. Odczyt chwilowy, nie dowód rozliczenia końcowego ani zachowania po wyczerpaniu limitu. DEV PASS jako podtest; G01 PARTIAL, G12/G14 NOT RUN. Dalsze projekty A/B wymagają odrębnej zgody.
