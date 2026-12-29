@@ -62,3 +62,6 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 
 ## Projekt wizualny
 [35-visual-handoff.md](docs/35-visual-handoff.md): 110 widoków, 220 wariantów, 8 szczegółowych plansz SVG, podgląd logo w repozytorium. Pełny pakiet PNG przekazany osobno; wymaga dodania do repozytorium przed UI. Projekt statyczny do przeglądu, nie test aplikacji.
+
+## Status SRS 1.0
+[Raport gotowości](docs/36-srs-readiness.md) jest aktualnym punktem odniesienia: RC, nie wydano, STOP. 260 odpowiedzi, 266 wierszy macierzy, 110 widoków/220 wariantów, 29 pakietów TODO, 173 planowane pozycje NOT RUN. Pełne PNG, odbiór wizualny, OD-R i przegląd PR pozostają otwarte. P0 wymaga odrębnego polecenia; wydanie dokumentacji nie jest GO.

@@ -243,3 +243,6 @@ AUD-01: uzupełniono 01/04/13. AUD-02/03: ujednolicono pakiety, PDF, Drive, szyf
 | 26–27 | kierunek procedur kopii/odzyskania i utraty podpisu U, szczegółowe procedury/zgodność/G11 otwarte |
 | 30 | BR6-90: STOP, 0/14 bramek wykonanych |
 Nie zamykać ustaleń technicznych na podstawie samych nowych decyzji. Dokument 29 jest aktualnym rejestrem pozostałych kwestii.
+
+## Aneks SRS 1.0 RC
+Aktualny raport: [36-srs-readiness.md](36-srs-readiness.md). Korekty 1070ebf i 8439459 usuwają wskazane sprzeczności i aktualizują 18 wierszy macierzy. Nie zamknięto pełnego odbioru wizualnego, OD-R i wykonalności. Wcześniejsze liczniki i statusy odnoszą się do dat ich zapisania. Nie wydano SRS 1.0; brak GO i brak prototypu.

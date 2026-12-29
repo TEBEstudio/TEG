@@ -17,3 +17,6 @@ Nie rozpoczynać implementacji domeny bez uzgodnienia specyfikacji i dowodu wyko
 
 ## Stan po ankiecie 6
 260 odpowiedzi, nowe dokumenty 30–33, rozszerzony backlog 25 i macierz 28. Najbliższe prace dokumentacyjne: przegląd OD-R, finalne logo i brakujące widoki przed UI. P0 wyłącznie po odrębnym poleceniu, 14 G z dowodami, następnie kontrakty/ADR i akceptacja przed zależnymi M. Brak GO i brak prototypu. Nie utożsamiać scalenia dokumentacji z GO.
+
+## Stan RC
+36-srs-readiness.md: najbliższy etap odbiór dokumentacyjny i wizualny, pełne zasoby, rozstrzygnięcia OD-R wymagane przed zależnymi pracami oraz przegląd PR. Następnie osobna decyzja o wydaniu SRS i uruchomieniu P0. Nie utożsamiać zatwierdzenia dokumentów z GO.

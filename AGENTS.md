@@ -28,3 +28,6 @@ Obowiązujące BR6-01–90 w docs/30-survey-6.md; docs/31-business-spec.md i doc
 
 ## Projekt wizualny
 Przed M1-02/M5-01 przeczytaj docs/35-visual-handoff.md oraz docs/34-ux-mockups.md; aktualne plansze docs/mockups/hifi/. Nie używaj małego PNG podglądu jako mastera. Wymagania U nadrzędne wobec copy i danych przykładowych. Sprawdź dostarczenie pełnych zasobów, osobne warianty ról, rozmiary dotyku, kontrast i wszystkie stany przed odbiorem. Bez GO żadnego UI ani prototypu bez polecenia.
+
+## Status SRS 1.0 RC
+Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby graficzne i osobne role COM-14 nadal wymagają odbioru. PR #2 zależy od #1; nie scalaj bez zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.

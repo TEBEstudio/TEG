@@ -1,0 +1,31 @@
+# Raport gotowości SRS TEG 1.0 — kandydat do przeglądu
+Data: 2026-12-29. Rewizja bazowa audytu 3b93457; korekty 1070ebf i 8439459. Status: RC / NIE WYDANO / STOP dla implementacji. Audyt dokumentacyjny, nie dowód wykonalności.
+## Zakres i wynik
+| Obszar | Wynik | Warunek zamknięcia |
+|---|---|---|
+| Decyzje | 18+26+32+40+54+90 = 260 odpowiedzi; DEC-027 koryguje AR-09, nie dodatkowe pytanie | zachować najnowsze U; 10 grup OD-R nadal otwarte |
+| Macierz | 266 wierszy, 90 BR6; 18 wierszy bazowych zaktualizowano | szczegółowe pokrycie każdej ścieżki nadal do sprawdzenia |
+| TASK | blokada wyłączna przez ocenę/poprawkę, rezerwacja przy starcie, darmowe wykonanie po potwierdzeniu | OD-R02, G06 |
+| BANK | samodzielna alokacja, zgoda na zwolnienie, brak aneksu, odsetki wg BR6 | OD-R01/03/08/09/10, G06/07 |
+| FAMILY/SECURITY | osobna baza na koncie głównego rodzica, zaufany właściciel infrastruktury, 72 h ochrony | G02–05/G14, OD-R04/05 |
+| REPORTS/GROW | decyzje U i przykłady, bez rankingów | OD-R06/07, G13 i regresja |
+| UI | 68 podstawowych + 42 X, 220 wariantów na 8 planszach hifi | osobne role COM-14, pełny przegląd renderów i akceptacja |
+| Marka | podgląd PNG i opis, nie pełne zasoby w Git | dodać oryginalny pakiet, sprawdzić maski i czytelność |
+| Testy | 159 AC + 14 G = 173 planowane pozycje, wszystkie NOT RUN | dowody wykonania; AC-BR6-42 jest przeglądem dokumentów |
+| Backlog | 29 pakietów TODO, P0-08 zależy od pozostałych P0 | odrębna zgoda na P0, potem GO i akceptacja kontraktów przed zależnymi M |
+## Kontrola matematyczna i ograniczenia
+Przeliczenie wybranych wektorów dokumentacyjnych: FV-01 = 4,11 PLN; FV-02 = 3,96 PLN; FV-03 = 6,16 PLN; FV-04 = 6,85 PLN; FV-07 = 10,19 + 9,30 PLN; FV-10 = 4,93 PLN przy założeniu 30/365; FV-16 = saldo 425, alokacja 150, rezerwacja 100, dostępne 175. Nie jest to wykonanie testów aplikacji ani potwierdzenie konwencji pożyczkowej (OD-R09).
+Weryfikacja statyczna dotyczyła odczytanych tabel identyfikatorów, katalogu, wybranych powiązań i opisów. Nie przeprowadzono pełnego sprawdzenia semantycznego każdego skróconego odwołania, wizualnego renderowania 220 makiet ani dowodów bezpieczeństwa. Nie deklarować kompletnego pokrycia. Starszy raport 27 i liczniki wcześniejszych etapów mają charakter historyczny.
+## Rejestr zamknięcia
+| ID | Status | Dalszy warunek |
+|---|---|---|
+| RC-01 | poprawiono | sprzeczności TASK/BANK/SECURITY i ścieżki X, 1070ebf |
+| RC-02 | poprawiono częściowo | statusy i odniesienia macierzy, kontrakt COM-14, 8439459; pełny odbiór graficzny otwarty |
+| RC-03 | BLOCKED | pełny master i zasoby PNG w repo, nie tylko podgląd |
+| RC-04 | OPEN | przegląd wszystkich renderów, wariantów roli, akcji i stanów, akceptacja właściciela |
+| RC-05 | OPEN | OD-R01–10: decyzje wykonawcze i warunkowe rozwiązania; nie ponawiać zatwierdzonych pytań |
+| RC-06 | OPEN | przegląd PR #1 i #2; #2 bazuje na gałęzi #1, sprawdzić po scaleniu #1; nie scalać bez zgody |
+| RC-07 | NOT RUN | G01–14, 0 zł, niezależne projekty, 50% rezerwy przy skali BR6-78–82 |
+| RC-08 | OPEN | kontrakty/ADR po P0 i akceptacja przed zależną implementacją |
+## Zasady wydania
+SRS 1.0 może zostać zatwierdzony jako dokument z jawnym rejestrem warunków technicznych po odbiorze dokumentacyjnym i wizualnym; nie utożsamiać tego z GO. Do tej chwili oznaczenie RC, bez tagu wydania. Właściciel projektu osobno zatwierdza pełne zasoby, pozostałe decyzje i zakres P0, środowisko bez billing oraz scalenie. P0 wyłącznie na jawne polecenie; bez pozytywnych dowodów G01–14 i jawnego GO nie wykonywać domeny. Przy FAIL/BLOCKED przygotować alternatywę bez kosztów i bez centralnej bazy do akceptacji. Przed każdym zależnym M zatwierdzić jego kontrakty i OD-R; nie zgadywać szczegółów. Żadnego kodu, prototypu, zasobów chmurowych ani scalenia w ramach tego audytu.
