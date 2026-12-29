@@ -4,7 +4,7 @@ Task. Earn. Grow. – Rodzinny system zarządzania zadaniami, zarobkami i edukac
 
 ## Status projektu
 
-Etap specyfikacji. Kotlin/Compose/Android 10+, Firebase Spark warunkowo, Google Drive do plików. Bramka prototypu NOT RUN. Implementacja nie rozpoczęta.
+SRS 1.0 zatwierdzony warunkowo (DEC-033); etap przed P0. Kotlin/Compose/Android 10+, Firebase Spark warunkowo, Google Drive do plików. Bramka prototypu NOT RUN. Implementacja nie rozpoczęta.
 
 ## Założenie
 
@@ -64,7 +64,7 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 [35-visual-handoff.md](docs/35-visual-handoff.md): 110 widoków, 222 reprezentacje, 10 szczegółowych plansz SVG, podgląd logo w repozytorium. Pełny pakiet zatwierdzony i zapisany w docs/brand/assets/ (DEC-030). Projekt statyczny do przeglądu, nie test aplikacji.
 
 ## Status SRS 1.0
-[Raport gotowości](docs/36-srs-readiness.md) jest aktualnym punktem odniesienia: RC, nie wydano, STOP. 260 odpowiedzi, 92 reguły, 358 wierszy macierzy, 110 widoków/222 reprezentacje, 29 pakietów TODO, 199 planowanych pozycji NOT RUN. PR #1 scalony; PR #2 po kontroli skierowany na main i oczekuje zgody; OD-R zatwierdzone w DEC-029. P0 wymaga odrębnego polecenia; wydanie dokumentacji nie jest GO.
+[Raport gotowości](docs/36-srs-readiness.md) jest aktualnym punktem odniesienia: SRS 1.0 zatwierdzony warunkowo, STOP. 260 odpowiedzi, 92 reguły, 358 wierszy macierzy, 110 widoków/222 reprezentacje, 29 pakietów TODO, 199 planowanych pozycji NOT RUN. PR #1 i #2 scalone; OD-R zatwierdzone w DEC-029. P0 wymaga odrębnego polecenia; wydanie dokumentacji nie jest GO.
 
 ## DEC-029 — reguły wykonawcze
 [37-execution-rules.md](docs/37-execution-rules.md) i [38-execution-tests.md](docs/38-execution-tests.md): 92 reguły U, 10/10 grup zaakceptowanych. 260 odpowiedzi, 358 wierszy, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO. Aktualny raport 36. Nadal RC/STOP.
@@ -79,4 +79,10 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 TEG od początku musi być łatwo tłumaczony przez oddzielne słowniki językowe, bez zmian logiki i układu ekranów. Angielski domyślny i polski w MVP. Szczegóły [FR-UI-34](docs/07-ui-ux.md), test AC-UI-22. Bez płatnych usług tłumaczeniowych.
 
 ## Aktualny stan PR (RC-06)
-PR #1 scalony za zgodą, gałąź źródłowa zachowana. PR #2 skierowany na main i oczekuje odrębnej zgody na scalenie. Raport 36: 358 pozycji wymagań/reguł + 10 GAP, 185 AC + 14 G NOT RUN. Brak kodu aplikacji, P0 i GO. DEC-032: angielski bazowy/fallback, polski dodatkowy w MVP.
+PR #1 i #2 scalone za zgodą, gałęzie źródłowe zachowane. Raport 36: 358 pozycji wymagań/reguł + 10 GAP, 185 AC + 14 G NOT RUN. Brak kodu aplikacji, P0 i GO. DEC-032: angielski bazowy/fallback, polski dodatkowy w MVP.
+
+## Odbiór SRS i plan P0
+RC-06 zakończony: PR #1/#2 scalone za zgodą; main aa1343f zweryfikowany. Kryteria 10 GAP w 28, kolejność P0 w 22/25. Wszystkie AC/G NOT RUN; formalna akceptacja SRS zapisana w DEC-033; odrębne polecenie P0 nadal wymagane. SRS 1.0/STOP.
+
+## Formalna akceptacja SRS 1.0
+DEC-033 (U): 2026-12-29 właściciel projektu formalnie przyjął SRS 1.0 jako specyfikację warunkową i zatwierdził scalenie PR #3. Akceptacja dotyczy dokumentacji, nie wykonalności technicznej, wydania APK ani GO. Zachowano 10 GAP z kryteriami odbioru, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO, otwarte kontrakty/ADR i przegląd prywatności. DEC-027, NFR-COST-01 i DEC-032 pozostają obowiązkowe. Prototyp i implementacja STOP do odrębnej jawnej dyspozycji; nie tworzyć infrastruktury ani billing. Żadna propozycja P nie staje się automatycznie U.

@@ -33,3 +33,6 @@ Wszystkie powyższe to otwarte doprecyzowania, nie nowe wymagania. Weryfikacja F
 
 ## Aktualizacja DEC-029 — zamknięcie decyzji biznesowych
 OD-R01–10: wszystkie grupy zaakceptowane, 92 reguły U w 37-execution-rules.md. Powyższe wpisy są historyczne w zakresie rozstrzygniętym przez DEC-029. Otwarte pozostają wyłącznie dowody wykonalności, techniczne kontrakty/ADR i szczegóły nieokreślone przez zatwierdzone reguły, przegląd prawny i odbiór wizualny. Nie ponawiać ankiety. G01–14 NOT RUN.
+
+## Rozliczenie przed SRS 1.0
+Decyzje biznesowe OD-R01–10 zamknięte przez DEC-029; statyczne makiety pl zaakceptowane (39), RC-06 zakończony scaleniem i porównaniem main. Pozostają do rozstrzygnięcia przed zależnym zakresem: techniczne kontrakty po dowodach P0, wariant obsługi różnicy kwoty wpłaty (05, P: jawne potwierdzenie skorygowanego wniosku albo odrzucenie i nowa wpłata), konkretne interwały i sposób agregacji przypomnień (14, P), wybór sposobu zmiany języka (07, P), pozostałe jawne P oraz przegląd prywatności/prawny przed wydaniem aplikacji. Nie uznawać tych propozycji za nowe decyzje U. Plan odbioru GAP w 28, wykonanie NOT RUN. 

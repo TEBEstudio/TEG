@@ -64,3 +64,6 @@ Właściciel wymaga łatwego tłumaczenia aplikacji na inne języki przez oddzie
 
 ## DEC-032 (U) — angielski domyślny
 Właściciel zmienił język domyślny TEG na angielski. Angielski stanowi kompletny słownik bazowy i fallback; polski pozostaje dodatkowym językiem MVP. DEC-032 zastępuje wcześniejszy wybór polskiego jako domyślnego, także w historycznych ankietach i decyzjach. FR-UI-34 i AC-UI-22 zachowują identyfikatory. Proponowane Android: values/strings.xml (en), values-pl/strings.xml (pl). Nie zmienia waluty rodziny ani dokumentacji polskojęzycznej; istniejące polskie makiety pozostają referencją wariantu pl. Brak GO.
+
+## DEC-033 (U) — formalna akceptacja SRS 1.0
+DEC-033 (U): 2026-12-29 właściciel projektu formalnie przyjął SRS 1.0 jako specyfikację warunkową i zatwierdził scalenie PR #3. Akceptacja dotyczy dokumentacji, nie wykonalności technicznej, wydania APK ani GO. Zachowano 10 GAP z kryteriami odbioru, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO, otwarte kontrakty/ADR i przegląd prywatności. DEC-027, NFR-COST-01 i DEC-032 pozostają obowiązkowe. Prototyp i implementacja STOP do odrębnej jawnej dyspozycji; nie tworzyć infrastruktury ani billing. Żadna propozycja P nie staje się automatycznie U.
