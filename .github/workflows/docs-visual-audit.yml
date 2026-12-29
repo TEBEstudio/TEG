@@ -1,0 +1,25 @@
+name: TEG documentation visual audit
+on:
+  push:
+    branches: ['docs/final-audit']
+    paths: ['docs/mockups/hifi/**', 'docs/brand/**', 'docs/audit/**', '.github/workflows/docs-visual-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free system renderer
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-roboto python3-pil
+      - name: Render and audit static SVG
+        run: /usr/bin/python3 docs/audit/visual_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: teg-visual-audit
+          path: visual-audit-output/
+          retention-days: 7
+          if-no-files-found: error
