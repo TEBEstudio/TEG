@@ -24,7 +24,7 @@ Weryfikacja statyczna dotyczyła odczytanych tabel identyfikatorów, katalogu, w
 | RC-03 | CLOSED (dokumentacja) | pełny pakiet, aktualny manifest, decyzja DEC-030 |
 | RC-04 | CLOSED (statyczne makiety pl) | 222 renderów PASS, akceptacja właściciela; testy dostępności i lokalizacji NOT RUN |
 | RC-05 | CLOSED (biznesowe) | DEC-029; kontrakty techniczne nadal RC-08 |
-| RC-06 | REVIEWED / WAITING APPROVAL | PR #1 scalony za zgodą; PR #2 skierowany na main, brak konfliktów w kontroli; oczekuje jawnej zgody na scalenie i kontroli po scaleniu |
+| RC-06 | CLOSED | PR #1 i #2 scalone za zgodą, main aa1343f zgodny bajtowo na poziomie blobów z zatwierdzonym 7f7b23b |
 | RC-07 | NOT RUN | G01–14, 0 zł, niezależne projekty, 50% rezerwy przy skali BR6-78–82 |
 | RC-08 | OPEN | kontrakty/ADR po P0 i akceptacja przed zależną implementacją |
 ## Zasady wydania
@@ -50,3 +50,6 @@ GitHub Actions [52611699295](https://github.com/TEBEstudio/TEG/actions/runs/5261
 
 ## Ponowny audyt RC-06 — po scaleniu PR #1
 PR #1 scalony za zgodą właściciela, main 7f9fa1f; zachowano docs/architecture-ankieta-5 (e2788b5). PR #2 retargetowany na main, nadal OPEN, nie scalony. Sprawdzono rewizję b52b643: 83 zmienione pliki, mergeable/clean, 34 commity przed i 1 za main (merge commit PR #1, wspólna baza e2788b5), bez kodu aplikacji. 39 numerowanych dokumentów; 41 plików Markdown (wliczając README i AGENTS) sprawdzonych pod kątem istnienia celów względnych linków Markdown, bez brakujących ścieżek (kotwice i linki zewnętrzne niebadane). W macierzy 368 unikalnych identyfikatorów (358 wymagań/reguł + 10 GAP), 185 zdefiniowanych AC, 14 G, 29 pakietów; brak nieznanych pełnych identyfikatorów AC/G/pakietów w wierszach macierzy. Nie jest to dowód pełnego pokrycia semantycznego ani poprawności skróconych zakresów. Porównanie 35 plików wejściowych renderowania (makiety hifi, marka, skrypt, workflow) do 890f973: identyczne ścieżki i bloby, więc wynik 52611699295 pozostaje ważny dla tych wejść. Nie ponawiano CI i nie zaliczono AC/G. Ostateczne decyzje U: DEC-027, NFR-COST-01, DEC-029–032. Pozostają GAP, kontrakty techniczne, przegląd prywatności, testy i oddzielna zgoda na P0/GO. Rekomendacja: PR #2 przygotowany do decyzji właściciela; po zgodzie na scalenie ponownie sprawdzić aktualną rewizję i main. RC/NIE WYDANO/STOP, bez implementacji i prototypu. Wcześniejsze liczniki i stany PR mają charakter historyczny.
+
+## Zamknięcie RC-06 i plan odbioru SRS
+PR #2 scalony za jawną zgodą po potwierdzeniu mergeable/clean: aa1343fe02ef2f84a76b1944734abd4549876e08. Porównano wszystkie 84 bloby main z zatwierdzonym 7f7b23b: 0 różnic; obie gałęzie źródłowe zachowane. Wszystkie 35 wejść audytu wizualnego niezmienione. RC-06 CLOSED. W 28 doprecyzowano warianty odbioru 10 GAP, a w 22/25 uporządkowano plan P0; nie wykonano testów aplikacji ani prototypu. RC-02: plan luk uzupełniony, pełna weryfikacja semantyczna i runtime pozostają otwarte. SRS może być przyjęty jako specyfikacja z jawnymi warunkami, nie jako dowód wykonalności. Formalna akceptacja SRS 1.0 wymaga odrębnej decyzji właściciela; brak tagu wydania, status RC/STOP. 

@@ -45,3 +45,6 @@ Używaj wyłącznie zatwierdzonego mastera docs/brand/assets/logo-master.png i j
 Nie umieszczaj tekstów widocznych dla użytkownika bezpośrednio w kodzie. Używaj stabilnych kluczy zasobów językowych także w komunikatach błędów, powiadomieniach, raportach, pomocy i dostępności. Kody domeny oraz wartości finansowe niezależne od locale. Angielski słownik domyślny i fallback; polski słownik kompletny. Nie tłumacz treści użytkowników automatycznie. Przy rozbudowie sprawdzaj AC-UI-22, plurals, argumenty i pseudolokalizację. Natywne zasoby Android to proponowany kierunek techniczny, nie upoważnienie do rozpoczęcia implementacji. Zero kosztów i STOP bez GO.
 
 DEC-032: angielski domyślny/fallback, polski dodatkowy w MVP. Makiety pl są referencją układu, nie dowodem kompletności en. RC-04 nie zwalnia z AC-UI-22 ani pozostałych wymagań UI/A11Y.
+
+## Po RC-06
+PR #1/#2 scalono za zgodą; main aa1343f zweryfikowany. Stosuj plan GAP w 28 i kolejność P0 w 22/25. Przed każdym pakietem wymagaj odrębnej dyspozycji; nie twórz infrastruktury bez zgody. Nie interpretuj zatwierdzenia dokumentacji jako GO. 

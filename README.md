@@ -80,3 +80,6 @@ TEG od początku musi być łatwo tłumaczony przez oddzielne słowniki językow
 
 ## Aktualny stan PR (RC-06)
 PR #1 scalony za zgodą, gałąź źródłowa zachowana. PR #2 skierowany na main i oczekuje odrębnej zgody na scalenie. Raport 36: 358 pozycji wymagań/reguł + 10 GAP, 185 AC + 14 G NOT RUN. Brak kodu aplikacji, P0 i GO. DEC-032: angielski bazowy/fallback, polski dodatkowy w MVP.
+
+## Odbiór SRS i plan P0
+RC-06 zakończony: PR #1/#2 scalone za zgodą; main aa1343f zweryfikowany. Kryteria 10 GAP w 28, kolejność P0 w 22/25. Wszystkie AC/G NOT RUN; formalna akceptacja SRS oraz odrębne polecenie P0 nadal wymagane. RC/STOP.
