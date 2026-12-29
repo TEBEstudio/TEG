@@ -22,8 +22,8 @@ Weryfikacja statyczna dotyczyła odczytanych tabel identyfikatorów, katalogu, w
 | RC-01 | poprawiono | sprzeczności TASK/BANK/SECURITY i ścieżki X, 1070ebf |
 | RC-02 | poprawiono częściowo | statusy i odniesienia macierzy, kontrakt COM-14, 8439459; pełny odbiór graficzny otwarty |
 | RC-03 | CLOSED (dokumentacja) | pełny pakiet, aktualny manifest, decyzja DEC-030 |
-| RC-04 | OPEN | przegląd wszystkich renderów, wariantów roli, akcji i stanów, akceptacja właściciela |
-| RC-05 | OPEN | OD-R01–10: decyzje wykonawcze i warunkowe rozwiązania; nie ponawiać zatwierdzonych pytań |
+| RC-04 | CLOSED (statyczne makiety pl) | 222 renderów PASS, akceptacja właściciela; testy dostępności i lokalizacji NOT RUN |
+| RC-05 | CLOSED (biznesowe) | DEC-029; kontrakty techniczne nadal RC-08 |
 | RC-06 | OPEN | przegląd PR #1 i #2; #2 bazuje na gałęzi #1, sprawdzić po scaleniu #1; nie scalać bez zgody |
 | RC-07 | NOT RUN | G01–14, 0 zł, niezależne projekty, 50% rezerwy przy skali BR6-78–82 |
 | RC-08 | OPEN | kontrakty/ADR po P0 i akceptacja przed zależną implementacją |
@@ -44,3 +44,6 @@ Commit 3318a7b: P-03 odrębne akcje poprawki i odrzucenia; P-09/P-10/X-08 nieakt
 
 ## DEC-031 — lokalizacja
 Łatwe tłumaczenie przez oddzielne zasoby językowe staje się obowiązkowym kontraktem FR-UI-34; rozszerzono istniejący AC-UI-22, M1-02/M5-01, 07/08/17/20. Nie zmienia liczby wymagań macierzy ani testów: 358 wierszy, 185 AC + 14 G = 199 NOT RUN, 29 TODO. Angielska (domyślna) i polska wersja MVP, przyszłe języki bez zmian logiki; mechanizm techniczny P przed zależną implementacją. RC/STOP, brak GO.
+
+## Odbiór RC-04 — 2026-12-29
+GitHub Actions [52611699295](https://github.com/TEBEstudio/TEG/actions/runs/52611699295), commit 890f973: SUCCESS, 222/222 PNG 360×952, 60 plansz zbiorczych, raport JSON, 0 błędów skryptu, 19/19 sum SHA-256, 8/8 badanych par tokenów >=4,5:1. Artefakt 18182619175 (283 pliki, SHA-256 909f7ccce794ec9aa7fc328dd77cdf8235fa016aecfb7e47044966c34b62e0ef; dostępność do 2027-01-05). Właściciel oświadczył: „nie wykrylem błędów na tym etapie”. Przyjęto odbiór statycznych polskich makiet bez uwag właściciela. RC-04 CLOSED w zakresie renderowania i akceptacji obecnych układów; nie oznacza pełnej kontroli kontrastu wszystkich tekstów ani wykonania AC. Wcześniejsze uwagi audytora: licznik powiadomień, zróżnicowanie ikon statusów, wskaźnik offline/ostatniej synchronizacji, drobny tekst i cele dotykowe — zachować jako obowiązkowe wymagania implementacyjne FR-UI/A11Y i weryfikować w M1-02/M5-01. DEC-032 zmienia domyślny język na angielski; obecne makiety są referencją pl, kompletne zasoby en/pl i test lokalizacji AC-UI-22 pozostają wymagane. Nie deklarować angielskich renderów ani pełnego przeglądu wszystkich PNG przez asystenta. Wszystkie 199 AC/G NOT RUN; brak P0, GO, implementacji i scalenia. Wcześniejsze wpisy o braku renderowania mają charakter historyczny.

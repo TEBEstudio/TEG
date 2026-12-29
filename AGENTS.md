@@ -30,7 +30,7 @@ Obowiązujące BR6-01–90 w docs/30-survey-6.md; docs/31-business-spec.md i doc
 Przed M1-02/M5-01 przeczytaj docs/35-visual-handoff.md oraz docs/34-ux-mockups.md; aktualne plansze docs/mockups/hifi/. Nie używaj małego PNG podglądu jako mastera. Wymagania U nadrzędne wobec copy i danych przykładowych. Sprawdź dostarczenie pełnych zasobów, osobne warianty ról, rozmiary dotyku, kontrast i wszystkie stany przed odbiorem. Bez GO żadnego UI ani prototypu bez polecenia.
 
 ## Status SRS 1.0 RC
-Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby dostarczono; odbiór renderów i osobnych ról COM-14 nadal wymagany. PR #2 zależy od #1; nie scalaj bez zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.
+Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby dostarczono; statyczny odbiór renderów i ról COM-14 zakończony; dostępność i lokalizacja wymagają testów. PR #2 zależy od #1; nie scalaj bez zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.
 
 ## DEC-029
 Stosuj zatwierdzone R01–R10 w docs/37-execution-rules.md wraz z wcześniejszymi U. Szczegóły algorytmów 31/32, testy 38, macierz 28. Nie traktuj historycznych OD-R jako braku zgody biznesowej; nierozstrzygnięte kontrakty i dowody nadal blokują zależne prace. Brak P0 bez odrębnego polecenia, brak domeny bez GO. NFR-COST-01 i DEC-027 bez zmian.
@@ -39,7 +39,9 @@ Stosuj zatwierdzone R01–R10 w docs/37-execution-rules.md wraz z wcześniejszym
 Czytaj 39-visual-review.md. COM-14 ma osobne warianty w hifi. Przed M1-02 sprawdź obecność pełnych PNG w docs/brand/assets/ względem brand/SHA256SUMS.txt; nie używaj podglądu jako mastera. Nie oznaczaj statycznej kontroli jako zaliczonych AC.
 
 ## DEC-030
-Używaj wyłącznie zatwierdzonego mastera docs/brand/assets/logo-master.png i jego wariantów. Bez liścia na kominie, bez odtwarzania poprzedniej wersji. Manifest docs/brand/SHA256SUMS.txt dotyczy aktualnych 19 plików; SHA256SUMS-original.txt jest historyczny. Podgląd w SVG nie jest masterem. RC-03 zamknięty, RC-04 otwarty. Żadnej implementacji ani P0 bez odrębnego polecenia.
+Używaj wyłącznie zatwierdzonego mastera docs/brand/assets/logo-master.png i jego wariantów. Bez liścia na kominie, bez odtwarzania poprzedniej wersji. Manifest docs/brand/SHA256SUMS.txt dotyczy aktualnych 19 plików; SHA256SUMS-original.txt jest historyczny. Podgląd w SVG nie jest masterem. RC-03 i RC-04 zamknięte dokumentacyjnie. Żadnej implementacji ani P0 bez odrębnego polecenia.
 
 ## Lokalizacja (DEC-031 / FR-UI-34)
 Nie umieszczaj tekstów widocznych dla użytkownika bezpośrednio w kodzie. Używaj stabilnych kluczy zasobów językowych także w komunikatach błędów, powiadomieniach, raportach, pomocy i dostępności. Kody domeny oraz wartości finansowe niezależne od locale. Angielski słownik domyślny i fallback; polski słownik kompletny. Nie tłumacz treści użytkowników automatycznie. Przy rozbudowie sprawdzaj AC-UI-22, plurals, argumenty i pseudolokalizację. Natywne zasoby Android to proponowany kierunek techniczny, nie upoważnienie do rozpoczęcia implementacji. Zero kosztów i STOP bez GO.
+
+DEC-032: angielski domyślny/fallback, polski dodatkowy w MVP. Makiety pl są referencją układu, nie dowodem kompletności en. RC-04 nie zwalnia z AC-UI-22 ani pozostałych wymagań UI/A11Y.

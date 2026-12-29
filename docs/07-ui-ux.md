@@ -36,7 +36,7 @@ Status: 40 decyzji U zatwierdzonych w ankiecie nr 4, 2026-12-28. P = propozycja 
 | FR-UI-31 | Opcjonalne dźwięki i wibracje |
 | FR-UI-32 | Skalowanie tekstu zgodnie z Androidem |
 | FR-UI-33 | Wysoki kontrast, TalkBack, opisy ikon, statusy niezależne od koloru |
-| FR-UI-34 | Angielski domyślny i angielski domyślny i polski w MVP, gotowość na tłumaczenia |
+| FR-UI-34 | Angielski domyślny i polski w MVP, gotowość na tłumaczenia |
 | FR-UI-35 | Pionowy układ na telefonach |
 | FR-UI-36 | Responsywny układ tabletów |
 | FR-UI-37 | Krótki przewodnik możliwy do pominięcia |
