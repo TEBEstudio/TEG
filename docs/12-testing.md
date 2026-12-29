@@ -109,3 +109,6 @@ Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, s
 
 ## Ankieta nr 6
 [33-edge-tests.md](33-edge-tests.md): 44 nowe scenariusze AC-BR6-01–44; 18 wektorów FV w 32 jako dane testowe. Wszystkie NOT RUN. Dotychczas 115 AC + 44 nowe AC + 14 G = 173 pozycje planu (nie doliczać FV osobno). Brak uruchomienia.
+
+## Odbiór dokumentacyjny SRS
+159 AC (11 TASK, 24 BANK, 80 wspólnych/domenowych, 44 BR6) i 14 G to 173 planowane pozycje, w tym przeglądy dokumentacyjne; nie 173 wykonane testy aplikacji. AC-BR6-42 jest przeglądem dokumentacji. Wszystkie NOT RUN. Wymagać dowodów osobno dla pełnych ścieżek i negatywnych żądań. Wypłata z celu nie zwalnia automatycznie pozostałej alokacji, a zadanie wyłączne utrzymuje blokadę po zgłoszeniu i podczas poprawki. Dla COM-14 sprawdzić osobne etykiety nawigacji obu ról, nigdy etykietę łączoną. Powiązania 28 nie oznaczają pełnego pokrycia.

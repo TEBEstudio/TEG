@@ -44,3 +44,6 @@ Przed zapisem sprawdzono 110 unikalnych ID i wygenerowano obie wersje każdego w
 | ciemny błąd/tło | #FFB4AB / #512B2B | 7.15:1 |
 ### Kryteria przeglądu przed M1-02/M5-01
 Wczytać pełny master, obejrzeć wszystkie plansze, zatwierdzić copy i ikonografię, usunąć uproszczenia roli i akcji, sprawdzić wszystkie stany z 07/20, skalę i urządzenia, tryb offline, dialogi i klawiaturę. Kontrola AC-UI-01–24 oraz AC-BR6-42 nadal NOT RUN; G01–14 NOT RUN. Nie oznaczać statycznych obliczeń kontrastu jako wyniku testów aplikacji. Bez GO i jawnego polecenia żadnej implementacji.
+
+## Stan po audycie SRS
+COM-14 ma dwa konteksty nawigacyjne w ramach jednego logicznego ID (19-navigation.md). Łączna etykieta w statycznej planszy jest oznaczeniem referencyjnym, nie finalnym copy. Do odbioru nadal wymagane osobne renderowane warianty, pełny pakiet PNG w repo, sprawdzenie dostępności, pełne przejrzenie plansz i akceptacja właściciela. Nie oznaczać AUD-22/23 jako zamknięte.
