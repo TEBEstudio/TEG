@@ -246,3 +246,6 @@ Nie zamykać ustaleń technicznych na podstawie samych nowych decyzji. Dokument 
 
 ## Aneks SRS 1.0 RC
 Aktualny raport: [36-srs-readiness.md](36-srs-readiness.md). Korekty 1070ebf i 8439459 usuwają wskazane sprzeczności i aktualizują 18 wierszy macierzy. Nie zamknięto pełnego odbioru wizualnego, OD-R i wykonalności. Wcześniejsze liczniki i statusy odnoszą się do dat ich zapisania. Nie wydano SRS 1.0; brak GO i brak prototypu.
+
+## DEC-029
+Akceptacja biznesowa wszystkich 10 grup OD-R (92 reguły) zakończona. 37/38, rozszerzenie 31/32/22/28/25. Techniczne i prawne dowody, odbiór wizualny, zasoby oraz PR nadal otwarte; aktualny raport 36. 199 pozycji NOT RUN. Nie wydano SRS 1.0, brak GO.

@@ -29,3 +29,6 @@ Weryfikacja statyczna dotyczyła odczytanych tabel identyfikatorów, katalogu, w
 | RC-08 | OPEN | kontrakty/ADR po P0 i akceptacja przed zależną implementacją |
 ## Zasady wydania
 SRS 1.0 może zostać zatwierdzony jako dokument z jawnym rejestrem warunków technicznych po odbiorze dokumentacyjnym i wizualnym; nie utożsamiać tego z GO. Do tej chwili oznaczenie RC, bez tagu wydania. Właściciel projektu osobno zatwierdza pełne zasoby, pozostałe decyzje i zakres P0, środowisko bez billing oraz scalenie. P0 wyłącznie na jawne polecenie; bez pozytywnych dowodów G01–14 i jawnego GO nie wykonywać domeny. Przy FAIL/BLOCKED przygotować alternatywę bez kosztów i bez centralnej bazy do akceptacji. Przed każdym zależnym M zatwierdzić jego kontrakty i OD-R; nie zgadywać szczegółów. Żadnego kodu, prototypu, zasobów chmurowych ani scalenia w ramach tego audytu.
+
+## Aktualizacja DEC-029
+260 odpowiedzi + 92 reguły wykonawcze zatwierdzone. RC-05: zamknięta akceptacja biznesowa OD-R01–10; techniczne kontrakty, szczegóły niewynikające z decyzji, dowody G oraz przegląd prawny pozostają otwarte. 358 wierszy macierzy, 185 AC + 14 G = 199 planowanych pozycji NOT RUN, 29 pakietów TODO. RC-03/04: pełne PNG w Git i odbiór wizualny nadal otwarte; RC-06 przegląd PR, RC-07 G01–14, RC-08 kontrakty i ADR. RC / NIE WYDANO / STOP. Bez P0, implementacji i scalania.

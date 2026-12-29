@@ -65,3 +65,6 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 
 ## Status SRS 1.0
 [Raport gotowości](docs/36-srs-readiness.md) jest aktualnym punktem odniesienia: RC, nie wydano, STOP. 260 odpowiedzi, 266 wierszy macierzy, 110 widoków/220 wariantów, 29 pakietów TODO, 173 planowane pozycje NOT RUN. Pełne PNG, odbiór wizualny, OD-R i przegląd PR pozostają otwarte. P0 wymaga odrębnego polecenia; wydanie dokumentacji nie jest GO.
+
+## DEC-029 — reguły wykonawcze
+[37-execution-rules.md](docs/37-execution-rules.md) i [38-execution-tests.md](docs/38-execution-tests.md): 92 reguły U, 10/10 grup zaakceptowanych. 260 odpowiedzi, 358 wierszy, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO. Aktualny raport 36. Nadal RC/STOP.

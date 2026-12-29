@@ -112,3 +112,6 @@ Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, s
 
 ## Odbiór dokumentacyjny SRS
 159 AC (11 TASK, 24 BANK, 80 wspólnych/domenowych, 44 BR6) i 14 G to 173 planowane pozycje, w tym przeglądy dokumentacyjne; nie 173 wykonane testy aplikacji. AC-BR6-42 jest przeglądem dokumentacji. Wszystkie NOT RUN. Wymagać dowodów osobno dla pełnych ścieżek i negatywnych żądań. Wypłata z celu nie zwalnia automatycznie pozostałej alokacji, a zadanie wyłączne utrzymuje blokadę po zgłoszeniu i podczas poprawki. Dla COM-14 sprawdzić osobne etykiety nawigacji obu ról, nigdy etykietę łączoną. Powiązania 28 nie oznaczają pełnego pokrycia.
+
+## DEC-029
+26 dodatkowych AC-R-01–26 w 38-execution-tests.md; 159+26=185 AC oraz 14 G = 199 planowanych pozycji. Wszystkie NOT RUN. Liczniki poprzednich etapów historyczne; nie doliczać wektorów obliczeniowych osobno.

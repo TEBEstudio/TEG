@@ -20,3 +20,6 @@ Nie rozpoczynać implementacji domeny bez uzgodnienia specyfikacji i dowodu wyko
 
 ## Stan RC
 36-srs-readiness.md: najbliższy etap odbiór dokumentacyjny i wizualny, pełne zasoby, rozstrzygnięcia OD-R wymagane przed zależnymi pracami oraz przegląd PR. Następnie osobna decyzja o wydaniu SRS i uruchomieniu P0. Nie utożsamiać zatwierdzenia dokumentów z GO.
+
+## Aktualizacja DEC-029
+OD-R01–10 zaakceptowane. Następne: pełne zasoby graficzne i odbiór wizualny, przegląd PR i decyzja o wydaniu SRS RC; potem osobne polecenie P0. G01–14 NOT RUN, nie rozpoczynać implementacji.

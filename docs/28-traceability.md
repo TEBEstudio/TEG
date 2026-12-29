@@ -290,3 +290,100 @@ Wymagania U o braku kieszonkowego i kosztach dodatkowo: BR-BANK-01, NFR-COST-01,
 
 ## Aktualność i luki po audycie SRS
 Wiersze bazowe skorygowano w obszarach rozstrzygniętych przez BR6; OPEN wskazuje pozostałe OD-R lub niewykonane G, nie brak akceptacji 90 odpowiedzi. Dawne odwołania OD-01–14 w innych wierszach należy czytać jako identyfikatory źródłowe zgodnie z mapą w 29. Nie utożsamiać MAP z pokryciem wszystkich warunków. FR-FAM-09/FR-BANK-05 mają zaktualizowaną regułę, ale mechanizmy nadal wymagają dowodów G06. 266 wierszy bez zmian. Weryfikacja rzeczywistych wyników wszystkich AC i G nadal NOT RUN.
+
+## DEC-029 — 92 dodatkowe wiersze
+266 wcześniejszych + 92 = 358 wierszy śledzenia. 260 odpowiedzi ankiet pozostaje bez zmian. Statusy OPEN związane z OD-R01–10 w starszych wierszach oznaczają teraz otwarte dowody/kontrakty, nie brak zgody biznesowej. Mapowanie jest statyczne, nie dowodzi pełnego pokrycia. Wszystkie testy NOT RUN.
+| ID | Źródło | Specyfikacja | Test | Pakiet | Bramka | Status |
+|---|---|---|---|---|---|---|
+| R01-01 | 37 / OD-R01 | 31 | AC-R-01 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-02 | 37 / OD-R01 | 31 | AC-R-01 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-03 | 37 / OD-R01 | 31 | AC-R-01 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-04 | 37 / OD-R01 | 31 | AC-R-01 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-05 | 37 / OD-R01 | 31 | AC-R-01 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-06 | 37 / OD-R01 | 31 | AC-R-02 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-07 | 37 / OD-R01 | 31 | AC-R-02 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-08 | 37 / OD-R01 | 31 | AC-R-03 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R01-09 | 37 / OD-R01 | 31 | AC-R-03 | P0-04; M1-05/M3-02 | G06 | U / NOT RUN |
+| R02-01 | 37 / OD-R02 | 31 | AC-R-04 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-02 | 37 / OD-R02 | 31 | AC-R-04 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-03 | 37 / OD-R02 | 31 | AC-R-04 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-04 | 37 / OD-R02 | 31 | AC-R-05 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-05 | 37 / OD-R02 | 31 | AC-R-05 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-06 | 37 / OD-R02 | 31 | AC-R-05 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-07 | 37 / OD-R02 | 31 | AC-R-06 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-08 | 37 / OD-R02 | 31 | AC-R-06 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-09 | 37 / OD-R02 | 31 | AC-R-05 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R02-10 | 37 / OD-R02 | 31 | AC-R-06 | P0-04; M2-01–03 | G06/G13 | U / NOT RUN |
+| R03-01 | 37 / OD-R03 | 32 | AC-R-07 | P0-04/05; M1-04/M2-02/M3-01–05 | G06/G07 | U / NOT RUN |
+| R03-02 | 37 / OD-R03 | 32 | AC-R-07 | P0-04/05; M1-04/M2-02/M3-01–05 | G06/G07 | U / NOT RUN |
+| R03-03 | 37 / OD-R03 | 32 | AC-R-07 | P0-04/05; M1-04/M2-02/M3-01–05 | G06/G07 | U / NOT RUN |
+| R03-04 | 37 / OD-R03 | 32 | AC-R-08 | P0-04/05; M1-04/M2-02/M3-01–05 | G06/G07 | U / NOT RUN |
+| R03-05 | 37 / OD-R03 | 32 | AC-R-08 | P0-04/05; M1-04/M2-02/M3-01–05 | G06/G07 | U / NOT RUN |
+| R03-06 | 37 / OD-R03 | 32 | AC-R-07 | P0-04/05; M1-04/M2-02/M3-01–05 | G06/G07 | U / NOT RUN |
+| R03-07 | 37 / OD-R03 | 32 | AC-R-08 | P0-04/05; M1-04/M2-02/M3-01–05 | G06/G07 | U / NOT RUN |
+| R04-01 | 37 / OD-R04 | 31 | AC-R-09 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-02 | 37 / OD-R04 | 31 | AC-R-09 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-03 | 37 / OD-R04 | 31 | AC-R-09 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-04 | 37 / OD-R04 | 31 | AC-R-09 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-05 | 37 / OD-R04 | 31 | AC-R-10 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-06 | 37 / OD-R04 | 31 | AC-R-10 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-07 | 37 / OD-R04 | 31 | AC-R-10 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-08 | 37 / OD-R04 | 31 | AC-R-10 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-09 | 37 / OD-R04 | 31 | AC-R-11 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-10 | 37 / OD-R04 | 31 | AC-R-11 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R04-11 | 37 / OD-R04 | 31 | AC-R-11 | P0-06; M1-05 | G08/G09 | U / NOT RUN |
+| R05-01 | 37 / OD-R05 | 31 | AC-R-12 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-02 | 37 / OD-R05 | 31 | AC-R-12 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-03 | 37 / OD-R05 | 31 | AC-R-12 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-04 | 37 / OD-R05 | 31 | AC-R-13 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-05 | 37 / OD-R05 | 31 | AC-R-13 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-06 | 37 / OD-R05 | 31 | AC-R-13 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-07 | 37 / OD-R05 | 31 | AC-R-13 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-08 | 37 / OD-R05 | 31 | AC-R-13 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R05-09 | 37 / OD-R05 | 31 | AC-R-14 | P0-03/06/09; M1-04/05 | G05/G08/G09/G14 | U / NOT RUN |
+| R06-01 | 37 / OD-R06 | 31 | AC-R-15 | M4-01 | regresja | U / NOT RUN |
+| R06-02 | 37 / OD-R06 | 31 | AC-R-15 | M4-01 | regresja | U / NOT RUN |
+| R06-03 | 37 / OD-R06 | 31 | AC-R-15 | M4-01 | regresja | U / NOT RUN |
+| R06-04 | 37 / OD-R06 | 31 | AC-R-15 | M4-01 | regresja | U / NOT RUN |
+| R06-05 | 37 / OD-R06 | 31 | AC-R-15 | M4-01 | regresja | U / NOT RUN |
+| R06-06 | 37 / OD-R06 | 31 | AC-R-15 | M4-01 | regresja | U / NOT RUN |
+| R06-07 | 37 / OD-R06 | 31 | AC-R-16 | M4-01 | regresja | U / NOT RUN |
+| R06-08 | 37 / OD-R06 | 31 | AC-R-16 | M4-01 | regresja | U / NOT RUN |
+| R06-09 | 37 / OD-R06 | 31 | AC-R-16 | M4-01 | regresja | U / NOT RUN |
+| R06-10 | 37 / OD-R06 | 31 | AC-R-16 | M4-01 | regresja | U / NOT RUN |
+| R07-01 | 37 / OD-R07 | 31 | AC-R-17 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R07-02 | 37 / OD-R07 | 31 | AC-R-17 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R07-03 | 37 / OD-R07 | 31 | AC-R-18 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R07-04 | 37 / OD-R07 | 31 | AC-R-18 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R07-05 | 37 / OD-R07 | 31 | AC-R-18 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R07-06 | 37 / OD-R07 | 31 | AC-R-18 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R07-07 | 37 / OD-R07 | 31 | AC-R-17 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R07-08 | 37 / OD-R07 | 31 | AC-R-17, AC-R-18 | P0-05; M4-02 | G13 | U / NOT RUN |
+| R08-01 | 37 / OD-R08 | 32 | AC-R-19 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R08-02 | 37 / OD-R08 | 32 | AC-R-19 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R08-03 | 37 / OD-R08 | 32 | AC-R-20 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R08-04 | 37 / OD-R08 | 32 | AC-R-20 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R08-05 | 37 / OD-R08 | 32 | AC-R-20 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R08-06 | 37 / OD-R08 | 32 | AC-R-20 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R08-07 | 37 / OD-R08 | 32 | AC-R-19 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R08-08 | 37 / OD-R08 | 32 | AC-R-19 | P0-05; M3-04 | G07 | U / NOT RUN |
+| R09-01 | 37 / OD-R09 | 32 | AC-R-22 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-02 | 37 / OD-R09 | 32 | AC-R-22 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-03 | 37 / OD-R09 | 32 | AC-R-22 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-04 | 37 / OD-R09 | 32 | AC-R-22 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-05 | 37 / OD-R09 | 32 | AC-R-21 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-06 | 37 / OD-R09 | 32 | AC-R-21 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-07 | 37 / OD-R09 | 32 | AC-R-21 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-08 | 37 / OD-R09 | 32 | AC-R-23 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-09 | 37 / OD-R09 | 32 | AC-R-23 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R09-10 | 37 / OD-R09 | 32 | AC-R-23 | P0-05; M3-05 | G07 | U / NOT RUN |
+| R10-01 | 37 / OD-R10 | 32 | AC-R-26 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-02 | 37 / OD-R10 | 32 | AC-R-26 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-03 | 37 / OD-R10 | 32 | AC-R-26 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-04 | 37 / OD-R10 | 32 | AC-R-26 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-05 | 37 / OD-R10 | 32 | AC-R-26 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-06 | 37 / OD-R10 | 32 | AC-R-24 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-07 | 37 / OD-R10 | 32 | AC-R-25 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-08 | 37 / OD-R10 | 32 | AC-R-24 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-09 | 37 / OD-R10 | 32 | AC-R-25 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+| R10-10 | 37 / OD-R10 | 32 | AC-R-26 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
