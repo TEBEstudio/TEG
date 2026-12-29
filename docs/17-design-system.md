@@ -50,3 +50,6 @@ Systemowy font Android (bez zakupu fontów). Skala sp: display 32/40, headline 2
 Warianty każdego: domyślny, fokus, wciśnięty, nieaktywny, ładowanie/błąd jeśli właściwe; dostępny opis i obsługa klawiatury. Nie dodawać płatnych zależności. Animacje P: 150–250 ms przejścia, krótki sukces do 600 ms, redukcja ruchu i opcja wyłączenia. Brak migotania.
 ## Układy (P)
 Telefon pionowy: jedna kolumna, 5 pozycji dolnych, przewijany content. Tablet: przy szerokości dostępnej >= 600 dp dwie kolumny/lista–szczegół gdy sensowne, zachować dolny pasek pięciu zakładek; nie rozciągać formularzy na całą szerokość. Reagować na rozmiar okna, tekst i klawiaturę, nie tylko typ urządzenia. 
+
+## Lokalizacja — DEC-031
+Komponenty otrzymują tekst ze słownika językowego, nie z hardkodowanych napisów. Układ ma tolerować wydłużenie etykiet, zawijanie, zmianę kolejności składni, Unicode i liczby mnogie; nie zmniejszać czytelności ani dotykowych obszarów w celu zmieszczenia tłumaczenia. Dłuższe teksty i RTL (gdy dodany) zweryfikować przed wydaniem języka. Zasoby marki bez zmian.

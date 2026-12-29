@@ -92,3 +92,6 @@ P: konfiguracja projektu dynamicznie w APK (FirebaseOptions); przy pierwszym uru
 
 ## Aktualizacja U po ankiecie 6
 BR6-78–90: projektowa skala 10 dzieci, 6 dorosłych, 5 aktywnych urządzeń/profil, 100 wykonań i 50 operacji finansowych/dzień, rezerwa limitów 50%. Maksymalna automatyzacja własnego projektu rodzica; jednorazowy przewodnik konsoli tylko po akceptacji po P0. Właściciel infrastruktury jest zaufanym administratorem; TEG nie gwarantuje ochrony przed jego pozaplikacyjnymi zmianami. Transfer infrastruktury odrębny od roli TEG. 72 h okres ochronny odzyskania. Kontrakty, schemat i ADR po P0, przed zależną implementacją. G01–14 wszystkie NOT RUN; koszt 0 zł i DEC-027 bez zmian. Patrz 30–33 i 29 dla pozostałych OD-R.
+
+## Lokalizacja (DEC-031 / FR-UI-34)
+Warstwa domeny zwraca stabilne kody statusów/błędów i parametry; UI mapuje je na zasoby językowe. Teksty systemowe aplikacji oddzielone od logiki. Proponowane P: natywne Android string resources i plurals, lokalizowane zasoby treści i formatowanie locale; zatwierdzić kontrakt przed M1-02. Nie zmieniać kwot, waluty rodziny ani reguł w zależności od języka. Brak płatnego runtime tłumaczeń.

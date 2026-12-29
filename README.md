@@ -74,3 +74,6 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 
 ## DEC-030 — ostateczne logo
 [Zasoby marki](docs/brand/assets/) — znak bez liścia zatwierdzony przez właściciela. [Manifest SHA-256](docs/brand/SHA256SUMS.txt). 10 aktualnych SVG zsynchronizowano z nowym podglądem. RC-03 zamknięty, RC-04 otwarty. Status RC/STOP.
+
+## Wielojęzyczność (DEC-031)
+TEG od początku musi być łatwo tłumaczony przez oddzielne słowniki językowe, bez zmian logiki i układu ekranów. Polski w MVP. Szczegóły [FR-UI-34](docs/07-ui-ux.md), test AC-UI-22. Bez płatnych usług tłumaczeniowych.

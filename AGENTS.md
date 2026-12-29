@@ -40,3 +40,6 @@ Czytaj 39-visual-review.md. COM-14 ma osobne warianty w hifi. Przed M1-02 sprawd
 
 ## DEC-030
 Używaj wyłącznie zatwierdzonego mastera docs/brand/assets/logo-master.png i jego wariantów. Bez liścia na kominie, bez odtwarzania poprzedniej wersji. Manifest docs/brand/SHA256SUMS.txt dotyczy aktualnych 19 plików; SHA256SUMS-original.txt jest historyczny. Podgląd w SVG nie jest masterem. RC-03 zamknięty, RC-04 otwarty. Żadnej implementacji ani P0 bez odrębnego polecenia.
+
+## Lokalizacja (DEC-031 / FR-UI-34)
+Nie umieszczaj tekstów widocznych dla użytkownika bezpośrednio w kodzie. Używaj stabilnych kluczy zasobów językowych także w komunikatach błędów, powiadomieniach, raportach, pomocy i dostępności. Kody domeny oraz wartości finansowe niezależne od locale. Polski słownik kompletny i fallback. Nie tłumacz treści użytkowników automatycznie. Przy rozbudowie sprawdzaj AC-UI-22, plurals, argumenty i pseudolokalizację. Natywne zasoby Android to proponowany kierunek techniczny, nie upoważnienie do rozpoczęcia implementacji. Zero kosztów i STOP bez GO.

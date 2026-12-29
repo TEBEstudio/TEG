@@ -115,3 +115,6 @@ Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, s
 
 ## DEC-029
 26 dodatkowych AC-R-01–26 w 38-execution-tests.md; 159+26=185 AC oraz 14 G = 199 planowanych pozycji. Wszystkie NOT RUN. Liczniki poprzednich etapów historyczne; nie doliczać wektorów obliczeniowych osobno.
+
+## Rozszerzenie AC-UI-22 (DEC-031; NOT RUN)
+W ramach istniejącego AC-UI-22: (a) przegląd braku hardkodowanych komunikatów i treści systemowych poza zasobami; (b) dodanie testowego języka przez zmianę wyłącznie zestawu zasobów, bez zmian logiki lub ekranów; (c) kompletność polskiego słownika, stabilność kluczy, zgodność argumentów formatowania i plurals, brak duplikatów; (d) polski fallback przy brakującym tłumaczeniu; (e) pseudolokalizacja/dłuższy tekst, oba motywy, 200% skali, telefon i tablet; (f) lokalne daty/liczby, brak zmiany waluty, jednostek księgi i reguł; (g) lokalizowane powiadomienia, błędy, raporty i dostępność offline; (h) treści użytkownika zachowane bez tłumaczenia. Gdy dodawany RTL, test kierunkowości. Dodanie tłumaczenia do skompilowanych zasobów może wymagać przebudowania APK. To uszczegółowienie istniejącego AC, nie nowe ID ani zaliczony test.

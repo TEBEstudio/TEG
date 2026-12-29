@@ -58,3 +58,6 @@ Wszystkie 92 reguły zaakceptowane bez uwag: [37-execution-rules.md](37-executio
 
 ## DEC-030 (U) — ostateczny znak TEG bez liścia
 Właściciel projektu zatwierdził swoją korektę: usunięcie liścia z komina domku. Wzorzec obowiązujący to pliki PNG przesłane przez właściciela do docs/brand/assets/ w rewizji 629bf3d86efad5e7e489017da2ca1310eb6aea61; nie odtwarzać starej wersji z liściem. Master rastrowy logo-master.png, warianty i ikony zgodnie z manifestem brand/SHA256SUMS.txt. 260 odpowiedzi i 92 reguły wykonawcze bez zmian. Akceptacja znaku nie oznacza odbioru renderów ani GO.
+
+## DEC-031 (U) — łatwe tłumaczenie TEG
+Właściciel wymaga łatwego tłumaczenia aplikacji na inne języki przez oddzielny plik lub zestaw plików słownika, bez ingerencji w logikę i układy. Uszczegółowienie FR-UI-34 (polski w MVP); szczegółowy kontrakt 07, proponowana technika Android 08, test AC-UI-22. Konkretne przyszłe języki, sposób ich wyboru oraz szczegółowy format zasobów nie są dodatkowo zatwierdzone. Bez płatnych usług. Liczniki 260 odpowiedzi, 92 reguły, 358 wierszy i 199 testów bez zmian; brak GO.

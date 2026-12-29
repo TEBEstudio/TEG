@@ -17,3 +17,6 @@ U: skalowanie Android, wysoki kontrast, TalkBack, opisy ikon, statusy niezależn
 | A11Y-12 | Licznik aktywnego zadania nie jest odczytywany co sekundę przez TalkBack; odczyt na żądanie, ważne zmiany ogłaszane raz. |
 ## Testy
 Ręczny TalkBack w obu rolach, systemowy duży tekst i kontrast, kontrola palety miernikiem kontrastu, test klawiatury/fokusu, telefon o małej szerokości i tablet, lokalizacja, offline i błędy. Automatyczne testy semantyki komponentów jako wsparcie, nie zastępują ręcznych. AC-UI-17–24 w 12-testing.md. Bez płatnych narzędzi wymaganych do odbioru.
+
+## Rozszerzenie A11Y-08 (DEC-031)
+Lokalizować także contentDescription, ogłaszane komunikaty, semantyczne etykiety, błędy i pomoc. Pseudolokalizacja z wydłużeniem tekstu i znakami diakrytycznymi; sprawdzić oba motywy, skalowanie 200%, zawijanie, prawidłowe odczytanie kwot/liczebników i polski fallback. Gdy wprowadzany jest język RTL, oddzielnie zweryfikować kierunkowość. AC-UI-22 pozostaje NOT RUN.
