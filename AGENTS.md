@@ -30,7 +30,7 @@ Obowiązujące BR6-01–90 w docs/30-survey-6.md; docs/31-business-spec.md i doc
 Przed M1-02/M5-01 przeczytaj docs/35-visual-handoff.md oraz docs/34-ux-mockups.md; aktualne plansze docs/mockups/hifi/. Nie używaj małego PNG podglądu jako mastera. Wymagania U nadrzędne wobec copy i danych przykładowych. Sprawdź dostarczenie pełnych zasobów, osobne warianty ról, rozmiary dotyku, kontrast i wszystkie stany przed odbiorem. Bez GO żadnego UI ani prototypu bez polecenia.
 
 ## Status SRS 1.0 RC
-Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby dostarczono; statyczny odbiór renderów i ról COM-14 zakończony; dostępność i lokalizacja wymagają testów. PR #2 zależy od #1; nie scalaj bez zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.
+Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby dostarczono; statyczny odbiór renderów i ról COM-14 zakończony; dostępność i lokalizacja wymagają testów. PR #1 scalony; PR #2 skierowany na main, nie scalaj bez odrębnej zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.
 
 ## DEC-029
 Stosuj zatwierdzone R01–R10 w docs/37-execution-rules.md wraz z wcześniejszymi U. Szczegóły algorytmów 31/32, testy 38, macierz 28. Nie traktuj historycznych OD-R jako braku zgody biznesowej; nierozstrzygnięte kontrakty i dowody nadal blokują zależne prace. Brak P0 bez odrębnego polecenia, brak domeny bez GO. NFR-COST-01 i DEC-027 bez zmian.

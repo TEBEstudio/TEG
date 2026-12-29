@@ -61,10 +61,10 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 - Niezależna baza na koncie głównego rodzica, zero kosztów, brak centralnego rejestru. Żadnej implementacji ani prototypu bez polecenia. Przed GO wymagane dowody G01–14, rozstrzygnięcie blockerów i jawna zgoda właściciela projektu.
 
 ## Projekt wizualny
-[35-visual-handoff.md](docs/35-visual-handoff.md): 110 widoków, 220 wariantów, 8 szczegółowych plansz SVG, podgląd logo w repozytorium. Pełny pakiet zatwierdzony i zapisany w docs/brand/assets/ (DEC-030). Projekt statyczny do przeglądu, nie test aplikacji.
+[35-visual-handoff.md](docs/35-visual-handoff.md): 110 widoków, 222 reprezentacje, 10 szczegółowych plansz SVG, podgląd logo w repozytorium. Pełny pakiet zatwierdzony i zapisany w docs/brand/assets/ (DEC-030). Projekt statyczny do przeglądu, nie test aplikacji.
 
 ## Status SRS 1.0
-[Raport gotowości](docs/36-srs-readiness.md) jest aktualnym punktem odniesienia: RC, nie wydano, STOP. 260 odpowiedzi, 92 reguły, 358 wierszy macierzy, 110 widoków/222 reprezentacje, 29 pakietów TODO, 199 planowanych pozycji NOT RUN. Przegląd PR pozostaje otwarty; OD-R zatwierdzone w DEC-029. P0 wymaga odrębnego polecenia; wydanie dokumentacji nie jest GO.
+[Raport gotowości](docs/36-srs-readiness.md) jest aktualnym punktem odniesienia: RC, nie wydano, STOP. 260 odpowiedzi, 92 reguły, 358 wierszy macierzy, 110 widoków/222 reprezentacje, 29 pakietów TODO, 199 planowanych pozycji NOT RUN. PR #1 scalony; PR #2 po kontroli skierowany na main i oczekuje zgody; OD-R zatwierdzone w DEC-029. P0 wymaga odrębnego polecenia; wydanie dokumentacji nie jest GO.
 
 ## DEC-029 — reguły wykonawcze
 [37-execution-rules.md](docs/37-execution-rules.md) i [38-execution-tests.md](docs/38-execution-tests.md): 92 reguły U, 10/10 grup zaakceptowanych. 260 odpowiedzi, 358 wierszy, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO. Aktualny raport 36. Nadal RC/STOP.
@@ -77,3 +77,6 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 
 ## Wielojęzyczność (DEC-031)
 TEG od początku musi być łatwo tłumaczony przez oddzielne słowniki językowe, bez zmian logiki i układu ekranów. Angielski domyślny i polski w MVP. Szczegóły [FR-UI-34](docs/07-ui-ux.md), test AC-UI-22. Bez płatnych usług tłumaczeniowych.
+
+## Aktualny stan PR (RC-06)
+PR #1 scalony za zgodą, gałąź źródłowa zachowana. PR #2 skierowany na main i oczekuje odrębnej zgody na scalenie. Raport 36: 358 pozycji wymagań/reguł + 10 GAP, 185 AC + 14 G NOT RUN. Brak kodu aplikacji, P0 i GO. DEC-032: angielski bazowy/fallback, polski dodatkowy w MVP.

@@ -387,3 +387,6 @@ Wiersze bazowe skorygowano w obszarach rozstrzygniętych przez BR6; OPEN wskazuj
 | R10-08 | 37 / OD-R10 | 32 | AC-R-24 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
 | R10-09 | 37 / OD-R10 | 32 | AC-R-25 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
 | R10-10 | 37 / OD-R10 | 32 | AC-R-26 | P0-04/05; M3-03/05/M4-01 | G06/G07 | U / NOT RUN |
+
+## Ujednolicenie liczników RC-06
+358 pozycji wymagań i reguł obejmuje 176 wymagań bazowych, 90 BR6 i 92 reguły R; dodatkowo 10 GAP, łącznie 368 unikalnych wierszy. Sprawdzenie pełnych identyfikatorów AC/G/pakietów w wierszach nie wykazało nieznanych odwołań; skrócone zakresy i pełne pokrycie semantyczne nie zostały potwierdzone. MAP nie jest PASS. 185 AC + 14 G pozostają NOT RUN.
