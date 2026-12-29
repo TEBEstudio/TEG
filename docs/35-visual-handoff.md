@@ -1,8 +1,8 @@
 # TEG — przekazanie projektu wizualnego
 Status: szczegółowy projekt statyczny P, do przeglądu właściciela; nie implementacja, nie prototyp techniczny, nie dowód zaliczenia AC. Bazowe decyzje U: 260 odpowiedzi, DEC-027, BR6-88. Zachować niezależną bazę na koncie głównego rodzica, 0 zł infrastruktury. W razie konfliktu copy i reguły U obowiązuje reguła U.
 ## Zasoby marki
-Wybrane logo rastrowe z rozmowy: dom, skarbonka, ręka z monetą, check, wykres wzrostu oraz liście. Nie zmieniano symboliki. Pełny pakiet lokalny TEG-zasoby-graficzne.zip (19 plików) przekazany użytkownikowi osobno; GitHub zawiera tylko pomniejszony podgląd indeksowany 134×72 px (brand/logo-preview-indexed.png), osadzony w SVG. Przed M1-02 dodać pełny pakiet z przekazanego ZIP, zweryfikować jakość krawędzi i zatwierdzić. Nie traktować podglądu jako produkcyjnego mastera. Nie deklarować wektorowego mastera.
-| Plik lokalny ZIP | Zastosowanie |
+DEC-030 (U): ostateczne logo bez liścia na kominie, poprawione przez właściciela. Wszystkie 19 plików w [brand/assets/](brand/assets/), master rastrowy logo-master.png. Manifest SHA-256 aktualny po zmianie; 16 zmienionych plików, 3 niezmienione względem pierwotnego ZIP. Wzorzec rewizji 629bf3d. Poprzedni manifest zachowany w brand/SHA256SUMS-original.txt. Podgląd indeksowany jest wyłącznie referencją makiet; nie używać jako produkcyjnego mastera. Nie deklarować wektorowego mastera.
+| Plik w brand/assets/ | Zastosowanie |
 |---|---|
 | logo-master.png | oryginalny PNG z alfa |
 | logo-horizontal.png / symbol.png | kadrowanie logo / sygnetu |
@@ -24,7 +24,7 @@ Warstwy adaptacyjne 108×108 dp, bez wypalonych masek; centralna bezpieczna stre
 | X | 42 | [SVG](mockups/hifi/x-light.svg) | [SVG](mockups/hifi/x-dark.svg) |
 ## Reguły produkcyjnego odwzorowania
 - Tokeny 17 są nadrzędne; dekoracyjna paleta logo nie zmienia semantycznych kolorów. Roboto/system, sp i dp; minimalny cel 48 dp; skala 100–200%, tekst, kontrast, TalkBack, bez płatnych fontów. Telefon pionowy; tablet >=600dp lista–szczegół; zachować przewijanie i działanie klawiatury.
-- Widoki korzeniowe mają 5 zakładek; COM-14 jest współdzielonym widokiem, napis Rozwój / Rodzina na planszy oznacza wariant roli, nigdy jednoczesną etykietę produkcyjną. Dziecko: Rozwój; dorosły: Rodzina. Na P-03 etykieta dwóch decyzji oznacza dwie odrębne akcje lub wybór w dialogu, nigdy zbiorczą decyzję; kod nie może zgadywać znaczenia.
+- Widoki korzeniowe mają 5 zakładek; COM-14 jest współdzielonym widokiem, aktualne plansze rozdzielają etykiety wg roli. Dziecko: Rozwój; dorosły: Rodzina. Na P-03 etykieta dwóch decyzji oznacza dwie odrębne akcje lub wybór w dialogu, nigdy zbiorczą decyzję; kod nie może zgadywać znaczenia.
 - Publiczne wejścia, odzyskanie sesji i systemowy splash bez nawigacji do prywatnych danych. Komunikaty X-05/06/07/21/39 nie oznaczają sukcesu. Operacje krytyczne online, retry po tym samym identyfikatorze, potwierdzenia indywidualne, brak ujemnego salda, fizyczne wydanie gotówki przed potwierdzeniem.
 - Makiety są statycznym projektem w wysokiej szczegółowości, nie działającymi formularzami i nie pełnym zestawem wszystkich kombinacji rozmiaru okna, tekstu, roli i statusu. Szczegóły OD-R, technicznego parowania, ACL i walidacji księgi po P0; nie odczytywać przykładowej ścieżki jako zatwierdzonego rozwiązania technicznego.
 ## Weryfikacja dokumentacyjna
@@ -46,7 +46,10 @@ Przed zapisem sprawdzono 110 unikalnych ID i wygenerowano obie wersje każdego w
 Wczytać pełny master, obejrzeć wszystkie plansze, zatwierdzić copy i ikonografię, usunąć uproszczenia roli i akcji, sprawdzić wszystkie stany z 07/20, skalę i urządzenia, tryb offline, dialogi i klawiaturę. Kontrola AC-UI-01–24 oraz AC-BR6-42 nadal NOT RUN; G01–14 NOT RUN. Nie oznaczać statycznych obliczeń kontrastu jako wyniku testów aplikacji. Bez GO i jawnego polecenia żadnej implementacji.
 
 ## Stan po audycie SRS
-COM-14 ma dwa konteksty nawigacyjne w ramach jednego logicznego ID (19-navigation.md). Łączna etykieta w statycznej planszy jest oznaczeniem referencyjnym, nie finalnym copy. Do odbioru nadal wymagane osobne renderowane warianty, pełny pakiet PNG w repo, sprawdzenie dostępności, pełne przejrzenie plansz i akceptacja właściciela. Nie oznaczać AUD-22/23 jako zamknięte.
+COM-14 ma dwa konteksty nawigacyjne w ramach jednego logicznego ID (19-navigation.md). Osobne warianty zapisano. Do odbioru nadal wymagane sprawdzenie dostępności, pełne przejrzenie plansz i akceptacja układów. Nie oznaczać AUD-22/23 jako zamknięte.
 
 ## Aktualizacja odbioru
-COM-14 rozdzielony w commit a6edfa5: dziecko na planszach com-*, rodzic na com-14-parent-*. 220 bazowych wariantów + 2 dodatkowe role = 222 reprezentacje, 110 ID. Manifest SHA256 pełnych zasobów w brand/SHA256SUMS.txt, lokalny ZIP sprawdzony; pełny pakiet jeszcze nie w Git. Raport 39-visual-review.md; pełny renderowany odbiór otwarty.
+COM-14 rozdzielony w commit a6edfa5: dziecko na planszach com-*, rodzic na com-14-parent-*. 220 bazowych wariantów + 2 dodatkowe role = 222 reprezentacje, 110 ID. Manifest SHA256 pełnych zasobów w brand/SHA256SUMS.txt, pierwotny ZIP sprawdzony; aktualny pakiet właściciela jest już w Git. Raport 39-visual-review.md; pełny renderowany odbiór otwarty.
+
+## DEC-030
+Wszystkie 10 aktualnych SVG hifi otrzymało nowy podgląd w e0dced5. 222 reprezentacje 110 ID zachowane. Dostarczenie i akceptacja znaku zamknięte; pełny odbiór renderów i testy urządzeń pozostają otwarte.

@@ -1,5 +1,5 @@
 # Makiety UX TEG — katalog i kontrakt (P)
-Bazowa rewizja a6abab283ab8fd3ef5bea00b915a9c25965ca7aa. Wszystkie 68 widoków z 18 oraz 42 dodatkowych stanów/widoków X. 260 odpowiedzi U pozostaje nadrzędnych; układ i copy P do przeglądu. Statyczne plansze SVG, nie aplikacja ani prototyp techniczny. Każdy widok ma jasny i ciemny wariant. Przykładowe dane są syntetyczne. Zachować logo wybrane w rozmowie (dom, skarbonka, ręka z monetą, check, wykres, aktualnie także liście); nie zmieniać proporcji ani symbolu. Plansze zawierają typograficzny placeholder TEG na ekranie startowym; oryginalny PNG nie został przeniesiony do repozytorium. Nie uznawać placeholdera za finalny asset.
+Bazowa rewizja a6abab283ab8fd3ef5bea00b915a9c25965ca7aa. Wszystkie 68 widoków z 18 oraz 42 dodatkowych stanów/widoków X. 260 odpowiedzi U pozostaje nadrzędnych; układ i copy P do przeglądu. Statyczne plansze SVG, nie aplikacja ani prototyp techniczny. Każdy widok ma jasny i ciemny wariant. Przykładowe dane są syntetyczne. Zachować ostateczny znak DEC-030 bez liścia na kominie. Master: brand/assets/logo-master.png. Starsze plansze strukturalne zawierają typograficzny placeholder i pozostają historyczne; aktualne plansze hifi mają osadzony podgląd zatwierdzonego znaku. Nie używać podglądu jako mastera.
 ## Tokeny
 Semantyczne tokeny 17-design-system.md mają pierwszeństwo nad dekoracyjną paletą ilustracji. Roboto/system, 16 dp marginesu, min. 48 dp dotyku, status tekst+ikona, oba motywy, 5 zakładek tylko po autoryzacji; tablet lista–szczegół >=600 dp. Brak maskotki. Nie wprowadzać nowych funkcji. Wypłata dopiero po fizycznym przekazaniu, brak zbiorczych akceptacji. Offline tylko szkice/odczyt. Własny projekt rodzica; G14 nadal NOT RUN.
 ## Plansze
@@ -66,3 +66,6 @@ Powyższe plansze są starszą wersją strukturalną. Aktualne 8 plansz w mockup
 
 ## Aktualizacja COM-14
 Aktualne plansze hifi rozdzielają etykiety Rozwój/Rodzina zgodnie z rolą: dziecko w com-*, rodzic w com-14-parent-*. 110 ID, 222 reprezentacje (220 bazowych + 2). Raport 39.
+
+## DEC-030
+10 aktualnych SVG hifi z podglądem właściciela (e0dced5), 222 reprezentacje i 110 logicznych ID zachowane. Pełne zasoby w brand/assets/. Raport 39 i 36. Odbiór renderów pozostaje otwarty.

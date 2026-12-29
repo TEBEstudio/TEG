@@ -1,7 +1,7 @@
 # Design system TEG
-U: hybrydowy styl, zieleń/grafit, Material Design 3, jasny/ciemny/systemowy, bez maskotki. Wszystkie konkretne tokeny poniżej P; zatwierdzony kierunek nie oznacza finalnego logo.
-## Logo
-Koncepcja: jeden znak z trzema czytelnymi motywami — check (Task), moneta (Earn), rosnący liść/strzałka (Grow) — oraz wordmark TEG. Wersja monochromatyczna, mała ikona i pełny znak. Ikona Android z bezpieczną strefą adaptive icon; bez drobnych napisów. Projekt wektorowy do wykonania i przeglądu, nie gotowy asset.
+U: hybrydowy styl, zieleń/grafit, Material Design 3, jasny/ciemny/systemowy, bez maskotki. Wszystkie konkretne tokeny poniżej P; logo zatwierdzone odrębnie w DEC-030.
+## Logo (U, DEC-030)
+Obowiązuje zatwierdzony przez właściciela znak bez liścia na kominie domku: dom, skarbonka, ręka z monetą, check, wykres wzrostu i wordmark TEG. Wzorzec rastrowy: [logo-master.png](brand/assets/logo-master.png). Pełny pakiet: brand/assets/; kontrola SHA-256: brand/SHA256SUMS.txt. Nie odtwarzać poprzedniej wersji z liściem. Podgląd brand/logo-preview-indexed.png służy wyłącznie do makiet. Zachować proporcje, kolorystykę i przezroczystość wzorca. Warstwy adaptacyjne dostarczone, maski i czytelność wymagają sprawdzenia na urządzeniu. Wektor i monochromatyczna warstwa tematyczna nie są dostarczone. Tokeny interfejsu bez zmian.
 ## Tokeny kolorów (P)
 | Rola | Jasny | Ciemny |
 |---|---|---|

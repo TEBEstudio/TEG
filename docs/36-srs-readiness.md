@@ -10,7 +10,7 @@ Data: 2026-12-29. Rewizja bazowa audytu 3b93457; korekty 1070ebf i 8439459. Stat
 | FAMILY/SECURITY | osobna baza na koncie głównego rodzica, zaufany właściciel infrastruktury, 72 h ochrony | G02–05/G14, OD-R04/05 |
 | REPORTS/GROW | decyzje U i przykłady, bez rankingów | OD-R06/07, G13 i regresja |
 | UI | 68 podstawowych + 42 X, 220 wariantów na 8 planszach hifi | osobne role COM-14, pełny przegląd renderów i akceptacja |
-| Marka | podgląd PNG i opis, nie pełne zasoby w Git | dodać oryginalny pakiet, sprawdzić maski i czytelność |
+| Marka | pełne 19 plików w Git; DEC-030 U | sprawdzić maski i czytelność na urządzeniach |
 | Testy | 159 AC + 14 G = 173 planowane pozycje, wszystkie NOT RUN | dowody wykonania; AC-BR6-42 jest przeglądem dokumentów |
 | Backlog | 29 pakietów TODO, P0-08 zależy od pozostałych P0 | odrębna zgoda na P0, potem GO i akceptacja kontraktów przed zależnymi M |
 ## Kontrola matematyczna i ograniczenia
@@ -21,7 +21,7 @@ Weryfikacja statyczna dotyczyła odczytanych tabel identyfikatorów, katalogu, w
 |---|---|---|
 | RC-01 | poprawiono | sprzeczności TASK/BANK/SECURITY i ścieżki X, 1070ebf |
 | RC-02 | poprawiono częściowo | statusy i odniesienia macierzy, kontrakt COM-14, 8439459; pełny odbiór graficzny otwarty |
-| RC-03 | BLOCKED | pełny master i zasoby PNG w repo, nie tylko podgląd |
+| RC-03 | CLOSED (dokumentacja) | pełny pakiet, aktualny manifest, decyzja DEC-030 |
 | RC-04 | OPEN | przegląd wszystkich renderów, wariantów roli, akcji i stanów, akceptacja właściciela |
 | RC-05 | OPEN | OD-R01–10: decyzje wykonawcze i warunkowe rozwiązania; nie ponawiać zatwierdzonych pytań |
 | RC-06 | OPEN | przegląd PR #1 i #2; #2 bazuje na gałęzi #1, sprawdzić po scaleniu #1; nie scalać bez zgody |
@@ -31,7 +31,10 @@ Weryfikacja statyczna dotyczyła odczytanych tabel identyfikatorów, katalogu, w
 SRS 1.0 może zostać zatwierdzony jako dokument z jawnym rejestrem warunków technicznych po odbiorze dokumentacyjnym i wizualnym; nie utożsamiać tego z GO. Do tej chwili oznaczenie RC, bez tagu wydania. Właściciel projektu osobno zatwierdza pełne zasoby, pozostałe decyzje i zakres P0, środowisko bez billing oraz scalenie. P0 wyłącznie na jawne polecenie; bez pozytywnych dowodów G01–14 i jawnego GO nie wykonywać domeny. Przy FAIL/BLOCKED przygotować alternatywę bez kosztów i bez centralnej bazy do akceptacji. Przed każdym zależnym M zatwierdzić jego kontrakty i OD-R; nie zgadywać szczegółów. Żadnego kodu, prototypu, zasobów chmurowych ani scalenia w ramach tego audytu.
 
 ## Aktualizacja DEC-029
-260 odpowiedzi + 92 reguły wykonawcze zatwierdzone. RC-05: zamknięta akceptacja biznesowa OD-R01–10; techniczne kontrakty, szczegóły niewynikające z decyzji, dowody G oraz przegląd prawny pozostają otwarte. 358 wierszy macierzy, 185 AC + 14 G = 199 planowanych pozycji NOT RUN, 29 pakietów TODO. RC-03/04: pełne PNG w Git i odbiór wizualny nadal otwarte; RC-06 przegląd PR, RC-07 G01–14, RC-08 kontrakty i ADR. RC / NIE WYDANO / STOP. Bez P0, implementacji i scalania.
+260 odpowiedzi + 92 reguły wykonawcze zatwierdzone. RC-05: zamknięta akceptacja biznesowa OD-R01–10; techniczne kontrakty, szczegóły niewynikające z decyzji, dowody G oraz przegląd prawny pozostają otwarte. 358 wierszy macierzy, 185 AC + 14 G = 199 planowanych pozycji NOT RUN, 29 pakietów TODO. RC-03 zamknięty przez DEC-030; RC-04 odbiór wizualny nadal otwarty; RC-06 przegląd PR, RC-07 G01–14, RC-08 kontrakty i ADR. RC / NIE WYDANO / STOP. Bez P0, implementacji i scalania.
 
 ## Aktualizacja wizualna
-RC-04 częściowo poprawiono: COM-14 rozdzielony wg ról, 220 ID wariantów sprawdzonych statycznie, 2 dodatkowe reprezentacje rodzica. Pełny renderowany odbiór nadal otwarty. RC-03: lokalny ZIP i manifest 19 plików zweryfikowano, pełne PNG nie zostały przesłane. Raport 39-visual-review.md. RC/STOP, 199 NOT RUN, brak GO.
+RC-04 częściowo poprawiono: COM-14 rozdzielony wg ról, 220 ID wariantów sprawdzonych statycznie, 2 dodatkowe reprezentacje rodzica. Pełny renderowany odbiór nadal otwarty. RC-03: pełny pakiet 19 plików przesłany przez właściciela, aktualny manifest zgodny z odczytem bajtów. Raport 39-visual-review.md. RC/STOP, 199 NOT RUN, brak GO.
+
+## Aktualizacja DEC-030
+Ostateczny znak bez liścia zaakceptowany. Pełne zasoby w brand/assets/ w 629bf3d, manifest w 167af1a, podglądy 10 SVG w e0dced5. RC-03 zamknięty w zakresie dostarczenia zasobów. RC-04 pozostaje otwarty: brak pełnej kontroli renderów, dostępności i odbioru układów. 260 odpowiedzi, 92 reguły, 358 wierszy, 199 NOT RUN, 29 TODO. SRS RC / STOP; brak GO, prototypu, implementacji i scalenia.
