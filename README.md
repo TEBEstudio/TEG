@@ -59,3 +59,6 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 - [90 zatwierdzonych decyzji](docs/30-survey-6.md), [reguły wykonawcze](docs/31-business-spec.md), [algorytmy finansowe](docs/32-financial-algorithms.md), [testy graniczne](docs/33-edge-tests.md).
 - 260 odpowiedzi ankiet; 266 wierszy macierzy, 159 AC + 14 G = 173 planowane pozycje, 29 pakietów roboczych. Wszystkie testy NOT RUN. Liczniki wcześniejszych etapów mają charakter historyczny.
 - Niezależna baza na koncie głównego rodzica, zero kosztów, brak centralnego rejestru. Żadnej implementacji ani prototypu bez polecenia. Przed GO wymagane dowody G01–14, rozstrzygnięcie blockerów i jawna zgoda właściciela projektu.
+
+## Projekt wizualny
+[35-visual-handoff.md](docs/35-visual-handoff.md): 110 widoków, 220 wariantów, 8 szczegółowych plansz SVG, podgląd logo w repozytorium. Pełny pakiet PNG przekazany osobno; wymaga dodania do repozytorium przed UI. Projekt statyczny do przeglądu, nie test aplikacji.

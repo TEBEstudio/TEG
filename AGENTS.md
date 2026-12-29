@@ -25,3 +25,6 @@ Używaj docs/04-business-rules.md, docs/28-traceability.md i docs/29-open-decisi
 
 ## Priorytet ankiety nr 6
 Obowiązujące BR6-01–90 w docs/30-survey-6.md; docs/31-business-spec.md i docs/32-financial-algorithms.md rozwijają reguły z oznaczeniem P dla niezatwierdzonych szczegółów. W razie sprzeczności z wcześniejszym zapisem stosuj najnowszą jawną decyzję U, nie arbitralne założenie. Zachowaj wszystkie niesprzeczne wymagania, DEC-027 i NFR-COST-01. Testy w docs/33-edge-tests.md, macierz docs/28-traceability.md, pozostałe OD-R w docs/29-open-decisions.md. Wstrzymaj zależne zadanie przy nierozstrzygniętym P lub braku dowodu. Nie rozpoczynaj P0 bez odrębnego polecenia. Po P0 dopracuj kontrakty i schemat z ADR oraz uzyskaj akceptację, przed UI finalne logo i brakujące widoki. GO nie jest skutkiem samej dokumentacji.
+
+## Projekt wizualny
+Przed M1-02/M5-01 przeczytaj docs/35-visual-handoff.md oraz docs/34-ux-mockups.md; aktualne plansze docs/mockups/hifi/. Nie używaj małego PNG podglądu jako mastera. Wymagania U nadrzędne wobec copy i danych przykładowych. Sprawdź dostarczenie pełnych zasobów, osobne warianty ról, rozmiary dotyku, kontrast i wszystkie stany przed odbiorem. Bez GO żadnego UI ani prototypu bez polecenia.
