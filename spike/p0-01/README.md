@@ -9,3 +9,6 @@ Run 52621194549, commit f57173f: SUCCESS. Emulator job 162835878946: anonymousAu
 
 ## DEV connection probe
 Owner created TEG-DEV Spark, Firestore default in europe-central2, deny-all, Anonymous and Email/Password enabled; console screenshots inspected. Android registration matches pl.tebestudio.teg.probe. Config inspected privately, not committed. Runtime imports the local JSON via Android document picker, validates the approved DEV project and package, initializes named FirebaseApp, tests anonymous sign-in and server-only read then write denial. Only synthetic path probes/p0-01; unexpected result stops. No production config, Google OAuth, service-account keys or Analytics. Anonymous test accounts remain in DEV Authentication and may be deleted manually. Build uses Firebase BoM 35.3.0 as shown in console; compatibility unverified until CI. Java Activity is disposable smoke probe, not production Kotlin/Compose architecture. G01 remains partial. No quota stress test authorized. Do not publish real config or log tokens.
+
+## DEV probe CI attempt
+Run 52627549037: emulator PASS; APK FAIL at checkDebugAarMetadata because AndroidX was not enabled. Firebase Auth 25.0.0 and Firestore 27.3.0 resolved. Enable android.useAndroidX=true and retry; no device test yet.
