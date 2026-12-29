@@ -55,3 +55,6 @@ Każda rodzina ma własną niezależną bazę na koncie głównego rodzica. Zast
 
 ## DEC-029 (U) — OD-R01–10
 Wszystkie 92 reguły zaakceptowane bez uwag: [37-execution-rules.md](37-execution-rules.md). 260 odpowiedzi ankiet pozostaje bez zmian. Techniczne kontrakty, dowody G01–14, odbiór wizualny i przegląd prywatności pozostają otwarte. Brak GO.
+
+## DEC-030 (U) — ostateczny znak TEG bez liścia
+Właściciel projektu zatwierdził swoją korektę: usunięcie liścia z komina domku. Wzorzec obowiązujący to pliki PNG przesłane przez właściciela do docs/brand/assets/ w rewizji 629bf3d86efad5e7e489017da2ca1310eb6aea61; nie odtwarzać starej wersji z liściem. Master rastrowy logo-master.png, warianty i ikony zgodnie z manifestem brand/SHA256SUMS.txt. 260 odpowiedzi i 92 reguły wykonawcze bez zmian. Akceptacja znaku nie oznacza odbioru renderów ani GO.
