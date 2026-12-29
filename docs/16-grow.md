@@ -48,3 +48,7 @@ AchievementDefinition(id,familyId,criterionType,threshold,version,active,rewardP
 Wyzwania czasowe, budżety wydatków, offline lekcje i quizy: decyzja zakresowa, nie pełna specyfikacja. Nie implementować ich w MVP ani nie wprowadzać mechanizmu kar. 
 ## Testy
 AC-GROW3-01–12 w 12-testing.md.
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-71–77: mierzalne katalogowe progi lub ręczne przyznanie, jednorazowe osiągnięcia, odrzucenie nagrody zachowuje odznakę, 1 XP za zaakceptowane wykonanie, zmiana progów przelicza poziom i informuje bez zmiany XP, wyłączenie zachowuje historię i nie nadrabia wstecz, błąd oznacz do przeglądu bez automatycznego odebrania punktów. Patrz 31.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.

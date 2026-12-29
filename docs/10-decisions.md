@@ -4,7 +4,7 @@ Status: aktualizacja 2026-12-28. U = zaakceptowane; P = do przeglądu.
 |---|---|---|
 | DEC-001 | Rodziny izolowane, jedna aplikacja, odrębne role | 02-users.md |
 | DEC-002 | Katalog zadań, indywidualne stawki i limity, start/koniec, poprawki, zdjęcia, propozycje dziecka; przydział i terminy etap II | 03-requirements.md |
-| DEC-003 | Firebase Spark bez płatnych rozliczeń, tylko dane strukturalne; zdjęcia prywatne Drive | 08-architecture.md |
+| DEC-003 | Firebase Spark warunkowo bez płatnych rozliczeń, tylko dane strukturalne; zdjęcia prywatne Drive | 08-architecture.md |
 | DEC-004 | 0 zł kosztu infrastruktury, bez automatycznego przejścia na plan płatny | NFR-COST-01 |
 | DEC-005 | Ankieta BANK: 18 odpowiedzi, pakiety wymiany zamiast minimum, brak kieszonkowego | 05-finances.md |
 | DEC-006 | Ankieta FAMILY: wszystkie 26 odpowiedzi FR-FAM-01–26 | 02-users.md |
@@ -18,21 +18,19 @@ Status: aktualizacja 2026-12-28. U = zaakceptowane; P = do przeglądu.
 | DEC-014 | Opcjonalne odznaki i XP, punkty za zgodą, premie z uzasadnieniem, brak kar punktowych i rankingów | 16-grow.md |
 | DEC-015 | Edukacja podstawowa/zaawansowana, kalkulatory, szacunek odsetek i informacja zwrotna | 16-grow.md |
 | DEC-016 | Wyzwania, budżet oraz lekcje i quizy offline w etapie II | 09-roadmap.md |
-
 | DEC-017 | Ankieta nr 4: 40 decyzji FR-UI-01–40 | 07-ui-ux.md |
 | DEC-018 | Hybrydowy styl, zieleń/grafit, logo symbol + TEG, bez maskotki, Material 3 | 17-design-system.md |
 | DEC-019 | Pięć zakładek wg roli, wspólna kolejka, indywidualne zatwierdzanie | 18-screen-catalog.md, 19-navigation.md |
 | DEC-020 | Personalizacja, TalkBack, skalowanie, polski, telefon pionowy i tablet responsywny | 20-accessibility.md |
-
 | DEC-021 | Ankieta nr 5: 54 decyzje AR-01–54 | 08-architecture.md |
 | DEC-022 | Kotlin/Compose/Hilt, API29, MVVM i jeden app | 08-architecture.md |
-| DEC-023 | Firestore Spark warunkowo, osobne test/prod, Room i niezmienna księga | 21-data-model.md |
+| DEC-023 | Firestore Spark warunkowo, test deweloperski i osobne projekty rodzin (DEC-027), Room i niezmienna księga | 21-data-model.md |
 | DEC-024 | Własny OAuth Drive, prywatne zdjęcia, szyfrowane kopie | 23-drive-backup.md |
 | DEC-025 | WorkManager i odsetki przy synchronizacji, bez opłat | 22-feasibility-gate.md |
 | DEC-026 | APK Releases, PR, darmowe CI, AGENTS.md i backlog | 24-development-release.md, 25-codex-backlog.md |
 
 ## Propozycje i pytania otwarte
-P: szczegółowa macierz delegacji, zakres podwójnej akceptacji i ochrona przed obejściem, tryb odzyskania właściciela, reset logowania nazwą, model sesji, retencja i trwałe usuwanie, szyfrowanie/odtworzenie kopii, algorytmy finansowe, powiadomienia i techniczna wykonalność bez kosztów. Wszystkie wymagają przeglądu i/lub prototypu; brak zgody na płatny backend.
+P: szczegółowa macierz delegacji, zakres podwójnej akceptacji i ochrona przed obejściem, tryb odzyskania właściciela, reset logowania nazwą, model sesji, retencja i trwałe usuwanie, parametry szyfrowania/odtworzenia kopii (szyfrowanie obowiązkowe U), algorytmy finansowe, powiadomienia i techniczna wykonalność bez kosztów. Wszystkie wymagają przeglądu i/lub prototypu; brak zgody na płatny backend.
 
 P po ankiecie nr 3: dokładne metryki i okresy, retencja skrzynki, domyślne interwały przypomnień, mechanizm Android, kryteria osiągnięć, XP, reguły symulacji i zakres delegacji premii. Do przeglądu; nie uznawać prototypu za wykonany.
 
@@ -43,7 +41,26 @@ P po ankiecie nr 5: model fizyczny, region, wersje zależności, namespace, kryp
 ## Decyzje zastąpione
 - P2P i wspólny plik bazy na Drive nie są kierunkiem MVP.
 - Firebase Cloud Storage nie jest dopuszczony; zdjęcia poza Firebase.
-- Minimalna liczba punktów wymiany zastąpiona pełnym pakietem.
+- Minimalna liczba punktów wymiany zastąpiona wyborem całkowitej liczby pełnych pakietów (FR-UI-18).
 - Logowanie wyłącznie Google zastąpione dwiema metodami.
-
+- FCM jako kandydat MVP zastąpiony lokalnymi alertami i WorkManager (AR-34); zmiana wymaga nowej decyzji.
+- Wspólny projekt produkcyjny zastąpiony osobną bazą rodziny (DEC-027).
 - PDF raportów w MVP zamiast odłożenia; porównania opisowe dopuszczalne, rankingi niedopuszczalne.
+
+## DEC-027 — korekta AR-09 (U, 2026-12-28)
+Każda rodzina ma własną niezależną bazę na koncie głównego rodzica. Zastępuje wspólny projekt produkcyjny z ankiety nr 5. Firebase Spark warunkowo: projekt per rodzina, bez centralnego katalogu, jeden APK. Nie zatwierdza sposobu automatycznej inicjalizacji. Patrz 08 i G14 w 22.
+
+## DEC-028 — ankieta nr 6 (U)
+90 odpowiedzi BR6-01–90 w [30-survey-6.md](30-survey-6.md); łącznie 260 odpowiedzi. Starsze propozycje obowiązują tylko w części niesprzecznej z nowymi decyzjami. DEC-027 i NFR-COST-01 bez zmian. Szczegółowe P i kwestie techniczne pozostają w 29-open-decisions.md; brak GO. 
+
+## DEC-029 (U) — OD-R01–10
+Wszystkie 92 reguły zaakceptowane bez uwag: [37-execution-rules.md](37-execution-rules.md). 260 odpowiedzi ankiet pozostaje bez zmian. Techniczne kontrakty, dowody G01–14, odbiór wizualny i przegląd prywatności pozostają otwarte. Brak GO.
+
+## DEC-030 (U) — ostateczny znak TEG bez liścia
+Właściciel projektu zatwierdził swoją korektę: usunięcie liścia z komina domku. Wzorzec obowiązujący to pliki PNG przesłane przez właściciela do docs/brand/assets/ w rewizji 629bf3d86efad5e7e489017da2ca1310eb6aea61; nie odtwarzać starej wersji z liściem. Master rastrowy logo-master.png, warianty i ikony zgodnie z manifestem brand/SHA256SUMS.txt. 260 odpowiedzi i 92 reguły wykonawcze bez zmian. Akceptacja znaku nie oznacza odbioru renderów ani GO.
+
+## DEC-031 (U) — łatwe tłumaczenie TEG
+Właściciel wymaga łatwego tłumaczenia aplikacji na inne języki przez oddzielny plik lub zestaw plików słownika, bez ingerencji w logikę i układy. Uszczegółowienie FR-UI-34 (angielski domyślny i polski w MVP); szczegółowy kontrakt 07, proponowana technika Android 08, test AC-UI-22. Konkretne przyszłe języki, sposób ich wyboru oraz szczegółowy format zasobów nie są dodatkowo zatwierdzone. Bez płatnych usług. Liczniki 260 odpowiedzi, 92 reguły, 358 wierszy i 199 testów bez zmian; brak GO.
+
+## DEC-032 (U) — angielski domyślny
+Właściciel zmienił język domyślny TEG na angielski. Angielski stanowi kompletny słownik bazowy i fallback; polski pozostaje dodatkowym językiem MVP. DEC-032 zastępuje wcześniejszy wybór polskiego jako domyślnego, także w historycznych ankietach i decyzjach. FR-UI-34 i AC-UI-22 zachowują identyfikatory. Proponowane Android: values/strings.xml (en), values-pl/strings.xml (pl). Nie zmienia waluty rodziny ani dokumentacji polskojęzycznej; istniejące polskie makiety pozostają referencją wariantu pl. Brak GO.

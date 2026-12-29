@@ -35,7 +35,7 @@ Status: plan, testy jeszcze niewykonane. U = oczekiwane wymaganie, P = proponowa
 TASK: AC-TASK-01–11 w [03-requirements.md](03-requirements.md). BANK: AC-EX, AC-BANK, AC-INT, AC-GROW, AC-TR, AC-LOAN, AC-COR, AC-REP, AC-SEC w [05-finances.md](05-finances.md).
 P: testy jednostkowe reguł i kalkulacji, integracyjne reguł dostępu w emulatorze i na darmowej konfiguracji, testy współbieżności i retry, E2E na co najmniej dwóch urządzeniach Android, offline i odtworzenie. Dane syntetyczne. Każdy test wiąże identyfikator wymagania, wynik, wersję i dowód; brak wykonanych testów nie oznacza zaliczenia.
 ## Bramka architektoniczna
-Przed implementacją domeny udowodnić bez płatnego billing: bezpieczne parowanie, logowanie nazwą i reset, odwoływalne sesje, izolację rodzin, podwójną zgodę, prywatny Drive w tym przypadek współdzielonego konta Google, kopię/odtworzenie, powiadomienia i naliczanie okresowe. Jeśli nie, zgłosić konflikt wymagań i alternatywę.
+Przed implementacją domeny udowodnić bez płatnego billing: bezpieczne parowanie, logowanie nazwą i reset, odwoływalne sesje, izolację rodzin, podwójną zgodę, prywatny Drive z własnymi kontami Google użytkowników plików; współdzielone konto wyłącznie negatywny przypadek bezpieczeństwa, kopię/odtworzenie, powiadomienia i naliczanie okresowe. Jeśli nie, zgłosić konflikt wymagań i alternatywę.
 
 ## Ankieta nr 3 — testy NOTIFICATIONS, REPORTS, GROW
 | ID | Scenariusz | Oczekiwany wynik |
@@ -96,10 +96,25 @@ Testy są planem, nie wynikami. Testować również brak opłat przy limitach, b
 | AC-UI-19 | TalkBack, fokus, klawiatura i dialog | Czytelne etykiety, logiczny fokus, licznik bez ciągłych komunikatów |
 | AC-UI-20 | Cele dotyku, wykresy i alternatywa tekstowa | 48 dp, tabela i opis |
 | AC-UI-21 | Wyłączone animacje/dźwięki/wibracje | Brak efektów, sukces nadal czytelny |
-| AC-UI-22 | Polski, dłuższe teksty, tablet | Lokalne formaty i responsywny układ bez ucięcia |
+| AC-UI-22 | Angielski domyślny, polski, dłuższe teksty, tablet | Lokalne formaty i responsywny układ bez ucięcia |
 | AC-UI-23 | Przewodnik pominięty, lokalna pomoc offline | Dostęp do funkcji po autoryzacji, pomoc dostępna |
 | AC-UI-24 | Offline, brak cache, niepełny raport | Widoczna aktualność, brak fałszywego zera i sukcesu |
 Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, stanów, akcji i walidacji; nie uznawać testów za wykonane. Kryteria A11Y w 20-accessibility.md.
 
-## Ankieta nr 5 — bramka architektoniczna
-13 eksperymentów G01–G13, procedura i kryteria PASS w [22-feasibility-gate.md](22-feasibility-gate.md). Wszystkie NOT RUN. Testować bezpośrednie żądania z niezaufanego klienta, nie tylko UI. Emulator nie zastępuje testu Spark, Drive i fizycznych urządzeń. Wynik FAIL/BLOCKED wymaga alternatywy i decyzji; bez billing. Po GO realizować testy domenowe z backlogu 25. 
+## Ankieta nr 5 i korekta DEC-027 — bramka architektoniczna
+14 eksperymentów G01–G14, procedura i kryteria PASS w [22-feasibility-gate.md](22-feasibility-gate.md). Wszystkie NOT RUN. Testować bezpośrednie żądania z niezaufanego klienta, nie tylko UI. Emulator nie zastępuje testu Spark, Drive i fizycznych urządzeń. Wynik FAIL/BLOCKED wymaga alternatywy i decyzji; bez billing. Po GO realizować testy domenowe z backlogu 25. 
+
+## Status
+115 istniejących scenariuszy AC (11 TASK, 24 BANK, 80 w tym pliku) oraz 14 G = 129 planowanych pozycji. Wszystkie NOT RUN. AC-EX-01 rozszerzony o dwa pełne pakiety; nie zwiększa liczby ID. Testy per rodzina, G14 również dwa niezależne projekty.
+
+## Ankieta nr 6
+[33-edge-tests.md](33-edge-tests.md): 44 nowe scenariusze AC-BR6-01–44; 18 wektorów FV w 32 jako dane testowe. Wszystkie NOT RUN. Dotychczas 115 AC + 44 nowe AC + 14 G = 173 pozycje planu (nie doliczać FV osobno). Brak uruchomienia.
+
+## Odbiór dokumentacyjny SRS
+159 AC (11 TASK, 24 BANK, 80 wspólnych/domenowych, 44 BR6) i 14 G to 173 planowane pozycje, w tym przeglądy dokumentacyjne; nie 173 wykonane testy aplikacji. AC-BR6-42 jest przeglądem dokumentacji. Wszystkie NOT RUN. Wymagać dowodów osobno dla pełnych ścieżek i negatywnych żądań. Wypłata z celu nie zwalnia automatycznie pozostałej alokacji, a zadanie wyłączne utrzymuje blokadę po zgłoszeniu i podczas poprawki. Dla COM-14 sprawdzić osobne etykiety nawigacji obu ról, nigdy etykietę łączoną. Powiązania 28 nie oznaczają pełnego pokrycia.
+
+## DEC-029
+26 dodatkowych AC-R-01–26 w 38-execution-tests.md; 159+26=185 AC oraz 14 G = 199 planowanych pozycji. Wszystkie NOT RUN. Liczniki poprzednich etapów historyczne; nie doliczać wektorów obliczeniowych osobno.
+
+## Rozszerzenie AC-UI-22 (DEC-031; NOT RUN)
+W ramach istniejącego AC-UI-22: (a) przegląd braku hardkodowanych komunikatów i treści systemowych poza zasobami; (b) dodanie testowego języka przez zmianę wyłącznie zestawu zasobów, bez zmian logiki lub ekranów; (c) kompletność słowników angielskiego i polskiego, stabilność kluczy, zgodność argumentów formatowania i plurals, brak duplikatów; (d) angielski fallback przy brakującym tłumaczeniu; (e) pseudolokalizacja/dłuższy tekst, oba motywy, 200% skali, telefon i tablet; (f) lokalne daty/liczby, brak zmiany waluty, jednostek księgi i reguł; (g) lokalizowane powiadomienia, błędy, raporty i dostępność offline; (h) treści użytkownika zachowane bez tłumaczenia. Gdy dodawany RTL, test kierunkowości. Dodanie tłumaczenia do skompilowanych zasobów może wymagać przebudowania APK. To uszczegółowienie istniejącego AC, nie nowe ID ani zaliczony test.

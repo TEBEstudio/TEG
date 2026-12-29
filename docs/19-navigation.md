@@ -30,3 +30,9 @@ Istniejąca sesja: walidacja i blokada lokalna wg roli, potem ostatnia dozwolona
 Trasy z identyfikatorem obiektu nie dają dostępu same w sobie. Weryfikować sesję, familyId, zakres dziecka, flagi i stan operacji przy wejściu oraz przed akcją. Powiadomienia nie omijają blokady; nieprawidłowy link → bezpieczny komunikat i powrót do skrzynki. Wyłączony Rozwój może pozostawić zakładkę z dozwoloną edukacją/historią, bez ukrytych dostępów; jeśli brak jakiejkolwiek treści, P: neutralna informacja bez akcji zamiast zmiany układu pięciu zakładek. Dostęp do istniejących pożyczek, historii i spłat niezależnie od flagi nowych pożyczek.
 ## Zachowanie (P)
 Oddzielny stos dla zakładki, powrót Android cofa szczegół, ponowny wybór aktywnej zakładki wraca do jej korzenia po ochronie szkicu. Na tabletach lista–szczegół z zachowaniem kontekstu. Zmiana roli tylko przez autoryzację, nigdy przez przełącznik makiety. Filtry i przewijanie zachowane w sesji; usunąć niedozwolone dane po cofnięciu uprawnień. Gdy stan zapisu nieznany, ekran sprawdza istniejący operationId. Brak zbiorczych akceptacji.
+
+## Odbiór COM-14 (obie role)
+Jeden logiczny ID i dwa konteksty autoryzacji: dziecko ma Start/Zadania/Bank/Rozwój/Więcej, dorosły Start/Zadania/Bank/Rodzina/Więcej. Nie stosować łącznej etykiety z planszy referencyjnej. P-23 dostępne wyłącznie w dozwolonym zakresie dorosłego. Powrót zachowuje właściwą rolę i dozwoloną trasę. Weryfikacja AC-UI-02 i AC-BR6-42 pozostaje NOT RUN.
+
+## Aktualizacja plansz
+COM-14: osobne makiety dziecka w com-light/dark oraz rodzica w com-14-parent-light/dark (mockups/hifi/). Łączna etykieta usunięta z aktualnych plansz. Starsze plansze są historyczne.

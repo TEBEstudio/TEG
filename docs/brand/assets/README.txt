@@ -1,0 +1,2 @@
+TEG — zasoby graficzne, bez kodu aplikacji.
+Master: ostatni wybrany PNG z alfa, bez zmian. Logo i sygnet: kadrowanie. Ciemny wariant na jasnej płytce chroni oryginalny grafitowy napis. Ikona adaptacyjna: osobne warstwy 432 px (108 dp przy 4x), znak w centralnej strefie 66 dp; podglądy nie są maskami systemu. Splash: statyczna plansza, nie wymusza czasu uruchomienia. UI: primary #146B50 / #78D9B3, background #F3F6F4 / #111B20, Roboto systemowy. Nie są to wektory ani zasoby wdrożone w Android. Wymagany przegląd na urządzeniu.

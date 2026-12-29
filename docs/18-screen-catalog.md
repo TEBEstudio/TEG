@@ -34,11 +34,11 @@ Każdy wiersz określa ID, rolę, elementy, dane, akcje/walidację i odniesienie
 | C-13 | Przelew | dziecko z flagą | odbiorca, kwota, opis | Member projection, Account | wniosek; tylko rodzina, bez salda odbiorcy | UC-BANK-004 |
 | C-14 | Moje wnioski | dziecko | typ, status, zgody, historia | FinancialRequest | szczegół, wycofaj gdy dozwolone | UC-FAMILY-005 |
 | C-15 | Cele | dziecko | lista, kwota, tryb, postęp | Goal | dodaj, otwórz | UC-GROW-001 |
-| C-16 | Cel szczegóły/edycja | dziecko | nazwa, kwota, termin, alokacja | Goal, Account | wnioskuj o alokację/zwolnienie wg reguł | UC-GROW-001 |
+| C-16 | Cel szczegóły/edycja | dziecko | nazwa, kwota, termin, alokacja | Goal, Account | alokuj samodzielnie z dostępnego salda; zwolnienie za zgodą; wypłata powiązana z celem (BR6-41–44) | UC-GROW-001 |
 | C-17 | Pożyczki | dziecko | długi, raty, terminy | Loan, Installment | szczegół, nowy wniosek gdy włączony | UC-LOAN-001/002 |
 | C-18 | Wniosek o pożyczkę | dziecko z flagą | kwota, cel, warunki, koszt | Loan policy | wniosek/akceptacja warunków | UC-LOAN-001 |
 | C-19 | Pożyczka i spłata | dziecko | kapitał, odsetki, harmonogram, zaległość | Loan, Repayment | wniosek spłaty; bez nadpłaty | UC-LOAN-002 |
-| C-20 | Rozwój | dziecko | XP, osiągnięcia, feedback, edukacja | XPEntry, Award, Feedback | otwórz włączone elementy | FR-GROW-02–17 |
+| C-20 | Rozwój | dziecko | XP, osiągnięcia, feedback, edukacja | XPEntry, Award, Feedback | otwórz włączone elementy | FR-GROW-02–05/07–13/16–17 (bez etapu II) |
 | C-21 | Osiągnięcie | dziecko | warunek, odznaka, status punktów | AchievementAward | podgląd | UC-GROW-002 |
 | C-22 | Kalkulator oszczędności | dziecko | parametry, prognoza, założenia | InterestPolicy, lokalne dane | symuluj bez zapisu | UC-GROW-006 |
 | C-23 | Kalkulator pożyczki | dziecko | kwota, stopa, raty, koszt | Loan policy, lokalne dane | symuluj, przejdź do wniosku jeśli wolno | UC-GROW-007 |

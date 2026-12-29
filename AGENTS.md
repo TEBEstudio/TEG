@@ -16,3 +16,32 @@ Projekt TEG jest na etapie specyfikacji. Nie twórz właściwego kodu domeny prz
 5. Uzupełnij dokumentację/ADR, otwórz PR, nie scalaj bez przeglądu. Raport: zmienione pliki, wymagania, testy PASS/FAIL/NOT RUN, ryzyka, następny krok. Nie wykonuj kolejnego zadania bez zlecenia.
 ## Polecenia planowane
 Po utworzeniu projektu: ./gradlew lint test assembleDebug, ./gradlew connectedAndroidTest, testy emulatora Firebase wg docs/24-development-release.md. Obecnie brak kodu i wrappera; nie przedstawiaj tych poleceń jako wykonanych.
+
+## Korekta AR-09 (U)
+Nie projektuj centralnej bazy ani rejestru rodzin. Każda rodzina ma własną bazę na koncie rodzica, w wariancie Firebase osobny projekt Spark i dynamiczną konfigurację tego samego APK. Sprawdź G14 przed GO. Nie umieszczaj uprawnień administracyjnych w APK ani QR. Model zagrożeń uwzględnia właściciela infrastruktury i jego możliwość obejścia Rules; zgłoś ograniczenie zamiast obiecywać niezmienność wobec właściciela projektu.
+
+## Po audycie
+Używaj docs/04-business-rules.md, docs/28-traceability.md i docs/29-open-decisions.md. Nie traktuj MAP jako dowodu pokrycia ani PASS. P0-10 mierzy G12 po spike, P0-08 kończy P0 po G01–14. Zależne OD muszą być rozstrzygnięte przed implementacją. Nie rozpoczynaj żadnego kodu bez polecenia.
+
+## Priorytet ankiety nr 6
+Obowiązujące BR6-01–90 w docs/30-survey-6.md; docs/31-business-spec.md i docs/32-financial-algorithms.md rozwijają reguły z oznaczeniem P dla niezatwierdzonych szczegółów. W razie sprzeczności z wcześniejszym zapisem stosuj najnowszą jawną decyzję U, nie arbitralne założenie. Zachowaj wszystkie niesprzeczne wymagania, DEC-027 i NFR-COST-01. Testy w docs/33-edge-tests.md, macierz docs/28-traceability.md, pozostałe OD-R w docs/29-open-decisions.md. Wstrzymaj zależne zadanie przy nierozstrzygniętym P lub braku dowodu. Nie rozpoczynaj P0 bez odrębnego polecenia. Po P0 dopracuj kontrakty i schemat z ADR oraz uzyskaj akceptację, przed UI finalne logo i brakujące widoki. GO nie jest skutkiem samej dokumentacji.
+
+## Projekt wizualny
+Przed M1-02/M5-01 przeczytaj docs/35-visual-handoff.md oraz docs/34-ux-mockups.md; aktualne plansze docs/mockups/hifi/. Nie używaj małego PNG podglądu jako mastera. Wymagania U nadrzędne wobec copy i danych przykładowych. Sprawdź dostarczenie pełnych zasobów, osobne warianty ról, rozmiary dotyku, kontrast i wszystkie stany przed odbiorem. Bez GO żadnego UI ani prototypu bez polecenia.
+
+## Status SRS 1.0 RC
+Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważnia do implementacji ani P0. Wymagania U nadrzędne, nie interpretuj MAP jako PASS; pełne zasoby dostarczono; statyczny odbiór renderów i ról COM-14 zakończony; dostępność i lokalizacja wymagają testów. PR #1 scalony; PR #2 skierowany na main, nie scalaj bez odrębnej zgody. Zachowaj DEC-027, NFR-COST-01 i BR6-90.
+
+## DEC-029
+Stosuj zatwierdzone R01–R10 w docs/37-execution-rules.md wraz z wcześniejszymi U. Szczegóły algorytmów 31/32, testy 38, macierz 28. Nie traktuj historycznych OD-R jako braku zgody biznesowej; nierozstrzygnięte kontrakty i dowody nadal blokują zależne prace. Brak P0 bez odrębnego polecenia, brak domeny bez GO. NFR-COST-01 i DEC-027 bez zmian.
+
+## Aktualizacja wizualna
+Czytaj 39-visual-review.md. COM-14 ma osobne warianty w hifi. Przed M1-02 sprawdź obecność pełnych PNG w docs/brand/assets/ względem brand/SHA256SUMS.txt; nie używaj podglądu jako mastera. Nie oznaczaj statycznej kontroli jako zaliczonych AC.
+
+## DEC-030
+Używaj wyłącznie zatwierdzonego mastera docs/brand/assets/logo-master.png i jego wariantów. Bez liścia na kominie, bez odtwarzania poprzedniej wersji. Manifest docs/brand/SHA256SUMS.txt dotyczy aktualnych 19 plików; SHA256SUMS-original.txt jest historyczny. Podgląd w SVG nie jest masterem. RC-03 i RC-04 zamknięte dokumentacyjnie. Żadnej implementacji ani P0 bez odrębnego polecenia.
+
+## Lokalizacja (DEC-031 / FR-UI-34)
+Nie umieszczaj tekstów widocznych dla użytkownika bezpośrednio w kodzie. Używaj stabilnych kluczy zasobów językowych także w komunikatach błędów, powiadomieniach, raportach, pomocy i dostępności. Kody domeny oraz wartości finansowe niezależne od locale. Angielski słownik domyślny i fallback; polski słownik kompletny. Nie tłumacz treści użytkowników automatycznie. Przy rozbudowie sprawdzaj AC-UI-22, plurals, argumenty i pseudolokalizację. Natywne zasoby Android to proponowany kierunek techniczny, nie upoważnienie do rozpoczęcia implementacji. Zero kosztów i STOP bez GO.
+
+DEC-032: angielski domyślny/fallback, polski dodatkowy w MVP. Makiety pl są referencją układu, nie dowodem kompletności en. RC-04 nie zwalnia z AC-UI-22 ani pozostałych wymagań UI/A11Y.

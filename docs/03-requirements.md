@@ -3,9 +3,9 @@
 Status: robocza specyfikacja SRS, 2026-12-28. U = ustalone w rozmowie; P = propozycja projektowa do przeglądu. Nie rozpoczynać implementacji przed zatwierdzeniem specyfikacji i architektury.
 
 ## Zakres i role
-- U: każda rodzina ma odizolowane dane; aplikacja na urządzeniach rodziców i dzieci. Rodzice zarządzają, dzieci przeglądają własne dane i składają zgłoszenia.
+- U: każda rodzina ma własną niezależną bazę na koncie głównego rodzica (DEC-027); aplikacja na urządzeniach rodziców i dzieci. Rodzice zarządzają, dzieci przeglądają własne dane i składają zgłoszenia.
 - P: właściciel rodziny zaprasza opiekunów i dzieci, zarządza uprawnieniami oraz odwołuje dostęp; co najmniej jeden właściciel pozostaje aktywny. Kod zaproszenia jednorazowy i wygasający. Kontrola dostępu również w warstwie danych.
-- U: konfiguracja domyślna rodziny z możliwością indywidualizacji parametrów. Google Drive jest kandydatem, nie decyzją techniczną.
+- U: konfiguracja domyślna rodziny z możliwością indywidualizacji parametrów. Google Drive jest zatwierdzony do prywatnych zdjęć i kopii, Firestore Spark warunkowo do danych strukturalnych w odrębnym projekcie rodziny.
 
 ## Task — MVP
 | ID | Wymaganie | Status |
@@ -16,9 +16,9 @@ Status: robocza specyfikacja SRS, 2026-12-28. U = ustalone w rozmowie; P = propo
 | FR-TASK-04 | Rezygnacja dziecka, anulowanie przez rodzica, automatyczne zwolnienie po czasie | U |
 | FR-TASK-05 | Zgłoszenie z komentarzem i zdjęciami; zdjęcie wymagane/opcjonalne/wyłączone według definicji | U |
 | FR-TASK-06 | Rodzic akceptuje (może zmienić punkty), odrzuca lub zwraca do poprawy | U |
-| FR-TASK-07 | Historia zgłoszeń i poprawek, jednokrotne księgowanie po ostatecznej akceptacji | P |
+| FR-TASK-07 | P: szczegółowa historia prób; U: atomowe jednokrotne księgowanie po ostatecznej akceptacji (AR-32/37) | U/P |
 | FR-TASK-08 | Dziecko proponuje własną pracę i stawkę, rodzic przyjmuje, zmienia stawkę lub odrzuca | U |
-| FR-TASK-09 | Archiwizacja zamiast usuwania historii; filtrowanie katalogu, historia dziecka i kolejka rodzica | P |
+| FR-TASK-09 | P: archiwizacja zamiast usuwania historii; U: filtrowanie katalogu i kolejka rodzica (FR-UI-12/21); historia dziecka zgodnie z domeną | U/P |
 
 ### UC-TASK-001: realizacja zadania
 Aktor: dziecko, rodzic, system. Warunki: aktywne członkostwo, dostępna definicja, dopuszczalny limit i równoległość.
@@ -38,7 +38,7 @@ Dziecko wpisuje nazwę, opis i proponowane punkty. Rodzic odrzuca z uzasadnienie
 IN_PROGRESS -> SUBMITTED -> APPROVED / REJECTED / NEEDS_REVISION.
 NEEDS_REVISION -> IN_PROGRESS -> SUBMITTED (historia prób).
 IN_PROGRESS -> CANCELLED / EXPIRED. Rodzic może anulować także zgłoszenie przed akceptacją z uzasadnieniem. Stany końcowe nie są edytowane; błędy koryguje osobna operacja audytowa.
-P: zadanie wyłączne zachowuje blokadę do zgłoszenia; przy poprawce rezerwacja ponownie sprawdzana. Limity obejmują zatwierdzone i aktywnie zarezerwowane wynagradzane wykonania; odrzucenie/anulowanie zwalnia miejsce. Po limicie dziecko widzi informację o braku dostępnej nagrody; opcjonalne wykonanie bez nagrody wymaga doprecyzowania. Okresy kalendarzowe w strefie rodziny, przypisane według startu; zmiana reguł nie działa wstecz. Dokładne zasady wyjątków do zatwierdzenia.
+U (BR6-08–17): jedno aktywne zadanie dziecka; zadanie wyłączne zachowuje blokadę do ostatecznej decyzji, także przy zgłoszeniu i poprawce. Rezerwacja limitu przy starcie, rozliczenie po akceptacji; odrzucenie/anulowanie/wygaśnięcie zwalnia miejsce. Po limicie wykonanie bez nagrody możliwe po wyraźnym potwierdzeniu dziecka. Okresy kalendarzowe w strefie rodziny, przypisane według startu; zmiana reguł nie działa wstecz. Dokładne zasady wyjątków do zatwierdzenia.
 
 ### Dane logiczne (P)
 TaskDefinition: id, familyId, name, description, active, defaultPoints, perChildOverrides, limitCount, limitPeriod, limitScope, allowParallel, expiryDuration, photoPolicy.
@@ -78,4 +78,13 @@ FR-UI-01–40 w [07-ui-ux.md](07-ui-ux.md): styl hybrydowy, zieleń/grafit, Mate
 Przydzielanie zadań, terminy i monitorowanie terminowości (konsekwencje nie mogą naruszać decyzji o braku kar punktowych niezwiązanych z wykonaniem zadania); wyzwania, budżet planowanych wydatków, lekcje i quizy offline. P: harmonogramy cykliczne i dodatkowe raporty. Nie implementować w MVP bez zmiany zakresu.
 
 ## Otwarte decyzje
-Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, moment zwalniania blokad i rozliczania limitów oraz propozycje algorytmów pożyczkowych. Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.
+Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, pozostałe szczegóły slotu aktywności, granic czasu i algorytmów pożyczkowych (OD-R02/09). Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.
+
+Rejestr reguł: [04-business-rules.md](04-business-rules.md). Macierz: [28-traceability.md](28-traceability.md). Otwarte decyzje: [29-open-decisions.md](29-open-decisions.md). 14 bramek NOT RUN; STOP dla domeny.
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-08–18,55: jedno aktywne zadanie dziecka, rezerwacja limitu przy starcie i przypisanie do okresu startu (tydzień od poniedziałku), blokada wyłączna oraz rezerwacja zachowane podczas oceny/poprawki. Stan końcowy bez akceptacji zwalnia zasoby, bez nagrody. Bezpłatne wykonanie po wyczerpaniu limitu z wyraźną zgodą dziecka; czas pracy bez oczekiwania; wygaśnięcie online wg wiarygodnego czasu; zmieniona stawka propozycji wymaga akceptacji dziecka. Maks. aktywna praca 7 dni; krótszy limit rodzica. Tablica stanów 31.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.
+
+## Obowiązkowa lokalizacja (DEC-031, FR-UI-34)
+TEG musi umożliwiać łatwe dodawanie i utrzymywanie tłumaczeń innych języków przez edycję oddzielnych plików słownika, bez zmian logiki aplikacji i bez powielania ekranów. MVP po angielsku (domyślnie) i po polsku; kolejne języki mogą zostać dodane później. Teksty dostarczane przez aplikację nie są zapisywane na stałe w kodzie UI, danych biznesowych ani komunikatach generowanych przez logikę. Szczegóły kontraktu: 07-ui-ux.md; odbiór AC-UI-22.

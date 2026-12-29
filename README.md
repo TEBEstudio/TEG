@@ -46,3 +46,37 @@ Rodzina ustala wynagrodzenia za prace domowe. Aplikacja rejestruje rozliczenia z
 ## Organizacja pracy
 
 Dokumenty uzupełniamy etapami. Zatwierdzone ustalenia zapisujemy w dokumentacji i rejestrze decyzji. Nie zapisujemy rzeczywistych danych dzieci, danych finansowych rodziny ani sekretów w repozytorium.
+
+## Własność danych (U)
+Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase warunkowo: osobny projekt Spark na rodzinę. Brak wspólnej bazy produkcyjnej, centralnego katalogu rodzin i dostępu administracyjnego TEBEstudio. Ten sam APK; sposób inicjalizacji wymaga prototypu.
+
+## Dokumentacja po audycie
+- [Wizja](docs/01-vision.md), [reguły biznesowe](docs/04-business-rules.md), [słownik](docs/13-glossary.md)
+- [Audyt](docs/27-final-audit.md), [macierz śledzenia](docs/28-traceability.md), [otwarte decyzje](docs/29-open-decisions.md)
+- 14 bramek NOT RUN, 29 pakietów backlogu; brak GO i brak implementacji.
+
+## Ankieta nr 6 — aktualny stan specyfikacji
+- [90 zatwierdzonych decyzji](docs/30-survey-6.md), [reguły wykonawcze](docs/31-business-spec.md), [algorytmy finansowe](docs/32-financial-algorithms.md), [testy graniczne](docs/33-edge-tests.md).
+- 260 odpowiedzi ankiet; 266 wierszy macierzy, 159 AC + 14 G = 173 planowane pozycje, 29 pakietów roboczych. Wszystkie testy NOT RUN. Liczniki wcześniejszych etapów mają charakter historyczny.
+- Niezależna baza na koncie głównego rodzica, zero kosztów, brak centralnego rejestru. Żadnej implementacji ani prototypu bez polecenia. Przed GO wymagane dowody G01–14, rozstrzygnięcie blockerów i jawna zgoda właściciela projektu.
+
+## Projekt wizualny
+[35-visual-handoff.md](docs/35-visual-handoff.md): 110 widoków, 222 reprezentacje, 10 szczegółowych plansz SVG, podgląd logo w repozytorium. Pełny pakiet zatwierdzony i zapisany w docs/brand/assets/ (DEC-030). Projekt statyczny do przeglądu, nie test aplikacji.
+
+## Status SRS 1.0
+[Raport gotowości](docs/36-srs-readiness.md) jest aktualnym punktem odniesienia: RC, nie wydano, STOP. 260 odpowiedzi, 92 reguły, 358 wierszy macierzy, 110 widoków/222 reprezentacje, 29 pakietów TODO, 199 planowanych pozycji NOT RUN. PR #1 scalony; PR #2 po kontroli skierowany na main i oczekuje zgody; OD-R zatwierdzone w DEC-029. P0 wymaga odrębnego polecenia; wydanie dokumentacji nie jest GO.
+
+## DEC-029 — reguły wykonawcze
+[37-execution-rules.md](docs/37-execution-rules.md) i [38-execution-tests.md](docs/38-execution-tests.md): 92 reguły U, 10/10 grup zaakceptowanych. 260 odpowiedzi, 358 wierszy, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO. Aktualny raport 36. Nadal RC/STOP.
+
+## Kontrola wizualna
+[39-visual-review.md](docs/39-visual-review.md): rozdzielone role COM-14, manifest zasobów, 222 reprezentacje 110 ID. Pełne PNG dostarczone; 222 rendery PASS i akceptacja właściciela. RC/STOP.
+
+## DEC-030 — ostateczne logo
+[Zasoby marki](docs/brand/assets/) — znak bez liścia zatwierdzony przez właściciela. [Manifest SHA-256](docs/brand/SHA256SUMS.txt). 10 aktualnych SVG zsynchronizowano z nowym podglądem. RC-03 i RC-04 zamknięte dokumentacyjnie. Status RC/STOP.
+
+## Wielojęzyczność (DEC-031)
+TEG od początku musi być łatwo tłumaczony przez oddzielne słowniki językowe, bez zmian logiki i układu ekranów. Angielski domyślny i polski w MVP. Szczegóły [FR-UI-34](docs/07-ui-ux.md), test AC-UI-22. Bez płatnych usług tłumaczeniowych.
+
+## Aktualny stan PR (RC-06)
+PR #1 scalony za zgodą, gałąź źródłowa zachowana. PR #2 skierowany na main i oczekuje odrębnej zgody na scalenie. Raport 36: 358 pozycji wymagań/reguł + 10 GAP, 185 AC + 14 G NOT RUN. Brak kodu aplikacji, P0 i GO. DEC-032: angielski bazowy/fallback, polski dodatkowy w MVP.

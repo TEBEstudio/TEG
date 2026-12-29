@@ -43,8 +43,12 @@ Lista od najnowszych, filtr typu i przeczytania, otwarcie szczegółu, oznacz ja
 Rodzic włącza przypomnienia i wybiera interwał (P: np. 12/24/48 h, domyślnie wyłączone). Dotyczą tylko oczekujących wniosków, które może rozpatrzyć; przypomnienie zbiorcze zamiast jednego alertu na wniosek (P). Przy synchronizacji ponownie sprawdzić aktualny stan, ostatni alert, ciszę i uprawnienia. Identyfikator okresu przypomnienia zapobiega duplikatom; lokalne alerty mogą różnić się między urządzeniami, nie gwarantować dokładnej godziny. Po rozpatrzeniu nie planować nowych przypomnień. Nie uruchamiać płatnego harmonogramu.
 
 ## Mechanizm Android i ograniczenia (P)
-Najpierw skrzynka Firestore i powiadomienia lokalne po synchronizacji. Sprawdzić możliwość WorkManager z ograniczeniami systemu, baterii, dostępu i uprawnień; nie traktować go jako gwarantowanej usługi push ani dokładnego harmonogramu. FCM tylko jeśli istnieje bezpłatny, zaufany sposób wysłania; nigdy klucz serwera w APK. Brak płatnych funkcji i usług. Wymaga prototypu, w razie braku dostarczenia w tle opisać ograniczenie — wymóg systemowy jest warunkowy. Ograniczać odczyty, nie odpytywać ciągle bazy. 
+Najpierw skrzynka Firestore i powiadomienia lokalne po synchronizacji. Sprawdzić możliwość WorkManager z ograniczeniami systemu, baterii, dostępu i uprawnień; nie traktować go jako gwarantowanej usługi push ani dokładnego harmonogramu. U: AR-34 wybiera lokalne powiadomienia i WorkManager; FCM poza przyjętym rozwiązaniem MVP, ewentualna zmiana tylko przez nową decyzję. Nigdy klucz serwera w APK. Brak płatnych funkcji i usług. Wymaga prototypu, w razie braku dostarczenia w tle opisać ograniczenie — wymóg systemowy jest warunkowy. Ograniczać odczyty, nie odpytywać ciągle bazy. 
 ## Dane logiczne (P)
 NotificationEvent(id,familyId,type,sourceId,sourceVersion,occurredAt); NotificationRecipient(eventId,memberId,readAt,visibilityScope); NotificationPreferences(memberId,categoryFlags,quietStart,quietEnd,reminderEnabled,reminderInterval); ReminderState(memberId,periodKey,lastAlertAt); LocalDelivery(deviceId,eventId,deliveredAt). Dostęp i retencja według FAMILY. 
 ## Testy
 AC-NOT-01–08 w 12-testing.md.
+
+## Aktualizacja normatywna — ankieta nr 6 (U)
+BR6-61: domyślna retencja centrum 90 dni; lokalny WorkManager bez płatnego harmonogramu; mechanizm usuwania i ochrony historii do potwierdzenia po P0.
+W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.

@@ -1,7 +1,7 @@
 # Design system TEG
-U: hybrydowy styl, zieleń/grafit, Material Design 3, jasny/ciemny/systemowy, bez maskotki. Wszystkie konkretne tokeny poniżej P; zatwierdzony kierunek nie oznacza finalnego logo.
-## Logo
-Koncepcja: jeden znak z trzema czytelnymi motywami — check (Task), moneta (Earn), rosnący liść/strzałka (Grow) — oraz wordmark TEG. Wersja monochromatyczna, mała ikona i pełny znak. Ikona Android z bezpieczną strefą adaptive icon; bez drobnych napisów. Projekt wektorowy do wykonania i przeglądu, nie gotowy asset.
+U: hybrydowy styl, zieleń/grafit, Material Design 3, jasny/ciemny/systemowy, bez maskotki. Wszystkie konkretne tokeny poniżej P; logo zatwierdzone odrębnie w DEC-030.
+## Logo (U, DEC-030)
+Obowiązuje zatwierdzony przez właściciela znak bez liścia na kominie domku: dom, skarbonka, ręka z monetą, check, wykres wzrostu i wordmark TEG. Wzorzec rastrowy: [logo-master.png](brand/assets/logo-master.png). Pełny pakiet: brand/assets/; kontrola SHA-256: brand/SHA256SUMS.txt. Nie odtwarzać poprzedniej wersji z liściem. Podgląd brand/logo-preview-indexed.png służy wyłącznie do makiet. Zachować proporcje, kolorystykę i przezroczystość wzorca. Warstwy adaptacyjne dostarczone, maski i czytelność wymagają sprawdzenia na urządzeniu. Wektor i monochromatyczna warstwa tematyczna nie są dostarczone. Tokeny interfejsu bez zmian.
 ## Tokeny kolorów (P)
 | Rola | Jasny | Ciemny |
 |---|---|---|
@@ -50,3 +50,6 @@ Systemowy font Android (bez zakupu fontów). Skala sp: display 32/40, headline 2
 Warianty każdego: domyślny, fokus, wciśnięty, nieaktywny, ładowanie/błąd jeśli właściwe; dostępny opis i obsługa klawiatury. Nie dodawać płatnych zależności. Animacje P: 150–250 ms przejścia, krótki sukces do 600 ms, redukcja ruchu i opcja wyłączenia. Brak migotania.
 ## Układy (P)
 Telefon pionowy: jedna kolumna, 5 pozycji dolnych, przewijany content. Tablet: przy szerokości dostępnej >= 600 dp dwie kolumny/lista–szczegół gdy sensowne, zachować dolny pasek pięciu zakładek; nie rozciągać formularzy na całą szerokość. Reagować na rozmiar okna, tekst i klawiaturę, nie tylko typ urządzenia. 
+
+## Lokalizacja — DEC-031
+Komponenty otrzymują tekst ze słownika językowego, nie z hardkodowanych napisów. Układ ma tolerować wydłużenie etykiet, zawijanie, zmianę kolejności składni, Unicode i liczby mnogie; nie zmniejszać czytelności ani dotykowych obszarów w celu zmieszczenia tłumaczenia. Dłuższe teksty i RTL (gdy dodany) zweryfikować przed wydaniem języka. Zasoby marki bez zmian.
