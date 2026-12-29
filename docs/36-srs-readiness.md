@@ -38,3 +38,6 @@ RC-04 częściowo poprawiono: COM-14 rozdzielony wg ról, 220 ID wariantów spra
 
 ## Aktualizacja DEC-030
 Ostateczny znak bez liścia zaakceptowany. Pełne zasoby w brand/assets/ w 629bf3d, manifest w 167af1a, podglądy 10 SVG w e0dced5. RC-03 zamknięty w zakresie dostarczenia zasobów. RC-04 pozostaje otwarty: brak pełnej kontroli renderów, dostępności i odbioru układów. 260 odpowiedzi, 92 reguły, 358 wierszy, 199 NOT RUN, 29 TODO. SRS RC / STOP; brak GO, prototypu, implementacji i scalenia.
+
+## Kontrola stanów po DEC-030
+Commit 3318a7b: P-03 odrębne akcje poprawki i odrzucenia; P-09/P-10/X-08 nieaktywne akcje przed zaznaczeniem potwierdzenia; P-16 pojedyncza zakładka Finanse z odpowiednią treścią; X-01 komunikat bez wewnętrznych identyfikatorów. 12 wariantów poprawionych. Ponownie odczytano wszystkie 10 aktualnych plansz, potwierdzono 222 reprezentacje i liczebności ID per plansza, brak trzech starych sformułowań. To kontrola statyczna SVG, nie pełne renderowanie. Środowisko lokalne nie może pobrać raw.githubusercontent.com (błąd DNS); dostępne narzędzie odczytu zwraca tekst, nie render. RC-04 pozostaje otwarty do przeglądu obrazów, pełnej kontroli tekstu/kontrastu i akceptacji układów. Testy aplikacji oraz G NOT RUN; nie uruchomiono P0 ani implementacji.

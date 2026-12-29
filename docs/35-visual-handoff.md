@@ -53,3 +53,6 @@ COM-14 rozdzielony w commit a6edfa5: dziecko na planszach com-*, rodzic na com-1
 
 ## DEC-030
 Wszystkie 10 aktualnych SVG hifi otrzymało nowy podgląd w e0dced5. 222 reprezentacje 110 ID zachowane. Dostarczenie i akceptacja znaku zamknięte; pełny odbiór renderów i testy urządzeń pozostają otwarte.
+
+## Kontrola stanów po DEC-030
+Commit 3318a7b: P-03 odrębne akcje poprawki i odrzucenia; P-09/P-10/X-08 nieaktywne akcje przed zaznaczeniem potwierdzenia; P-16 pojedyncza zakładka Finanse z odpowiednią treścią; X-01 komunikat bez wewnętrznych identyfikatorów. 12 wariantów poprawionych. Ponownie odczytano wszystkie 10 aktualnych plansz, potwierdzono 222 reprezentacje i liczebności ID per plansza, brak trzech starych sformułowań. To kontrola statyczna SVG, nie pełne renderowanie. Środowisko lokalne nie może pobrać raw.githubusercontent.com (błąd DNS); dostępne narzędzie odczytu zwraca tekst, nie render. RC-04 pozostaje otwarty do przeglądu obrazów, pełnej kontroli tekstu/kontrastu i akceptacji układów. Testy aplikacji oraz G NOT RUN; nie uruchomiono P0 ani implementacji.
