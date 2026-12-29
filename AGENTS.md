@@ -34,3 +34,6 @@ Przed pracą sprawdź docs/36-srs-readiness.md i aktualne OD-R. RC nie upoważni
 
 ## DEC-029
 Stosuj zatwierdzone R01–R10 w docs/37-execution-rules.md wraz z wcześniejszymi U. Szczegóły algorytmów 31/32, testy 38, macierz 28. Nie traktuj historycznych OD-R jako braku zgody biznesowej; nierozstrzygnięte kontrakty i dowody nadal blokują zależne prace. Brak P0 bez odrębnego polecenia, brak domeny bez GO. NFR-COST-01 i DEC-027 bez zmian.
+
+## Aktualizacja wizualna
+Czytaj 39-visual-review.md. COM-14 ma osobne warianty w hifi. Przed M1-02 sprawdź obecność pełnych PNG w docs/brand/assets/ względem brand/SHA256SUMS.txt; nie używaj podglądu jako mastera. Nie oznaczaj statycznej kontroli jako zaliczonych AC.

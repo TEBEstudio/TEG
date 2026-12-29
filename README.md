@@ -68,3 +68,6 @@ Jedna rodzina = jedna niezależna baza na koncie głównego rodzica. Firebase wa
 
 ## DEC-029 — reguły wykonawcze
 [37-execution-rules.md](docs/37-execution-rules.md) i [38-execution-tests.md](docs/38-execution-tests.md): 92 reguły U, 10/10 grup zaakceptowanych. 260 odpowiedzi, 358 wierszy, 185 AC + 14 G = 199 NOT RUN, 29 pakietów TODO. Aktualny raport 36. Nadal RC/STOP.
+
+## Kontrola wizualna
+[39-visual-review.md](docs/39-visual-review.md): rozdzielone role COM-14, manifest zasobów, 222 reprezentacje 110 ID. Pełne PNG i renderowany odbiór nadal otwarte. RC/STOP.

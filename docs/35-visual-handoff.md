@@ -47,3 +47,6 @@ Wczytać pełny master, obejrzeć wszystkie plansze, zatwierdzić copy i ikonogr
 
 ## Stan po audycie SRS
 COM-14 ma dwa konteksty nawigacyjne w ramach jednego logicznego ID (19-navigation.md). Łączna etykieta w statycznej planszy jest oznaczeniem referencyjnym, nie finalnym copy. Do odbioru nadal wymagane osobne renderowane warianty, pełny pakiet PNG w repo, sprawdzenie dostępności, pełne przejrzenie plansz i akceptacja właściciela. Nie oznaczać AUD-22/23 jako zamknięte.
+
+## Aktualizacja odbioru
+COM-14 rozdzielony w commit a6edfa5: dziecko na planszach com-*, rodzic na com-14-parent-*. 220 bazowych wariantów + 2 dodatkowe role = 222 reprezentacje, 110 ID. Manifest SHA256 pełnych zasobów w brand/SHA256SUMS.txt, lokalny ZIP sprawdzony; pełny pakiet jeszcze nie w Git. Raport 39-visual-review.md; pełny renderowany odbiór otwarty.

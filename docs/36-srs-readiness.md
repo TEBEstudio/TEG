@@ -32,3 +32,6 @@ SRS 1.0 może zostać zatwierdzony jako dokument z jawnym rejestrem warunków te
 
 ## Aktualizacja DEC-029
 260 odpowiedzi + 92 reguły wykonawcze zatwierdzone. RC-05: zamknięta akceptacja biznesowa OD-R01–10; techniczne kontrakty, szczegóły niewynikające z decyzji, dowody G oraz przegląd prawny pozostają otwarte. 358 wierszy macierzy, 185 AC + 14 G = 199 planowanych pozycji NOT RUN, 29 pakietów TODO. RC-03/04: pełne PNG w Git i odbiór wizualny nadal otwarte; RC-06 przegląd PR, RC-07 G01–14, RC-08 kontrakty i ADR. RC / NIE WYDANO / STOP. Bez P0, implementacji i scalania.
+
+## Aktualizacja wizualna
+RC-04 częściowo poprawiono: COM-14 rozdzielony wg ról, 220 ID wariantów sprawdzonych statycznie, 2 dodatkowe reprezentacje rodzica. Pełny renderowany odbiór nadal otwarty. RC-03: lokalny ZIP i manifest 19 plików zweryfikowano, pełne PNG nie zostały przesłane. Raport 39-visual-review.md. RC/STOP, 199 NOT RUN, brak GO.

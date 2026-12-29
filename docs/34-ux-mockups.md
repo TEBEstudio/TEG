@@ -63,3 +63,6 @@ Sprawdź wszystkie ID i dojścia; przejrzyj copy, kontrast, większy tekst, dłu
 
 ## Aktualizacja szczegółowa
 Powyższe plansze są starszą wersją strukturalną. Aktualne 8 plansz w mockups/hifi/ zawierają 220 wariantów z indywidualnym copy i przykładowymi danymi. Osadzony jest pomniejszony podgląd rzeczywistego logo, nie sam napis i nie produkcyjny master. Aktualny manifest, ograniczenia i zasady odbioru w [35-visual-handoff.md](35-visual-handoff.md).
+
+## Aktualizacja COM-14
+Aktualne plansze hifi rozdzielają etykiety Rozwój/Rodzina zgodnie z rolą: dziecko w com-*, rodzic w com-14-parent-*. 110 ID, 222 reprezentacje (220 bazowych + 2). Raport 39.

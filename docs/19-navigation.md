@@ -33,3 +33,6 @@ Oddzielny stos dla zakładki, powrót Android cofa szczegół, ponowny wybór ak
 
 ## Odbiór COM-14 (obie role)
 Jeden logiczny ID i dwa konteksty autoryzacji: dziecko ma Start/Zadania/Bank/Rozwój/Więcej, dorosły Start/Zadania/Bank/Rodzina/Więcej. Nie stosować łącznej etykiety z planszy referencyjnej. P-23 dostępne wyłącznie w dozwolonym zakresie dorosłego. Powrót zachowuje właściwą rolę i dozwoloną trasę. Weryfikacja AC-UI-02 i AC-BR6-42 pozostaje NOT RUN.
+
+## Aktualizacja plansz
+COM-14: osobne makiety dziecka w com-light/dark oraz rodzica w com-14-parent-light/dark (mockups/hifi/). Łączna etykieta usunięta z aktualnych plansz. Starsze plansze są historyczne.
