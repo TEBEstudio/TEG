@@ -25,3 +25,6 @@ Warunek U: oddzielna baza na koncie rodzica. Na dwóch niezależnych kontach rod
 
 ## Kryteria po ankiecie nr 6
 G05: okres ochronny 72 h (BR6-86); G06: BR6-01–18,41–57; G07: wektory 32 i zasady BR6-19–40; G08/09: BR6-58–65; G10: retencja 90 dni; G11: utrata klucza BR6-89; G12: obciążenie i rezerwa powyżej, każda rodzina osobno; G13: BR6-71–77; G14: maksymalna automatyzacja, ewentualny przewodnik konsoli wymaga zgody po prototypie; rodzic jest zaufanym administratorem (BR6-83–85). GO wyłącznie po wszystkich dowodach i rozwiązaniu blockerów (BR6-90). Wszystkie NOT RUN.
+
+## Rozszerzenie DEC-029
+G05: sprzeciw i ponowna autoryzacja po 72 h, odwołanie sesji; G06: próg dzienny, stan aktywności, granice i korekty, blokada celu; G07: dokładna arytmetyka, kapitalizacja i reszta zaokrągleń pożyczek; G08/09: retencja, bezpieczna rotacja kopii, szyfrowanie uwierzytelnione (AES-256-GCM rekomendowane warunkowo), odzyskanie; G13: katalog/XP bez backfill. Wymagać dowodów AC-R w 38. G01–14 nadal NOT RUN, żadnej zmiany kryteriów kosztowych i własności.
