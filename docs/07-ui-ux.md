@@ -36,7 +36,7 @@ Status: 40 decyzji U zatwierdzonych w ankiecie nr 4, 2026-12-28. P = propozycja 
 | FR-UI-31 | Opcjonalne dźwięki i wibracje |
 | FR-UI-32 | Skalowanie tekstu zgodnie z Androidem |
 | FR-UI-33 | Wysoki kontrast, TalkBack, opisy ikon, statusy niezależne od koloru |
-| FR-UI-34 | Polski w MVP, gotowość na tłumaczenia |
+| FR-UI-34 | Angielski domyślny i angielski domyślny i polski w MVP, gotowość na tłumaczenia |
 | FR-UI-35 | Pionowy układ na telefonach |
 | FR-UI-36 | Responsywny układ tabletów |
 | FR-UI-37 | Krótki przewodnik możliwy do pominięcia |
@@ -74,7 +74,9 @@ UiPreferences(memberId,theme,homeTileVisibility,soundEnabled,hapticEnabled,succe
 
 ## Kontrakt lokalizacji — FR-UI-34 / DEC-031 (U: łatwe tłumaczenia)
 - Wszystkie teksty dostarczane przez aplikację (menu, przyciski, etykiety, komunikaty, błędy, walidacja, powiadomienia, onboarding, pomoc, edukacja, opisy dostępności, raporty i eksporty) mają stabilne klucze w plikach językowych oddzielonych od kodu i logiki. Nie składać zdań z tłumaczonych fragmentów.
-- Język MVP: polski. Dodanie następnego języka przez przygotowanie zestawu tłumaczeń nie wymaga zmian logiki ani układów ekranów; przy zasobach kompilowanych wymaga nowego buildu APK. Domyślne polskie zasoby są kompletne; brakujące tłumaczenie ma bezpieczny polski fallback, bez pustych etykiet i kluczy widocznych użytkownikowi. Nie pobierać tłumaczeń z płatnych usług.
+- Języki MVP: angielski (domyślny) i polski. Dodanie następnego języka przez przygotowanie zestawu tłumaczeń nie wymaga zmian logiki ani układów ekranów; przy zasobach kompilowanych wymaga nowego buildu APK. Domyślne angielskie i dodatkowe polskie zasoby są kompletne; brakujące tłumaczenie ma bezpieczny angielski fallback, bez pustych etykiet i kluczy widocznych użytkownikowi. Nie pobierać tłumaczeń z płatnych usług.
 - Zachować nazwy i treści wpisane przez użytkowników bez automatycznego tłumaczenia. Statusy, enumy, identyfikatory i wartości księgi przechowywać niezależnie od języka; lokalizować jedynie prezentację. Daty, liczby, kwoty i liczby mnogie zgodnie z locale; język nie zmienia waluty rodziny, wartości księgowych ani strefy rozliczeń.
-- Obsłużyć dłuższe teksty, znaki Unicode i odmiany liczebników; nie przycinać istotnych informacji. Przy dodawaniu języków RTL zweryfikować kierunek układu i tekstu. Polski domyślny; wybór sposobu zmiany języka (systemowy i ewentualnie w aplikacji) oraz lista przyszłych języków pozostają do późniejszego ustalenia.
-- Proponowany techniczny mechanizm (P, do kontraktu Android): res/values/strings.xml i plurals, oddzielne res/values-<kod>/strings.xml, np. values-en; treści edukacyjne i FAQ jako lokalizowane zasoby. Stabilne klucze, opis kontekstu dla tłumacza, kontrola kompletności, zgodności parametrów i duplikatów. Nie wymagać zewnętrznego serwera ani automatycznego tłumaczenia w czasie działania.
+- Obsłużyć dłuższe teksty, znaki Unicode i odmiany liczebników; nie przycinać istotnych informacji. Przy dodawaniu języków RTL zweryfikować kierunek układu i tekstu. Angielski domyślny; wybór sposobu zmiany języka (systemowy i ewentualnie w aplikacji) oraz lista przyszłych języków pozostają do późniejszego ustalenia.
+- Proponowany techniczny mechanizm (P, do kontraktu Android): res/values/strings.xml i plurals, oddzielne res/values-<kod>/strings.xml, np. values-pl; treści edukacyjne i FAQ jako lokalizowane zasoby. Stabilne klucze, opis kontekstu dla tłumacza, kontrola kompletności, zgodności parametrów i duplikatów. Nie wymagać zewnętrznego serwera ani automatycznego tłumaczenia w czasie działania.
+
+DEC-032: angielski jest słownikiem bazowym i językiem domyślnym, polski dodatkowym językiem MVP. Zasoby bazowe values/ zawierają angielski; values-pl/ polski. Wcześniejsze ankiety zachowują historyczne odpowiedzi; obowiązuje DEC-032. 

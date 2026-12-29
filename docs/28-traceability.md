@@ -116,7 +116,7 @@ Status: statyczne powiązania robocze, nie dowód pełnego pokrycia. Mapowanie 1
 | FR-UI-31 | 07,17–20 | COM-09 / P-19 | 07: zasady prezentacji i interakcji | AC-UI-21 | M5-01 | MAP |
 | FR-UI-32 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-17 | M1-02, M5-01 | MAP |
 | FR-UI-33 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-18/19/20 | M1-02, M5-01 | MAP |
-| FR-UI-34 | 03,07,08,17,20 / DEC-031 | wszystkie widoki i treści systemowe | oddzielne słowniki; polski fallback; niezależne kody domenowe | AC-UI-22 (rozszerzony) | M1-02, M5-01 | MAP / NOT RUN |
+| FR-UI-34 | 03,07,08,17,20 / DEC-031 | wszystkie widoki i treści systemowe | oddzielne słowniki; angielski fallback; niezależne kody domenowe | AC-UI-22 (rozszerzony) | M1-02, M5-01 | MAP / NOT RUN |
 | FR-UI-35 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-22 | M1-02, M5-01 | PARTIAL: GAP-08 |
 | FR-UI-36 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-22 | M1-02, M5-01 | PARTIAL: GAP-08 |
 | FR-UI-37 | 07,17–20 | A11Y / COM-06/10 | 07: zasady prezentacji i interakcji | AC-UI-23 | M1-02, M5-01 | MAP |

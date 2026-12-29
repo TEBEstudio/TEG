@@ -5,7 +5,7 @@ Task. Earn. Grow. (Zadanie. Zarobek. Wzrost.) to rodzinna aplikacja Android wspi
 ## Odbiorcy
 Dzieci i nastolatki, rodzice, delegowani opiekunowie. Jeden APK, odrębne role i widoki; indywidualne parametry i uprawnienia. Jedna niezależna baza na koncie głównego rodzica każdej rodziny, bez centralnego rejestru rodzin i dostępu administracyjnego TEBEstudio.
 ## MVP (U)
-FAMILY, TASK, EARN/EXCHANGE/BANK, cele, pożyczki, raporty i eksport CSV/PDF, powiadomienia wewnętrzne i warunkowo Android, opcjonalne osiągnięcia i XP, edukacja kontekstowa, kalkulatory i informacja zwrotna. Android 10+, Kotlin/Compose/Material 3, polski, dostępność, podpisany APK. Zdjęcia i kopie na prywatnym Drive; Firestore Spark warunkowo po prototypie. Brak kieszonkowego, rankingów i kar punktowych niezwiązanych z zadaniem.
+FAMILY, TASK, EARN/EXCHANGE/BANK, cele, pożyczki, raporty i eksport CSV/PDF, powiadomienia wewnętrzne i warunkowo Android, opcjonalne osiągnięcia i XP, edukacja kontekstowa, kalkulatory i informacja zwrotna. Android 10+, Kotlin/Compose/Material 3, angielski domyślny i polski, dostępność, podpisany APK. Zdjęcia i kopie na prywatnym Drive; Firestore Spark warunkowo po prototypie. Brak kieszonkowego, rankingów i kar punktowych niezwiązanych z zadaniem.
 ## Poza MVP
 Przydzielanie zadań, terminy i monitorowanie, wyzwania, budżet oraz lekcje i quizy offline — etap II. Brak prawdziwych przelewów bankowych, reklam, płatnej infrastruktury i zewnętrznego śledzenia.
 ## Kryteria sukcesu
