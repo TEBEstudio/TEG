@@ -38,7 +38,7 @@ Dziecko wpisuje nazwę, opis i proponowane punkty. Rodzic odrzuca z uzasadnienie
 IN_PROGRESS -> SUBMITTED -> APPROVED / REJECTED / NEEDS_REVISION.
 NEEDS_REVISION -> IN_PROGRESS -> SUBMITTED (historia prób).
 IN_PROGRESS -> CANCELLED / EXPIRED. Rodzic może anulować także zgłoszenie przed akceptacją z uzasadnieniem. Stany końcowe nie są edytowane; błędy koryguje osobna operacja audytowa.
-P: zadanie wyłączne zachowuje blokadę do zgłoszenia; przy poprawce rezerwacja ponownie sprawdzana. Limity obejmują zatwierdzone i aktywnie zarezerwowane wynagradzane wykonania; odrzucenie/anulowanie zwalnia miejsce. Po limicie dziecko widzi informację o braku dostępnej nagrody; opcjonalne wykonanie bez nagrody wymaga doprecyzowania. Okresy kalendarzowe w strefie rodziny, przypisane według startu; zmiana reguł nie działa wstecz. Dokładne zasady wyjątków do zatwierdzenia.
+U (BR6-08–17): jedno aktywne zadanie dziecka; zadanie wyłączne zachowuje blokadę do ostatecznej decyzji, także przy zgłoszeniu i poprawce. Rezerwacja limitu przy starcie, rozliczenie po akceptacji; odrzucenie/anulowanie/wygaśnięcie zwalnia miejsce. Po limicie wykonanie bez nagrody możliwe po wyraźnym potwierdzeniu dziecka. Okresy kalendarzowe w strefie rodziny, przypisane według startu; zmiana reguł nie działa wstecz. Dokładne zasady wyjątków do zatwierdzenia.
 
 ### Dane logiczne (P)
 TaskDefinition: id, familyId, name, description, active, defaultPoints, perChildOverrides, limitCount, limitPeriod, limitScope, allowParallel, expiryDuration, photoPolicy.
@@ -78,7 +78,7 @@ FR-UI-01–40 w [07-ui-ux.md](07-ui-ux.md): styl hybrydowy, zieleń/grafit, Mate
 Przydzielanie zadań, terminy i monitorowanie terminowości (konsekwencje nie mogą naruszać decyzji o braku kar punktowych niezwiązanych z wykonaniem zadania); wyzwania, budżet planowanych wydatków, lekcje i quizy offline. P: harmonogramy cykliczne i dodatkowe raporty. Nie implementować w MVP bez zmiany zakresu.
 
 ## Otwarte decyzje
-Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, moment zwalniania blokad i rozliczania limitów oraz propozycje algorytmów pożyczkowych. Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.
+Implementacyjne szczegóły architektury bez opłat, parowanie i logowanie nazwą, odwoływanie sesji, powiadomienia w tle, prywatny Drive, odzyskanie administratora, automatyzacja odsetek i kopii, pozostałe szczegóły slotu aktywności, granic czasu i algorytmów pożyczkowych (OD-R02/09). Zatwierdzone decyzje w [10-decisions.md](10-decisions.md); propozycje P nie są zatwierdzonymi wymaganiami.
 
 Rejestr reguł: [04-business-rules.md](04-business-rules.md). Macierz: [28-traceability.md](28-traceability.md). Otwarte decyzje: [29-open-decisions.md](29-open-decisions.md). 14 bramek NOT RUN; STOP dla domeny.
 

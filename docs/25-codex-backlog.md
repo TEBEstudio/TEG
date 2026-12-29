@@ -1,5 +1,5 @@
 # Backlog dla Codexa (P)
-Status: wszystkie TODO / właściwa implementacja zablokowana do GO. Po zatwierdzeniu dokumentacji rozpocząć wyłącznie P0 na osobnym branchu; nie rozpoczynać zadań M bez decyzji GO. Wiersze to pakiety robocze, przed wykonaniem rozdzielać na pojedyncze małe PR według szablonu. Ścieżki planowane, nie istniejące pliki.
+Status: wszystkie TODO / właściwa implementacja zablokowana do GO. P0 na osobnym branchu dopiero po odrębnym jawnym poleceniu i zatwierdzeniu środowiska; samo zatwierdzenie dokumentacji nie uruchamia prac; nie rozpoczynać zadań M bez decyzji GO. Wiersze to pakiety robocze, przed wykonaniem rozdzielać na pojedyncze małe PR według szablonu. Ścieżki planowane, nie istniejące pliki.
 | ID | Zadanie | Wymagania | Obszar/pliki | Odbiór | Zależności |
 |---|---|---|---|---|---|
 | P0-01 | Bramka kosztów i narzędzia | AR-01–13,53 | 22,24; później spike/ | G01; wstępny kosztorys G12, nie PASS | brak |
@@ -15,8 +15,8 @@ Status: wszystkie TODO / właściwa implementacja zablokowana do GO. Po zatwierd
 | M1-01 | Szkielet Gradle, Hilt, testy CI | AR-01–06,46–52 | app, gradle, .github | build/lint/unit | P0-08 |
 | M1-02 | Design system i nawigacja | FR-UI-01–12,32–40 | designsystem, navigation | AC-UI-01/02/17–24 | M1-01 |
 | M1-03 | Dane lokalne i stany sync | AR-10–13,30–32 | data/local, core | AC-UI-16/24, AC-FAM-21 | M1-01 |
-| M1-04 | FAMILY onboarding i sesje | FR-FAM-01–04,10–22, AR-08/09 | feature/family, data/auth | AC-FAM-01–05,12–20, G14 regresja | M1-01–03 |
-| M1-05 | Delegacje, flagi, kopie | FR-FAM-05–09,23–26 | feature/family, data/drive, firebase | AC-FAM-05–11,21–27 | M1-04 |
+| M1-04 | FAMILY onboarding i sesje | FR-FAM-03/04/10–22, AR-08/09 | feature/family, data/auth | AC-FAM-01–05,12–20, G14 regresja | M1-01–03 |
+| M1-05 | Delegacje, flagi, kopie | FR-FAM-01/02/05–09/23–26 | feature/family, data/drive, firebase | AC-FAM-05–11,21–27 | M1-04 |
 | M2-01 | Katalog i propozycje TASK | FR-TASK-01–09 | feature/tasks, domain | AC-TASK-01/03/09 | M1-05 |
 | M2-02 | Start, limity, zdjęcia, poprawki | UC-TASK-001/002 | feature/tasks, data/drive | AC-TASK-02/05–08/10 | M2-01 |
 | M2-03 | Księga i akceptacja zadania | FR-BANK-01, AR-37 | domain, data/firestore, firebase | AC-TASK-04/11, AC-SEC-01 | M2-02 |
@@ -39,3 +39,6 @@ ID i cel; wymagania U i zaakceptowane P; zakres/poza zakresem; dokładne ścież
 
 ## Rozszerzenie odbioru po ankiecie nr 6
 29 pakietów zachowanych. Wymagania BR6 i testy AC-BR6 obowiązkowo dodać do zadań zgodnie z 28 (90 wierszy). P0-04: AC-BR6-01–12,23–29 w zakresie G06; P0-05: 13–22,36–38, FV i G07/G13; P0-06: 30–31,33 w zakresie G08/G09; P0-07: 32,43 w G10/G11; P0-03: 41; P0-09: 40; P0-10: 39; P0-08: 42,44 w zakresie bramki i planu, nie gotowego UI. M4-01: 34–35. Wszystkie 44 AC w regresji M5, 42 obejmuje przegląd po P0 i przed UI. G12 skala 100 wykonań, 50 operacji dziennie, 10 dzieci/6 dorosłych/5 urządzeń per profil, rezerwa 50%, per projekt rodziny. G14: proces konfiguracji, przewodnik tylko po odrębnej akceptacji. Właściwa implementacja zależna od GO oraz uzgodnienia OD-R i kontraktów; wszystkie TODO/NOT RUN.
+
+## Korekta audytu końcowego
+M1-05 odpowiada za FR-FAM-01/02 (delegacje). M2-03: kontrakt księgi i rachunku punktowego, M3-01: pełny FR-BANK-01 (dwa rachunki, jedna waluta, bez odsetek punktowych i kieszonkowego). Przed P0-08 rozstrzygnąć kontrakty wymagane do wiarygodnych dowodów G; pozostałe kontrakty zależne zatwierdzić po P0 i przed właściwym pakietem M. Nie uznawać GO za odbiór wizualny; M1-02 wymaga pełnych zasobów i przeglądu zgodnie z 35. AC-BR6-42 jest przeglądem dokumentacji, nie testem runtime. Wszystkie 29 pakietów TODO.
