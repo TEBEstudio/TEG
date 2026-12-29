@@ -1,0 +1,8 @@
+{
+  "name": "teg-p0-01",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "firebase-tools": "14.27.0"
+  }
+}
