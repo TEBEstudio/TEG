@@ -100,3 +100,6 @@ Testy są planem, nie wynikami. Testować również brak opłat przy limitach, b
 | AC-UI-23 | Przewodnik pominięty, lokalna pomoc offline | Dostęp do funkcji po autoryzacji, pomoc dostępna |
 | AC-UI-24 | Offline, brak cache, niepełny raport | Widoczna aktualność, brak fałszywego zera i sukcesu |
 Dodatkowo każdy ekran katalogu 18-screen-catalog.md przechodzi test dostępu, stanów, akcji i walidacji; nie uznawać testów za wykonane. Kryteria A11Y w 20-accessibility.md.
+
+## Ankieta nr 5 — bramka architektoniczna
+13 eksperymentów G01–G13, procedura i kryteria PASS w [22-feasibility-gate.md](22-feasibility-gate.md). Wszystkie NOT RUN. Testować bezpośrednie żądania z niezaufanego klienta, nie tylko UI. Emulator nie zastępuje testu Spark, Drive i fizycznych urządzeń. Wynik FAIL/BLOCKED wymaga alternatywy i decyzji; bez billing. Po GO realizować testy domenowe z backlogu 25. 

@@ -1,0 +1,18 @@
+# AGENTS.md — instrukcje dla Codexa i współpracowników
+## Status i priorytety
+Projekt TEG jest na etapie specyfikacji. Nie twórz właściwego kodu domeny przed pisemną decyzją GO z 22-feasibility-gate.md. Prototyp tylko po osobnym poleceniu użytkownika. Źródła: docs/03-requirements.md, 02-users.md, 05-finances.md, 07-ui-ux.md, 14–20, 08-architecture.md, 21–26 oraz 10-decisions.md. U = zatwierdzone, P = propozycja; nie awansuj P samodzielnie. NFR-COST-01 ma pierwszeństwo. W razie sprzeczności zgłoś ją i wstrzymaj zależny zakres.
+## Nienaruszalne zasady
+- Zero kosztów infrastruktury, brak billing/Blaze, własnego serwera, płatnych bibliotek i zewnętrznego śledzenia. Nie twórz kont ani zasobów chmurowych bez zgody.
+- Android/Kotlin/Compose/Material3, minSdk29, Hilt, MVVM UI/Domain/Data. Jeden app, podział pakietów, zależności przypięte.
+- Nie ufaj APK, lokalnym rolom, deviceId, zegarowi i wyliczeniom klienta. Domyślna odmowa Rules, izolacja rodzin, weryfikacja członkostwa i sesji. Brak sekretów i rzeczywistych danych w Git/logach.
+- Firestore tylko strukturalne dane, Drive prywatne pliki. Nigdy publiczne linki, token rodzica w aplikacji dziecka, klucze administracyjne w APK.
+- Księga append-only, całkowite jednostki, atomowość, idempotencja, pełne pakiety, brak pozornego sukcesu offline. Dwie różne osoby gdy wymagana podwójna zgoda. Brak kar punktowych niezwiązanych z zadaniem, rankingów i kieszonkowego.
+- Nie osłabiaj zabezpieczeń ani nie omijaj limitów, aby zaliczyć test. Jeśli wymaganie niewykonalne bez kosztów, STOP i alternatywy do zatwierdzenia.
+## Procedura zadania
+1. Odczytaj zakres i identyfikatory, sprawdź stan repo oraz zależności z docs/25-codex-backlog.md.
+2. Pracuj na gałęzi zadania, nie bezpośrednio main. Mały zakres, bez przypadkowych refaktorów.
+3. Przed zmianą wskaż pliki i kryteria. Testuj poprawne działanie, odmowy, współbieżność, retry, offline i brak opłat odpowiednio do zadania.
+4. Uruchom dostępne testy lokalne i darmowe CI, podaj rzeczywiste polecenia i wyniki. Nie twierdź, że test przeprowadzono gdy nie było środowiska. Nie umieszczaj sekretów w dowodach.
+5. Uzupełnij dokumentację/ADR, otwórz PR, nie scalaj bez przeglądu. Raport: zmienione pliki, wymagania, testy PASS/FAIL/NOT RUN, ryzyka, następny krok. Nie wykonuj kolejnego zadania bez zlecenia.
+## Polecenia planowane
+Po utworzeniu projektu: ./gradlew lint test assembleDebug, ./gradlew connectedAndroidTest, testy emulatora Firebase wg docs/24-development-release.md. Obecnie brak kodu i wrappera; nie przedstawiaj tych poleceń jako wykonanych.

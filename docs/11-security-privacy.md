@@ -25,3 +25,6 @@ Zdarzenia i raporty wyłącznie w uprawnionych projekcjach danych; po cofnięciu
 
 ## UI/UX — ankieta nr 4
 Ukrycie funkcji nie zastępuje autoryzacji. Każda trasa, link z powiadomienia, raport, zdjęcie i akcja finansowa sprawdza aktualny zakres uprawnień. Nie wyświetlać cudzych danych w stanach ładowania, błędu ani nieaktualnego cache po wykryciu cofnięcia uprawnień. PIN/biometria i potwierdzenia zgodnie z FAMILY, bez pozornej zgody przy błędzie sieci. Wbudowane awatary/inicjały zamiast zdjęć profilowych. Nie przechowywać kodów zaproszeń w historii nawigacji ani logach. Testy AC-UI w 12-testing.md.
+
+## Ankieta nr 5 — granice zaufania
+U: anonimowy UID dziecka per urządzenie, nazwa/hasło dorosłego z e-mailem, linkowanie potwierdzone, własny OAuth Drive, Keystore, lokalne logi bez danych prywatnych, brak telemetrii. Reguły Firestore nie rozróżniają urządzeń współdzielących UID bez dodatkowej zaufanej tożsamości; nie uznawać deviceId za dowód. Login nazwą wymaga bezpiecznej mapy bez enumeracji; odsetki i odtworzenie muszą być zweryfikowane poza klientem. Drive ACL i OAuth osobno. Wszystkie zagrożenia G02–09, G13 w 22-feasibility-gate.md są otwarte do testów. NFR-COST-01 bez zmian.
