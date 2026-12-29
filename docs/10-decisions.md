@@ -52,3 +52,6 @@ Każda rodzina ma własną niezależną bazę na koncie głównego rodzica. Zast
 
 ## DEC-028 — ankieta nr 6 (U)
 90 odpowiedzi BR6-01–90 w [30-survey-6.md](30-survey-6.md); łącznie 260 odpowiedzi. Starsze propozycje obowiązują tylko w części niesprzecznej z nowymi decyzjami. DEC-027 i NFR-COST-01 bez zmian. Szczegółowe P i kwestie techniczne pozostają w 29-open-decisions.md; brak GO. 
+
+## DEC-029 (U) — OD-R01–10
+Wszystkie 92 reguły zaakceptowane bez uwag: [37-execution-rules.md](37-execution-rules.md). 260 odpowiedzi ankiet pozostaje bez zmian. Techniczne kontrakty, dowody G01–14, odbiór wizualny i przegląd prywatności pozostają otwarte. Brak GO.

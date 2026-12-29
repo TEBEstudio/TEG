@@ -30,3 +30,6 @@
 | OD-R09 | Konwencja/zaokrąglenie odsetek pożyczkowych, reszta rat, kotwica dnia i nadpłata, rozliczenie narosłych odsetek | G07 |
 | OD-R10 | Korekty częściowe, suma korekt, rezerwacja wypłaty z celu, raportowanie korekt | G06 |
 Wszystkie powyższe to otwarte doprecyzowania, nie nowe wymagania. Weryfikacja Firebase, Auth, Drive i zaufanych obliczeń pozostaje odrębna. Żadnego kodu/prototypu bez polecenia. 
+
+## Aktualizacja DEC-029 — zamknięcie decyzji biznesowych
+OD-R01–10: wszystkie grupy zaakceptowane, 92 reguły U w 37-execution-rules.md. Powyższe wpisy są historyczne w zakresie rozstrzygniętym przez DEC-029. Otwarte pozostają wyłącznie dowody wykonalności, techniczne kontrakty/ADR i szczegóły nieokreślone przez zatwierdzone reguły, przegląd prawny i odbiór wizualny. Nie ponawiać ankiety. G01–14 NOT RUN.

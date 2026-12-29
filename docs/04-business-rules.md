@@ -37,3 +37,6 @@ AUD-04/11–18/20/21/25 oraz AUD-31: patrz 29-open-decisions.md. Status P utrzym
 ## Aktualizacja normatywna — ankieta nr 6 (U)
 BR6-01–90 stanowią normatywne rozszerzenie rejestru; wszystkie wcześniejsze propozycje rozstrzygnięte przez te decyzje są U w zakresie dokładnie zatwierdzonego znaczenia. Szczegółowe przejścia i obliczenia 31–32; pozostałe P i OD-R w 29.
 W razie rozbieżności z wcześniejszym zapisem P lub starszym U obowiązuje dokładny zapis [30-survey-6.md](30-survey-6.md), rozwinięcie [31-business-spec.md](31-business-spec.md) i [32-financial-algorithms.md](32-financial-algorithms.md). Nierozstrzygnięte szczegóły pozostają P według 29. Nie oznacza wdrożenia ani wyniku testu.
+
+## DEC-029
+92 reguły wykonawcze w 37-execution-rules.md są normatywne wraz z BR6. W zakresie wcześniejszych P stosować zatwierdzone R01–R10, bez zmiany wcześniejszych niesprzecznych U. Techniczne rozwiązania i dowody nadal warunkowe.
