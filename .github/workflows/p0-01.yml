@@ -9,6 +9,18 @@ concurrency:
   group: p0-01-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  quota-simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Synthetic quota and retry test (no cloud requests)
+        run: node --test spike/p0-01/quota.test.mjs
   emulator:
     runs-on: ubuntu-latest
     timeout-minutes: 15
