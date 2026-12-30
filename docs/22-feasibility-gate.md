@@ -40,3 +40,6 @@ Projekt deweloperski Spark bez billing utworzony przez właściciela, Firestore 
 
 ## P0-01 — potwierdzenie konsolą 2026-12-29/30
 Zrzuty właściciela: 1 użytkownik anonimowy, pusta baza, 2 odmowy Rules, 0 szczytowych połączeń/nasłuchów. Usage and Billing: Spark No-cost, wyświetlone liczniki 0/50000 odczytów, 0/20000 zapisów i 0/20000 usunięć dziennie. Progi 1 GB danych i 10 GB transferu. Odczyt chwilowy, nie dowód rozliczenia końcowego ani zachowania po wyczerpaniu limitu. DEV PASS jako podtest; G01 PARTIAL, G12/G14 NOT RUN. Dalsze projekty A/B wymagają odrębnej zgody.
+
+## P0-01 — trzy projekty, jeden APK (2026-12-30)
+CI 52834181960 (76f8160) SUCCESS. Właściciel zarejestrował A/B według procedury odrębnych kont i Spark; osobne identyfikatory projektu i wspólny package potwierdzone z lokalnych konfiguracji. APK 0.0.3: A — zrzut PASS (Auth anonimowe, odmowa odczytu/zapisu); B oraz powrót A — PASS według potwierdzeń właściciela, bez reinstalacji według instrukcji. Dynamiczny wybór projektu zaliczony jako podtest, nie pełna izolacja tokenów ani dowód automatycznego provisioningu. G01 PARTIAL: weryfikacja liczników i planów A/B, kontrolowana odmowa przy limicie oraz audyt zależności pozostają. G05/G14 NOT RUN jako pełne bramki. Domena STOP.
