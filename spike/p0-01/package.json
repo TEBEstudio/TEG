@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "firebase-tools": "14.27.0"
+    "firebase-tools": "16.0.1"
   }
 }

@@ -38,6 +38,8 @@ jobs:
             spike/p0-01/npm-audit.json
           retention-days: 7
           if-no-files-found: error
+      - name: Block high or critical npm findings
+        run: node -e 'const v=require("./npm-audit.json").metadata.vulnerabilities; if(v.high || v.critical) process.exit(1)'
   quota-simulation:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -51,6 +53,7 @@ jobs:
       - name: Synthetic quota and retry test (no cloud requests)
         run: node --test spike/p0-01/quota.test.mjs
   emulator:
+    needs: dependency-audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -67,9 +70,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Install pinned tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: p0-01-npm-audit
+          path: spike/p0-01
+      - name: Install audited pinned tools
         run: |
-          npm install --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           java -version
           node --version
           npx --no-install firebase --version

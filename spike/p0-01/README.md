@@ -30,3 +30,6 @@ Owner screenshots show Auth A daily peak/MAU 2/2 and B 1/1, matching A-B-A seque
 
 ## Quota simulation and dependency audit start
 Run 52840023179 quota-simulation job 163571020075: 3 PASS, 0 FAIL, emulator job SUCCESS. npm warnings: unsupported tar 6.2.1, glob 10.5.0, uuid 8.3.2/9.0.1, json-ptr 3.1.1, node-domexception 1.0.0; Node20 actions deprecation. These warnings are not a complete vulnerability assessment. Migrate checkout/setup-node/setup-java to v5, capture npm audit JSON and resolved lockfile/tree, Android runtime dependency inventory. Audit job reports findings, not a clean security gate; Android inventory is not a vulnerability scan. No forced upgrades or production changes. G01 PARTIAL.
+
+## npm audit remediation candidate (2026-12-30)
+Run 52840340660 job 163572093522 reports 18 affected package entries (15 moderate, 2 high, 1 critical), including tar critical, zod high and firebase-tools high via dependencies. Audit collection SUCCESS is not a security PASS. npm suggests firebase-tools 16.0.1 (major change); pin candidate and rerun audit, block emulator if high/critical remain, retain audit artifacts before gate, use npm ci with exactly the audited lockfile from the same run. No claim that upgrade resolves every finding or maintains compatibility until observed. Android inventory/audit separate. G01 PARTIAL.
