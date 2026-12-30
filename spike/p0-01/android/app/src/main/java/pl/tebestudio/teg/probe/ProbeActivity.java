@@ -21,7 +21,8 @@ import java.util.Collections;
 
 public final class ProbeActivity extends Activity {
     private static final int PICK_CONFIG = 41;
-    private static final String APP_NAME = "p0-dev-probe";
+    private static final String APP_NAME = "p0-probe-";
+    private static final java.util.Set<String> APPROVED = new java.util.HashSet<>(java.util.Arrays.asList("teg-dev-be041", "teg-family-a", "teg-family-b"));
     private TextView status;
     private Button start;
     private FirebaseApp app;
@@ -37,7 +38,7 @@ public final class ProbeActivity extends Activity {
         heading.setTextSize(25);
         layout.addView(heading);
         status = new TextView(this);
-        status.setText("Development probe only. Select the local google-services.json. No credentials are uploaded or logged.");
+        status.setText("Test projects only. Select a local DEV, family A or family B configuration.");
         status.setTextSize(16);
         start = new Button(this);
         start.setText("Select configuration and test");
@@ -75,8 +76,8 @@ public final class ProbeActivity extends Activity {
             JSONObject config=new JSONObject(new String(out.toByteArray(),StandardCharsets.UTF_8));
             JSONObject project=config.getJSONObject("project_info");
             String id=project.getString("project_id");
-            // Only the specifically approved development project; never a family database.
-            if(!"teg-dev-be041".equals(id)) throw new IllegalArgumentException();
+            // Only the three explicitly approved synthetic test projects.
+            if(!APPROVED.contains(id)) throw new IllegalArgumentException();
             JSONArray clients=config.getJSONArray("client"); JSONObject client=null;
             for(int j=0;j<clients.length();j++) {
                 JSONObject c=clients.getJSONObject(j);
@@ -88,9 +89,16 @@ public final class ProbeActivity extends Activity {
                 .setApplicationId(client.getJSONObject("client_info").getString("mobilesdk_app_id"))
                 .setApiKey(client.getJSONArray("api_key").getJSONObject(0).getString("current_key"))
                 .build();
-            if(app==null) app=FirebaseApp.initializeApp(this,options,APP_NAME);
+            String name=APP_NAME+id;
+            FirebaseApp selected=null;
+            for(FirebaseApp candidate: FirebaseApp.getApps(this)) {
+                if(name.equals(candidate.getName())) { selected=candidate; break; }
+            }
+            if(selected!=null && !selected.getOptions().equals(options)) throw new IllegalArgumentException();
+            app=selected!=null?selected:FirebaseApp.initializeApp(this,options,name);
+            if(!id.equals(app.getOptions().getProjectId())) throw new IllegalStateException();
             running=true; start.setEnabled(false);
-            status.setText("DEV configuration accepted.\nSigning in anonymously…");
+            status.setText("Project: "+id+"\nConfiguration accepted.\nSigning in anonymously…");
             FirebaseAuth auth=FirebaseAuth.getInstance(app);
             auth.signOut();
             auth.signInAnonymously().addOnCompleteListener(this, t -> {
@@ -112,7 +120,7 @@ public final class ProbeActivity extends Activity {
                 });
             });
         } catch(Exception e) {
-            status.setText("Invalid or incompatible local DEV configuration. No test completed.");
+            status.setText("Invalid or incompatible local test configuration. No test completed.");
             finishTest();
         }
     }
