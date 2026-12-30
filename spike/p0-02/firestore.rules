@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function parent() { return signed() && exists(/databases/$(database)/documents/testParents/$(request.auth.uid)); }
+    function invitationPath(code) { return /databases/$(database)/documents/invitations/$(code); }
+    function membershipPath(uid) { return /databases/$(database)/documents/memberships/$(uid); }
+    function codeValid(code) { return code is string && code.matches('^[0-9a-f]{32}$'); }
+    function openInvite(data) { return data.status == 'OPEN' && data.expiresAt > request.time; }
+    function validMembership(data, code, name) {
+      return data.keys().hasOnly(['role','code','childName']) && data.keys().hasAll(['role','code','childName'])
+        && data.role == 'CHILD' && data.code == code && data.childName == name;
+    }
+    match /testParents/{uid} { allow read, write: if false; }
+    match /invitations/{code} {
+      allow get: if parent();
+      allow list: if false;
+      allow create: if parent() && codeValid(code)
+        && request.resource.data.keys().hasOnly(['status','childName','expiresAt','claimedBy'])
+        && request.resource.data.keys().hasAll(['status','childName','expiresAt','claimedBy'])
+        && request.resource.data.status == 'OPEN' && request.resource.data.claimedBy == ''
+        && request.resource.data.childName is string && request.resource.data.childName.size() > 0
+        && request.resource.data.childName.size() <= 100
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(15,'m');
+      allow update: if signed() && (
+        (parent() && resource.data.status == 'OPEN' && request.resource.data.status == 'REVOKED'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))
+        ||
+        (!parent() && codeValid(code) && openInvite(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','claimedBy'])
+          && request.resource.data.status == 'USED' && request.resource.data.claimedBy == request.auth.uid
+          && !exists(membershipPath(request.auth.uid))
+          && existsAfter(membershipPath(request.auth.uid))
+          && validMembership(getAfter(membershipPath(request.auth.uid)).data,code,resource.data.childName))
+      );
+      allow delete: if false;
+    }
+    match /memberships/{uid} {
+      allow get: if signed() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if signed() && !parent() && request.auth.uid == uid
+        && codeValid(request.resource.data.code)
+        && exists(invitationPath(request.resource.data.code))
+        && openInvite(get(invitationPath(request.resource.data.code)).data)
+        && validMembership(request.resource.data,request.resource.data.code,get(invitationPath(request.resource.data.code)).data.childName)
+        && getAfter(invitationPath(request.resource.data.code)).data.status == 'USED'
+        && getAfter(invitationPath(request.resource.data.code)).data.claimedBy == uid;
+      allow update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

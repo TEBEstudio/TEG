@@ -1,0 +1,33 @@
+name: P0-02 pairing feasibility
+on:
+  push:
+    branches: [spike/p0-02]
+    paths: ['spike/p0-02/**', '.github/workflows/p0-02.yml', 'spike/p0-01/package*.json']
+permissions:
+  contents: read
+jobs:
+  pairing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install and audit isolated tooling
+        working-directory: spike/p0-01
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm audit --audit-level=high
+      - name: Test pairing rules locally
+        working-directory: spike/p0-02
+        env:
+          CI: 'true'
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
+        run: ../p0-01/node_modules/.bin/firebase emulators:exec --project demo-teg-p002 --only auth,firestore "node pairing.mjs"
