@@ -1,0 +1,19 @@
+name: P0-05 standalone arithmetic
+on:
+  push:
+    branches: [spike/p0-05-arithmetic]
+    paths: ['spike/periods/**', '.github/workflows/p0-05-arithmetic.yml']
+permissions:
+  contents: read
+jobs:
+  math:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node --test spike/periods/finance.test.mjs
