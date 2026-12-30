@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed(){return request.auth != null;}
+  function session(){return get(/databases/$(database)/documents/devices/$(request.auth.uid)).data;}
+  function profile(id){return get(/databases/$(database)/documents/profiles/$(id)).data;}
+  function active(){return signed() && session().active == true && profile(session().profileId).active == true;}
+  function owner(){return active() && profile(session().profileId).role == 'OWNER';}
+  match /profiles/{id} {
+   allow get: if active() && (session().profileId == id || owner());
+   allow update: if owner() && resource.data.role != 'OWNER' && resource.data.active == true && request.resource.data.active == false && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
+   allow create,delete,list: if false;
+  }
+  match /devices/{uid} {
+   allow get: if active() && (request.auth.uid == uid || owner());
+   allow update: if active() && (owner() || request.auth.uid == uid)
+    && resource.data.active == true && request.resource.data.active == false
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+    && (!owner() || request.auth.uid != uid || resource.data.profileId != session().profileId);
+   allow create,delete,list: if false;
+  }
+  match /records/{id} {
+   allow get: if active() && (owner() || session().profileId == resource.data.profileId);
+   allow list,write: if false;
+  }
+  match /{document=**} {allow read,write: if false;}
+ }
+}

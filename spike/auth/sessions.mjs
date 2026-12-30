@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+const project='demo-teg-p003';
+assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8080');
+assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,'127.0.0.1:9099');
+const root='projects/'+project+'/databases/(default)/documents';
+const base='http://127.0.0.1:8080/v1/'+root;
+const authBase='http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:';
+const hdr=token=>({'Content-Type':'application/json',Authorization:'Bearer '+token});
+const str=stringValue=>({stringValue}),bool=booleanValue=>({booleanValue});
+async function auth(method,body){const r=await fetch(authBase+method+'?key=demo-key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return {status:r.status,...await r.json()};}
+async function signup(email){const a=await auth('signUp',email?{email,password:'Synthetic-only-2026!',returnSecureToken:true}:{returnSecureToken:true});assert.equal(a.status,200);return a;}
+const write=(path,fields)=>({update:{name:root+'/'+path,fields},currentDocument:{exists:false}});
+const patch=(path,fields)=>({update:{name:root+'/'+path,fields},updateMask:{fieldPaths:Object.keys(fields)},currentDocument:{exists:true}});
+const commit=async(token,writes)=>(await fetch(base+':commit',{method:'POST',headers:hdr(token),body:JSON.stringify({writes})})).status;
+const get=async(token,path)=>(await fetch(base+'/'+path,{headers:hdr(token)})).status;
+const pass=scenario=>console.log(JSON.stringify({scenario,result:'PASS'}));
+const adult=await signup('owner@example.invalid');
+const bad=await auth('signInWithPassword',{email:adult.email,password:'wrong-password',returnSecureToken:true});assert.equal(bad.status,400);
+const login=await auth('signInWithPassword',{email:adult.email,password:'Synthetic-only-2026!',returnSecureToken:true});assert.equal(login.status,200);assert.equal(login.localId,adult.localId);
+pass('email/password authentication and wrong password rejected');
+const ownerDevice=await signup(), childA=await signup(),childB=await signup(), outsider=await signup(),adultDevice=await signup(),adultDevice2=await signup();
+const profile=(id,role)=>write('profiles/'+id,{role:str(role),active:bool(true)});
+const device=(a,id)=>write('devices/'+a.localId,{profileId:str(id),active:bool(true)});
+assert.equal(await commit('owner',[profile('owner','OWNER'),profile('child','CHILD'),profile('adult','PARENT'),device(ownerDevice,'owner'),device(childA,'child'),device(childB,'child'),device(adultDevice,'adult'),device(adultDevice2,'adult'),write('records/child',{profileId:str('child')}),write('records/adult',{profileId:str('adult')})]),200);
+assert.equal(await get(login.idToken,'records/child'),403); // credential alone is not a provisioned device
+assert.equal(await get(outsider.idToken,'records/child'),403);
+assert.equal(await get(childA.idToken,'records/child'),200);
+assert.equal(await get(childA.idToken,'records/adult'),403);
+assert.equal(await get(ownerDevice.idToken,'records/child'),200);
+assert.equal(await commit(outsider.idToken,[device(outsider,'owner')]),403);
+assert.equal(await commit(childA.idToken,[patch('profiles/child',{role:str('OWNER')})]),403);
+assert.equal(await commit(childA.idToken,[patch('devices/'+childA.localId,{profileId:str('owner')})]),403);
+assert.equal(await commit(childA.idToken,[patch('devices/'+childB.localId,{active:bool(false)})]),403);
+pass('device/profile isolation, credential alone denied, role and binding escalation denied');
+assert.equal(await commit(ownerDevice.idToken,[patch('devices/'+childA.localId,{active:bool(false)})]),200);
+assert.equal(await get(childA.idToken,'records/child'),403);
+assert.equal(await get(childB.idToken,'records/child'),200);
+assert.equal(await commit(childA.idToken,[patch('devices/'+childA.localId,{active:bool(true)})]),403);
+assert.equal(await commit(ownerDevice.idToken,[patch('devices/'+adultDevice.localId,{active:bool(false)})]),200);
+assert.equal(await get(adultDevice.idToken,'records/adult'),403);
+assert.equal(await get(adultDevice2.idToken,'records/adult'),200);
+pass('individual adult and child device revocation with existing token; siblings unaffected');
+assert.equal(await commit(ownerDevice.idToken,[patch('profiles/child',{active:bool(false)})]),200);
+assert.equal(await get(childB.idToken,'records/child'),403);
+assert.equal(await get(ownerDevice.idToken,'records/child'),200);
+assert.equal(await commit(ownerDevice.idToken,[patch('profiles/owner',{active:bool(false)})]),403);
+pass('profile deactivation blocks remaining sessions; owner protected');
+console.log(JSON.stringify({scope:'G03/G04/G05 partial emulator candidate; fixture provisioning only',cloudRequests:0,scenarios:4}));
