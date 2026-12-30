@@ -1,2 +1,4 @@
 # Independent P0-05 arithmetic experiment
 Reference BigInt arithmetic only, DEC-029 R03/R08/R09 and FV vectors from docs/32. No domain code, cloud requests, authorization, trusted data provenance, storage, monthly idempotence or complete loan schedule engine. Run `node --test spike/periods/finance.test.mjs`. G07/G13 remain NOT RUN as full gates. P0-04 dependency not waived; standalone math only. Scope: full-month savings, exact daily ACT/ACT, HALF_UP, carry, principal parts, date anchor, repayment split, limits and exchange. No approval or merge to main.
+
+Reference validation and XP/badge state model added: NFC/code-point text limits, thresholds, acceptance-time flag, replay prevention, reward state and review flag. Qualification and confirmation are inputs, not verified here. No actual criteria aggregation, authorization, trusted events, persistent idempotency, ledger or G13 PASS. Test all with `node --test spike/periods/*.test.mjs`.
