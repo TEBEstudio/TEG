@@ -46,3 +46,6 @@ CI 52834181960 (76f8160) SUCCESS. Właściciel zarejestrował A/B według proced
 
 ## P0-01 — liczniki A/B i symulacja limitu 2026-12-30
 Zrzuty Auth A 2/2 DAU/MAU, B 1/1; właściciel potwierdził zerowe liczniki zużycia (bez odrębnych zrzutów billing A/B). Dodano lokalny test symulacyjny RESOURCE_EXHAUSTED, zachowania szkicu w pamięci, blokady ponowień, jawnego wznowienia, utraconego potwierdzenia, idempotencji i konfliktu. Bez wyczerpywania realnych limitów. Wynik CI do weryfikacji; symulacja nie dowodzi zachowania Firebase ani trwałości danych Android. G01 PARTIAL, G12/G14 NOT RUN.
+
+## P0-01 — wynik symulacji i rozpoczęcie audytu
+CI 52840023179, job 163571020075: 3 PASS, 0 FAIL; emulator SUCCESS. Symulacja lokalna, nie realny limit. Ostrzeżenia npm tar/glob/uuid i pozostałe oraz deprecjacja akcji Node20. Zlecono npm audit, zapis drzewa i lockfile jako artefakt oraz inwentaryzację zależności Android. Audyt bezpieczeństwa niezaliczony do czasu analizy wyników; brak dowodu rzeczywistej odmowy przy limicie. G01 PARTIAL, domena STOP.

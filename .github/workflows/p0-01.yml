@@ -9,14 +9,43 @@ concurrency:
   group: p0-01-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: spike/p0-01
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Resolve dependency tree without scripts
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Capture audit evidence
+        run: |
+          npm ls --all --json > npm-tree.json || true
+          npm audit --json > npm-audit.json || true
+          node -e 'const a=require("./npm-audit.json"); if(a.error || !a.metadata?.vulnerabilities) throw Error("Audit unavailable"); console.log(JSON.stringify(a.metadata.vulnerabilities)); for(const [name,v] of Object.entries(a.vulnerabilities||{})) console.log(JSON.stringify({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{title:x.title,url:x.url,severity:x.severity})}));'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p0-01-npm-audit
+          path: |
+            spike/p0-01/package-lock.json
+            spike/p0-01/npm-tree.json
+            spike/p0-01/npm-audit.json
+          retention-days: 7
+          if-no-files-found: error
   quota-simulation:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - name: Synthetic quota and retry test (no cloud requests)
@@ -28,14 +57,14 @@ jobs:
       run:
         working-directory: spike/p0-01
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - name: Install pinned tools
@@ -56,10 +85,10 @@ jobs:
       run:
         working-directory: spike/p0-01/android
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -75,6 +104,14 @@ jobs:
           gradle --no-daemon :app:assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
           sha256sum app/build/outputs/apk/debug/app-debug.apk
+      - name: Capture Android dependency inventory
+        run: gradle --no-daemon :app:dependencies --configuration debugRuntimeClasspath > android-dependencies.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p0-01-android-dependencies
+          path: spike/p0-01/android/android-dependencies.txt
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: p0-01-debug
