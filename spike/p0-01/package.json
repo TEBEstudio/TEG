@@ -4,5 +4,8 @@
   "type": "module",
   "devDependencies": {
     "firebase-tools": "16.0.1"
+  },
+  "overrides": {
+    "glob": "15.0.20"
   }
 }
