@@ -52,3 +52,6 @@ CI 52840023179, job 163571020075: 3 PASS, 0 FAIL; emulator SUCCESS. Symulacja lo
 
 ## P0-01 — wynik audytu npm i kandydat poprawki
 CI 52840340660, job 163572093522: 18 wpisów podatnych pakietów, 15 średnich, 2 wysokie, 1 krytyczny (tar). firebase-tools 16.0.1 wskazany przez npm jako kandydat naprawy. Zmiana wersji major w izolowanym spike, ponowny audyt, blokada emulatora przy high/critical, instalacja z lockfile audytowanego w tym samym CI. Wynik poprawki niepotwierdzony. Nie oznacza to podatności APK; audyt Android osobno. G01 PARTIAL, domena STOP.
+
+## P0-01 — raport przekazania
+CI 52840696297: wszystkie 4 zadania SUCCESS, audyt npm 7 średnich, 0 wysokich/krytycznych. Pobrane archiwa npm i Android zweryfikowane SHA-256; lockfile 76310a3b0f6d86c786824b1b941ce7533a6cd0c989251c2e03bbf92c9790ca3a, jeszcze poza Git. Dodano skan OSV współrzędnych Maven runtime; wynik oczekuje. G01 PARTIAL/BLOCKED: rzeczywisty limit nieprzekroczony; symulacja nie zastępuje dowodu. Na polecenie właściciela przygotowanie niezależnego lokalnego spike P0-02, bez rozpoczęcia zależnej domeny, bez wdrożenia Rules, bez zmiany kryteriów GO.
