@@ -6,6 +6,90 @@ service cloud.firestore {
   function profile(id){return get(/databases/$(database)/documents/profiles/$(id)).data;}
   function active(){return signed() && session().active == true && profile(session().profileId).active == true;}
   function owner(){return active() && profile(session().profileId).role == 'OWNER';}
+  function invitePath(code){return /databases/$(database)/documents/deviceInvites/$(code);}
+  function devicePath(uid){return /databases/$(database)/documents/devices/$(uid);}
+  function validCode(code){return code is string && code.matches('^[0-9a-f]{32}
+   allow get: if active() && (session().profileId == id || owner());
+   allow update: if owner() && resource.data.role != 'OWNER' && resource.data.active == true && request.resource.data.active == false && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
+   allow create,delete,list: if false;
+  }
+  match /devices/{uid} {
+   allow get: if active() && (request.auth.uid == uid || owner());
+   allow update: if active() && (owner() || request.auth.uid == uid)
+    && resource.data.active == true && request.resource.data.active == false
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+    && (!owner() || request.auth.uid != uid || resource.data.profileId != session().profileId);
+   allow create: if request.resource.data.keys().hasAll(['profileId','active','inviteCode'])
+    && request.resource.data.keys().hasOnly(['profileId','active','inviteCode'])
+    && request.resource.data.active == true
+    && validClaim(request.resource.data.inviteCode,uid,request.resource.data.profileId);
+   allow delete,list: if false;
+  }
+  match /records/{id} {
+   allow get: if active() && (owner() || session().profileId == resource.data.profileId);
+   allow list,write: if false;
+  }
+  match /{document=**} {allow read,write: if false;}
+ }
+}
+);}
+  function anonymous(){return signed() && request.auth.token.firebase.sign_in_provider == 'anonymous';}
+  function validClaim(code,uid,profileId){
+   return validCode(code) && anonymous() && uid == request.auth.uid
+    && exists(invitePath(code))
+    && get(invitePath(code)).data.status == 'OPEN'
+    && get(invitePath(code)).data.expiresAt > request.time
+    && get(invitePath(code)).data.profileId == profileId
+    && get(invitePath(code)).data.targetUid == uid
+    && profile(profileId).active == true
+    && getAfter(invitePath(code)).data.status == 'USED';
+  }
+  match /deviceInvites/{code} {
+   allow read,delete: if false;
+   allow create: if owner() && validCode(code)
+    && request.resource.data.keys().hasAll(['status','profileId','targetUid','expiresAt'])
+    && request.resource.data.keys().hasOnly(['status','profileId','targetUid','expiresAt'])
+    && request.resource.data.status == 'OPEN'
+    && request.resource.data.targetUid is string
+    && request.resource.data.targetUid.matches('^[A-Za-z0-9_-]{1,128}
+   allow get: if active() && (session().profileId == id || owner());
+   allow update: if owner() && resource.data.role != 'OWNER' && resource.data.active == true && request.resource.data.active == false && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
+   allow create,delete,list: if false;
+  }
+  match /devices/{uid} {
+   allow get: if active() && (request.auth.uid == uid || owner());
+   allow update: if active() && (owner() || request.auth.uid == uid)
+    && resource.data.active == true && request.resource.data.active == false
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+    && (!owner() || request.auth.uid != uid || resource.data.profileId != session().profileId);
+   allow create,delete,list: if false;
+  }
+  match /records/{id} {
+   allow get: if active() && (owner() || session().profileId == resource.data.profileId);
+   allow list,write: if false;
+  }
+  match /{document=**} {allow read,write: if false;}
+ }
+}
+)
+    && !exists(devicePath(request.resource.data.targetUid))
+    && profile(request.resource.data.profileId).role == 'PARENT'
+    && profile(request.resource.data.profileId).active == true
+    && request.resource.data.expiresAt is timestamp
+    && request.resource.data.expiresAt > request.time
+    && request.resource.data.expiresAt <= request.time + duration.value(15,'m');
+   allow update: if resource.data.status == 'OPEN'
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+    && ((owner() && request.resource.data.status == 'REVOKED')
+    || (anonymous() && request.auth.uid == resource.data.targetUid
+      && resource.data.expiresAt > request.time
+      && request.resource.data.status == 'USED'
+      && !exists(devicePath(request.auth.uid))
+      && existsAfter(devicePath(request.auth.uid))
+      && getAfter(devicePath(request.auth.uid)).data.profileId == resource.data.profileId
+      && getAfter(devicePath(request.auth.uid)).data.inviteCode == code
+      && getAfter(devicePath(request.auth.uid)).data.active == true));
+  }
   match /profiles/{id} {
    allow get: if active() && (session().profileId == id || owner());
    allow update: if owner() && resource.data.role != 'OWNER' && resource.data.active == true && request.resource.data.active == false && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
