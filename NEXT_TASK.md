@@ -4,15 +4,10 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
-- FR-TASK-08, BR6-18. SQLite v20 zachowuje wersje propozycji i decyzji. ProposalTest potwierdza izolację, odmowę przyjęcia nieaktualnej oferty oraz wypłatę dopiero po wykonaniu i ocenie. Regresja 0.3.0-dev 17/17 JVM i 69/69 Android API 36.
-
-- SQLite v19 stosuje BR6-55/56. Limit aktywnego czasu 7 dni także przy pustym polu. Opis 2000, komentarz 1000 znaków po NFC.
-
-- M4-02. XP i premie od 5568f25, mechanizmy odznak od d2baca1. W Rozwoju włącz poziomy i odznaki, utwórz własną odznakę z nagrodą 8 pkt, przyznaj, potwierdź osobno punkty i sprawdź perspektywę dziecka. Następnie FR-TASK-08 i test aktualizacji.
-
-- M2-01–03, SQLite v16 od 0bb38d2. Katalog rodzinny, stawki, limity, wykonania, kolejka, komentarz przy zgłoszeniu i historia są połączone. Zachować APK 0.2.0-dev. Kolejny zakres to rozwój dziecka FR-GROW oraz propozycje i zdjęcia.
-
-- APK 0.2.0-dev (2) do pierwszych prób na telefonie. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Budowanie i regresja na odizolowanym emulatorze, następnie `pwsh -NoProfile -File scripts/prepare-device.ps1`. Zainstalowano na emulatorze API 36, test fizyczny NOT RUN. Zachować obecne APK i jego podpis na potrzeby aktualizacji.
+- APK 0.3.1-dev (4) do prób lokalnych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Sprawdzono aktualizacje 0.2.0-dev → 0.3.0-dev → 0.3.1-dev na API 36. Zachować APK i podpis. Telefon fizyczny NOT RUN.
+- M2-01–03 od 0bb38d2 i 82e42eb. SQLite v16 obsługuje katalog, stawki, limity, wykonania, kolejkę, komentarz i historię. Od 08bc21d SQLite v19 stosuje BR6-55/56, maksymalnie 7 dni aktywnego czasu i limity 2000/1000 znaków po NFC.
+- M4-02 od 5568f25, d2baca1 i dc4af0c. SQLite v17–18 dodaje XP, poziomy, premie i odznaki z osobnym zatwierdzaniem punktów.
+- FR-TASK-08, BR6-18 od 9db519a. SQLite v20 zachowuje wersje propozycji i decyzji. Uzgodnione zadanie jest dostępne dla autora do pierwszego zatwierdzonego wykonania. Sprawdzić tę interpretację podczas odbioru.
 
 - R01-01–08 — SQLite v15 dodaje opcjonalny próg dzienny dziecka dla wybranych typów, dostępny w ustawieniach zgód. Na testach sprawdź próg 200, wpłatę 140 i wypłatę 80, drugą zgodę oraz osobne środki rodzeństwa.
 
@@ -39,7 +34,7 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 ## Dalsze prace
 
-Przed pełnym odbiorem bety uzupełnić nawigację, limity i historię wykonań zadań, osiągnięcia, zdjęcia, komentarze, kopie i odtwarzanie, raporty i eksport, ustawienia oraz powiadomienia. Pierwszą próbę na urządzeniu rejestrować oddzielnie od odbioru 20 scenariuszy.
+Następny zakres lokalny to FR-TASK-05, zdjęcia i reguły retencji, potem kopie i odtwarzanie. Przed pełnym odbiorem uzupełnić też nawigację, dostępność, retencję komentarzy, raporty i eksport, ustawienia oraz powiadomienia. Pierwszą próbę na urządzeniu rejestrować oddzielnie od odbioru 20 scenariuszy.
 
 SQLite v9 zawiera harmonogram stref. W menu właściciela zmiana lub anulowanie planu jest dostępne przed wejściem na konto dziecka.
 

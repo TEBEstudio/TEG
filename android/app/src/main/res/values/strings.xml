@@ -257,7 +257,7 @@
     <string name="save_task">Save task</string>
     <string name="work_rate">Rate for this child</string>
     <string name="work_default">Use family reward</string>
-    <string name="work_summary">#%1$d · Completed work intervals %2$d min · Awarded %3$d pts</string>
+    <string name="work_summary">#%1$d · Completed work intervals %2$d min %3$d s · Awarded %4$d pts</string>
     <string name="work_step">%1$s · %2$s</string>
     <string name="bonus">Bonus</string>
     <string name="growth">Progress</string>

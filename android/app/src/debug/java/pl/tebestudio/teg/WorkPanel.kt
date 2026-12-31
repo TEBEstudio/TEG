@@ -208,7 +208,8 @@ private fun WorkHistory(run: WorkRun, zone: String) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(run.task.title(run.title), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.work_summary, run.id, run.spent / 60000, run.awarded))
+            val seconds = run.spent / 1000
+            Text(stringResource(R.string.work_summary, run.id, seconds / 60, seconds % 60, run.awarded))
             for (step in run.steps) {
                 val date = step.at?.let { formatter.format(Instant.ofEpochMilli(it)) }.orEmpty()
                 Text(stringResource(R.string.work_step, date, stringResource(step.state.label())))

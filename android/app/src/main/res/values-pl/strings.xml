@@ -257,7 +257,7 @@
     <string name="save_task">Zapisz zadanie</string>
     <string name="work_rate">Stawka dla tego dziecka</string>
     <string name="work_default">Przywróć stawkę rodziny</string>
-    <string name="work_summary">Nr %1$d · Zakończone odcinki pracy %2$d min · Przyznano %3$d pkt</string>
+    <string name="work_summary">Nr %1$d · Zakończone odcinki pracy %2$d min %3$d s · Przyznano %4$d pkt</string>
     <string name="work_step">%1$s · %2$s</string>
     <string name="bonus">Premia</string>
     <string name="growth">Rozwój</string>

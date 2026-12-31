@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 20 — APK 0.3.1-dev (4). Na API 36 przeszło 86/86 testów. W próbie aktualizacji z 0.2.0-dev przez 0.3.0-dev zachowano cztery profile i rozliczenia. Zadanie przekazane do oceny przed migracją dało po zatwierdzeniu jeden wpis +10. Odbiór właściciela i telefon fizyczny NOT RUN.
+
 - 05–06 — sprawdzić w zakładce Propozycje wysłanie stawki 7 pkt, zmianę na 9 pkt przez rodzica i przyjęcie przez dziecko. Przed osobnym rozpoczęciem zadania i oceną saldo nie powinno się zmienić.
 
 - 15 — GrowthTest, BadgeTest, WorkTest i NavigationTest.manualBadgeRequiresIndependentPointDecision. Zweryfikowano 1 XP także za bezpłatne wykonanie, zmianę poziomu, zachowanie XP po wymianie, premię, osiem kryteriów odznak, odmowę i niezależną zgodę na nagrodę. Ręcznie sprawdzić oznaczenie odznaki do przeglądu.
