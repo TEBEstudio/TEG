@@ -110,12 +110,12 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
                 balance = Math.addExact(balance, points)
                 money = Math.addExact(money, rows.getLong(2))
                 if (rows.isNull(5) && rows.isNull(6)) {
-                        val (key, step) = source.split("/")
-                        val task = DemoTask.valueOf(key)
-                        val state = TaskState.valueOf(step)
-                        states[task] = state
-                        if (rows.getString(3).isNotBlank()) notes[task] = rows.getString(3)
-                        if (state == TaskState.APPROVED) awards[task] = points
+                    val (key, step) = source.split("/")
+                    val task = DemoTask.valueOf(key)
+                    val state = TaskState.valueOf(step)
+                    states[task] = state
+                    if (rows.getString(3).isNotBlank()) notes[task] = rows.getString(3)
+                    if (state == TaskState.APPROVED) awards[task] = points
                 }
             }
         }

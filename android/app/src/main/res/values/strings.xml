@@ -1,11 +1,11 @@
 <resources>
     <string name="app_name">Task. Earn. Grow.</string>
-    <string name="demo_family">Practice family · local data</string>
+    <string name="demo_family">Practice family · synthetic data only · local</string>
     <string name="parent">Parent profile</string>
     <string name="child">Child profile</string>
     <string name="plants">Water the plants</string>
     <string name="table_task">Set the table</string>
-    <string name="reward">Reward: %1$d points</string>
+    <string name="reward">Reward: %1$d pts</string>
     <string name="available">Available</string>
     <string name="active">In progress</string>
     <string name="submitted">Waiting for review</string>
@@ -13,13 +13,13 @@
     <string name="start_task">Start task</string>
     <string name="submit_task">Submit for review</string>
     <string name="approve">Approve task</string>
-    <string name="balances">Child account: %1$d points · %2$s</string>
+    <string name="balances">Child account: %1$d pts · %2$s</string>
     <string name="accept_exchange">Approve exchange</string>
     <string name="switch_profile">Switch practice profile</string>
-    <string name="save_error">Could not save. Try again.</string>
+    <string name="save_error">Could not save. If cash changed hands, check the history and resolve it individually. Do not hand over cash again.</string>
     <string name="history">Transaction history</string>
     <string name="exchange_record">Point exchange</string>
-    <string name="history_row">%1$s · %2$d points · %3$s</string>
+    <string name="history_row">%1$s · %2$d pts · %3$s</string>
     <string name="returned">Changes requested</string>
     <string name="rejected">Rejected</string>
     <string name="resume_task">Resume task</string>
@@ -102,4 +102,5 @@
     <string name="second_pending">Waiting for another parent</string>
     <string name="needs_both">Two different parents required</string>
     <string name="second_confirm">Approve recorded receipt</string>
+    <string name="close">Close</string>
 </resources>

@@ -31,120 +31,124 @@ fun FamilyEntry() {
     }
     BackHandler(parent || reviewer || selected != null) { back() }
     key(parent, reviewer, selected) {
-    Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
-        Text(stringResource(R.string.demo_family), style = MaterialTheme.typography.titleLarge)
-        if (failed) Text(stringResource(R.string.save_error), color = MaterialTheme.colorScheme.error)
-        val id = selected
-        val roster = children
-        fun save(child: Child) {
-            try {
-                failed = !store.saveChild(DemoProfile.PARENT, roster, child)
-                children = store.children()
-            } catch (_: SQLiteException) { failed = true }
-        }
-        if (id == null) {
-            if (parent) {
-                TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
-                Text(stringResource(R.string.manage_children), style = MaterialTheme.typography.titleLarge)
-                if (roster.size < 10) ChildEditor(save = ::save)
-            } else if (reviewer) {
-                TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
-                Text(stringResource(R.string.second_adult))
-            } else {
-                Button(onClick = { parent = true }) { Text(stringResource(R.string.parent)) }
-                if (store.reviewerEnabled()) Button(onClick = { reviewer = true }) { Text(stringResource(R.string.second_adult)) }
+        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
+            Text(stringResource(R.string.demo_family), style = MaterialTheme.typography.titleLarge)
+            if (failed) AlertDialog(
+                onDismissRequest = { failed = false },
+                text = { Text(stringResource(R.string.save_error)) },
+                confirmButton = { TextButton(onClick = { failed = false }) { Text(stringResource(R.string.close)) } }
+            )
+            val id = selected
+            val roster = children
+            fun save(child: Child) {
+                try {
+                    failed = !store.saveChild(DemoProfile.PARENT, roster, child)
+                    children = store.children()
+                } catch (_: SQLiteException) { failed = true }
             }
-            for (child in roster) key(child) {
-                if (child.active || parent) Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp)) {
-                        Button(onClick = { selected = child.id }) { Text(child.displayName()) }
-                        if (parent) {
-                            ChildEditor(child, ::save)
-                            TextButton(onClick = { save(child.copy(active = !child.active)) }) {
-                                Text(stringResource(if (child.active) R.string.deactivate else R.string.reactivate))
+            if (id == null) {
+                if (parent) {
+                    TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
+                    Text(stringResource(R.string.manage_children), style = MaterialTheme.typography.titleLarge)
+                    if (roster.size < 10) ChildEditor(save = ::save)
+                } else if (reviewer) {
+                    TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
+                    Text(stringResource(R.string.second_adult))
+                } else {
+                    Button(onClick = { parent = true }) { Text(stringResource(R.string.parent)) }
+                    if (store.reviewerEnabled()) Button(onClick = { reviewer = true }) { Text(stringResource(R.string.second_adult)) }
+                }
+                for (child in roster) key(child) {
+                    if (child.active || parent) Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp)) {
+                            Button(onClick = { selected = child.id }) { Text(child.displayName()) }
+                            if (parent) {
+                                ChildEditor(child, ::save)
+                                TextButton(onClick = { save(child.copy(active = !child.active)) }) {
+                                    Text(stringResource(if (child.active) R.string.deactivate else R.string.reactivate))
+                                }
                             }
                         }
                     }
                 }
+                return@Column
             }
-            return@Column
-        }
-        val actor = when {
-            parent -> DemoProfile.PARENT
-            reviewer -> DemoProfile.SECOND
-            else -> DemoProfile.child(id)
-        }
-        var accounts by remember(store, id) { mutableStateOf(store.read(id)) }
-        val snapshot = accounts
-        TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
-        if (reviewer && !snapshot.policy.secondEnabled) return@Column
-        Text(stringResource(actor.label()), style = MaterialTheme.typography.titleMedium)
-        Text(snapshot.child.displayName(), style = MaterialTheme.typography.headlineSmall)
-        fun update(write: () -> DemoAccounts) {
-            try {
-                accounts = write()
-                failed = accounts == snapshot
-            } catch (_: SQLiteException) { failed = true }
-        }
-        if (!snapshot.child.active) Text(stringResource(R.string.inactive))
-        var panel by rememberSaveable { mutableStateOf(if (reviewer) 1 else 0) }
-        if (!reviewer) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(panel == 0, { panel = 0 }, label = { Text(stringResource(R.string.tasks)) })
-            FilterChip(panel == 2, { panel = 2 }, label = { Text(stringResource(R.string.goals)) })
-            FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })
-        }
-        Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
-        if (panel == 2) GoalsPanel(actor, snapshot, store, ::update)
-        if (panel == 0 && snapshot.child.active) for (task in DemoTask.values()) {
-            val state = snapshot.family.state(task)
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp)) {
-                    val title = snapshot.catalog[task]?.title ?: stringResource(if (task == DemoTask.PLANTS) R.string.plants else R.string.table_task)
-                    val reward = snapshot.catalog[task]?.reward ?: task.points
-                    Text(title)
-                    Text(stringResource(R.string.reward, reward))
-                    val (label, action) = when (state) {
-                        TaskState.AVAILABLE -> R.string.available to R.string.start_task
-                        TaskState.ACTIVE -> R.string.active to R.string.submit_task
-                        TaskState.SUBMITTED -> R.string.submitted to R.string.approve
-                        TaskState.RETURNED -> R.string.returned to R.string.resume_task
-                        TaskState.REJECTED -> R.string.rejected to R.string.reject_task
-                        TaskState.APPROVED -> R.string.approved to R.string.approve
-                    }
-                    Text(stringResource(label))
-                    snapshot.notes[task]?.let { Text(it) }
-                    if (actor == DemoProfile.PARENT && state == TaskState.AVAILABLE) {
-                        CatalogEditor(title, reward) { item -> update { store.edit(actor, task, item, snapshot) } }
-                    }
-                    if (actor == DemoProfile.PARENT && state == TaskState.SUBMITTED) {
-                        ReviewActions { review, reason -> update { store.act(actor, task, snapshot, review, reason) } }
-                    }
-                    if (snapshot.family.advance(actor, task) != snapshot.family) {
-                        Button(onClick = { update { store.act(actor, task, snapshot) } }) { Text(stringResource(action)) }
+            val actor = when {
+                parent -> DemoProfile.PARENT
+                reviewer -> DemoProfile.SECOND
+                else -> DemoProfile.child(id)
+            }
+            var accounts by remember(store, id) { mutableStateOf(store.read(id)) }
+            val snapshot = accounts
+            TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
+            if (reviewer && !snapshot.policy.secondEnabled) return@Column
+            Text(stringResource(actor.label()), style = MaterialTheme.typography.titleMedium)
+            Text(snapshot.child.displayName(), style = MaterialTheme.typography.headlineSmall)
+            fun update(write: () -> DemoAccounts) {
+                try {
+                    accounts = write()
+                    failed = accounts == snapshot
+                } catch (_: SQLiteException) { failed = true }
+            }
+            if (!snapshot.child.active) Text(stringResource(R.string.inactive))
+            var panel by rememberSaveable { mutableIntStateOf(if (reviewer) 1 else 0) }
+            if (!reviewer) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(panel == 0, { panel = 0 }, label = { Text(stringResource(R.string.tasks)) })
+                FilterChip(panel == 2, { panel = 2 }, label = { Text(stringResource(R.string.goals)) })
+                FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })
+            }
+            Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
+            if (panel == 2) GoalsPanel(actor, snapshot, store, ::update)
+            if (panel == 0 && snapshot.child.active) for (task in DemoTask.values()) {
+                val state = snapshot.family.state(task)
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp)) {
+                        val title = snapshot.catalog[task]?.title ?: stringResource(if (task == DemoTask.PLANTS) R.string.plants else R.string.table_task)
+                        val reward = snapshot.catalog[task]?.reward ?: task.points
+                        Text(title)
+                        Text(stringResource(R.string.reward, reward))
+                        val (label, action) = when (state) {
+                            TaskState.AVAILABLE -> R.string.available to R.string.start_task
+                            TaskState.ACTIVE -> R.string.active to R.string.submit_task
+                            TaskState.SUBMITTED -> R.string.submitted to R.string.approve
+                            TaskState.RETURNED -> R.string.returned to R.string.resume_task
+                            TaskState.REJECTED -> R.string.rejected to R.string.reject_task
+                            TaskState.APPROVED -> R.string.approved to R.string.approve
+                        }
+                        Text(stringResource(label))
+                        snapshot.notes[task]?.let { Text(it) }
+                        if (actor == DemoProfile.PARENT && state == TaskState.AVAILABLE) {
+                            CatalogEditor(title, reward) { item -> update { store.edit(actor, task, item, snapshot) } }
+                        }
+                        if (actor == DemoProfile.PARENT && state == TaskState.SUBMITTED) {
+                            ReviewActions { review, reason -> update { store.act(actor, task, snapshot, review, reason) } }
+                        }
+                        if (snapshot.family.advance(actor, task) != snapshot.family) {
+                            Button(onClick = { update { store.act(actor, task, snapshot) } }) { Text(stringResource(action)) }
+                        }
                     }
                 }
             }
-        }
-        if (panel != 1) return@Column
-        BankPanel(actor, snapshot, store, ::update)
-        if (snapshot.history.isNotEmpty()) {
-            Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
-            for (event in snapshot.history.asReversed()) {
-                val label = when (event.source) {
-                    "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
-                    "DEPOSIT/POSTED" -> R.string.deposit
-                    "WITHDRAWAL/POSTED" -> R.string.withdrawal
-                    "PLANTS/APPROVED" -> R.string.plants
-                    "TABLE/APPROVED" -> R.string.table_task
-                    else -> continue
+            if (panel != 1) return@Column
+            BankPanel(actor, snapshot, store, ::update)
+            if (snapshot.history.isNotEmpty()) {
+                Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
+                for (event in snapshot.history.asReversed()) {
+                    val label = when (event.source) {
+                        "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
+                        "DEPOSIT/POSTED" -> R.string.deposit
+                        "WITHDRAWAL/POSTED" -> R.string.withdrawal
+                        "PLANTS/APPROVED" -> R.string.plants
+                        "TABLE/APPROVED" -> R.string.table_task
+                        else -> continue
+                    }
+                    Text(stringResource(R.string.history_row, stringResource(label), event.points,
+                        money(event.minor)))
                 }
-                Text(stringResource(R.string.history_row, stringResource(label), event.points,
-                    money(event.minor)))
             }
         }
-    }
     }
 }
 

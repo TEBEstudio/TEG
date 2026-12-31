@@ -20,7 +20,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 14 | Start zadania | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 15 | Realizacja i zakończenie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 16 | Zatwierdzanie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
-| 17 | Odrzucenie i poprawa | NOT RUN |
+| 17 | Odrzucenie i poprawa | Regresja debug PASS. Pełny odbiór NOT RUN |
 | 18 | Konto punktowe | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 19 | Konto pieniężne | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 20 | Wymiana punktów | Kurs rodzinny i wyjątek, pełne pakiety, rezerwacja, migawka i decyzje w debug. Pełny odbiór NOT RUN |
@@ -51,3 +51,7 @@ Etap 17 częściowo: uzasadnienie, wielokrotny zwrot, wznowienie przy wolnym slo
 FR-FAM-06, BR6-03–06, R01. Dwie syntetyczne tożsamości i próg pojedynczy per typ w debug. Opcjonalny próg dzienny i weryfikacja zdalna NOT RUN.
 Etap 26, BR6-41–44 i R10-06–09. Przykłady izolacji alokacji, blokad i wypłat z celu PASS lokalnie.
 Etapy 21–22 w debug. Wpłata po potwierdzeniu przyjęcia, wypłata po zatwierdzeniu i potwierdzeniu wydania. Brak automatycznej zmiany kwoty.
+
+## Pakiet GO-DEV po c23aa7b
+Wariant debug, SQLite v6. Profil dziecka (FR-FAM-04/21, BR6-78), progi indywidualnych operacji (FR-FAM-06), kursy i pełne pakiety z migawką (FR-EX-01–03, FR-UI-18, BR6-57), gotówka (FR-BANK-02/03) i cele (FR-GROW-01). Waluta rodziny testowej PLN. Uprawnienia i dane symulowane lokalnie. Brak trwałego usuwania profilu. Brak nowej infrastruktury i integracji z bankiem.
+Regresja po dodaniu grup testowych PASS na API 36. 5 testów JVM i 17 Android, w tym przejście przez formularze dziecka. Pierwsze uruchomienie na dotychczasowym emulatorze nie zmieściło APK. Testy powtórzono na osobnym AVD z wolnym miejscem. Po błędzie wyszukiwania etykiety w teście nawigacji poprawiono przechodzenie po drzewie dostępności Compose i powtórzono zestaw. Lint bez błędów, 8 ostrzeżeń dotyczących wersji zależności i wtyczki, reguł kopii systemowych oraz zasobów ikony. Brak workflow CI Android dla tej gałęzi. Wyniki lokalne nie zmieniają formalnego licznika odbiorów.
