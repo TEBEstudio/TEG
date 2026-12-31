@@ -1,5 +1,7 @@
 # Decyzje realizacyjne
 
+SQLite v15. Próg dzienny domyślnie wyłączony. Reguła R01 dla wybranych typów sumuje bezwzględne kwoty zaksięgowanych operacji i otwartych rezerwacji z dnia rodziny, bez ponownego liczenia aktualnej operacji. Niezaksięgowana wpłata i korekta nie rezerwują pieniędzy. Przekroczenie utrwala wymóg drugiej zgody. Zaostrzenie obejmuje też wypłatę przed wydaniem.
+
 SQLite v14, R10-04. Korekty pożyczek w lokalnej wersji testowej są skuteczne w dniu zatwierdzenia. Odwrócenie uruchomienia zmniejsza niespłacony kapitał z ochroną oczekujących spłat. Częściowe odwrócenie spłaty zdejmuje ostatnie rozliczone części w odwrotnej kolejności, przywracając kapitał i odsetki do ich własnych rat. Zachowujemy umowę, pierwotne wpisy, zamknięte okresy i daty. Przywrócony kapitał nie generuje odsetek za czas pomiędzy spłatą a jej odwróceniem. Korekta nie odwołuje odrębnej zgody na przyszłe automatyczne potrącenia.
 
 SQLite v13, FR-BANK-06. Właściciel opisuje korektę zaksięgowanego wniosku. Złożenie i zatwierdzenie są oddzielne. Pierwszy wpis rejestruje autora, czas i numer korekty. Powód i numer źródłowy pozostają w powiązanym wniosku. Oczekujące korekty ograniczają tylko pozostałą kwotę odwrócenia. Nie zmieniają dostępnego salda. Przy zatwierdzeniu ponownie sprawdzamy środki, progi i powiązania. Całe pakiety według oryginalnego kursu. Zwrot zakupu z celu odtwarza alokację aktywnego celu. Brak środków, nieaktywny odbiorca lub zarchiwizowany cel wstrzymują księgowanie. Bez zmian zamkniętych okresów.

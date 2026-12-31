@@ -25,7 +25,10 @@ internal fun SQLiteDatabase.rate(owner: Long): Rate? =
 internal fun SQLiteDatabase.requests(childId: Long): List<Request> = buildList {
     rawQuery("""SELECT id,kind,amount,packetPoints,packetMinor,packets,note,stage,goal,needsBoth,approvals,
         loanRef,months,bps,reaction,accepted,started,automatic,autoSuspended,
-        recipient,(SELECT name FROM children WHERE id=requests.recipient),(SELECT scope FROM transfer_scope),original
+        recipient,(SELECT name FROM children WHERE id=requests.recipient),(SELECT scope FROM transfer_scope),original,
+        CASE WHEN stage='POSTED' THEN
+            (SELECT effective FROM events WHERE request=requests.id AND child=requests.child ORDER BY id DESC LIMIT 1)
+        ELSE (SELECT effective FROM events WHERE request=requests.id AND child=requests.child ORDER BY id LIMIT 1) END
         FROM requests WHERE child=? ORDER BY id""", arrayOf(childId.toString())).use { rows ->
         while (rows.moveToNext()) {
             val quote = if (rows.isNull(3)) null else Quote(Rate(rows.getLong(3), rows.getLong(4)), rows.getLong(5))
@@ -37,7 +40,7 @@ internal fun SQLiteDatabase.requests(childId: Long): List<Request> = buildList {
                 rows.getInt(15) == 1, rows.getString(16)?.let(java.time.LocalDate::parse),
                 rows.getInt(17) == 1, rows.getInt(18) == 1,
                 if (rows.isNull(19)) null else Recipient(rows.getLong(19), rows.getString(20), rows.getString(21)),
-                if (rows.isNull(22)) null else rows.getLong(22)))
+                if (rows.isNull(22)) null else rows.getLong(22), rows.getString(23)?.let(java.time.LocalDate::parse)))
         }
     }
 }

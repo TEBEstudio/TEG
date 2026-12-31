@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po 2fa65ca selektywnie Gradle offline `testDebugUnitTest` i `connectedDebugAndroidTest` dla ApprovalTest, LoanLedgerTest, SavingsLedgerTest. 17/17 JVM i 26/26 Android API 36. Poniżej poprzedni pełny przebieg.
+
 2026-12-31 18:03 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

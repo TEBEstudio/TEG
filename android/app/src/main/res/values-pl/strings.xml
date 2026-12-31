@@ -224,4 +224,7 @@
     <string name="correction_hint">Wniosek zmieni saldo dopiero po zatwierdzeniu. Oryginał pozostanie w historii.</string>
     <string name="submit_correction">Zgłoś korektę</string>
     <string name="correction_reason">Uzasadnienie korekty</string>
+    <string name="daily_limit">Próg dzienny dziecka · %1$s</string>
+    <string name="daily_off">Wyłączony</string>
+    <string name="daily_help">Wybierz rodzaje operacji do zsumowania. Po przekroczeniu progu potrzebne są dwie zgody. Suma obejmuje dzisiejsze rezerwacje w strefie rodziny. Złagodzenie zasad nie znosi już wymaganej drugiej zgody.</string>
 </resources>

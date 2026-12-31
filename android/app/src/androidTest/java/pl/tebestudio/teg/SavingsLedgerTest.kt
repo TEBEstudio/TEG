@@ -55,6 +55,46 @@ class SavingsLedgerTest {
         }
     }
 
+    @Test fun dailyLimitCountsMixedRequestsOnceAndLatchesAcrossMidnight() = runLedger { db ->
+        assertTrue(db.saveChild(parent, db.children(), Child(0, "Test", null, null, true)))
+        var s = db.reviewer(parent, db.read(), true)
+        val limit = DailyLimit(20000, setOf(Kind.DEPOSIT, Kind.WITHDRAWAL))
+        assertEquals(s, db.dailyLimit(child, s, limit))
+        s = db.dailyLimit(parent, s, limit)
+        s = db.cash(parent, s, Kind.DEPOSIT, 14000, "Test")
+        s = db.cash(child, s, Kind.WITHDRAWAL, 6000, "")
+        val first = s.pending.single().id
+        s = db.decide(parent, s, first, Decision.APPROVE)
+        assertEquals(Stage.AWAITING_HANDOVER, s.pending.single().stage)
+        s = db.cash(child, s, Kind.WITHDRAWAL, 2000, "")
+        assertTrue(s.pending.all { it.needsBoth && it.stage == Stage.PENDING })
+        assertEquals(22000L, db.cash(parent, db.read(2), Kind.DEPOSIT, 22000, "Test").minor)
+        s = db.decide(parent, s, s.pending.last().id, Decision.REJECT)
+        time = Instant.parse("2024-12-31T23:00:00Z")
+        s = db.cash(parent, s, Kind.DEPOSIT, 20000, "Test")
+        assertEquals(34000L, s.minor)
+        s = db.dailyLimit(parent, s, null)
+        assertTrue(s.pending.single().needsBoth)
+        assertEquals(s, db.decide(parent, s, first, Decision.HAND_OVER))
+        s = db.decide(DemoProfile.SECOND, s, first, Decision.APPROVE)
+        assertEquals(28000L, db.decide(parent, s, first, Decision.HAND_OVER).minor)
+    }
+
+    @Test fun dailyThresholdRechecksHandoverAndDirectDeposit() = runLedger { db ->
+        var s = db.cash(parent, db.read(), Kind.DEPOSIT, 14000, "Test")
+        s = db.cash(child, s, Kind.WITHDRAWAL, 8000, "")
+        val id = s.pending.single().id
+        s = db.decide(parent, s, id, Decision.APPROVE)
+        s = db.dailyLimit(parent, s, DailyLimit(20000, setOf(Kind.DEPOSIT, Kind.WITHDRAWAL)))
+        assertEquals(Stage.PENDING, s.pending.single().stage)
+        s = db.decide(parent, s, id, Decision.REJECT)
+        s = db.cash(parent, s, Kind.DEPOSIT, 6001, "Test")
+        assertTrue(s.pending.single().needsBoth)
+        assertEquals(14000L, s.minor)
+        db.close()
+        database().use { assertEquals(s, it.read()) }
+    }
+
     @Test fun delayedPostingAndRetryAcrossRestart() = runLedger { store ->
         var s = store.setInterest(parent, store.read(), false, 1200)
         assertEquals(0, s.savings!!.effective(LocalDate.parse("2024-12-31")))

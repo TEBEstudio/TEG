@@ -64,6 +64,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+SQLite v15 — próg dzienny dla dziecka w strefie rodziny, AC-R-01/02. Testy API 36 obejmują kwotę równą progowi, przekroczenie dla różnych typów, inny profil, zaostrzenie przed wydaniem, północ, złagodzenie i restart. Brak dowodu zaufanego czasu i tożsamości.
+
 Ekrany korekt EN/PL. W historii rodzic widzi pozostałą kwotę, wpisuje powód i sprawdza skutki. Osobna decyzja we wnioskach. Regresja po dodaniu formularza 17/17 JVM, 52/52 Android API 36, w tym 4 przejścia po UI.
 
 R10-04, SQLite v14. Testy spójności rat, podziału, ochrony rezerwacji i ponownego otwarcia spłaconego długu po restarcie przeszły na API 36.

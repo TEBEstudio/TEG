@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 14), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 15), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -28,6 +28,7 @@ class DemoStore(
         db.addTransfers()
         db.addCorrections()
         db.addLoanCorrections()
+        db.addDailyLimits()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -49,6 +50,7 @@ class DemoStore(
         if (oldVersion < 12) db.addTransfers()
         if (oldVersion < 13) db.addCorrections()
         if (oldVersion < 14) db.addLoanCorrections()
+        if (oldVersion < 15) db.addDailyLimits()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -200,7 +202,7 @@ class DemoStore(
         val requests = db.requests(childId)
         return DemoAccounts(FamilySnapshot(states, awards), balance, money, history, catalog, notes,
             revision, child, version, Policies(db.rate(0), db.rate(childId)), requests, db.goals(childId),
-            db.approvalPolicy(), savings, limit, db.loans(requests), canSend,
+            db.approvalPolicy(childId), savings, limit, db.loans(requests), canSend,
             if (canSend && child.active) db.recipients(childId) else emptyList())
     }
 
@@ -253,7 +255,7 @@ class DemoStore(
             if (state.available == 0L) break
             val signed = state.requests.single { it.id == loan.id }
             val due = debt.rows.filter { it.date < today }.sumOf { it.principal } + debt.interest
-            val required = signed.needsBoth || state.policy.needsBoth(Kind.REPAYMENT, due)
+            val required = signed.needsBoth || state.needsBoth(Kind.REPAYMENT, due)
             if (!signed.accepted || signed.autoSuspended || signed.approvals == 0 ||
                 (required && signed.approvals != BOTH) ||
                 ((signed.approvals and REVIEWER) != 0 && !state.policy.secondEnabled)) continue
@@ -266,8 +268,18 @@ class DemoStore(
             db.recordPayment(paymentId, loan.id, paid)
             state = read(db, initial.child.id, now)
         }
-        return state
+        return if (db.latchDailyLimit(state)) read(db, state.child.id, now) else state
     }
+
+    fun dailyLimit(actor: DemoProfile, expected: DemoAccounts, limit: DailyLimit?) =
+        change(actor, expected) { db, state ->
+            if (actor != DemoProfile.PARENT || state.savings == null) return@change
+            if (limit == null) db.delete("daily_limits", "child=?", arrayOf(state.child.id.toString()))
+            else if (limit.minor in 0..MAX_BALANCE && limit.kinds.isNotEmpty()) {
+                db.execSQL("INSERT OR REPLACE INTO daily_limits VALUES(?,?,?)",
+                    arrayOf(state.child.id, limit.minor, limit.kinds.joinToString(",") { it.name }))
+            }
+        }
 
     fun setInterest(actor: DemoProfile, expected: DemoAccounts, individual: Boolean, bps: Int?) =
         change(actor, expected) { db, state ->
@@ -356,7 +368,7 @@ class DemoStore(
             put("recipient", request.recipient?.id)
             put("original", request.original)
             put("automatic", request.automatic)
-            put("needsBoth", current.policy.needsBoth(request.kind, request.amount))
+            put("needsBoth", current.needsBoth(request.kind, request.amount))
             put("approvals", request.approvals)
         })
         append(current, DemoEvent(request.kind.name + "/" + request.stage.name, 0,
@@ -381,7 +393,7 @@ class DemoStore(
             val loan = state.pending.find { it.kind == Kind.LOAN && it.id == id } ?: return@change
             if (actor != DemoProfile.PARENT || !terms.valid(loan.amount) || loan.terms == terms) return@change
             val both = loan.needsBoth || (terms.arrears == ArrearsPolicy.AUTO &&
-                state.policy.needsBoth(Kind.REPAYMENT, loan.amount))
+                state.needsBoth(Kind.REPAYMENT, loan.amount, loan.id))
             db.execSQL("""UPDATE requests SET months=?,bps=?,reaction=?,accepted=0,approvals=0,
                 needsBoth=? WHERE id=?""", arrayOf(terms.months, terms.bps, terms.arrears.name, if (both) 1 else 0, id))
             db.append(state, DemoEvent("LOAN/OFFER", 0, 0, id, reviewer = OWNER),

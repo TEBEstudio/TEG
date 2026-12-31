@@ -35,7 +35,7 @@ data class Request(
     val goalId: Long? = null, val needsBoth: Boolean = false, val approvals: Int = 0,
     val loanId: Long? = null, val terms: LoanTerms? = null, val accepted: Boolean = false,
     val started: java.time.LocalDate? = null, val automatic: Boolean = false, val autoSuspended: Boolean = false,
-    val recipient: Recipient? = null, val original: Long? = null
+    val recipient: Recipient? = null, val original: Long? = null, val day: java.time.LocalDate? = null
 ) {
     val open get() = stage == Stage.PENDING || stage == Stage.AWAITING_HANDOVER
     val delta get() = when (kind) {
@@ -87,7 +87,7 @@ data class DemoAccounts(
             Kind.WITHDRAWAL -> if (actor.childId != child.id || amount > available) return null
             Kind.DEPOSIT -> if (amount > MAX_BALANCE - minor) return null
         }
-        val both = policy.needsBoth(kind, amount)
+        val both = needsBoth(kind, amount)
         val stage = if (actor == DemoProfile.PARENT && !both) Stage.POSTED else Stage.PENDING
         return Request(0, kind, amount, note = normalized(note), stage = stage,
             needsBoth = both, approvals = policy.bit(actor))
@@ -99,7 +99,7 @@ data class DemoAccounts(
     fun decide(actor: DemoProfile, request: Request, decision: Decision): Stage? {
         if (!accepts(actor) || !request.open) return null
         val reviewer = policy.bit(actor)
-        val both = request.needsBoth || policy.needsBoth(request.kind, request.amount)
+        val both = request.needsBoth || needsBoth(request.kind, request.amount, request.id)
         return when (decision) {
             Decision.CANCEL -> Stage.CANCELLED.takeIf { request.kind != Kind.CORRECTION && actor.childId == child.id && request.stage == Stage.PENDING &&
                 (request.approvals == 0 || request.kind == Kind.LOAN) }

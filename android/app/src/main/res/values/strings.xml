@@ -224,4 +224,7 @@
     <string name="correction_hint">Submit for review. The balance changes only after approval. The original entry stays in your history.</string>
     <string name="submit_correction">Submit correction</string>
     <string name="correction_reason">Reason for correction</string>
+    <string name="daily_limit">Daily threshold for this child · %1$s</string>
+    <string name="daily_off">Off</string>
+    <string name="daily_help">Select the transaction types to add together. Two approvals are required above the threshold, including today’s reservations in the family time zone. Lowering requirements will not remove a pending second approval.</string>
 </resources>
