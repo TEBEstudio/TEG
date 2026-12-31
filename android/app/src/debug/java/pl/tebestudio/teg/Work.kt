@@ -1,0 +1,45 @@
+package pl.tebestudio.teg
+
+import java.time.LocalDate
+
+enum class Window { DAY, WEEK, MONTH;
+    fun start(day: LocalDate): LocalDate = when (this) {
+        DAY -> day
+        WEEK -> day.minusDays(day.dayOfWeek.value - 1L)
+        MONTH -> day.withDayOfMonth(1)
+    }
+}
+
+data class WorkRule(
+    val title: String, val points: Long, val description: String = "",
+    val limit: Int? = null, val window: Window = Window.DAY, val shared: Boolean = false,
+    val exclusive: Boolean = false, val minutes: Int? = null
+) {
+    val valid get() = validText(title, 100) && points in 0..1_000_000 &&
+        (description.isBlank() || validText(description, 1000)) &&
+        (limit == null || limit in 1..10000) && (minutes == null || minutes > 0)
+}
+
+data class WorkStep(val state: TaskState, val at: Long?, val note: String, val byParent: Boolean)
+
+data class WorkRun(
+    val id: Long, val task: DemoTask, val title: String, val description: String,
+    val rate: Long, val startDay: LocalDate?, val free: Boolean, val maxMillis: Long?,
+    val state: TaskState, val spent: Long, val since: Long?, val awarded: Long,
+    val steps: List<WorkStep> = emptyList()
+) {
+    fun elapsed(at: Long): Long = spent + (since?.let { (at - it).coerceAtLeast(0) } ?: 0)
+}
+
+data class WorkBoard(
+    val rules: Map<DemoTask, WorkRule> = emptyMap(),
+    val overrides: Map<DemoTask, Long> = emptyMap(),
+    val runs: List<WorkRun> = emptyList(),
+    val blocked: Set<DemoTask> = emptySet(),
+    val full: Set<DemoTask> = emptySet()
+) {
+    fun open(task: DemoTask) = runs.lastOrNull { it.task == task && it.state.open }
+}
+
+fun DemoAccounts.rateFor(task: DemoTask) =
+    work.overrides[task] ?: work.rules[task]?.points ?: catalog[task]?.reward ?: task.points

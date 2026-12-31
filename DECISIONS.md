@@ -1,5 +1,7 @@
 # Decyzje realizacyjne
 
+SQLite v16. Rozpoczęcie zapisuje niezależne wykonanie pod identyfikatorem pierwszego zdarzenia. Wykonanie zachowuje tytuł, opis, stawkę, dzień startu, wyłączność, czas i zgodę na brak wynagrodzenia. Wyczerpany limit blokuje płatny start. Oczekujące wykonania i poprawki zachowują rezerwację, tylko praca zajmuje miejsce aktywności dziecka. Przy odczycie rachunku i przed operacją lokalny zegar symulacji rozlicza wygaśnięcia. Brak dowodu zaufanego czasu. Migracja odtwarza pojedyncze starsze wykonania z dziennika bez tworzenia nagród ani sztucznych dat.
+
 SQLite v15. Próg dzienny domyślnie wyłączony. Reguła R01 dla wybranych typów sumuje bezwzględne kwoty zaksięgowanych operacji i otwartych rezerwacji z dnia rodziny, bez ponownego liczenia aktualnej operacji. Niezaksięgowana wpłata i korekta nie rezerwują pieniędzy. Przekroczenie utrwala wymóg drugiej zgody. Zaostrzenie obejmuje też wypłatę przed wydaniem.
 
 SQLite v14, R10-04. Korekty pożyczek w lokalnej wersji testowej są skuteczne w dniu zatwierdzenia. Odwrócenie uruchomienia zmniejsza niespłacony kapitał z ochroną oczekujących spłat. Częściowe odwrócenie spłaty zdejmuje ostatnie rozliczone części w odwrotnej kolejności, przywracając kapitał i odsetki do ich własnych rat. Zachowujemy umowę, pierwotne wpisy, zamknięte okresy i daty. Przywrócony kapitał nie generuje odsetek za czas pomiędzy spłatą a jej odwróceniem. Korekta nie odwołuje odrębnej zgody na przyszłe automatyczne potrącenia.

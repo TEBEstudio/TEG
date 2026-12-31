@@ -62,7 +62,8 @@ data class DemoAccounts(
     val version: Long, val policies: Policies, val requests: List<Request>, val goals: List<Goal>,
     val policy: ApprovalPolicy, val savings: Savings? = null,
     val loanLimit: Long = 0, val loans: List<Loan> = emptyList(),
-    val transfersEnabled: Boolean = false, val recipients: List<Recipient> = emptyList()
+    val transfersEnabled: Boolean = false, val recipients: List<Recipient> = emptyList(),
+    val work: WorkBoard = WorkBoard()
 ) {
     val pending get() = requests.filter { it.open }
     val availablePoints get() = points - pending.sumOf { it.quote?.points ?: 0L }

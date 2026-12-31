@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po 371dc8e Gradle offline `testDebugUnitTest` 17/17 oraz `connectedDebugAndroidTest` dla ExchangeTest, PracticeLedgerTest, ProfileTest, SavingsLedgerTest 19/19 i WorkTest 4/4 na API 36. Poniżej poprzedni pełny przebieg.
+
 2026-12-31 21:57 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

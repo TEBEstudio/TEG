@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- M2-01–03, SQLite v16. Gotowa logika powtarzanych wykonań i rodzinnego katalogu z limitami. Połączyć formularze z księgą i objąć testem UI. Zachować APK 0.2.0-dev.
+
 - APK 0.2.0-dev (2) do pierwszych prób na telefonie. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Budowanie i regresja na odizolowanym emulatorze, następnie `pwsh -NoProfile -File scripts/prepare-device.ps1`. Zainstalowano na emulatorze API 36, test fizyczny NOT RUN. Zachować obecne APK i jego podpis na potrzeby aktualizacji.
 
 - R01-01–08 — SQLite v15 dodaje opcjonalny próg dzienny dziecka dla wybranych typów, dostępny w ustawieniach zgód. Na testach sprawdź próg 200, wpłatę 140 i wypłatę 80, drugą zgodę oraz osobne środki rodzeństwa.

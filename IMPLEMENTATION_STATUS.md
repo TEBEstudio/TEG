@@ -68,6 +68,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+FR-TASK-01–04/06–07, BR6-08–17, R02. SQLite v16 rozdziela definicję od przebiegu wykonania, obsługuje wspólne i indywidualne limity, rezerwacje, wyłączność i wiele odcinków pracy. WorkTest 4/4 na API 36 obejmuje też wyścig o zadanie i wycofanie księgowania po błędzie. Dowód częściowy.
+
 SQLite v15 — próg dzienny dla dziecka w strefie rodziny, AC-R-01/02. Testy API 36 obejmują kwotę równą progowi, przekroczenie dla różnych typów, inny profil, zaostrzenie przed wydaniem, północ, złagodzenie i restart. Brak dowodu zaufanego czasu i tożsamości.
 
 Ekrany korekt EN/PL. W historii rodzic widzi pozostałą kwotę, wpisuje powód i sprawdza skutki. Osobna decyzja we wnioskach. Regresja po dodaniu formularza 17/17 JVM, 52/52 Android API 36, w tym 4 przejścia po UI.

@@ -15,9 +15,19 @@ val avatars = listOf("🐱", "🐶", "🐢", "🐼", "🦊", "🐬")
 
 fun normalized(input: String) = java.text.Normalizer.normalize(input.trim(), java.text.Normalizer.Form.NFC)
 
-enum class TaskState { AVAILABLE, ACTIVE, SUBMITTED, RETURNED, REJECTED, APPROVED }
-enum class Review { APPROVE, RETURN, REJECT }
-enum class DemoTask(val points: Long) { PLANTS(10), TABLE(5) }
+enum class TaskState { AVAILABLE, ACTIVE, SUBMITTED, RETURNED, REJECTED, APPROVED, CANCELLED, EXPIRED;
+    val open get() = this == ACTIVE || this == SUBMITTED || this == RETURNED
+}
+enum class Review { APPROVE, RETURN, REJECT, CANCEL }
+
+data class DemoTask private constructor(val name: String, val points: Long) {
+    companion object {
+        val PLANTS = DemoTask("PLANTS", 10)
+        val TABLE = DemoTask("TABLE", 5)
+        fun values() = listOf(PLANTS, TABLE)
+        fun valueOf(name: String) = values().find { it.name == name } ?: DemoTask(name, 0)
+    }
+}
 
 data class FamilySnapshot(
     val states: Map<DemoTask, TaskState> = emptyMap(),
@@ -27,8 +37,13 @@ data class FamilySnapshot(
     val points: Long get() = awards.values.fold(0L, Math::addExact)
 
     fun advance(profile: DemoProfile, task: DemoTask, review: Review = Review.APPROVE, reward: Long = task.points): FamilySnapshot {
-        val next = when (state(task)) {
-            TaskState.AVAILABLE, TaskState.RETURNED -> {
+        val current = state(task)
+        val next = if (review == Review.CANCEL) {
+            if (!current.open || (profile.childId == null && profile != DemoProfile.PARENT)) return this
+            TaskState.CANCELLED
+        } else when (current) {
+            TaskState.AVAILABLE, TaskState.RETURNED, TaskState.REJECTED, TaskState.APPROVED,
+            TaskState.CANCELLED, TaskState.EXPIRED -> {
                 if (profile.childId == null || TaskState.ACTIVE in states.values) return this
                 TaskState.ACTIVE
             }
@@ -42,13 +57,13 @@ data class FamilySnapshot(
                     Review.APPROVE -> TaskState.APPROVED
                     Review.RETURN -> TaskState.RETURNED
                     Review.REJECT -> TaskState.REJECTED
+                    Review.CANCEL -> return this
                 }
             }
-            TaskState.REJECTED, TaskState.APPROVED -> return this
         }
         return copy(
             states = states + (task to next),
-            awards = if (next == TaskState.APPROVED) awards + (task to reward) else awards
+            awards = if (next == TaskState.APPROVED) awards + (task to ((awards[task] ?: 0L) + reward)) else awards
         )
     }
 }

@@ -143,6 +143,8 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                             TaskState.RETURNED -> R.string.returned to R.string.resume_task
                             TaskState.REJECTED -> R.string.rejected to R.string.reject_task
                             TaskState.APPROVED -> R.string.approved to R.string.approve
+                            TaskState.CANCELLED -> R.string.cancelled to R.string.start_task
+                            TaskState.EXPIRED -> R.string.expired to R.string.start_task
                         }
                         Text(stringResource(label))
                         snapshot.notes[task]?.let { Text(it) }
@@ -153,7 +155,9 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                             ReviewActions { review, reason -> update { store.act(actor, task, snapshot, review, reason) } }
                         }
                         if (snapshot.family.advance(actor, task) != snapshot.family) {
-                            Button(onClick = { update { store.act(actor, task, snapshot) } }) { Text(stringResource(action)) }
+                            Button(onClick = { update { store.act(actor, task, snapshot) } }) {
+                                Text(stringResource(if (!state.open) R.string.start_task else action))
+                            }
                         }
                     }
                 }

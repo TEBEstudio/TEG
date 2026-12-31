@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 15), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 16), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -29,6 +29,7 @@ class DemoStore(
         db.addCorrections()
         db.addLoanCorrections()
         db.addDailyLimits()
+        db.addWork()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -51,6 +52,7 @@ class DemoStore(
         if (oldVersion < 13) db.addCorrections()
         if (oldVersion < 14) db.addLoanCorrections()
         if (oldVersion < 15) db.addDailyLimits()
+        if (oldVersion < 16) db.addWork()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -145,6 +147,7 @@ class DemoStore(
 
     fun read(childId: Long = 1): DemoAccounts = transaction { db ->
         val now = clock.instant()
+        db.expireWork(now)
         val block = db.closeMonths(childId, now)
         collectOverdue(db, read(db, childId, now, block), now)
     }
@@ -168,12 +171,14 @@ class DemoStore(
         val notes = mutableMapOf<DemoTask, String>()
         var revision = 0L
         val states = mutableMapOf<DemoTask, TaskState>()
+        val starts = mutableMapOf<DemoTask, Long>()
+        val steps = mutableMapOf<Long, MutableList<WorkStep>>()
         val awards = mutableMapOf<DemoTask, Long>()
         val history = mutableListOf<DemoEvent>()
         var balance = 0L
         var money = 0L
         db.rawQuery("""SELECT e.source,e.points,e.minor,e.note,e.id,e.request,e.goal,e.effective,e.recorded,
-            CASE WHEN r.recipient IS NULL THEN NULL WHEN r.child=e.child THEN r.recipient ELSE r.child END,r.original
+            CASE WHEN r.recipient IS NULL THEN NULL WHEN r.child=e.child THEN r.recipient ELSE r.child END,r.original,e.reviewer
             FROM events e LEFT JOIN requests r ON r.id=e.request
             WHERE e.child=? ORDER BY e.id""", args).use { rows ->
             while (rows.moveToNext()) {
@@ -193,9 +198,17 @@ class DemoStore(
                     val (key, step) = source.split("/")
                     val task = DemoTask.valueOf(key)
                     val state = TaskState.valueOf(step)
+                    if (states[task]?.open != true) {
+                        starts[task] = revision
+                        notes.remove(task)
+                    }
+                    steps.getOrPut(starts.getValue(task)) { mutableListOf() } += WorkStep(state,
+                        if (rows.isNull(8)) null else rows.getLong(8), rows.getString(3),
+                        state in listOf(TaskState.APPROVED,TaskState.REJECTED,TaskState.RETURNED) ||
+                            rows.getInt(11) == OWNER)
                     states[task] = state
                     if (rows.getString(3).isNotBlank()) notes[task] = rows.getString(3)
-                    if (state == TaskState.APPROVED) awards[task] = points
+                    if (state == TaskState.APPROVED) awards[task] = (awards[task] ?: 0L) + points
                 }
             }
         }
@@ -203,7 +216,8 @@ class DemoStore(
         return DemoAccounts(FamilySnapshot(states, awards), balance, money, history, catalog, notes,
             revision, child, version, Policies(db.rate(0), db.rate(childId)), requests, db.goals(childId),
             db.approvalPolicy(childId), savings, limit, db.loans(requests), canSend,
-            if (canSend && child.active) db.recipients(childId) else emptyList())
+            if (canSend && child.active) db.recipients(childId) else emptyList(),
+            db.workBoard(childId, savings?.today, steps))
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -228,6 +242,7 @@ class DemoStore(
         transaction { db ->
             val now = clock.instant()
             val id = expected.child.id
+            db.expireWork(now)
             val before = read(db, id, now)
             // A calendar rollover alone does not invalidate a command. All amounts and
             // approvals are rechecked against the settled snapshot below.
@@ -292,10 +307,11 @@ class DemoStore(
                 arrayOf(if (individual) state.child.id else 0L, from.toString(), bps, clock.millis()))
         }
 
-    private fun SQLiteDatabase.append(current: DemoAccounts, event: DemoEvent, note: String = "") {
-        insertOrThrow("events", null, ContentValues().apply {
+    private fun SQLiteDatabase.append(current: DemoAccounts, event: DemoEvent, note: String = "",
+                                      recorded: Long = clock.millis()): Long {
+        return insertOrThrow("events", null, ContentValues().apply {
             put("child", current.child.id)
-            put("recorded", clock.millis())
+            put("recorded", recorded)
             put("effective", current.savings?.today?.toString())
             put("source", event.source + "#" + current.child.id + ":" + current.revision)
             put("note", normalized(note))
@@ -308,13 +324,54 @@ class DemoStore(
         })
     }
 
-    fun act(profile: DemoProfile, task: DemoTask, expected: DemoAccounts, review: Review = Review.APPROVE, note: String = "") =
-        change(profile, expected) { db, state ->
-            if (review != Review.APPROVE && (profile != DemoProfile.PARENT ||
-                state.family.state(task) != TaskState.SUBMITTED || !validText(note, 1000))) return@change
-            val next = state.family.advance(profile, task, review, state.catalog[task]?.reward ?: task.points)
-            if (next == state.family) return@change
-            db.append(state, DemoEvent("${task.name}/${next.state(task).name}", next.points - state.family.points, 0), note)
+    fun defineTask(actor: DemoProfile, expected: DemoAccounts, task: DemoTask?, rule: WorkRule) =
+        change(actor, expected) { db, s ->
+            if (actor != DemoProfile.PARENT || !rule.valid || (rule.limit != null && s.savings == null)) return@change
+            if (task != null && task !in DemoTask.values() && task !in s.work.rules) return@change
+            val key = task?.name ?: "T" + java.util.UUID.randomUUID()
+            db.execSQL("""INSERT OR REPLACE INTO task_rules VALUES(?,?,?,?,?,?,?,?,?)""",
+                arrayOf(key, normalized(rule.title), rule.points, normalized(rule.description), rule.limit,
+                    rule.window.name, if (rule.shared) 1 else 0, if (rule.exclusive) 1 else 0, rule.minutes))
+        }
+
+    fun taskRate(actor: DemoProfile, expected: DemoAccounts, task: DemoTask, points: Long?) =
+        change(actor, expected) { db, s ->
+            if (actor != DemoProfile.PARENT || task !in s.work.rules) return@change
+            if (points == null) db.delete("task_rates","child=? AND task=?",arrayOf(s.child.id.toString(),task.name))
+            else if (points in 0..1_000_000) db.execSQL("INSERT OR REPLACE INTO task_rates VALUES(?,?,?)",
+                arrayOf(s.child.id,task.name,points))
+        }
+
+    fun act(profile: DemoProfile, task: DemoTask, expected: DemoAccounts, review: Review = Review.APPROVE,
+            note: String = "", unpaid: Boolean = false, award: Long? = null) =
+        changeAt(profile, expected) { db, s, now ->
+            val owner = profile == DemoProfile.PARENT
+            val rule = s.work.rules[task]
+            if (profile == DemoProfile.SECOND || (task !in DemoTask.values() && rule == null)) return@changeAt
+            if (note.isNotBlank() && !validText(note, 1000)) return@changeAt
+            if (review != Review.APPROVE && (if (owner) note.isBlank() else review != Review.CANCEL)) return@changeAt
+            val run = s.work.open(task)
+            val time = now.toEpochMilli()
+            if (run?.steps?.lastOrNull()?.at?.let { time < it } == true) return@changeAt
+            if (run == null && (task in s.work.blocked || (task in s.work.full) != unpaid)) return@changeAt
+            if (run != null && unpaid) return@changeAt
+            val rate = if (unpaid) 0L else run?.rate ?: s.rateFor(task)
+            val reward = award ?: rate
+            if (award != null && (!owner || review != Review.APPROVE || reward !in 0..1_000_000 ||
+                    (run?.free == true && reward != 0L))) return@changeAt
+            val next = s.family.advance(profile, task, review, reward)
+            if (next == s.family) return@changeAt
+            val step = next.state(task)
+            val credit = if (step == TaskState.APPROVED) reward else 0L
+            if (credit > 1_000_000_000L - s.points) return@changeAt
+            val event = DemoEvent("${task.name}/${step.name}", credit, 0, reviewer = if (owner) OWNER else 0)
+            val id = db.append(s, event, note, time)
+            if (run == null) {
+                db.execSQL("""INSERT INTO work_runs VALUES(?,?,?,?,?,?,?,?,?,?,'ACTIVE',0,?,0)""",
+                    arrayOf(id,s.child.id,task.name,rule?.title ?: s.catalog[task]?.title.orEmpty(),
+                        rule?.description.orEmpty(), rate, s.savings?.today?.toString(), if (unpaid) 1 else 0,
+                        if (rule?.exclusive == true) 1 else 0, rule?.minutes?.times(60000L), time))
+            } else db.updateRun(run.id, step, time, credit)
         }
 
     fun configure(actor: DemoProfile, expected: DemoAccounts, individual: Boolean, rate: Rate?) =
