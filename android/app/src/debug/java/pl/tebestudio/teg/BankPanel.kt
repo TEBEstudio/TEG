@@ -13,15 +13,24 @@ import java.math.BigDecimal
 import java.text.NumberFormat
 import java.util.Currency
 
-fun money(minor: Long): String = NumberFormat.getCurrencyInstance().apply {
-    currency = Currency.getInstance("PLN")
+val LocalCurrency = staticCompositionLocalOf { "PLN" }
+
+@Composable
+fun money(minor: Long): String {
+    val code = LocalCurrency.current
+    return remember(code, minor, java.util.Locale.getDefault()) { NumberFormat.getCurrencyInstance().apply {
+    currency = Currency.getInstance(code)
     minimumFractionDigits = 2
     maximumFractionDigits = 2
-}.format(BigDecimal.valueOf(minor, 2))
+    }.format(BigDecimal.valueOf(minor, 2)) }
+}
 
 @Composable
 fun NumericField(value: String, label: Int, decimal: Boolean = false, change: (String) -> Unit) {
-    OutlinedTextField(value, change, singleLine = true, label = { Text(stringResource(label)) },
+    OutlinedTextField(value, change, singleLine = true, label = {
+        Text(if (label in listOf(R.string.packet_money, R.string.cash_amount, R.string.target))
+            stringResource(label, LocalCurrency.current) else stringResource(label))
+    },
         keyboardOptions = KeyboardOptions(keyboardType = if (decimal) KeyboardType.Decimal else KeyboardType.Number))
 }
 

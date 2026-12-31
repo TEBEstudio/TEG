@@ -9,6 +9,8 @@ Roboczy adapter debug: stały rodzic, jedno dziecko i dwa jednorazowe zadania. N
 Roboczy scenariusz finansowy debug: jedna wymiana 10 pkt za 100 groszy, jeden rodzic zatwierdzający. Waluta i kurs to dane przykładowe.
 
 ## Rozwinięcie adaptera po c23aa7b (P, wyłącznie GO-DEV)
+SQLite v7 rozdziela nową rodzinę w local-family.db od opcjonalnej synthetic-family.db. Kreator wymaga potwierdzenia strefy IANA i wyboru waluty z BR6-49. Waluta jest stała po utworzeniu w tym wariancie. Dane demo pozostają w PLN. Utworzenie rodziny nie dodaje profili dzieci. Obie bazy służą wyłącznie do danych fikcyjnych na jednym urządzeniu.
+
 SQLite v6 dodaje ustawiane przez właściciela rodzinne progi pojedynczych operacji per typ. Wymóg działa powyżej progu, pozostaje po złagodzeniu i podlega weryfikacji przed wydaniem. Dwa identyfikatory dorosłych symulują rozdział zgód. Drugi rodzic może rozpatrywać wnioski po upoważnieniu. Cofnięcie upoważnienia cofa jego niezakończone zgody, nie zwalnia rezerwacji. Bez zaufanej tożsamości i czasu brak dowodu rozdziału osób w produkcji oraz opcjonalnej agregacji dziennej.
 
 SQLite v3 przypisuje dotychczasowe zdarzenia i katalog pierwszemu profilowi. Rodzic zarządza maksymalnie 10 profilami, łącznie z nieaktywnymi. Dezaktywacja zachowuje dane i blokuje zapis. Wersja profilu unieważnia stary widok również po reaktywacji. Wybór tożsamości jest symulacją w debug, bez zdalnego uwierzytelnienia i odwoływania prawdziwych sesji. Rok i awatar są opcjonalne.

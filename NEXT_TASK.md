@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+Kreator rodziny — ustawienia właściciela i osobna baza lokalna działają. Dalej daty i kapitalizacja.
+
 Gałąź `dev/functional-mvp`. Bieżący checkpoint wskazuje `git rev-parse HEAD`. Nie scalać z main.
 
 Po 0442fcc sprawdzono PeriodMath, poprawiono zgodność z minSdk 29 i założono [listę odbiorową rodzica](BETA_PARENT.md). Następny krok to daty księgi i historia stóp dla FR-BANK-04, a następnie atomowa kapitalizacja zaległych miesięcy i panel rodzica. Przy migracji zachować wcześniejsze wpisy, nie przypisywać im wymyślonych dat. Przed kolejnymi zmianami sprawdzić zdalny HEAD.

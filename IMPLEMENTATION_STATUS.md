@@ -63,3 +63,6 @@ Cel bieżący: Beta rodzica-założyciela na jednym urządzeniu. Wprowadzić oso
 Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Po 0442fcc poprawiono zgodność z API 29 i sprawdzono pięć testów PeriodMath na JVM. Integracja z SQLite i UI pozostaje otwarta.
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
+
+### Kreator rodziny
+SQLite v7, nowa rodzina bez dzieci, osobna baza demo, cztery waluty i potwierdzenie strefy. Etap 6 częściowo sprawdzony.

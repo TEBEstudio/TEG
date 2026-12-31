@@ -28,3 +28,7 @@ DEC-035, GO-DEV. Zakres obejmuje testy lokalne na fikcyjnych danych. **Odbiór w
 ## Integracje odroczone
 
 Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia innych urządzeń. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
+
+## Dowody częściowe
+
+- 01 — FamilySetupTest sprawdza start bez dzieci, ograniczenia właściciela, walutę, strefę, izolację i ponowne otwarcie SQLite. NavigationTest przechodzi przez wejście do osobnej rodziny demo.

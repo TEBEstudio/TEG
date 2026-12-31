@@ -15,7 +15,7 @@ fun ApprovalSettings(s: DemoAccounts, store: DemoStore, update: SaveAccount) {
     val enabled = s.policy.secondEnabled
     FilterChip(enabled, { update { store.reviewer(DemoProfile.PARENT, s, !enabled) } },
         label = { Text(stringResource(R.string.allow_second)) })
-    Text(stringResource(R.string.threshold_hint))
+    Text(stringResource(R.string.threshold_hint, LocalCurrency.current))
     for (kind in Kind.values()) key(kind) {
         val current = s.policy.thresholds[kind]
         var input by rememberSaveable(current) {

@@ -42,6 +42,9 @@ class NavigationTest {
         val intent = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val activity = instrumentation.startActivitySync(intent)
         try {
+            click(context.getString(R.string.open_demo))
+            find(context.getString(R.string.demo_family))
+            click(context.getString(R.string.confirm_zone))
             click(context.getString(R.string.child))
             click(context.getString(R.string.goals))
             click(context.getString(R.string.add_goal))

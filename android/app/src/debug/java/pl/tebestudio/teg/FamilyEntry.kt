@@ -18,10 +18,26 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun FamilyEntry() {
     val context = LocalContext.current
-    val store = remember(context) { DemoStore(context) }
-    DisposableEffect(store) { onDispose { store.close() } }
+    var demo by rememberSaveable { mutableStateOf(false) }
+    key(demo) {
+        val store = remember(context) {
+            if (demo) DemoStore(context) else DemoStore(context, "local-family.db", demo = false)
+        }
+        DisposableEffect(store) { onDispose { store.close() } }
+        var family by remember(store) { mutableStateOf(store.family()) }
+        val settings = family
+        if (settings == null) {
+            FamilySetup(store, demo, { demo = !demo }) { family = it }
+        } else CompositionLocalProvider(LocalCurrency provides settings.currency) {
+            FamilyHome(store, settings, demo) { demo = !demo }
+        }
+    }
+}
+
+@Composable
+private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean, switch: () -> Unit) {
     var children by remember(store) { mutableStateOf(store.children()) }
-    var parent by rememberSaveable { mutableStateOf(false) }
+    var parent by rememberSaveable { mutableStateOf(!demo && children.isEmpty()) }
     var reviewer by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<Long?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -34,7 +50,8 @@ fun FamilyEntry() {
         Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
-            Text(stringResource(R.string.demo_family), style = MaterialTheme.typography.titleLarge)
+            Text(settings.name, style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.family_summary, settings.currency, settings.zone))
             if (failed) AlertDialog(
                 onDismissRequest = { failed = false },
                 text = { Text(stringResource(R.string.save_error)) },
@@ -50,14 +67,17 @@ fun FamilyEntry() {
             }
             if (id == null) {
                 if (parent) {
+                    Text(settings.owner, style = MaterialTheme.typography.titleMedium)
                     TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
                     Text(stringResource(R.string.manage_children), style = MaterialTheme.typography.titleLarge)
                     if (roster.size < 10) ChildEditor(save = ::save)
+                    if (roster.isEmpty()) Text(stringResource(R.string.first_child))
                 } else if (reviewer) {
                     TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
                     Text(stringResource(R.string.second_adult))
                 } else {
                     Button(onClick = { parent = true }) { Text(stringResource(R.string.parent)) }
+                    TextButton(onClick = switch) { Text(stringResource(if (demo) R.string.local_family else R.string.open_demo)) }
                     if (store.reviewerEnabled()) Button(onClick = { reviewer = true }) { Text(stringResource(R.string.second_adult)) }
                 }
                 for (child in roster) key(child) {

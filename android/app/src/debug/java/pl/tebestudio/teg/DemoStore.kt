@@ -5,7 +5,12 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DemoStore(context: Context, database: String = "synthetic-family.db") : SQLiteOpenHelper(context, database, null, 6) {
+class DemoStore(
+    context: Context,
+    database: String = "synthetic-family.db",
+    private val demo: Boolean = true,
+    private val clock: java.time.Clock = java.time.Clock.systemUTC()
+) : SQLiteOpenHelper(context, database, null, 7), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -13,6 +18,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         db.addFinance()
         db.addGoals()
         db.addApprovals()
+        db.addFamily()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -26,13 +32,14 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         if (oldVersion < 4) db.addFinance()
         if (oldVersion < 5) db.addGoals()
         if (oldVersion < 6) db.addApprovals()
+        if (oldVersion < 7) db.addFamily()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
         db.execSQL("ALTER TABLE events ADD COLUMN child INTEGER NOT NULL DEFAULT 1")
         db.execSQL("CREATE INDEX child_events ON events(child,id)")
         db.execSQL("CREATE TABLE children(id INTEGER PRIMARY KEY, name TEXT NOT NULL, year INTEGER, avatar TEXT, active INTEGER NOT NULL, version INTEGER NOT NULL DEFAULT 0)")
-        db.execSQL("INSERT INTO children(id,name,active) VALUES(1,'',1)")
+        if (demo) db.execSQL("INSERT INTO children(id,name,active) VALUES(1,'',1)")
         db.execSQL("ALTER TABLE catalog RENAME TO old_catalog")
         db.execSQL("CREATE TABLE catalog(child INTEGER NOT NULL, task TEXT NOT NULL, title TEXT NOT NULL, reward INTEGER NOT NULL, PRIMARY KEY(child,task))")
         db.execSQL("INSERT INTO catalog SELECT 1,task,title,reward FROM old_catalog")
@@ -44,6 +51,16 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             while (rows.moveToNext()) add(Child(rows.getLong(0), rows.getString(1),
                 if (rows.isNull(2)) null else rows.getInt(2), rows.getString(3), rows.getInt(4) == 1))
         }
+    }
+
+    override fun family() = readableDatabase.settings()
+
+    override fun createFamily(actor: DemoProfile, settings: FamilySettings): Boolean = transaction { db ->
+        if (actor != DemoProfile.PARENT || db.settings() != null || !settings.valid ||
+            (demo && settings.currency != "PLN")) return@transaction false
+        db.execSQL("INSERT INTO family VALUES(1,?,?,?,?,?)", arrayOf(
+            normalized(settings.name), normalized(settings.owner), settings.currency, settings.zone, clock.millis()))
+        true
     }
 
     fun reviewerEnabled() = readableDatabase.approvalPolicy().secondEnabled
@@ -61,6 +78,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
     }
 
     fun saveChild(actor: DemoProfile, expected: List<Child>, child: Child): Boolean = transaction { db ->
+        if (!demo && db.settings() == null) return@transaction false
         val current = children(db)
         if (actor != DemoProfile.PARENT || expected != current) return@transaction false
         val old = current.find { it.id == child.id }
