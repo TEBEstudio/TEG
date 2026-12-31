@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 17 — SQLite v22, lokalny ZIP/JSON bez obrazów. Zapis po weryfikacji, odtworzenie do oddzielnej pustej bazy. Klucz lokalny dla tej instalacji.
+
 - 16 — Podgląd zdjęcia przy ocenie, wersje w historii, wybór trybu i limitu w katalogu, ustawienia retencji. Wybór pliku z systemowego okna pozostaje do próby ręcznej.
 
 - 16 — SQLite v21, FR-TASK-05, AR-24/25 i R04-01/02. Szkic zdjęcia, walidacja zgłoszenia i retencja po decyzji. Bez Drive.

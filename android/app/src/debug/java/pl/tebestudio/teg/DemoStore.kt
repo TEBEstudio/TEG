@@ -9,10 +9,10 @@ import java.time.LocalDate
 
 class DemoStore(
     context: Context,
-    database: String = "synthetic-family.db",
+    database: String? = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 21), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 22), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -34,6 +34,7 @@ class DemoStore(
         db.addBadges()
         db.addProposals()
         db.addPhotos()
+        db.addArchivePolicy()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -61,6 +62,7 @@ class DemoStore(
         if (oldVersion < 18) db.addBadges()
         if (oldVersion < 20) db.addProposals()
         if (oldVersion < 21) db.addPhotos()
+        if (oldVersion < 22) db.addArchivePolicy()
         if (oldVersion < 19) {
             val maximum = MAX_WORK_MINUTES * 60000L
             db.execSQL("""UPDATE work_runs SET maxMillis=? WHERE state IN ('ACTIVE','SUBMITTED','RETURNED')
@@ -124,7 +126,7 @@ class DemoStore(
 
     fun children() = children(readableDatabase)
 
-    private inline fun <T> transaction(block: (SQLiteDatabase) -> T): T {
+    internal inline fun <T> transaction(block: (SQLiteDatabase) -> T): T {
         val db = writableDatabase
         db.beginTransaction()
         try {
@@ -167,6 +169,8 @@ class DemoStore(
         val block = db.closeMonths(childId, now)
         finish(db, before, read(db, childId, now, block), now)
     }
+
+    internal fun inspectRestored(childId: Long) = read(readableDatabase, childId)
 
     private fun read(db: SQLiteDatabase, childId: Long, now: Instant = clock.instant(),
                      blocked: InterestBlock? = null): DemoAccounts {

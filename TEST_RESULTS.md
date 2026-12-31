@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- BackupTest na API 36 PASS 3/3, Gradle offline connectedDebugAndroidTest. Rezerwacja po odtworzeniu, odmowy, integralność, 24 h i rotacja.
+
 - WorkTest i NavigationTest na API 36 PASS 16/16, w tym podgląd zdjęcia zgłoszenia i zmiana retencji. Gradle offline connectedDebugAndroidTest z filtrem obu klas.
 
 - WorkTest na API 36 PASS 9/9. Gradle offline connectedDebugAndroidTest z filtrem klasy WorkTest. Pełny wynik poniżej dotyczy poprzedniej wersji.
