@@ -77,13 +77,15 @@ fun FamilyEntry() {
             } catch (_: SQLiteException) { failed = true }
         }
         if (!snapshot.child.active) Text(stringResource(R.string.inactive))
-        var bank by rememberSaveable { mutableStateOf(false) }
+        var panel by rememberSaveable { mutableStateOf(0) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(!bank, { bank = false }, label = { Text(stringResource(R.string.tasks)) })
-            FilterChip(bank, { bank = true }, label = { Text(stringResource(R.string.finance)) })
+            FilterChip(panel == 0, { panel = 0 }, label = { Text(stringResource(R.string.tasks)) })
+            FilterChip(panel == 2, { panel = 2 }, label = { Text(stringResource(R.string.goals)) })
+            FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })
         }
         Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
-        if (!bank && snapshot.child.active) for (task in DemoTask.values()) {
+        if (panel == 2) GoalsPanel(actor, snapshot, store, ::update)
+        if (panel == 0 && snapshot.child.active) for (task in DemoTask.values()) {
             val state = snapshot.family.state(task)
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
@@ -113,7 +115,7 @@ fun FamilyEntry() {
                 }
             }
         }
-        if (!bank) return@Column
+        if (panel != 1) return@Column
         BankPanel(actor, snapshot, store, ::update)
         if (snapshot.history.isNotEmpty()) {
             Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)

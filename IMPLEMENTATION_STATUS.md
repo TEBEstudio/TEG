@@ -24,12 +24,12 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 18 | Konto punktowe | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 19 | Konto pieniężne | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 20 | Wymiana punktów | Kurs rodzinny i wyjątek, pełne pakiety, rezerwacja, migawka i decyzje w debug. Pełny odbiór NOT RUN |
-| 21 | Wpłaty | NOT RUN |
-| 22 | Wypłaty | NOT RUN |
+| 21 | Wpłaty | Gotówka w debug. Pełny odbiór NOT RUN |
+| 22 | Wypłaty | Rezerwacja, zgoda, wydanie w debug. Pełny odbiór NOT RUN |
 | 23 | Historia | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 24 | Odsetki | NOT RUN |
 | 25 | Pożyczki | NOT RUN |
-| 26 | Cele oszczędnościowe | NOT RUN |
+| 26 | Cele oszczędnościowe | Dwa tryby, alokacje, zwolnienie, zakup i archiwizacja w debug. Pełny odbiór NOT RUN |
 | 27 | XP i poziomy | NOT RUN |
 | 28 | Osiągnięcia | NOT RUN |
 | 29 | Zdjęcia | NOT RUN |
@@ -48,4 +48,5 @@ Etapy 10–11, 13–16, 18–20: zintegrowano lokalne panele debug, katalog, oce
 API 36: instrumentacja rzeczywistej SQLite, retry startu, zatwierdzenia, wymiany i odtworzenie po zamknięciu PASS.
 Etap 23: chronologiczna lista zaksięgowanych nagród i wymiany, najnowsza na górze. Kolejność oraz delty po ponownym otwarciu bazy sprawdzone na API 36.
 Etap 17 częściowo: uzasadnienie, wielokrotny zwrot, wznowienie przy wolnym slocie, końcowe odrzucenie. Etap 13: edycja nazw i nagród przed startem. API 36 PASS.
+Etap 26, BR6-41–44 i R10-06–09. Przykłady izolacji alokacji, blokad i wypłat z celu PASS lokalnie.
 Etapy 21–22 w debug. Wpłata po potwierdzeniu przyjęcia, wypłata po zatwierdzeniu i potwierdzeniu wydania. Brak automatycznej zmiany kwoty.

@@ -76,4 +76,22 @@
     <string name="confirm_handover">Confirm cash handed over</string>
     <string name="request_withdrawal">Request withdrawal</string>
     <string name="request_deposit">Request deposit</string>
+    <string name="goals">Goals</string>
+    <string name="add_goal">New savings goal</string>
+    <string name="target">Target (PLN)</string>
+    <string name="set_aside">Set funds aside</string>
+    <string name="separate_hint">Only money set aside counts towards this goal.</string>
+    <string name="info_hint">Tracks the account balance without reserving funds.</string>
+    <string name="allocated">Set aside: %1$s</string>
+    <string name="release">Release funds</string>
+    <string name="release_request">Request release</string>
+    <string name="release_approve">Approve release</string>
+    <string name="goal_progress">%1$s of %2$s</string>
+    <string name="reached">Goal reached</string>
+    <string name="goal_free">Free in goal: %1$s · Blocked: %2$s</string>
+    <string name="allocate">Set aside</string>
+    <string name="buy">Request a purchase</string>
+    <string name="goal_pending">See pending requests in Finances.</string>
+    <string name="archive">Archive goal</string>
+    <string name="archived">Archived</string>
 </resources>

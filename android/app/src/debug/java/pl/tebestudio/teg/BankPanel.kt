@@ -61,6 +61,7 @@ typealias SaveAccount = (() -> DemoAccounts) -> Unit
 @Composable
 fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
     val parent = actor == DemoProfile.PARENT
+    Text(stringResource(R.string.allocated, money(s.allocated)))
     Text(stringResource(R.string.cash_balance, money(s.available), money(s.reserved)))
     if (s.child.active) CashPanel(actor, s, store, update)
     Text(stringResource(R.string.free_points, s.availablePoints))
@@ -95,6 +96,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                     Stage.REJECTED -> R.string.rejected
                     Stage.CANCELLED -> R.string.cancelled
                 }))
+                request.goalId?.let { id -> Text(s.goals.single { it.id == id }.name) }
                 request.quote?.Summary() ?: Text(money(request.amount))
                 if (request.note.isNotEmpty()) Text(request.note)
                 for (decision in Decision.values()) {
@@ -102,6 +104,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                     OutlinedButton(onClick = { update { store.decide(actor, s, request.id, decision) } }) {
                         Text(stringResource(when (decision) {
                             Decision.APPROVE -> when (request.kind) {
+                                Kind.RELEASE -> R.string.release_approve
                                 Kind.DEPOSIT -> R.string.confirm_deposit
                                 Kind.WITHDRAWAL -> R.string.approve_withdrawal
                                 Kind.EXCHANGE -> R.string.accept_exchange
@@ -118,6 +121,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
 }
 
 fun Kind.label() = when (this) {
+    Kind.RELEASE -> R.string.release
     Kind.DEPOSIT -> R.string.deposit
     Kind.WITHDRAWAL -> R.string.withdrawal
     Kind.EXCHANGE -> R.string.exchange_record

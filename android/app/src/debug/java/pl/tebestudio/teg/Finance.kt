@@ -5,10 +5,10 @@ import java.math.BigDecimal
 const val MAX_OPERATION = 10_000_000L
 const val MAX_BALANCE = 100_000_000L
 
-fun parseMoney(input: String): Long? {
+fun parseMoney(input: String, limit: Long = MAX_OPERATION): Long? {
     val value = input.trim().replace(',', '.')
     if (!value.matches(Regex("[0-9]{1,7}(\\.[0-9]{1,2})?"))) return null
-    return BigDecimal(value).movePointRight(2).longValueExact().takeIf { it in 1..MAX_OPERATION }
+    return BigDecimal(value).movePointRight(2).longValueExact().takeIf { it in 1..limit }
 }
 
 data class Rate(val points: Long, val minor: Long) {
@@ -25,16 +25,21 @@ data class Quote(val rate: Rate, val count: Long) {
     val minor get() = Math.multiplyExact(rate.minor, count)
 }
 
-enum class Kind { EXCHANGE, DEPOSIT, WITHDRAWAL }
+enum class Kind { EXCHANGE, DEPOSIT, WITHDRAWAL, RELEASE }
 enum class Stage { PENDING, AWAITING_HANDOVER, POSTED, REJECTED, CANCELLED }
 enum class Decision { APPROVE, HAND_OVER, REJECT, CANCEL }
 
 data class Request(
     val id: Long, val kind: Kind, val amount: Long,
-    val quote: Quote? = null, val note: String = "", val stage: Stage = Stage.PENDING
+    val quote: Quote? = null, val note: String = "", val stage: Stage = Stage.PENDING,
+    val goalId: Long? = null
 ) {
     val open get() = stage == Stage.PENDING || stage == Stage.AWAITING_HANDOVER
-    val delta get() = if (kind == Kind.WITHDRAWAL) -amount else amount
+    val delta get() = when (kind) {
+        Kind.WITHDRAWAL -> -amount
+        Kind.RELEASE -> 0L
+        else -> amount
+    }
 }
 
 data class Policies(val family: Rate? = null, val individual: Rate? = null) {
@@ -42,24 +47,33 @@ data class Policies(val family: Rate? = null, val individual: Rate? = null) {
 }
 
 data class CatalogItem(val title: String, val reward: Long)
-data class DemoEvent(val source: String, val points: Long, val minor: Long, val requestId: Long? = null)
+data class DemoEvent(val source: String, val points: Long, val minor: Long, val requestId: Long? = null,
+    val goalId: Long? = null, val allocation: Long = 0)
 
 data class DemoAccounts(
     val family: FamilySnapshot, val points: Long, val minor: Long,
     val history: List<DemoEvent>, val catalog: Map<DemoTask, CatalogItem>,
     val notes: Map<DemoTask, String>, val revision: Long, val child: Child,
-    val version: Long, val policies: Policies, val requests: List<Request>
+    val version: Long, val policies: Policies, val requests: List<Request>, val goals: List<Goal>
 ) {
     val pending get() = requests.filter { it.open }
     val availablePoints get() = points - pending.sumOf { it.quote?.points ?: 0L }
-    val reserved get() = pending.filter { it.kind == Kind.WITHDRAWAL }.sumOf { it.amount }
-    val available get() = minor - reserved
+    val reserved get() = pending.filter { it.kind == Kind.WITHDRAWAL && it.goalId == null }.sumOf { it.amount }
+    val allocated get() = goals.sumOf { it.allocated }
+    val available get() = minor - reserved - allocated
+
+    fun goalRequest(actor: DemoProfile, id: Long, kind: Kind, amount: Long): Request? {
+        if (!accepts(actor) || actor.childId != child.id || amount !in 1..MAX_OPERATION) return null
+        val goal = goals.find { it.id == id && it.separate && !it.archived } ?: return null
+        if (kind !in listOf(Kind.WITHDRAWAL, Kind.RELEASE) || amount > goal.free(this)) return null
+        return Request(0, kind, amount, goalId = id)
+    }
 
     fun cashRequest(actor: DemoProfile, kind: Kind, amount: Long, note: String): Request? {
         if (!accepts(actor) || amount !in 1..MAX_OPERATION) return null
         if ((note.isNotBlank() || kind == Kind.DEPOSIT) && !validText(note, 1000)) return null
         when (kind) {
-            Kind.EXCHANGE -> return null
+            Kind.EXCHANGE, Kind.RELEASE -> return null
             Kind.WITHDRAWAL -> if (actor.childId != child.id || amount > available) return null
             Kind.DEPOSIT -> if (amount > MAX_BALANCE - minor) return null
         }
@@ -81,6 +95,9 @@ data class DemoAccounts(
             }
             Decision.APPROVE -> when {
                 actor != DemoProfile.PARENT || request.stage != Stage.PENDING -> null
+                request.kind == Kind.RELEASE -> Stage.POSTED.takeIf {
+                    goals.any { it.id == request.goalId && !it.archived && it.free(this) >= request.amount }
+                }
                 request.kind == Kind.WITHDRAWAL -> Stage.AWAITING_HANDOVER
                 request.amount <= MAX_BALANCE - minor -> Stage.POSTED
                 else -> null

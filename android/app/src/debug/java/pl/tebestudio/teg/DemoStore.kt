@@ -5,12 +5,13 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DemoStore(context: Context, database: String = "synthetic-family.db") : SQLiteOpenHelper(context, database, null, 4) {
+class DemoStore(context: Context, database: String = "synthetic-family.db") : SQLiteOpenHelper(context, database, null, 5) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
         addProfiles(db)
         db.addFinance()
+        db.addGoals()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -22,6 +23,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         if (oldVersion < 2) extendSchema(db)
         if (oldVersion < 3) addProfiles(db)
         if (oldVersion < 4) db.addFinance()
+        if (oldVersion < 5) db.addGoals()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -93,7 +95,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         val history = mutableListOf<DemoEvent>()
         var balance = 0L
         var money = 0L
-        db.rawQuery("SELECT source, points, minor, note, id, request FROM events WHERE child=? ORDER BY id", args).use { rows ->
+        db.rawQuery("SELECT source, points, minor, note, id, request, goal FROM events WHERE child=? ORDER BY id", args).use { rows ->
             while (rows.moveToNext()) {
                 revision = rows.getLong(4)
                 val source = rows.getString(0).substringBefore("#")
@@ -103,7 +105,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
                 }
                 balance = Math.addExact(balance, points)
                 money = Math.addExact(money, rows.getLong(2))
-                if (rows.isNull(5)) {
+                if (rows.isNull(5) && rows.isNull(6)) {
                         val (key, step) = source.split("/")
                         val task = DemoTask.valueOf(key)
                         val state = TaskState.valueOf(step)
@@ -114,7 +116,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             }
         }
         return DemoAccounts(FamilySnapshot(states, awards), balance, money, history, catalog, notes,
-            revision, child, version, Policies(db.rate(0), db.rate(childId)), db.requests(childId))
+            revision, child, version, Policies(db.rate(0), db.rate(childId)), db.requests(childId), db.goals(childId))
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -147,6 +149,8 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             put("points", event.points)
             put("minor", event.minor)
             put("request", event.requestId)
+            put("goal", event.goalId)
+            put("allocation", event.allocation)
         })
     }
 
@@ -177,6 +181,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             put("packets", request.quote?.count)
             put("note", request.note)
             put("stage", request.stage.name)
+            put("goal", request.goalId)
         })
         append(current, DemoEvent(request.kind.name + "/" + request.stage.name, 0,
             if (request.stage == Stage.POSTED) request.delta else 0L, id))
@@ -194,13 +199,49 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         db.submit(expected, Request(0, Kind.EXCHANGE, quote.minor, quote))
     }
 
+    fun createGoal(actor: DemoProfile, expected: DemoAccounts, name: String, target: Long, separate: Boolean) =
+        change(actor, expected) { db ->
+            if (!validText(name, 100) || target !in 1..MAX_BALANCE) return@change
+            val id = db.insertOrThrow("goals", null, ContentValues().apply {
+                put("child", expected.child.id)
+                put("name", normalized(name))
+                put("target", target)
+                put("separate", separate)
+            })
+            db.append(expected, DemoEvent("goal/create", 0, 0, goalId = id))
+        }
+
+    fun allocate(actor: DemoProfile, expected: DemoAccounts, id: Long, amount: Long) =
+        change(actor, expected) { db ->
+            if (actor.childId != expected.child.id || amount !in 1..MAX_OPERATION || amount > expected.available ||
+                expected.goals.none { it.id == id && !it.archived && it.separate }) return@change
+            db.execSQL("UPDATE goals SET allocated=allocated+? WHERE id=?", arrayOf(amount, id))
+            db.append(expected, DemoEvent("goal/allocate", 0, 0, goalId = id, allocation = amount))
+        }
+
+    fun archive(actor: DemoProfile, expected: DemoAccounts, id: Long) = change(actor, expected) { db ->
+        if (expected.goals.none { it.id == id && it.canArchive(expected) }) return@change
+        db.execSQL("UPDATE goals SET archived=1 WHERE id=?", arrayOf(id))
+        db.append(expected, DemoEvent("goal/archive", 0, 0, goalId = id))
+    }
+
+    fun fromGoal(actor: DemoProfile, expected: DemoAccounts, id: Long, kind: Kind, amount: Long) =
+        change(actor, expected) { db ->
+            val request = expected.goalRequest(actor, id, kind, amount) ?: return@change
+            db.submit(expected, request)
+        }
+
     fun decide(actor: DemoProfile, expected: DemoAccounts, id: Long, decision: Decision) = change(actor, expected) { db ->
         val request = expected.pending.find { it.id == id } ?: return@change
         val stage = expected.decide(actor, request, decision) ?: return@change
         db.execSQL("UPDATE requests SET stage=? WHERE id=?", arrayOf(stage.name, id))
         val posted = stage == Stage.POSTED
+        val allocation = if (posted && request.goalId != null) -request.amount else 0L
+        if (allocation != 0L) {
+            db.execSQL("UPDATE goals SET allocated=allocated+? WHERE id=?", arrayOf(allocation, request.goalId))
+        }
         db.append(expected, DemoEvent(request.kind.name + "/" + stage.name,
             if (posted) -(request.quote?.points ?: 0L) else 0L,
-            if (posted) request.delta else 0L, id))
+            if (posted) request.delta else 0L, id, request.goalId, allocation))
     }
 }
