@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- M4-02. Po katalogu 82e42eb dodano XP i premie w zakładce Rozwój. Następnie odznaki i decyzje o nagrodach, regresja oraz aktualizacja wersji testowej.
+
 - M2-01–03, SQLite v16 od 0bb38d2. Katalog rodzinny, stawki, limity, wykonania, kolejka, komentarz przy zgłoszeniu i historia są połączone. Zachować APK 0.2.0-dev. Kolejny zakres to rozwój dziecka FR-GROW oraz propozycje i zdjęcia.
 
 - APK 0.2.0-dev (2) do pierwszych prób na telefonie. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Budowanie i regresja na odizolowanym emulatorze, następnie `pwsh -NoProfile -File scripts/prepare-device.ps1`. Zainstalowano na emulatorze API 36, test fizyczny NOT RUN. Zachować obecne APK i jego podpis na potrzeby aktualizacji.

@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 16), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 17), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -30,6 +30,7 @@ class DemoStore(
         db.addLoanCorrections()
         db.addDailyLimits()
         db.addWork()
+        db.addGrowth()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -53,6 +54,7 @@ class DemoStore(
         if (oldVersion < 14) db.addLoanCorrections()
         if (oldVersion < 15) db.addDailyLimits()
         if (oldVersion < 16) db.addWork()
+        if (oldVersion < 17) db.addGrowth()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -191,12 +193,13 @@ class DemoStore(
                         recorded = if (rows.isNull(8)) null else rows.getLong(8),
                         peer = if (rows.isNull(9)) null else rows.getLong(9),
                         original = if (rows.isNull(10)) null else rows.getLong(10),
+                        reason = if (source.startsWith("growth/")) rows.getString(3) else "",
                         runId = if (source.endsWith("/APPROVED"))
                             starts[DemoTask.valueOf(source.substringBefore('/'))] ?: revision else null)
                 }
                 balance = Math.addExact(balance, points)
                 money = Math.addExact(money, rows.getLong(2))
-                if (rows.isNull(5) && rows.isNull(6) && source != "interest/post") {
+                if (rows.isNull(5) && rows.isNull(6) && source != "interest/post" && !source.startsWith("growth/")) {
                     val (key, step) = source.split("/")
                     val task = DemoTask.valueOf(key)
                     val state = TaskState.valueOf(step)
@@ -219,7 +222,7 @@ class DemoStore(
             revision, child, version, Policies(db.rate(0), db.rate(childId)), requests, db.goals(childId),
             db.approvalPolicy(childId), savings, limit, db.loans(requests), canSend,
             if (canSend && child.active) db.recipients(childId) else emptyList(),
-            db.workBoard(childId, savings?.today, steps))
+            db.workBoard(childId, savings?.today, steps), db.growth(childId))
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -373,7 +376,40 @@ class DemoStore(
                     arrayOf(id,s.child.id,task.name,rule?.title ?: s.catalog[task]?.title.orEmpty(),
                         rule?.description.orEmpty(), rate, s.savings?.today?.toString(), if (unpaid) 1 else 0,
                         if (rule?.exclusive == true) 1 else 0, rule?.minutes?.times(60000L), time))
-            } else db.updateRun(run.id, step, time, credit)
+            } else {
+                db.updateRun(run.id, step, time, credit)
+                if (step == TaskState.APPROVED && s.growth.enabled) {
+                    db.execSQL("INSERT INTO xp_awards VALUES(?,?,?)", arrayOf(run.id,s.child.id,time))
+                }
+            }
+        }
+
+    fun levels(actor: DemoProfile, expected: DemoAccounts, enabled: Boolean, levels: List<Level>) =
+        change(actor, expected) { db, s ->
+            if (actor != DemoProfile.PARENT || !validLevels(levels)) return@change
+            val id = s.child.id
+            val next = levels.map { it.copy(title = normalized(it.title)) }
+            val changed = next != s.growth.levels
+            db.execSQL("INSERT OR REPLACE INTO growth VALUES(?,?,?)", arrayOf(id,
+                if (enabled) 1 else 0, if (changed || s.growth.notice) 1 else 0))
+            if (changed) {
+                db.delete("levels", "child=?", arrayOf(id.toString()))
+                for (level in next) db.execSQL("INSERT INTO levels VALUES(?,?,?)",
+                    arrayOf(id, level.threshold, level.title))
+            }
+        }
+
+    fun acknowledgeLevels(actor: DemoProfile, expected: DemoAccounts) =
+        change(actor, expected) { db, s ->
+            if (actor.childId == s.child.id && s.growth.enabled)
+                db.execSQL("UPDATE growth SET notice=0 WHERE child=?", arrayOf(s.child.id))
+        }
+
+    fun bonus(actor: DemoProfile, expected: DemoAccounts, points: Long, reason: String) =
+        change(actor, expected) { db, s ->
+            if (actor != DemoProfile.PARENT || !validText(reason, 1000) ||
+                points !in 1..(1_000_000_000L - s.points)) return@change
+            db.append(s, DemoEvent("growth/bonus", points, 0, reviewer = OWNER), reason)
         }
 
     fun configure(actor: DemoProfile, expected: DemoAccounts, individual: Boolean, rate: Rate?) =

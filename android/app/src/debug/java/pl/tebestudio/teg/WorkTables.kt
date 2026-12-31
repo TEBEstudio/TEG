@@ -10,6 +10,7 @@ internal fun SQLiteDatabase.addWork() {
         exclusiveWork INTEGER NOT NULL, minutes INTEGER)""")
     execSQL("""CREATE TABLE task_rates(child INTEGER, task TEXT, points INTEGER NOT NULL,
         PRIMARY KEY(child,task))""")
+    execSQL("INSERT INTO task_rates SELECT child,task,reward FROM catalog")
     execSQL("""CREATE TABLE work_runs(id INTEGER PRIMARY KEY, child INTEGER NOT NULL, task TEXT NOT NULL,
         title TEXT NOT NULL, description TEXT NOT NULL, rate INTEGER NOT NULL, day TEXT, free INTEGER NOT NULL,
         exclusiveWork INTEGER NOT NULL, maxMillis INTEGER, state TEXT NOT NULL, spent INTEGER NOT NULL,

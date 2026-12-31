@@ -259,4 +259,22 @@
     <string name="work_default">Przywróć stawkę rodziny</string>
     <string name="work_summary">Nr %1$d · Zakończone odcinki pracy %2$d min · Przyznano %3$d pkt</string>
     <string name="work_step">%1$s · %2$s</string>
+    <string name="bonus">Premia</string>
+    <string name="growth">Rozwój</string>
+    <string name="enable_xp">Włącz poziomy doświadczenia</string>
+    <string name="xp_level">Poziom %1$d · %2$d XP</string>
+    <string name="xp_left">Do kolejnego poziomu brakuje %1$d XP</string>
+    <string name="xp_rule">Każde zatwierdzone wykonanie daje 1 XP, także bez wynagrodzenia. Wymiana punktów zachowuje XP.</string>
+    <string name="xp_change">Rodzic zmienił ustawienia poziomów. Twoje XP pozostają bez zmian.</string>
+    <string name="xp_seen">Rozumiem</string>
+    <string name="configure_levels">Edytuj poziomy</string>
+    <string name="level_rule">Zacznij od 0 XP. Każdy kolejny próg musi być wyższy. Nazwy są opcjonalne.</string>
+    <string name="xp_threshold">Próg XP</string>
+    <string name="xp_name">Nazwa poziomu</string>
+    <string name="xp_defaults">Użyj poziomów domyślnych</string>
+    <string name="bonus_reason">Uzasadnienie premii</string>
+    <string name="bonus_preview">Przyznasz %1$d pkt dla %2$s</string>
+    <string name="bonus_confirm">Potwierdź premię</string>
+    <string name="xp_step">Poziom %1$d</string>
+    <string name="xp_invalid">Sprawdź wartości progów i nazwy.</string>
 </resources>

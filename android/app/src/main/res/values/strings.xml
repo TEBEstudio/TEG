@@ -259,4 +259,22 @@
     <string name="work_default">Use family reward</string>
     <string name="work_summary">#%1$d · Completed work intervals %2$d min · Awarded %3$d pts</string>
     <string name="work_step">%1$s · %2$s</string>
+    <string name="bonus">Bonus</string>
+    <string name="growth">Progress</string>
+    <string name="enable_xp">Enable experience levels</string>
+    <string name="xp_level">Level %1$d · %2$d XP</string>
+    <string name="xp_left">%1$d XP to the next level</string>
+    <string name="xp_rule">Each approved task earns 1 XP, including unpaid work. Exchanging points keeps your XP.</string>
+    <string name="xp_change">Your parent changed the level settings. Your XP is unchanged.</string>
+    <string name="xp_seen">Got it</string>
+    <string name="configure_levels">Edit levels</string>
+    <string name="level_rule">Start at 0 XP and increase each threshold. Names are optional.</string>
+    <string name="xp_threshold">XP threshold</string>
+    <string name="xp_name">Level name</string>
+    <string name="xp_defaults">Use default levels</string>
+    <string name="bonus_reason">Reason for the bonus</string>
+    <string name="bonus_preview">Award %1$d points to %2$s</string>
+    <string name="bonus_confirm">Confirm bonus</string>
+    <string name="xp_step">Level %1$d</string>
+    <string name="xp_invalid">Check the thresholds and names.</string>
 </resources>

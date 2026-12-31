@@ -53,7 +53,7 @@ data class CatalogItem(val title: String, val reward: Long)
 data class DemoEvent(val source: String, val points: Long, val minor: Long, val requestId: Long? = null,
     val goalId: Long? = null, val allocation: Long = 0, val reviewer: Int = 0,
     val effective: java.time.LocalDate? = null, val recorded: Long? = null, val peer: Long? = null,
-    val original: Long? = null, val runId: Long? = null)
+    val original: Long? = null, val runId: Long? = null, val reason: String = "")
 
 data class DemoAccounts(
     val family: FamilySnapshot, val points: Long, val minor: Long,
@@ -63,7 +63,7 @@ data class DemoAccounts(
     val policy: ApprovalPolicy, val savings: Savings? = null,
     val loanLimit: Long = 0, val loans: List<Loan> = emptyList(),
     val transfersEnabled: Boolean = false, val recipients: List<Recipient> = emptyList(),
-    val work: WorkBoard = WorkBoard()
+    val work: WorkBoard = WorkBoard(), val growth: Growth = Growth()
 ) {
     val pending get() = requests.filter { it.open }
     val availablePoints get() = points - pending.sumOf { it.quote?.points ?: 0L }
