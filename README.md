@@ -4,6 +4,9 @@ Task. Earn. Grow. – Rodzinny system zarządzania zadaniami, zarobkami i edukac
 
 ## Status projektu
 
+**Aktualizacja 2026-12-31: GO-DEV zatwierdzony (DEC-034).** Implementacja funkcjonalna i syntetyczne testy dozwolone na gałęzi deweloperskiej. Wydanie produkcyjne nadal STOP. Poniższe wcześniejsze statusy są historyczne.
+
+
 SRS 1.0 zatwierdzony warunkowo (DEC-033); etap przed P0. Kotlin/Compose/Android 10+, Firebase Spark warunkowo, Google Drive do plików. Bramka prototypu NOT RUN. Implementacja nie rozpoczęta.
 
 ## Założenie

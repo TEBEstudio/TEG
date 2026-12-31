@@ -1,4 +1,11 @@
 # Bramka wykonalności bez kosztów — plan prototypu
+
+## DEC-034 — GO-DEV (U), 2026-12-31
+Właściciel projektu jawnie zatwierdził „Zatwierdzam GO-DEV”. Zgoda obejmuje implementację funkcjonalnego MVP i testowanie deweloperskie na danych syntetycznych na gałęzi dev/functional-mvp, bez oczekiwania na zamknięcie wszystkich G01–14. Priorytet: działające zadania, panele rodzica/dziecka, punkty i ewidencja pieniędzy, następnie pozostałe funkcje. Zgoda obejmuje kolejne niezależne zadania bez osobnej dyspozycji i przygotowanie debug APK do testów. Nie obejmuje wydania produkcyjnego, rzeczywistych danych rodzin, nowych zasobów chmurowych bez zgody, billing, scalenia main ani zmiany zatwierdzonych reguł biznesowych. 
+GO-DEV zastępuje wcześniejszy STOP przed implementacją i wymóg ukończenia P0 przed rozpoczęciem domeny/UI wyłącznie w tym zakresie. GO-RELEASE pozostaje osobną decyzją właściciela; kryteria G01–14 i AC nie zostają zaliczone ani usunięte. Odroczenie rozszerzonego audytu i zaawansowanego odzyskiwania dotyczy kolejności, nie wykreślenia wymagań. Podstawowe uprawnienia, izolacja danych, niezależna baza na koncie rodzica, zero kosztów, integralność księgi i brak sekretów pozostają obowiązkowe. Jeśli integracja nie jest jeszcze bezpieczna lub wykonalna, używaj lokalnego adaptera testowego lub emulatora, jawnie oznacz brak integracji; nie obchodź Rules. Kontrakty robocze zapisuj jako propozycje, nie zmieniaj decyzji U. Bloker konkretnej integracji nie zatrzymuje innych modułów. Częste commity i push bez force, pliki kontrolne i rzeczywiste wyniki testów; nie czekaj na runner, gdy dostępne testy lokalne.
+
+Poniższy plan i historyczne warunki STOP dotyczą obecnie GO-RELEASE, nie zakresu GO-DEV. Wyniki prototypów nie oznaczają pełnego PASS bramek.
+
 Status: NOT RUN, 0 zaliczonych. Wyłącznie plan. Wykonanie wymaga osobnego polecenia, syntetycznych kont i środowiska testowego Spark bez billing. Żadnego wdrożenia domeny. Każdy eksperyment: komenda/wersja, konfiguracja bez sekretów, dane wejściowe, wynik rzeczywisty, dowód, licznik operacji, PASS/FAIL/BLOCKED. Nie zaliczać testu na podstawie samej dokumentacji.
 | ID | Eksperyment | Kryterium PASS / dowód |
 |---|---|---|

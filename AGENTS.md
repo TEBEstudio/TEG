@@ -1,4 +1,11 @@
 # AGENTS.md — instrukcje dla Codexa i współpracowników
+
+## DEC-034 — GO-DEV (U), 2026-12-31
+Właściciel projektu jawnie zatwierdził „Zatwierdzam GO-DEV”. Zgoda obejmuje implementację funkcjonalnego MVP i testowanie deweloperskie na danych syntetycznych na gałęzi dev/functional-mvp, bez oczekiwania na zamknięcie wszystkich G01–14. Priorytet: działające zadania, panele rodzica/dziecka, punkty i ewidencja pieniędzy, następnie pozostałe funkcje. Zgoda obejmuje kolejne niezależne zadania bez osobnej dyspozycji i przygotowanie debug APK do testów. Nie obejmuje wydania produkcyjnego, rzeczywistych danych rodzin, nowych zasobów chmurowych bez zgody, billing, scalenia main ani zmiany zatwierdzonych reguł biznesowych. 
+GO-DEV zastępuje wcześniejszy STOP przed implementacją i wymóg ukończenia P0 przed rozpoczęciem domeny/UI wyłącznie w tym zakresie. GO-RELEASE pozostaje osobną decyzją właściciela; kryteria G01–14 i AC nie zostają zaliczone ani usunięte. Odroczenie rozszerzonego audytu i zaawansowanego odzyskiwania dotyczy kolejności, nie wykreślenia wymagań. Podstawowe uprawnienia, izolacja danych, niezależna baza na koncie rodzica, zero kosztów, integralność księgi i brak sekretów pozostają obowiązkowe. Jeśli integracja nie jest jeszcze bezpieczna lub wykonalna, używaj lokalnego adaptera testowego lub emulatora, jawnie oznacz brak integracji; nie obchodź Rules. Kontrakty robocze zapisuj jako propozycje, nie zmieniaj decyzji U. Bloker konkretnej integracji nie zatrzymuje innych modułów. Częste commity i push bez force, pliki kontrolne i rzeczywiste wyniki testów; nie czekaj na runner, gdy dostępne testy lokalne.
+
+**Nadrzędność:** DEC-034 jest najnowszą decyzją U i rozstrzyga sprzeczne historyczne instrukcje STOP/GO poniżej oraz w docs. Nie zatrzymuj implementacji lokalnej tylko z powodu otwartej bramki wydania.
+
 ## Status i priorytety
 SRS 1.0 TEG przyjęty warunkowo (DEC-033); etap przed P0. Nie twórz właściwego kodu domeny przed pisemną decyzją GO z 22-feasibility-gate.md. Prototyp tylko po osobnym poleceniu użytkownika. Źródła: docs/03-requirements.md, 02-users.md, 05-finances.md, 07-ui-ux.md, 14–20, 08-architecture.md, 21–26 oraz 10-decisions.md. U = zatwierdzone, P = propozycja; nie awansuj P samodzielnie. NFR-COST-01 ma pierwszeństwo. W razie sprzeczności zgłoś ją i wstrzymaj zależny zakres.
 ## Nienaruszalne zasady
