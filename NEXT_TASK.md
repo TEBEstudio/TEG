@@ -4,7 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
-- M3-05 — obliczenia, wnioski i spłaty oraz uzgodnione potrącenia w SQLite v11. Następnie panele.
+- M3-05 — pożyczki w SQLite v11, FR-LOAN-01–03 i R09. Obliczenia aceacdc, obsługa wniosków 0d7ac36 i potrącenia f0929c4. Panel rodzica i dziecka jest dostępny w Finansach.
+- Próba na danych fikcyjnych. Włącz limit 600 dla dziecka i złóż wniosek o 600 z jego profilu. Jako rodzic zaproponuj 6 miesięcy przy 10% rocznie. Zaakceptuj warunki z profilu dziecka, zatwierdź jako rodzic, sprawdź harmonogram i zatwierdź spłatę 100 w dniu uruchomienia. Oczekiwany kapitał 500 i brak odsetek za ten dzień. Ewentualne progi zgód ustaw w Finansach.
 
 - Kreator rodziny i oddzielna baza demo od 9f6f063. SQLite z datami i kapitalizacją od b1e2e1e, panel odsetek od 5a59a48. Starsze operacje bez dat tworzą saldo otwarcia.
 - W widoku rodzica wybierz dziecko, Finanse, Stopy i kapitalizacja. Ustaw stopę rodzinną lub indywidualną. Zero wyłącza odsetki, przywrócenie dziedziczenia ponownie stosuje stopę rodzinną. Zmiany od jutra w potwierdzonej strefie.
@@ -24,4 +25,4 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 SQLite v9 zawiera harmonogram stref. W menu właściciela zmiana lub anulowanie planu jest dostępne przed wejściem na konto dziecka.
 
-Kontynuować rozliczenia i pożyczki zgodnie z FR-LOAN-01–03 i R09, następnie pozostałe funkcje [listy odbiorowej](BETA_PARENT.md). Uzupełniać ją w każdym pakiecie. Nie rozpoczynać integracji wielourządzeniowej przed jawnym odbiorem bety przez właściciela. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.
+Kolejne luki w banku rodzinnym to przelewy między dziećmi (FR-BANK-05) i korekty operacji, w tym pożyczek (FR-BANK-06 i R10). Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Nie rozpoczynać integracji wielourządzeniowej przed jawnym odbiorem bety przez właściciela. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.

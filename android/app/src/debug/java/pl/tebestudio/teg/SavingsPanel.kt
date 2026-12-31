@@ -13,7 +13,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-private fun percent(bps: Int) = NumberFormat.getPercentInstance().apply {
+fun percent(bps: Int) = NumberFormat.getPercentInstance().apply {
     maximumFractionDigits = 2
 }.format(BigDecimal.valueOf(bps.toLong(), 4))
 

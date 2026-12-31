@@ -60,9 +60,11 @@ Regresja po dodaniu grup testowych PASS na API 36. 5 testów JVM i 17 Android, w
 ## Zmiana kolejności DEC-035
 Cel bieżący: Beta rodzica-założyciela na jednym urządzeniu. Wprowadzić osobny licznik odbioru funkcji właściciela na podstawie wymagań MVP; nie zmieniać licznika 35 etapów bez nowych dowodów. Połączenia innych urządzeń odroczone do jawnego odbioru bety. Wyniki dotychczasowe bez zmian.
 
-Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Po 0442fcc poprawiono zgodność z API 29 i sprawdzono pięć testów PeriodMath na JVM. Dla pożyczek integracja z SQLite i UI pozostaje otwarta.
+Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Po 0442fcc poprawiono zgodność z API 29 i sprawdzono pięć testów PeriodMath na JVM. SQLite v11 i ekrany debug obsługują limity, rezerwacje, warunki i zgody, harmonogram, spłaty częściowe i końcowe oraz zaległości. Korekty pozostają osobnym zakresem FR-BANK-06.
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
+
+Regresja M3-05 na danych syntetycznych 2026-12-31. Po poprawie przewijania i odświeżania drzewa dostępności w testach przeszły oba scenariusze UI. Pełne wykonanie `pwsh -NoProfile -File scripts/test-local.ps1 -Offline` dało 17/17 JVM i 37/37 Android API 36, w tym 9 testów LoanLedgerTest. Instalacja i uruchomienie APK przeszły. Lint zgłosił 0 błędów i 8 ostrzeżeń. Przypomnienia widoczne w aplikacji, potrącenia rozliczane przy dostępie do konta. Brak testu urządzenia API 29 i zdalnej weryfikacji zgód.
 
 ### Kapitalizacja ACT/ACT
 SQLite v9, BR6-26 i R08. Zmiana strefy od początku następnego miesiąca, anulowanie zmiany i zabezpieczenie przed powrotem do zamkniętego miesiąca. Regresja 13/13 JVM i 27/27 Android API 36. Nadal brak dowodu działania na urządzeniu API 29 i zaufanego zegara poza urządzeniem.

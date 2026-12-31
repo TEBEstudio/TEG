@@ -33,9 +33,11 @@ fun money(minor: Long): String {
 
 @Composable
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
-fun NumericField(value: String, label: Int, decimal: Boolean = false, change: (String) -> Unit) {
-    val field = if (label == R.string.apr_input) Modifier.semantics { testTagsAsResourceId = true }
-        .testTag("savings_rate") else Modifier
+fun NumericField(value: String, label: Int, decimal: Boolean = false,
+                 tag: String? = if (label == R.string.apr_input) "savings_rate" else null,
+                 change: (String) -> Unit) {
+    val field = if (tag != null) Modifier.semantics { testTagsAsResourceId = true }
+        .testTag(tag) else Modifier
     OutlinedTextField(value, change, modifier = field, singleLine = true, label = {
         Text(if (label in listOf(R.string.packet_money, R.string.cash_amount, R.string.target))
             stringResource(label, LocalCurrency.current) else stringResource(label))
@@ -105,8 +107,9 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
             Text(stringResource(R.string.exchange_submit))
         }
     }
-    if (s.requests.isNotEmpty()) Text(stringResource(R.string.requests), style = MaterialTheme.typography.titleLarge)
-    for (request in s.requests.asReversed()) key(request.id) {
+    val bankRequests = s.requests.filterNot { it.isLoan }
+    if (bankRequests.isNotEmpty()) Text(stringResource(R.string.requests), style = MaterialTheme.typography.titleLarge)
+    for (request in bankRequests.asReversed()) key(request.id) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(request.kind.label()), style = MaterialTheme.typography.titleMedium)

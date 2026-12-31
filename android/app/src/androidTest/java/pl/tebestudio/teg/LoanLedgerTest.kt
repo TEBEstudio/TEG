@@ -167,6 +167,44 @@ class LoanLedgerTest {
         assertTrue(db.read().requests.first().autoSuspended)
     }
 
+    @Test fun failedPostingRollsBackPaymentAndApprovalsThenTwoRetriesSettleOnce() = ledger { db ->
+        val issued = issue(db)
+        val pending = db.repay(child, issued, issued.loans.single().id, 10000)
+        val id = pending.pending.single().id
+        val sql = db.writableDatabase
+        sql.execSQL("""CREATE TEMP TRIGGER fail_payment BEFORE INSERT ON events
+            WHEN NEW.source LIKE 'REPAYMENT/POSTED%' BEGIN SELECT RAISE(ABORT,'test'); END""")
+        try {
+            db.decide(parent, pending, id, Decision.APPROVE)
+            fail("Expected failed ledger posting")
+        } catch (_: android.database.sqlite.SQLiteException) {
+            assertEquals(pending, db.read())
+        } finally { sql.execSQL("DROP TRIGGER fail_payment") }
+        val pool = Executors.newFixedThreadPool(2)
+        try {
+            val attempts = List(2) { pool.submit<Long> {
+                database().use { it.decide(parent, pending, id, Decision.APPROVE).minor }
+            } }
+            attempts.forEach { assertEquals(50000L, it.get()) }
+        } finally { pool.shutdownNow() }
+        val result = db.read()
+        assertEquals(1, result.loans.single().payments.size)
+        assertEquals(50000L, result.outstanding)
+        assertEquals(2, result.history.size)
+    }
+
+    @Test fun debtAndCreditAreIsolatedBetweenProfiles() = ledger { db ->
+        val issued = issue(db)
+        assertTrue(db.saveChild(parent, db.children(), Child(0, "Test", null, null, true)))
+        val other = db.read(2)
+        assertEquals(0L, other.outstanding)
+        assertEquals(0L, other.loanLimit)
+        val id = issued.loans.single().id
+        assertEquals(issued, db.repay(DemoProfile.child(2), issued, id, 100))
+        val funded = db.cash(parent, other, Kind.DEPOSIT, 100, "Test")
+        assertEquals(funded, db.repay(DemoProfile.child(2), funded, id, 100))
+    }
+
     @Test fun repaymentCannotSpendEarmarkedMoneyOrExceedDebt() = ledger { db ->
         var s = issue(db, terms.copy(bps = 0))
         val id = s.loans.single().id

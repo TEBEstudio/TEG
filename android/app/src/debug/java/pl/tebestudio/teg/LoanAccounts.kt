@@ -1,5 +1,7 @@
 package pl.tebestudio.teg
 
+val Request.isLoan get() = kind == Kind.LOAN || kind == Kind.REPAYMENT
+
 val DemoAccounts.reservedLoans: Long get() = pending.filter { it.kind == Kind.LOAN }.sumOf { it.amount }
 val DemoAccounts.outstanding: Long get() = loans.sumOf { loan ->
     loan.amount - loan.payments.sumOf { it.principal }

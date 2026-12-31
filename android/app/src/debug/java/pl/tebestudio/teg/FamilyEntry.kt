@@ -157,6 +157,19 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                 }
             }
             if (panel != 1 && block == null) return@Column
+            var showLoans by rememberSaveable { mutableStateOf(false) }
+            if (block == null) {
+                BackHandler(showLoans) { showLoans = false }
+                OutlinedButton(onClick = { showLoans = !showLoans }) {
+                    Text(stringResource(if (showLoans) R.string.back_finance else R.string.loans))
+                }
+                if (showLoans) {
+                    LoanPanel(actor, snapshot, store, ::update)
+                    return@Column
+                }
+                val count = snapshot.pending.count { it.isLoan }
+                if (count > 0) Text(stringResource(R.string.pending_loans, count))
+            }
             BankPanel(actor, snapshot, store, ::update)
             if (snapshot.history.isNotEmpty()) {
                 Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
