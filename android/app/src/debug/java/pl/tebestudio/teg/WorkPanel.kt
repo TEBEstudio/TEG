@@ -49,10 +49,17 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
         FilterChip(section == 0, { section = 0 }, label = { Text(stringResource(R.string.work_catalog)) })
         FilterChip(section == 1, { section = 1 }, label = { Text(stringResource(R.string.work_queue, pending)) })
         FilterChip(section == 2, { section = 2 }, label = { Text(stringResource(R.string.work_history)) })
+        FilterChip(section == 3, { section = 3 }, label = {
+            Text(stringResource(R.string.proposals, s.work.proposals.count { it.pending }))
+        })
     }
     if (section == 2 || !s.child.active) {
         if (s.work.runs.isEmpty()) Text(stringResource(R.string.work_empty))
         for (run in s.work.runs.asReversed()) key(run.id) { WorkHistory(run, zone) }
+        return
+    }
+    if (section == 3) {
+        ProposalPanel(actor, s, store, update)
         return
     }
     if (section == 1 && pending == 0) Text(stringResource(R.string.work_empty))
@@ -82,7 +89,7 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
                         if (run.free) Text(stringResource(R.string.work_unpaid))
                         run.steps.lastOrNull()?.note?.takeIf { it.isNotBlank() }?.let { Text(it) }
                     }
-                    if (owner && section == 0) {
+                    if (owner && section == 0 && s.work.proposals.none { it.task == task }) {
                         RuleEditor(rule) { edited -> update { store.defineTask(actor, s, task, edited) } }
                         if (task in s.work.rules) IndividualRate(s, task, store, update)
                     }

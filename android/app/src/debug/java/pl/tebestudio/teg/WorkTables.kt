@@ -103,5 +103,9 @@ internal fun SQLiteDatabase.workBoard(child: Long, day: LocalDate?, steps: Map<L
             }
         }
     }
-    return WorkBoard(rules, overrides, runs, blocked, full)
+    val proposals = proposals(child)
+    for (p in proposals) if (p.state == ProposalState.AGREED) {
+        rules[p.task] = WorkRule(p.title, p.offered, p.description)
+    }
+    return WorkBoard(rules, overrides, runs, blocked, full, proposals)
 }

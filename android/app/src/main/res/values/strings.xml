@@ -311,4 +311,16 @@
     <string name="badge_heart">💚</string>
     <string name="badge_kind">Criterion</string>
     <string name="badge_title">%1$s %2$s</string>
+    <string name="proposals">Proposals (%1$d)</string>
+    <string name="proposal_help">Agree on the reward here. Start the task separately in the catalog after agreement.</string>
+    <string name="proposal_send">Send proposal</string>
+    <string name="proposal_asked">Requested · %1$d pts</string>
+    <string name="proposal_offer">Parent offers %1$d pts</string>
+    <string name="proposal_change">Offer changed reward</string>
+    <string name="proposal_yes">Accept proposal</string>
+    <string name="proposal_confirm">Accept this reward</string>
+    <string name="proposal_ready">Agreed · See the catalog</string>
+    <string name="proposal_no">Reject proposal</string>
+    <string name="proposal_withdraw">Withdraw proposal</string>
+    <string name="proposal_done">Work approved</string>
 </resources>

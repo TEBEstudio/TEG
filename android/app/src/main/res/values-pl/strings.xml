@@ -311,4 +311,16 @@
     <string name="badge_heart">💚</string>
     <string name="badge_kind">Kryterium</string>
     <string name="badge_title">%1$s %2$s</string>
+    <string name="proposals">Propozycje (%1$d)</string>
+    <string name="proposal_help">Tutaj ustalacie stawkę. Po uzgodnieniu rozpocznij zadanie osobno w katalogu.</string>
+    <string name="proposal_send">Wyślij propozycję</string>
+    <string name="proposal_asked">Propozycja dziecka · %1$d pkt</string>
+    <string name="proposal_offer">Oferta rodzica · %1$d pkt</string>
+    <string name="proposal_change">Zaproponuj inną stawkę</string>
+    <string name="proposal_yes">Przyjmij propozycję</string>
+    <string name="proposal_confirm">Akceptuję tę stawkę</string>
+    <string name="proposal_ready">Uzgodniono · Zobacz katalog</string>
+    <string name="proposal_no">Odrzuć propozycję</string>
+    <string name="proposal_withdraw">Wycofaj propozycję</string>
+    <string name="proposal_done">Wykonanie zaakceptowane</string>
 </resources>

@@ -38,7 +38,8 @@ data class WorkBoard(
     val overrides: Map<DemoTask, Long> = emptyMap(),
     val runs: List<WorkRun> = emptyList(),
     val blocked: Set<DemoTask> = emptySet(),
-    val full: Set<DemoTask> = emptySet()
+    val full: Set<DemoTask> = emptySet(),
+    val proposals: List<Proposal> = emptyList()
 ) {
     fun open(task: DemoTask) = runs.lastOrNull { it.task == task && it.state.open }
 }

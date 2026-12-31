@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- FR-TASK-08, BR6-18. SQLite v20 zachowuje wersje propozycji i decyzji. ProposalTest potwierdza izolację, odmowę przyjęcia nieaktualnej oferty oraz wypłatę dopiero po wykonaniu i ocenie. Regresja 0.3.0-dev 17/17 JVM i 69/69 Android API 36.
+
 - SQLite v19 stosuje BR6-55/56. Limit aktywnego czasu 7 dni także przy pustym polu. Opis 2000, komentarz 1000 znaków po NFC.
 
 - M4-02. XP i premie od 5568f25, mechanizmy odznak od d2baca1. W Rozwoju włącz poziomy i odznaki, utwórz własną odznakę z nagrodą 8 pkt, przyznaj, potwierdź osobno punkty i sprawdź perspektywę dziecka. Następnie FR-TASK-08 i test aktualizacji.

@@ -1,8 +1,6 @@
 # Wyniki lokalne
 
-Po dc4af0c Gradle offline `testDebugUnitTest` 17/17 oraz `connectedDebugAndroidTest` WorkTest i SavingsLedgerTest 18/18 API 36. Poniżej poprzedni pełny przebieg.
-
-2026-12-31 22:19 +01:00
+2026-12-31 22:24 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
 - Argumenty formatów EN/PL: PASS
@@ -25,11 +23,14 @@ Po dc4af0c Gradle offline `testDebugUnitTest` 17/17 oraz `connectedDebugAndroidT
 - Android NavigationTest 6/6
 - Android PracticeLedgerTest 2/2
 - Android ProfileTest 2/2
+- Android ProposalTest 2/2
 - Android SavingsLedgerTest 12/12
 - Android TransferTest 5/5
-- Android WorkTest 5/5
+- Android WorkTest 6/6
 - Instalacja i start MainActivity na emulatorze: PASS
-- APK debug 0.3.0-dev SHA-256 71919D02592C4E8ADB43D03A4CA629F58191E27F9CD9E7247C5CC637A387B4F9
+- APK debug 0.3.0-dev SHA-256 6B548218FA58757F81A0A02E06CDAB9D252D96A5F91C047B0547AE7824FC82BF
+- Razem 17/17 JVM i 69/69 Android API 36, w tym 6 przejść po UI. Lint 0 błędów i 7 ostrzeżeń. Telefon i API 29 NOT RUN.
+- `pwsh -NoProfile -File scripts/prepare-device.ps1` PASS. Podpis APK v2, zipalign, pakiet, wersja, minSdk 29 i brak uprawnienia INTERNET zweryfikowane.
 - G01–14: NOT RUN
 - Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN
 - Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)

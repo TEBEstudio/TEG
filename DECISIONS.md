@@ -1,5 +1,7 @@
 # Decyzje realizacyjne
 
+SQLite v20. Propozycja jest widoczna dla autora i rodzica na wybranym profilu. Zapis kolejnych wersji warunków bez nadpisywania poprzednich. Przyjęcie stawki dziecka udostępnia zadanie do osobnego startu. Po zmianie kwoty wymagane jest przyjęcie aktualnej oferty przez dziecko. W lokalnym interfejsie uzgodnienie dotyczy jednej zaakceptowanej pracy, bez automatycznego dodawania do katalogu innych dzieci. Zgoda nie daje punktów ani XP. Po zatwierdzeniu wykonania propozycja pozostaje w historii.
+
 SQLite v18. Odznaki opcjonalne na profilu dziecka, osiem kryteriów R07. Jeden identyfikator definicji, jedno zdobycie, pierwotna kwota do decyzji po zdobyciu niezależnie od późniejszych edycji. Osiągnięcie i nagroda punktowa to odrębne decyzje. Odrzucenie zostawia odznakę. Wstrzymanie nowych odznak nie anuluje oczekującej nagrody. Postęp z nowych potwierdzonych zdarzeń w okresie włączenia. Bez porównań profili.
 
 SQLite v17. XP są opcjonalne dla każdego dziecka. Wpis XP jest unikalny dla zatwierdzonego wykonania, bez względu na stawkę. Próg początkowy 0, domyślne progi R07, własne nazwy i progi. Zmiana poziomu nie zmienia XP. Dziecko potwierdza odczyt informacji o zmianie. Premia jest osobnym dodatnim wpisem z uzasadnieniem, autorem i czasem.

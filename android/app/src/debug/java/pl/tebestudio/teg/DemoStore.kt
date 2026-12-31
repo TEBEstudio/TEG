@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 19), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 20), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -32,6 +32,7 @@ class DemoStore(
         db.addWork()
         db.addGrowth()
         db.addBadges()
+        db.addProposals()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -57,6 +58,7 @@ class DemoStore(
         if (oldVersion < 16) db.addWork()
         if (oldVersion < 17) db.addGrowth()
         if (oldVersion < 18) db.addBadges()
+        if (oldVersion < 20) db.addProposals()
         if (oldVersion < 19) {
             val maximum = MAX_WORK_MINUTES * 60000L
             db.execSQL("""UPDATE work_runs SET maxMillis=? WHERE state IN ('ACTIVE','SUBMITTED','RETURNED')
@@ -343,10 +345,47 @@ class DemoStore(
         })
     }
 
+    fun propose(actor: DemoProfile, expected: DemoAccounts, title: String, description: String, points: Long) =
+        changeAt(actor, expected) { db, s, now ->
+            if (actor.childId != s.child.id || !WorkRule(title, points, description).valid) return@changeAt
+            val id = db.insertOrThrow("proposals", null, ContentValues().apply {
+                put("child", s.child.id)
+                put("title", normalized(title))
+                put("description", normalized(description))
+                put("requested", points)
+            })
+            db.proposalStep(id, ProposalState.SUBMITTED, points, false, now.toEpochMilli())
+        }
+
+    fun reviewProposal(actor: DemoProfile, expected: DemoAccounts, id: Long, points: Long?, reason: String = "") =
+        changeAt(actor, expected) { db, s, now ->
+            if (actor != DemoProfile.PARENT) return@changeAt
+            val p = s.work.proposals.find { it.id == id && it.pending } ?: return@changeAt
+            val next = when {
+                points == null && validText(reason, 1000) -> ProposalState.REJECTED
+                points == null || points !in 0..1_000_000 -> return@changeAt
+                points == p.requested -> ProposalState.AGREED
+                else -> ProposalState.COUNTER
+            }
+            if (next != p.state || points != p.offered)
+                db.proposalStep(id, next, points ?: p.offered, true, now.toEpochMilli(),
+                    if (points == null) reason else "")
+        }
+
+    fun answerProposal(actor: DemoProfile, expected: DemoAccounts, id: Long, accept: Boolean) =
+        changeAt(actor, expected) { db, s, now ->
+            if (actor.childId != s.child.id) return@changeAt
+            val p = s.work.proposals.find { it.id == id && it.pending } ?: return@changeAt
+            if (accept && p.state != ProposalState.COUNTER) return@changeAt
+            db.proposalStep(id, if (accept) ProposalState.AGREED else ProposalState.WITHDRAWN,
+                p.offered, false, now.toEpochMilli())
+        }
+
     fun defineTask(actor: DemoProfile, expected: DemoAccounts, task: DemoTask?, rule: WorkRule) =
         change(actor, expected) { db, s ->
             if (actor != DemoProfile.PARENT || !rule.valid || (rule.limit != null && s.savings == null)) return@change
             if (task != null && task !in DemoTask.values() && task !in s.work.rules) return@change
+            if (s.work.proposals.any { it.task == task }) return@change
             val key = task?.name ?: "T" + java.util.UUID.randomUUID()
             db.execSQL("""INSERT OR REPLACE INTO task_rules VALUES(?,?,?,?,?,?,?,?,?)""",
                 arrayOf(key, normalized(rule.title), rule.points, normalized(rule.description), rule.limit,
@@ -355,7 +394,8 @@ class DemoStore(
 
     fun taskRate(actor: DemoProfile, expected: DemoAccounts, task: DemoTask, points: Long?) =
         change(actor, expected) { db, s ->
-            if (actor != DemoProfile.PARENT || task !in s.work.rules) return@change
+            if (actor != DemoProfile.PARENT || task !in s.work.rules ||
+                s.work.proposals.any { it.task == task }) return@change
             if (points == null) db.delete("task_rates","child=? AND task=?",arrayOf(s.child.id.toString(),task.name))
             else if (points in 0..1_000_000) db.execSQL("INSERT OR REPLACE INTO task_rates VALUES(?,?,?)",
                 arrayOf(s.child.id,task.name,points))
@@ -392,6 +432,9 @@ class DemoStore(
                         if (rule?.exclusive == true) 1 else 0, (rule?.minutes ?: MAX_WORK_MINUTES) * 60000L, time))
             } else {
                 db.updateRun(run.id, step, time, credit)
+                if (step == TaskState.APPROVED) s.work.proposals.find { it.task == task }?.let {
+                    db.proposalStep(it.id, ProposalState.COMPLETED, it.offered, true, time)
+                }
                 if (step == TaskState.APPROVED && s.growth.enabled) {
                     db.execSQL("INSERT INTO xp_awards VALUES(?,?,?)", arrayOf(run.id,s.child.id,time))
                 }

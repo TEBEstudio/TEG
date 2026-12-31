@@ -16,7 +16,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 10 | Panel rodzica | Częściowo w debug; pełny odbiór NOT RUN |
 | 11 | Panel dziecka | Częściowo w debug; pełny odbiór NOT RUN |
 | 12 | Członkowie rodziny | Profile lokalne, edycja i dezaktywacja w debug. Pełny odbiór NOT RUN |
-| 13 | Katalog zadań | Częściowo w debug; pełny odbiór NOT RUN |
+| 13 | Katalog zadań | Zadania rodzinne, stawki indywidualne, limity, wyłączność i osobne propozycje dziecka. Pełny odbiór NOT RUN |
 | 14 | Start zadania | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 15 | Realizacja i zakończenie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 16 | Zatwierdzanie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
@@ -33,7 +33,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 27 | XP i poziomy | Opcjonalne XP, progi i nazwy, informacja o zmianie. GrowthTest PASS na API 36, odbiór NOT RUN |
 | 28 | Osiągnięcia | Osiem kryteriów R07, rozdzielenie punktów od zdobycia, flaga przeglądu. Testy SQLite PASS na API 36, odbiór NOT RUN |
 | 29 | Zdjęcia | NOT RUN |
-| 30 | Komentarze | NOT RUN |
+| 30 | Komentarze | Przy zgłoszeniu i ocenie w historii wykonania. Pełny odbiór i retencja NOT RUN |
 | 31 | Kopie zapasowe | NOT RUN |
 | 32 | Statystyki i raporty | NOT RUN |
 | 33 | Powiadomienia | NOT RUN |
