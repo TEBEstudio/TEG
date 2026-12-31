@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po 27f1c63 — gradle --offline testDebugUnitTest PASS, 17/17 JVM, w tym 4 LoansTest. Poniżej poprzedni pełny przebieg.
+
 2026-12-31 17:05 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

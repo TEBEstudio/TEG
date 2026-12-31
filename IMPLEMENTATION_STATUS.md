@@ -28,7 +28,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 22 | Wypłaty | Rezerwacja, zgoda, wydanie w debug. Pełny odbiór NOT RUN |
 | 23 | Historia | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 24 | Odsetki | Obliczenia JVM i kapitalizacja SQLite PASS. Odbiór właściciela NOT RUN |
-| 25 | Pożyczki | Obliczenia JVM PASS. Obsługa pożyczek w aplikacji NOT RUN |
+| 25 | Pożyczki | Harmonogram, saldo długu i podział spłaty JVM PASS. Pełny odbiór NOT RUN |
 | 26 | Cele oszczędnościowe | Dwa tryby, alokacje, zwolnienie, zakup i archiwizacja w debug. Pełny odbiór NOT RUN |
 | 27 | XP i poziomy | NOT RUN |
 | 28 | Osiągnięcia | NOT RUN |

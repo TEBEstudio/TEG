@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 14 — LoansTest sprawdza przeniesienie ułamków przez sześć spłat, zmianę długości harmonogramu, termin po krótkim miesiącu, wcześniejszą spłatę i zaległości.
+
 - 01 i 13 — w ustawieniach właściciela zaplanuj zmianę strefy na następny miesiąc i anuluj ją przed terminem. Sprawdź odmowę dla nieprawidłowego identyfikatora oraz zachowanie wcześniejszych rozliczeń.
 
 - 13 — NavigationTest otwiera szczegóły odsetek dziecka, przełącza na rodzica, zapisuje 5,25% i odczytuje 525 punktów bazowych na jutro. Testy SQLite dodatkowo sprawdzają migrację historii bez dat oraz wycofanie całej transakcji po błędzie księgowania.
