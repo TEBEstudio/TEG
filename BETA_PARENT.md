@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 01 i 13 — w ustawieniach właściciela zaplanuj zmianę strefy na następny miesiąc i anuluj ją przed terminem. Sprawdź odmowę dla nieprawidłowego identyfikatora oraz zachowanie wcześniejszych rozliczeń.
+
 - 13 — NavigationTest otwiera szczegóły odsetek dziecka, przełącza na rodzica, zapisuje 5,25% i odczytuje 525 punktów bazowych na jutro. Testy SQLite dodatkowo sprawdzają migrację historii bez dat oraz wycofanie całej transakcji po błędzie księgowania.
 
 - 13 — SavingsTest i SavingsLedgerTest pokrywają stopy, saldo z celami i rezerwacjami, zmianę czasu, trzy zaległe miesiące, zapis zerowy, ponowienie, współbieżność, cofnięcie dnia i limit salda.

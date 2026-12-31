@@ -16,6 +16,41 @@ import androidx.compose.ui.res.painterResource
 import java.time.ZoneId
 
 @Composable
+fun ZoneEditor(repository: FamilyRepository) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var calendar by remember(repository) { mutableStateOf(requireNotNull(repository.calendar())) }
+    var failed by remember { mutableStateOf(false) }
+    val snapshot = calendar
+    snapshot.pending?.let {
+        Text(stringResource(R.string.zone_pending, it.zone, it.from.displayDate()))
+    }
+    TextButton(onClick = { expanded = !expanded }) {
+        Text(stringResource(if (expanded) R.string.close else R.string.edit_zone))
+    }
+    if (!expanded) return
+    val planned = snapshot.pending?.zone ?: snapshot.zone
+    var zone by rememberSaveable(planned) { mutableStateOf(planned) }
+    val valid = zone in ZoneId.getAvailableZoneIds()
+    OutlinedTextField(zone, { zone = it }, singleLine = true, isError = !valid,
+        label = { Text(stringResource(R.string.zone)) })
+    if (!valid) Text(stringResource(R.string.zone_hint))
+    if (failed) Text(stringResource(R.string.zone_error), color = MaterialTheme.colorScheme.error)
+    fun change(value: String) {
+        try {
+            failed = !repository.scheduleZone(DemoProfile.PARENT, snapshot, value)
+            calendar = requireNotNull(repository.calendar())
+            expanded = failed
+        } catch (_: SQLiteException) { failed = true }
+    }
+    Button(enabled = valid && zone != planned, onClick = { change(zone) }) {
+        Text(stringResource(R.string.save_from, snapshot.nextMonth.displayDate()))
+    }
+    if (snapshot.pending != null) OutlinedButton(onClick = { change(snapshot.zone) }) {
+        Text(stringResource(R.string.cancel_zone))
+    }
+}
+
+@Composable
 fun FamilySetup(repository: FamilyRepository, demo: Boolean, switch: () -> Unit, onReady: (FamilySettings) -> Unit) {
     BackHandler(demo, switch)
     var name by rememberSaveable { mutableStateOf("") }

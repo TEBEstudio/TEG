@@ -135,4 +135,9 @@
     <string name="limit_block">Interest would exceed the balance limit. The month is still open and account changes are blocked.</string>
     <string name="child_apr">Child rate</string>
     <string name="family_apr">Family rate</string>
+    <string name="zone_pending">%1$s from %2$s</string>
+    <string name="edit_zone">Change family time zone</string>
+    <string name="zone_hint">Use an IANA name such as Europe/Warsaw.</string>
+    <string name="cancel_zone">Cancel scheduled change</string>
+    <string name="zone_error">Could not save. Check the date and time zone.</string>
 </resources>

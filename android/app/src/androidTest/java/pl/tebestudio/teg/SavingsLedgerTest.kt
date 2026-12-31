@@ -137,6 +137,44 @@ class SavingsLedgerTest {
         assertEquals(101019L, store.read().minor)
     }
 
+    @Test fun westwardChangeAfterDstDoesNotReopenMarch() = runLedger { store ->
+        val s = store.setInterest(parent, store.read(), false, 1200)
+        store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")
+        time = Instant.parse("2025-03-30T00:30:00Z")
+        val before = requireNotNull(store.calendar())
+        assertFalse(store.scheduleZone(child, before, "America/New_York"))
+        assertFalse(store.scheduleZone(parent, before, "not-a-zone"))
+        assertTrue(store.scheduleZone(parent, before, "America/New_York"))
+        assertFalse(store.scheduleZone(parent, before, "Asia/Tokyo"))
+        time = Instant.parse("2025-03-31T21:59:59Z")
+        assertEquals("Europe/Warsaw", store.family()!!.zone)
+        assertEquals(101949L, store.read().minor)
+        time = Instant.parse("2025-03-31T22:00:00Z")
+        database().use { reopened ->
+            assertEquals("America/New_York", reopened.family()!!.zone)
+            assertEquals("2025-04-01", reopened.calendar()!!.day.toString())
+            val posted = reopened.read()
+            assertEquals(102988L, posted.minor)
+            time = Instant.parse("2025-04-01T04:00:00Z")
+            assertEquals(posted, reopened.read())
+        }
+    }
+
+    @Test fun cancelAndRescheduleEastwardAtOldZoneBoundary() = runLedger { store ->
+        val original = store.calendar()!!
+        assertTrue(store.scheduleZone(parent, original, "Asia/Tokyo"))
+        assertTrue(store.scheduleZone(parent, store.calendar()!!, original.zone))
+        assertNull(store.calendar()!!.pending)
+        assertTrue(store.scheduleZone(parent, store.calendar()!!, "Asia/Tokyo"))
+        time = Instant.parse("2024-12-31T22:59:59Z")
+        assertEquals("2024-12-31", store.calendar()!!.day.toString())
+        time = Instant.parse("2024-12-31T23:00:00Z")
+        assertEquals("Asia/Tokyo", store.calendar()!!.zone)
+        assertEquals("2025-01-01", store.calendar()!!.day.toString())
+        assertEquals(1, store.read().savings!!.periods.size)
+        assertFalse(store.scheduleZone(parent, original, "Europe/London"))
+    }
+
     @Test fun concurrentOpenClosesOnlyOnce() = runLedger { store ->
         val s = store.setInterest(parent, store.read(), false, 1200)
         store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")

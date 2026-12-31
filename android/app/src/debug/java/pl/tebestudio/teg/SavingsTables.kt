@@ -4,7 +4,6 @@ import android.database.sqlite.SQLiteDatabase
 import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
-import java.time.ZoneId
 
 internal fun SQLiteDatabase.addSavings() {
     execSQL("ALTER TABLE events ADD COLUMN effective TEXT")
@@ -18,10 +17,7 @@ internal fun SQLiteDatabase.addSavings() {
         closing INTEGER NOT NULL, recorded INTEGER NOT NULL, PRIMARY KEY(child,month))""")
 }
 
-internal fun SQLiteDatabase.businessDay(now: Instant): LocalDate? {
-    val settings = settings() ?: return null
-    return now.atZone(ZoneId.of(settings.zone)).toLocalDate()
-}
+internal fun SQLiteDatabase.businessDay(now: Instant): LocalDate? = calendar(now)?.day
 
 internal fun SQLiteDatabase.savings(child: Long, day: LocalDate): Savings {
     val changes = mutableListOf<RateChange>()

@@ -65,6 +65,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
 ### Kapitalizacja ACT/ACT
+SQLite v9, BR6-26 i R08. Zmiana strefy od początku następnego miesiąca, anulowanie zmiany i zabezpieczenie przed powrotem do zamkniętego miesiąca. Regresja 13/13 JVM i 27/27 Android API 36. Nadal brak dowodu działania na urządzeniu API 29 i zaufanego zegara poza urządzeniem.
+
 Panel Finanse pokazuje odsetki, daty wpisów, miesięczne salda i stopy. Rodzic ustawia zmianę od następnego dnia. Po poprawkach przewijania i lokalizowania pola w teście pełny zestaw przeszedł na API 36. Scenariusze automatyczne nie zmieniają licznika odbioru.
 
 SQLite v8, historia stóp, daty i rozliczanie miesięcy. Zegar lokalny wyłącznie do symulacji. R08, BR6-19–25.

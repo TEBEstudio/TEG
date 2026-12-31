@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 8), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 9), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -22,6 +22,7 @@ class DemoStore(
         db.addApprovals()
         db.addFamily()
         db.addSavings()
+        db.addZoneSchedule()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -37,6 +38,7 @@ class DemoStore(
         if (oldVersion < 6) db.addApprovals()
         if (oldVersion < 7) db.addFamily()
         if (oldVersion < 8) db.addSavings()
+        if (oldVersion < 9) db.addZoneSchedule()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -57,7 +59,27 @@ class DemoStore(
         }
     }
 
-    override fun family() = readableDatabase.settings()
+    override fun calendar() = readableDatabase.calendar(clock.instant())
+
+    override fun family(): FamilySettings? {
+        val settings = readableDatabase.settings() ?: return null
+        return settings.copy(zone = requireNotNull(calendar()).zone)
+    }
+
+    override fun scheduleZone(actor: DemoProfile, expected: FamilyCalendar, zone: String): Boolean = transaction { db ->
+        if (actor != DemoProfile.PARENT || zone !in java.time.ZoneId.getAvailableZoneIds()) return@transaction false
+        val current = db.calendar(clock.instant()) ?: return@transaction false
+        if (current != expected || zone == (current.pending?.zone ?: current.zone)) return@transaction false
+        val latest = db.rawQuery("SELECT latestDay FROM family", null).use { it.moveToFirst(); it.getString(0) }
+        if (latest != null && LocalDate.parse(latest) > current.day) return@transaction false
+        val first = current.nextMonth
+        val at = first.atStartOfDay(java.time.ZoneId.of(current.zone)).toInstant()
+        if (zone == current.zone) db.delete("zone_schedule", "fromDay=?", arrayOf(first.toString()))
+        else db.execSQL("INSERT OR REPLACE INTO zone_schedule VALUES(?,?,?)",
+            arrayOf(first.toString(), zone, at.toEpochMilli()))
+        db.execSQL("UPDATE family SET latestDay=?", arrayOf(current.day.toString()))
+        true
+    }
 
     override fun createFamily(actor: DemoProfile, settings: FamilySettings): Boolean = transaction { db ->
         if (actor != DemoProfile.PARENT || db.settings() != null || !settings.valid ||

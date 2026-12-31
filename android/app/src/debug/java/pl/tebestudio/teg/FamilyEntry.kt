@@ -51,7 +51,8 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
             Text(settings.name, style = MaterialTheme.typography.titleLarge)
-            Text(stringResource(R.string.family_summary, settings.currency, settings.zone))
+            val calendar = remember(store, selected, parent) { requireNotNull(store.calendar()) }
+            Text(stringResource(R.string.family_summary, settings.currency, calendar.zone))
             if (failed) AlertDialog(
                 onDismissRequest = { failed = false },
                 text = { Text(stringResource(R.string.save_error)) },
@@ -68,6 +69,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
             if (id == null) {
                 if (parent) {
                     Text(settings.owner, style = MaterialTheme.typography.titleMedium)
+                    ZoneEditor(store)
                     TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
                     Text(stringResource(R.string.manage_children), style = MaterialTheme.typography.titleLarge)
                     if (roster.size < 10) ChildEditor(save = ::save)

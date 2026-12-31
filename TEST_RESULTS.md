@@ -1,10 +1,13 @@
 # Wyniki lokalne
 
-2026-12-31 17:04 +01:00
+2026-12-31 17:05 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
 - Argumenty formatów EN/PL: PASS
 - Budowa, lint i wykonanie pakietu testDebugUnitTest: PASS
+- Lint 0 błędów, 8 ostrzeżeń. Uruchomienie na API 29 NOT RUN.
+- SQLite v9, zmiany Europe/Warsaw → America/New_York oraz Asia/Tokyo, anulowanie i ponowne otwarcie PASS. Łącznie 13/13 JVM i 27/27 Android.
+- SHA-256 lokalnego APK debug D1AF2E1F84C3E9FDDD01DED5FEA431E97DC72C71509069CF7CE1DA53CFE42597
 - JVM FamilySnapshotTest 2/2
 - JVM PeriodMathTest 5/5
 - JVM RateTest 3/3
@@ -18,7 +21,7 @@
 - Android NavigationTest 1/1
 - Android PracticeLedgerTest 2/2
 - Android ProfileTest 2/2
-- Android SavingsLedgerTest 7/7
+- Android SavingsLedgerTest 9/9
 - Instalacja i start MainActivity na emulatorze: PASS
 - G01–14: NOT RUN
 - Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN

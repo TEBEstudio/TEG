@@ -6,6 +6,8 @@ import java.time.ZoneId
 interface FamilyRepository {
     fun family(): FamilySettings?
     fun createFamily(actor: DemoProfile, settings: FamilySettings): Boolean
+    fun calendar(): FamilyCalendar?
+    fun scheduleZone(actor: DemoProfile, expected: FamilyCalendar, zone: String): Boolean
 }
 
 val supportedCurrencies = listOf("PLN", "EUR", "USD", "GBP")
