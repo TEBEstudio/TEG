@@ -196,4 +196,7 @@
     <string name="loans_empty">No loan requests yet.</string>
     <string name="closed_requests">Past requests</string>
     <string name="payment_review">Estimated split if approved today</string>
+    <string name="transfer">Transfer</string>
+    <string name="transfer_to">To %1$s</string>
+    <string name="approve_transfer">Approve transfer</string>
 </resources>

@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- FR-BANK-05 — księga przelewów w SQLite v12, BR6-01/45/46. Dokończyć formularz i rozróżnienie kierunków w historii. Ostatni pełny test aplikacji dotyczy 7a60e1e.
+
 - M3-05 — pożyczki w SQLite v11, FR-LOAN-01–03 i R09. Obliczenia aceacdc, obsługa wniosków 0d7ac36 i potrącenia f0929c4. Panel rodzica i dziecka jest dostępny w Finansach.
 - Próba na danych fikcyjnych. Włącz limit 600 dla dziecka i złóż wniosek o 600 z jego profilu. Jako rodzic zaproponuj 6 miesięcy przy 10% rocznie. Zaakceptuj warunki z profilu dziecka, zatwierdź jako rodzic, sprawdź harmonogram i zatwierdź spłatę 100 w dniu uruchomienia. Oczekiwany kapitał 500 i brak odsetek za ten dzień. Ewentualne progi zgód ustaw w Finansach.
 

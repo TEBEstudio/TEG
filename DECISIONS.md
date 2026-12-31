@@ -1,4 +1,6 @@
 # Decyzje realizacyjne
+
+SQLite v12 w lokalnej becie. Przelewy wychodzące są początkowo wyłączone dla każdego profilu. Właściciel włącza je dla nadawcy. BR6-01 zachowuje wcześniejsze wnioski do indywidualnej decyzji po wyłączeniu. BR6-45 i BR6-46 ograniczają przelew do pieniędzy i nakazują anulowanie przy dezaktywacji odbiorcy. Jedna baza, jedna waluta, dwa wpisy z tym samym identyfikatorem w jednej transakcji. Lokalny identyfikator bazy odróżnia takie same numery profili w różnych rodzinach. Nie potwierdza tożsamości użytkownika.
 Plan 35 etapów rozbija kolejność funkcjonalną właściciela na jednostki odbioru. Obowiązują DEC-027, DEC-033 i BR6-90. Fundament lokalny na osobnej gałęzi. Domena wymaga decyzji GO w docs/22-feasibility-gate.md. Odroczenie rozszerzonego audytu i odzyskiwania dotyczy kolejności prac. Produkcja wymaga zatwierdzonych dowodów. G14 wymaga dwóch niezależnych projektów bez rozliczeń.
 
 

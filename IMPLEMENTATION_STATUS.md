@@ -64,6 +64,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+FR-BANK-05, SQLite v12. Rezerwacja przelewu, zgody, pary zapisów i anulowanie po dezaktywacji przeszły 5 testów TransferTest na API 36. Raporty rodzinne i korekty wymagają osobnych dowodów.
+
 Regresja M3-05 na danych syntetycznych 2026-12-31. Po poprawie przewijania i odświeżania drzewa dostępności w testach przeszły oba scenariusze UI. Pełne wykonanie `pwsh -NoProfile -File scripts/test-local.ps1 -Offline` dało 17/17 JVM i 37/37 Android API 36, w tym 9 testów LoanLedgerTest. Instalacja i uruchomienie APK przeszły. Lint zgłosił 0 błędów i 8 ostrzeżeń. Przypomnienia widoczne w aplikacji, potrącenia rozliczane przy dostępie do konta. Brak testu urządzenia API 29 i zdalnej weryfikacji zgód.
 
 ### Kapitalizacja ACT/ACT

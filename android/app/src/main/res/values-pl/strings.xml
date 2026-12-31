@@ -196,4 +196,7 @@
     <string name="loans_empty">Brak wniosków o pożyczkę.</string>
     <string name="closed_requests">Zakończone wnioski</string>
     <string name="payment_review">Podział przy zatwierdzeniu dzisiaj</string>
+    <string name="transfer">Przelew</string>
+    <string name="transfer_to">Odbiorca %1$s</string>
+    <string name="approve_transfer">Zatwierdź przelew</string>
 </resources>

@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po 7a60e1e dodatkowo Gradle offline `testDebugUnitTest -Pandroid.testInstrumentationRunnerArguments.class=pl.tebestudio.teg.TransferTest connectedDebugAndroidTest` dał 17/17 JVM i 5/5 TransferTest na API 36. Poniższa pełna regresja dotyczy wersji z pożyczkami przed dodaniem przelewów.
+
 2026-12-31 17:43 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

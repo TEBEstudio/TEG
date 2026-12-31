@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 11 — TransferTest sprawdza izolację, ochronę celów, progi, wyłączenie, dezaktywację, limit salda, wycofanie obu wpisów przy błędzie i równoczesne ponowienie.
+
 - 14 — NavigationTest.loanFromLimitToRepayment przechodzi w ekranach rodzica i dziecka od ustalenia limitu przez ofertę i zgody do pierwszej raty oraz wcześniejszej spłaty. Porównuje termin i kwotę pierwszej raty z harmonogramem i weryfikuje zapis w SQLite. Osobno sprawdzić ręcznie przypomnienie i częściowe potrącenie w terminie zaległości.
 
 - 14 — sprawdzono brak potrącenia w terminie i bez zgody, częściowe potrącenie 30 ze 100 przy ograniczonym saldzie, wznowienie po zwolnieniu rezerwacji oraz cofnięcie uprawnień.

@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 11), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 12), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -25,6 +25,7 @@ class DemoStore(
         db.addZoneSchedule()
         db.addLoans()
         db.addAutoPolicy()
+        db.addTransfers()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -43,6 +44,7 @@ class DemoStore(
         if (oldVersion < 9) db.addZoneSchedule()
         if (oldVersion < 10) db.addLoans()
         if (oldVersion < 11) db.addAutoPolicy()
+        if (oldVersion < 12) db.addTransfers()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -130,6 +132,7 @@ class DemoStore(
         else {
             db.update("children", values, "id=?", arrayOf(child.id.toString()))
             db.execSQL("UPDATE children SET version=version+1 WHERE id=?", arrayOf(child.id))
+            if (old.active && !child.active) db.cancelIncoming(child.id)
         }
         true
     }
@@ -148,9 +151,9 @@ class DemoStore(
         }
         val args = arrayOf(childId.toString())
         val child = children(db).single { it.id == childId }
-        val (version, limit) = db.rawQuery("SELECT version,loanLimit FROM children WHERE id=?", args).use {
+        val (version, limit, canSend) = db.rawQuery("SELECT version,loanLimit,canSend FROM children WHERE id=?", args).use {
             it.moveToFirst()
-            it.getLong(0) to it.getLong(1)
+            Triple(it.getLong(0), it.getLong(1), it.getInt(2) == 1)
         }
         val catalog = mutableMapOf<DemoTask, CatalogItem>()
         db.rawQuery("SELECT task,title,reward FROM catalog WHERE child=?", args).use { rows ->
@@ -188,7 +191,8 @@ class DemoStore(
         val requests = db.requests(childId)
         return DemoAccounts(FamilySnapshot(states, awards), balance, money, history, catalog, notes,
             revision, child, version, Policies(db.rate(0), db.rate(childId)), requests, db.goals(childId),
-            db.approvalPolicy(), savings, limit, db.loans(requests))
+            db.approvalPolicy(), savings, limit, db.loans(requests), canSend,
+            if (canSend && child.active) db.recipients(childId) else emptyList())
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -206,6 +210,10 @@ class DemoStore(
     }
 
     private fun change(actor: DemoProfile, expected: DemoAccounts, write: (SQLiteDatabase, DemoAccounts) -> Unit): DemoAccounts =
+        changeAt(actor, expected) { db, state, _ -> write(db, state) }
+
+    private fun changeAt(actor: DemoProfile, expected: DemoAccounts,
+                         write: (SQLiteDatabase, DemoAccounts, Instant) -> Unit): DemoAccounts =
         transaction { db ->
             val now = clock.instant()
             val id = expected.child.id
@@ -219,7 +227,7 @@ class DemoStore(
             val block = db.closeMonths(id, now)
             val settled = collectOverdue(db, read(db, id, now, block), now)
             if (block != null) return@transaction settled
-            write(db, settled)
+            write(db, settled, now)
             collectOverdue(db, read(db, id, now), now)
         }
 
@@ -336,6 +344,7 @@ class DemoStore(
             put("stage", request.stage.name)
             put("goal", request.goalId)
             put("loanRef", request.loanId)
+            put("recipient", request.recipient?.id)
             put("automatic", request.automatic)
             put("needsBoth", current.policy.needsBoth(request.kind, request.amount))
             put("approvals", request.approvals)
@@ -426,11 +435,47 @@ class DemoStore(
             db.submit(state, request)
         }
 
-    fun decide(actor: DemoProfile, expected: DemoAccounts, id: Long, decision: Decision) = change(actor, expected) { db, state ->
-        val request = state.pending.find { it.id == id } ?: return@change
-        val stage = state.decide(actor, request, decision) ?: return@change
+    fun enableTransfers(actor: DemoProfile, expected: DemoAccounts, enabled: Boolean) =
+        change(actor, expected) { db, state ->
+            if (actor != DemoProfile.PARENT || state.transfersEnabled == enabled) return@change
+            db.execSQL("UPDATE children SET canSend=?,version=version+1 WHERE id=?",
+                arrayOf(if (enabled) 1 else 0, state.child.id))
+        }
+
+    fun transfer(actor: DemoProfile, expected: DemoAccounts, to: Recipient, amount: Long, note: String) =
+        change(actor, expected) { db, state ->
+            if (!state.canTransfer(actor, to, amount, note)) return@change
+            db.submit(state, Request(0, Kind.TRANSFER, amount, note = normalized(note), recipient = to))
+        }
+
+    private fun SQLiteDatabase.cancelIncoming(recipient: Long) {
+        val incoming = buildList {
+            rawQuery("""SELECT child,id FROM requests WHERE recipient=? AND kind='TRANSFER'
+                AND stage='PENDING' ORDER BY id""", arrayOf(recipient.toString())).use {
+                while (it.moveToNext()) add(it.getLong(0) to it.getLong(1))
+            }
+        }
+        for ((sender, id) in incoming) {
+            val state = read(this, sender)
+            execSQL("UPDATE requests SET stage='CANCELLED' WHERE id=?", arrayOf(id))
+            append(state, DemoEvent("TRANSFER/CANCELLED", 0, 0, id, reviewer = OWNER))
+        }
+    }
+
+    fun decide(actor: DemoProfile, expected: DemoAccounts, id: Long, decision: Decision) = changeAt(actor, expected) { db, state, now ->
+        val request = state.pending.find { it.id == id } ?: return@changeAt
+        val stage = state.decide(actor, request, decision) ?: return@changeAt
         val reviewer = state.policy.bit(actor)
         val approvals = if (decision == Decision.APPROVE) request.approvals or reviewer else request.approvals
+        if (stage == Stage.POSTED && request.kind == Kind.TRANSFER) {
+            val to = request.recipient ?: return@changeAt
+            if (to !in db.recipients(state.child.id) || db.closeMonths(to.id, now) != null) return@changeAt
+            val receiver = collectOverdue(db, read(db, to.id, now), now)
+            if (request.amount > MAX_BALANCE - receiver.minor) return@changeAt
+            // Both entries and the request commit in this single SQLite transaction.
+            db.append(receiver, DemoEvent("TRANSFER/RECEIVED", 0, request.amount, id, reviewer = reviewer))
+            collectOverdue(db, read(db, to.id, now), now)
+        }
         db.execSQL("UPDATE requests SET stage=?, approvals=? WHERE id=?", arrayOf(stage.name, approvals, id))
         val posted = stage == Stage.POSTED
         if (posted && request.kind == Kind.LOAN) {

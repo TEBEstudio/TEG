@@ -122,6 +122,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                 }))
                 if (request.open && request.needsBoth) Text(stringResource(R.string.needs_both))
                 request.goalId?.let { id -> Text(s.goals.single { it.id == id }.name) }
+                request.recipient?.let { Text(stringResource(R.string.transfer_to, it.displayName())) }
                 request.quote?.Summary() ?: Text(money(request.amount))
                 if (request.note.isNotEmpty()) Text(request.note)
                 for (decision in Decision.values()) {
@@ -135,6 +136,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                                 Kind.EXCHANGE -> R.string.accept_exchange
                                 Kind.LOAN -> R.string.approve_loan
                                 Kind.REPAYMENT -> R.string.approve_payment
+                                Kind.TRANSFER -> R.string.approve_transfer
                             }
                             Decision.HAND_OVER -> R.string.confirm_handover
                             Decision.CANCEL -> R.string.cancel_request
@@ -147,7 +149,11 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
     }
 }
 
+@Composable
+fun Recipient.displayName() = stringResource(R.string.child_name, "", name.ifBlank { stringResource(R.string.child) }, id).trim()
+
 fun Kind.label() = when (this) {
+    Kind.TRANSFER -> R.string.transfer
     Kind.LOAN -> R.string.loan
     Kind.REPAYMENT -> R.string.repayment
     Kind.RELEASE -> R.string.release
