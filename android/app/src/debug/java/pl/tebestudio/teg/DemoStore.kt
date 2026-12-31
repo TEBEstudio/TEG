@@ -178,8 +178,15 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             put("note", request.note)
             put("stage", request.stage.name)
         })
-        append(current, DemoEvent(request.kind.name + "/PENDING", 0, 0, id))
+        append(current, DemoEvent(request.kind.name + "/" + request.stage.name, 0,
+            if (request.stage == Stage.POSTED) request.delta else 0L, id))
     }
+
+    fun cash(actor: DemoProfile, expected: DemoAccounts, kind: Kind, amount: Long, note: String) =
+        change(actor, expected) { db ->
+            val request = expected.cashRequest(actor, kind, amount, note) ?: return@change
+            db.submit(expected, request)
+        }
 
     fun exchange(actor: DemoProfile, expected: DemoAccounts, count: Long) = change(actor, expected) { db ->
         if (actor.childId != expected.child.id) return@change
@@ -194,6 +201,6 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         val posted = stage == Stage.POSTED
         db.append(expected, DemoEvent(request.kind.name + "/" + stage.name,
             if (posted) -(request.quote?.points ?: 0L) else 0L,
-            if (posted) request.amount else 0L, id))
+            if (posted) request.delta else 0L, id))
     }
 }

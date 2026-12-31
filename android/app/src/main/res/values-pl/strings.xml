@@ -60,4 +60,20 @@
     <string name="cancelled">Anulowano</string>
     <string name="cancel_request">Wycofaj wniosek</string>
     <string name="reject_request">Odrzuć wniosek</string>
+    <string name="tasks">Zadania</string>
+    <string name="finance">Finanse</string>
+    <string name="cash_balance">Dostępne: %1$s · Rezerwacje: %2$s</string>
+    <string name="deposit">Wpłata</string>
+    <string name="withdrawal">Wypłata</string>
+    <string name="cash">Gotówka</string>
+    <string name="cash_amount">Kwota (PLN)</string>
+    <string name="purpose">Przeznaczenie (opcjonalnie)</string>
+    <string name="source">Źródło pieniędzy</string>
+    <string name="cash_error">Sprawdź kwotę, dostępne środki i wymagane źródło wpłaty.</string>
+    <string name="handover_pending">Zatwierdzono · oczekuje na wydanie gotówki</string>
+    <string name="confirm_deposit">Potwierdź przyjęcie gotówki</string>
+    <string name="approve_withdrawal">Zatwierdź wypłatę</string>
+    <string name="confirm_handover">Potwierdź wydanie gotówki</string>
+    <string name="request_withdrawal">Złóż wniosek o wypłatę</string>
+    <string name="request_deposit">Zgłoś wpłatę</string>
 </resources>

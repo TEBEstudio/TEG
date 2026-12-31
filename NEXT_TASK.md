@@ -8,4 +8,4 @@ git status -sb
 git log -1 --oneline
 pwsh -NoProfile -File scripts/test-local.ps1
 ```
-Po c23aa7b dodano profile i kantor. Następne są wpłaty, wypłaty i cele.
+Po c23aa7b dodano profile, kantor i obsługę gotówki. Następne są cele oraz kontrola zgód.

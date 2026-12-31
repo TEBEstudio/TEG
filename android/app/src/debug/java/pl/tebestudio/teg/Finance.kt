@@ -25,15 +25,16 @@ data class Quote(val rate: Rate, val count: Long) {
     val minor get() = Math.multiplyExact(rate.minor, count)
 }
 
-enum class Kind { EXCHANGE }
-enum class Stage { PENDING, POSTED, REJECTED, CANCELLED }
-enum class Decision { APPROVE, REJECT, CANCEL }
+enum class Kind { EXCHANGE, DEPOSIT, WITHDRAWAL }
+enum class Stage { PENDING, AWAITING_HANDOVER, POSTED, REJECTED, CANCELLED }
+enum class Decision { APPROVE, HAND_OVER, REJECT, CANCEL }
 
 data class Request(
     val id: Long, val kind: Kind, val amount: Long,
     val quote: Quote? = null, val note: String = "", val stage: Stage = Stage.PENDING
 ) {
-    val open get() = stage == Stage.PENDING
+    val open get() = stage == Stage.PENDING || stage == Stage.AWAITING_HANDOVER
+    val delta get() = if (kind == Kind.WITHDRAWAL) -amount else amount
 }
 
 data class Policies(val family: Rate? = null, val individual: Rate? = null) {
@@ -51,16 +52,38 @@ data class DemoAccounts(
 ) {
     val pending get() = requests.filter { it.open }
     val availablePoints get() = points - pending.sumOf { it.quote?.points ?: 0L }
+    val reserved get() = pending.filter { it.kind == Kind.WITHDRAWAL }.sumOf { it.amount }
+    val available get() = minor - reserved
+
+    fun cashRequest(actor: DemoProfile, kind: Kind, amount: Long, note: String): Request? {
+        if (!accepts(actor) || amount !in 1..MAX_OPERATION) return null
+        if ((note.isNotBlank() || kind == Kind.DEPOSIT) && !validText(note, 1000)) return null
+        when (kind) {
+            Kind.EXCHANGE -> return null
+            Kind.WITHDRAWAL -> if (actor.childId != child.id || amount > available) return null
+            Kind.DEPOSIT -> if (amount > MAX_BALANCE - minor) return null
+        }
+        val stage = if (actor == DemoProfile.PARENT) Stage.POSTED else Stage.PENDING
+        return Request(0, kind, amount, note = normalized(note), stage = stage)
+    }
+
     fun quote(count: Long) = policies.effective?.quote(count, availablePoints, minor)
     fun accepts(actor: DemoProfile) = child.active && (actor == DemoProfile.PARENT || actor.childId == child.id)
 
     fun decide(actor: DemoProfile, request: Request, decision: Decision): Stage? {
         if (!accepts(actor) || !request.open) return null
         return when (decision) {
-            Decision.CANCEL -> Stage.CANCELLED.takeIf { actor.childId == child.id }
+            Decision.CANCEL -> Stage.CANCELLED.takeIf { actor.childId == child.id && request.stage == Stage.PENDING }
             Decision.REJECT -> Stage.REJECTED.takeIf { actor == DemoProfile.PARENT }
-            Decision.APPROVE -> Stage.POSTED.takeIf {
-                actor == DemoProfile.PARENT && request.amount <= MAX_BALANCE - minor
+            Decision.HAND_OVER -> Stage.POSTED.takeIf {
+                actor == DemoProfile.PARENT && request.stage == Stage.AWAITING_HANDOVER &&
+                    request.kind == Kind.WITHDRAWAL && request.amount <= minor
+            }
+            Decision.APPROVE -> when {
+                actor != DemoProfile.PARENT || request.stage != Stage.PENDING -> null
+                request.kind == Kind.WITHDRAWAL -> Stage.AWAITING_HANDOVER
+                request.amount <= MAX_BALANCE - minor -> Stage.POSTED
+                else -> null
             }
         }
     }

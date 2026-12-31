@@ -60,4 +60,20 @@
     <string name="cancelled">Cancelled</string>
     <string name="cancel_request">Withdraw request</string>
     <string name="reject_request">Reject request</string>
+    <string name="tasks">Tasks</string>
+    <string name="finance">Finances</string>
+    <string name="cash_balance">Available: %1$s · Reserved: %2$s</string>
+    <string name="deposit">Deposit</string>
+    <string name="withdrawal">Withdrawal</string>
+    <string name="cash">Cash</string>
+    <string name="cash_amount">Amount (PLN)</string>
+    <string name="purpose">Purpose (optional)</string>
+    <string name="source">Source of funds</string>
+    <string name="cash_error">Check amount, available funds and required source.</string>
+    <string name="handover_pending">Approved · waiting for cash handover</string>
+    <string name="confirm_deposit">Confirm cash received</string>
+    <string name="approve_withdrawal">Approve withdrawal</string>
+    <string name="confirm_handover">Confirm cash handed over</string>
+    <string name="request_withdrawal">Request withdrawal</string>
+    <string name="request_deposit">Request deposit</string>
 </resources>

@@ -77,7 +77,13 @@ fun FamilyEntry() {
             } catch (_: SQLiteException) { failed = true }
         }
         if (!snapshot.child.active) Text(stringResource(R.string.inactive))
-        if (snapshot.child.active) for (task in DemoTask.values()) {
+        var bank by rememberSaveable { mutableStateOf(false) }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(!bank, { bank = false }, label = { Text(stringResource(R.string.tasks)) })
+            FilterChip(bank, { bank = true }, label = { Text(stringResource(R.string.finance)) })
+        }
+        Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
+        if (!bank && snapshot.child.active) for (task in DemoTask.values()) {
             val state = snapshot.family.state(task)
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
@@ -107,13 +113,15 @@ fun FamilyEntry() {
                 }
             }
         }
-        Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
+        if (!bank) return@Column
         BankPanel(actor, snapshot, store, ::update)
         if (snapshot.history.isNotEmpty()) {
             Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
             for (event in snapshot.history.asReversed()) {
                 val label = when (event.source) {
                     "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
+                    "DEPOSIT/POSTED" -> R.string.deposit
+                    "WITHDRAWAL/POSTED" -> R.string.withdrawal
                     "PLANTS/APPROVED" -> R.string.plants
                     "TABLE/APPROVED" -> R.string.table_task
                     else -> continue

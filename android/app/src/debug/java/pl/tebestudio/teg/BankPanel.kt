@@ -61,6 +61,8 @@ typealias SaveAccount = (() -> DemoAccounts) -> Unit
 @Composable
 fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
     val parent = actor == DemoProfile.PARENT
+    Text(stringResource(R.string.cash_balance, money(s.available), money(s.reserved)))
+    if (s.child.active) CashPanel(actor, s, store, update)
     Text(stringResource(R.string.free_points, s.availablePoints))
     val policy = s.policies
     val rate = policy.effective
@@ -85,24 +87,70 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
     for (request in s.requests.asReversed()) key(request.id) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(request.kind.label()), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(when (request.stage) {
+                    Stage.AWAITING_HANDOVER -> R.string.handover_pending
                     Stage.PENDING -> R.string.submitted
                     Stage.POSTED -> R.string.booked
                     Stage.REJECTED -> R.string.rejected
                     Stage.CANCELLED -> R.string.cancelled
                 }))
-                request.quote?.Summary()
+                request.quote?.Summary() ?: Text(money(request.amount))
+                if (request.note.isNotEmpty()) Text(request.note)
                 for (decision in Decision.values()) {
                     if (s.decide(actor, request, decision) == null) continue
                     OutlinedButton(onClick = { update { store.decide(actor, s, request.id, decision) } }) {
                         Text(stringResource(when (decision) {
-                            Decision.APPROVE -> R.string.accept_exchange
+                            Decision.APPROVE -> when (request.kind) {
+                                Kind.DEPOSIT -> R.string.confirm_deposit
+                                Kind.WITHDRAWAL -> R.string.approve_withdrawal
+                                Kind.EXCHANGE -> R.string.accept_exchange
+                            }
+                            Decision.HAND_OVER -> R.string.confirm_handover
                             Decision.CANCEL -> R.string.cancel_request
                             Decision.REJECT -> R.string.reject_request
                         }))
                     }
                 }
             }
+        }
+    }
+}
+
+fun Kind.label() = when (this) {
+    Kind.DEPOSIT -> R.string.deposit
+    Kind.WITHDRAWAL -> R.string.withdrawal
+    Kind.EXCHANGE -> R.string.exchange_record
+}
+
+@Composable
+private fun CashPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
+    val parent = actor == DemoProfile.PARENT
+    var withdraw by rememberSaveable { mutableStateOf(false) }
+    val kind = if (withdraw) Kind.WITHDRAWAL else Kind.DEPOSIT
+    Text(stringResource(R.string.cash), style = MaterialTheme.typography.titleLarge)
+    if (!parent) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (choice in listOf(Kind.DEPOSIT, Kind.WITHDRAWAL)) {
+            FilterChip(selected = kind == choice, onClick = { withdraw = choice == Kind.WITHDRAWAL },
+                label = { Text(stringResource(choice.label())) })
+        }
+    }
+    key(kind, s.revision) {
+        var amount by rememberSaveable { mutableStateOf("") }
+        var note by rememberSaveable { mutableStateOf("") }
+        NumericField(amount, R.string.cash_amount, true) { amount = it }
+        OutlinedTextField(note, { note = it }, label = {
+            Text(stringResource(if (withdraw) R.string.purpose else R.string.source))
+        })
+        val value = parseMoney(amount) ?: 0L
+        val valid = s.cashRequest(actor, kind, value, note) != null
+        if (!valid && amount.isNotEmpty()) Text(stringResource(R.string.cash_error))
+        Button(enabled = valid, onClick = { update { store.cash(actor, s, kind, value, note) } }) {
+            Text(stringResource(when {
+                parent -> R.string.confirm_deposit
+                withdraw -> R.string.request_withdrawal
+                else -> R.string.request_deposit
+            }))
         }
     }
 }
