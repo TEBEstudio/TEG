@@ -11,7 +11,8 @@ data class LoanTerms(val months: Int, val bps: Int, val arrears: ArrearsPolicy) 
 }
 
 data class Repayment(
-    val date: LocalDate, val interest: Long, val principal: Long, val automatic: Boolean = false
+    val date: LocalDate, val interest: Long, val principal: Long, val automatic: Boolean = false,
+    val requestId: Long? = null, val adjusts: Long? = null
 ) {
     val total get() = Math.addExact(interest, principal)
 }
@@ -41,6 +42,9 @@ data class Loan(
         val dates = PeriodMath.schedule(amount, terms.months, start)
         val parts = dates.map { it.principal }.toLongArray()
         val charges = LongArray(parts.size)
+        // Keep the original allocation of each payment. A reversal restores only
+        // those exact instalments, starting with the last amount applied.
+        val applied = mutableMapOf<Long, MutableList<Pair<Int, Long>>>()
         var principal = amount
         var carry = BigInteger.ZERO
         var cursor = start
@@ -57,16 +61,40 @@ data class Loan(
                 charges[index] = Math.addExact(charges[index], settled.minor)
                 cursor = end
             }
+            cursor = until
         }
 
         for (paid in payments) {
-            require(paid.date <= today && paid.total in 1..MAX_OPERATION)
+            require(paid.date <= today && kotlin.math.abs(paid.total) in 1..MAX_OPERATION)
             accrue(paid.date)
-            val split = PeriodMath.payment(paid.total, principal, charges.sum())
-            check(split.principal == paid.principal && split.interest == paid.interest)
+            if (paid.adjusts != null && paid.adjusts != id) {
+                val slices = applied.getValue(paid.adjusts)
+                var restore = -paid.total
+                var restoredPrincipal = 0L
+                while (restore > 0) {
+                    val (key, available) = slices.removeAt(slices.lastIndex)
+                    val take = minOf(available, restore)
+                    if (key >= 0) {
+                        parts[key] += take
+                        restoredPrincipal += take
+                    } else charges[-1 - key] += take
+                    if (take < available) slices += key to (available - take)
+                    restore -= take
+                }
+                check(restoredPrincipal == -paid.principal)
+                principal += restoredPrincipal
+                continue
+            }
+            if (paid.adjusts == null) {
+                val split = PeriodMath.payment(paid.total, principal, charges.sum())
+                check(split.principal == paid.principal && split.interest == paid.interest)
+            } else check(paid.principal in 1..principal && paid.interest == 0L)
+            val slices = mutableListOf<Pair<Int, Long>>()
+            paid.requestId?.let { applied[it] = slices }
             var fees = paid.interest
             for (i in charges.indices) {
                 val take = minOf(fees, charges[i])
+                if (take > 0) slices += (-1 - i) to take
                 charges[i] -= take
                 fees -= take
             }
@@ -74,6 +102,7 @@ data class Loan(
             var capital = paid.principal
             fun consume(i: Int) {
                 val take = minOf(capital, parts[i])
+                if (take > 0) slices += i to take
                 parts[i] -= take
                 capital -= take
             }

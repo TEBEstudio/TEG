@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 13), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 14), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -27,6 +27,7 @@ class DemoStore(
         db.addAutoPolicy()
         db.addTransfers()
         db.addCorrections()
+        db.addLoanCorrections()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -47,6 +48,7 @@ class DemoStore(
         if (oldVersion < 11) db.addAutoPolicy()
         if (oldVersion < 12) db.addTransfers()
         if (oldVersion < 13) db.addCorrections()
+        if (oldVersion < 14) db.addLoanCorrections()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -496,6 +498,10 @@ class DemoStore(
             collectOverdue(db, read(db, to.id, now), now)
         }
         db.execSQL("UPDATE requests SET stage=?, approvals=? WHERE id=?", arrayOf(stage.name, approvals, id))
+        reversal?.loan?.let {
+            db.execSQL("INSERT INTO loan_adjustments(request,loan,original,interest,principal) VALUES(?,?,?,?,?)",
+                arrayOf(id, it.id, reversal.original.id, it.interest, it.principal))
+        }
         if (posted && request.kind == Kind.LOAN) {
             val start = requireNotNull(state.savings).today
             db.execSQL("UPDATE requests SET started=? WHERE id=?", arrayOf(start.toString(), id))

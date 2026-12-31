@@ -4,7 +4,7 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
-- FR-BANK-06 — SQLite v13 obejmuje korekty wpłat, wypłat, wymiany i przelewów. Następnie spójność pożyczek, formularz, testy wersjonowanego APK i aktualizacji z v12.
+- FR-BANK-06 — SQLite v13 od c80cb44 obejmuje korekty wpłat, wypłat, wymiany i przelewów. SQLite v14 dodaje korekty pożyczek i spłat. Następnie formularz, testy wersjonowanego APK i aktualizacji z v12.
 
 - FR-BANK-05 — księga przelewów od 1f95309 w SQLite v12, BR6-01/45/46. W Finansach nadawcy rodzic włącza przelewy. Na koncie z fikcyjnym saldem 60 dziecko wybiera drugie aktywne dziecko i wnioskuje o 50. Po zatwierdzeniu przez rodzica przy zerowym saldzie początkowym odbiorcy oczekiwane salda to 10 i 50. Obie historie mają ten sam numer przelewu i przeciwne znaki. Wyłączenie funkcji blokuje nowe wnioski. Dezaktywacja odbiorcy anuluje oczekujące przelewy do niego.
 

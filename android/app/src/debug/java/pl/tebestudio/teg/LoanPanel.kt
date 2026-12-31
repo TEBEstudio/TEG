@@ -110,6 +110,7 @@ fun LoanPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                 if (loan.payments.isNotEmpty()) {
                     Text(stringResource(R.string.payment_history), style = MaterialTheme.typography.titleMedium)
                     for (payment in loan.payments.asReversed()) {
+                        if (payment.adjusts != null) Text(stringResource(R.string.correction))
                         Text(stringResource(R.string.month_item, payment.date.displayDate(), money(payment.total)))
                         if (payment.automatic) Text(stringResource(R.string.automatic))
                         Split(payment.principal, payment.interest)

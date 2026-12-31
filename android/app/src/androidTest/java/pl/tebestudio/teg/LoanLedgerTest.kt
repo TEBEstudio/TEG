@@ -40,6 +40,65 @@ class LoanLedgerTest {
         return db.decide(parent, s, id, Decision.APPROVE)
     }
 
+    @Test fun correctClosedPaymentWithoutInterestDuringTheGap() = ledger { db ->
+        var s = issue(db)
+        val loan = s.loans.single().id
+        s = db.repay(child, s, loan, 60000)
+        val payment = s.pending.single().id
+        s = db.decide(parent, s, payment, Decision.APPROVE)
+        time = origin.plusSeconds(86400 * 10)
+        s = db.correct(parent, s, payment, 20000, "Test")
+        val id = s.pending.single().id
+        s = db.decide(parent, s, id, Decision.APPROVE)
+        assertEquals(20000L, s.minor)
+        assertEquals(20000L, s.outstanding)
+        assertEquals(0L, s.debt(loan)!!.interest)
+        assertEquals(2, s.debt(loan)!!.rows.size)
+        time = time.plusSeconds(86400)
+        db.close()
+        database().use {
+            val next = it.read()
+            assertEquals(5L, next.debt(loan)!!.interest)
+            assertEquals(20000L, next.debt(loan)!!.rows.sumOf { row -> row.principal })
+            assertEquals(next, it.decide(parent, s, id, Decision.APPROVE))
+        }
+    }
+
+    @Test fun undoSplitPaymentThenReducePrincipalWithoutChangingSignedContract() = ledger { db ->
+        var s = issue(db)
+        val loan = s.loans.single().id
+        time = origin.plusSeconds(86400 * 10)
+        s = db.repay(child, s, loan, 10000)
+        val payment = s.pending.single().id
+        s = db.decide(parent, s, payment, Decision.APPROVE)
+        assertEquals(164L, s.loans.single().payments.single().interest)
+        for (part in listOf(9900L, 100L)) {
+            s = db.correct(parent, s, payment, part, "Test")
+            s = db.decide(parent, s, s.pending.single().id, Decision.APPROVE)
+        }
+        assertEquals(60000L, s.outstanding)
+        assertEquals(164L, s.debt(loan)!!.interest)
+        s = db.correct(parent, s, loan, 10000, "Test")
+        s = db.decide(parent, s, s.pending.single().id, Decision.APPROVE)
+        assertEquals(50000L, s.minor)
+        assertEquals(50000L, s.outstanding)
+        assertEquals(60000L, s.loans.single().amount)
+        assertEquals(164L, s.debt(loan)!!.interest)
+        assertEquals(5, s.debt(loan)!!.rows.size)
+    }
+
+    @Test fun loanReductionCannotInvalidatePendingPayment() = ledger { db ->
+        var s = issue(db)
+        val loan = s.loans.single().id
+        s = db.repay(child, s, loan, 30000)
+        s = db.cash(parent, s, Kind.DEPOSIT, 60000, "Test")
+        s = db.correct(parent, s, loan, 40000, "Test")
+        val id = s.pending.last().id
+        assertEquals(s, db.decide(parent, s, id, Decision.APPROVE))
+        s = db.decide(parent, s, s.pending.first().id, Decision.APPROVE)
+        assertEquals(s, db.decide(parent, s, id, Decision.APPROVE))
+    }
+
     @Test fun noDefaultCreditAndConcurrentReservations() = ledger { db ->
         val s = db.read()
         assertEquals(s, db.borrow(child, s, 100, "Test"))

@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po c80cb44 Gradle offline `testDebugUnitTest -Pandroid.testInstrumentationRunnerArguments.class=pl.tebestudio.teg.LoanLedgerTest connectedDebugAndroidTest`. JVM 17/17, Android API 36 LoanLedgerTest 12/12, w tym 3 korekty.
+
 Po 0c146c9 testy selektywne Gradle offline `testDebugUnitTest -Pandroid.testInstrumentationRunnerArguments.class=pl.tebestudio.teg.CorrectionTest connectedDebugAndroidTest`. JVM 17/17, Android API 36 CorrectionTest 4/4. Poniżej poprzednia pełna regresja.
 
 2026-12-31 17:50 +01:00
