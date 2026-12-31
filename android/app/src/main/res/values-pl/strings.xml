@@ -210,4 +210,18 @@
     <string name="approve_transfer">Zatwierdź przelew</string>
     <string name="correction">Korekta</string>
     <string name="approve_correction">Zatwierdź korektę</string>
+    <string name="correction_ref">Korekta operacji nr %1$d</string>
+    <string name="correction_source">Operacja nr %1$d · %2$s</string>
+    <string name="correction_effect">Zmiana salda %1$s · Punkty %2$d</string>
+    <string name="restore_goal">Na cel wróci %1$s.</string>
+    <string name="loan_change">Zmiana kapitału do spłaty %1$s · Odsetki %2$s</string>
+    <string name="reverse_transfer">Rachunek %1$s zostanie obciążony kwotą %2$s. Przy braku środków lub nieaktywnym profilu korekta pozostanie w toku.</string>
+    <string name="correction_wait">Korekta wstrzymana. Sprawdź dostępne środki, limity salda, cel i pozostałe zadłużenie.</string>
+    <string name="make_correction">Skoryguj operację nr %1$d</string>
+    <string name="correctable">Do skorygowania %1$s</string>
+    <string name="whole_packets">Podaj wielokrotność pierwotnej wartości pakietu %1$s.</string>
+    <string name="correction_invalid">Sprawdź kwotę i pozostałą wartość operacji.</string>
+    <string name="correction_hint">Wniosek zmieni saldo dopiero po zatwierdzeniu. Oryginał pozostanie w historii.</string>
+    <string name="submit_correction">Zgłoś korektę</string>
+    <string name="correction_reason">Uzasadnienie korekty</string>
 </resources>

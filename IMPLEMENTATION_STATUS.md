@@ -64,6 +64,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+Ekrany korekt EN/PL. W historii rodzic widzi pozostałą kwotę, wpisuje powód i sprawdza skutki. Osobna decyzja we wnioskach. Regresja po dodaniu formularza 17/17 JVM, 52/52 Android API 36, w tym 4 przejścia po UI.
+
 R10-04, SQLite v14. Testy spójności rat, podziału, ochrony rezerwacji i ponownego otwarcia spłaconego długu po restarcie przeszły na API 36.
 
 FR-BANK-06, BR6-27/47/48, R10-01–03/05. Księga korekt gotówkowych, wymian i przelewów z ochroną celów. Pierwsze 4 przypadki CorrectionTest przeszły na emulatorze API 36. Jest to dowód częściowy.

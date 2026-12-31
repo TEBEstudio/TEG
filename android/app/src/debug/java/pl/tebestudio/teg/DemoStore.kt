@@ -171,8 +171,8 @@ class DemoStore(
         var balance = 0L
         var money = 0L
         db.rawQuery("""SELECT e.source,e.points,e.minor,e.note,e.id,e.request,e.goal,e.effective,e.recorded,
-            CASE WHEN r.child=e.child THEN r.recipient ELSE r.child END
-            FROM events e LEFT JOIN requests r ON r.id=e.request AND r.recipient IS NOT NULL
+            CASE WHEN r.recipient IS NULL THEN NULL WHEN r.child=e.child THEN r.recipient ELSE r.child END,r.original
+            FROM events e LEFT JOIN requests r ON r.id=e.request
             WHERE e.child=? ORDER BY e.id""", args).use { rows ->
             while (rows.moveToNext()) {
                 revision = rows.getLong(4)
@@ -182,7 +182,8 @@ class DemoStore(
                     history += DemoEvent(source, points, rows.getLong(2), if (rows.isNull(5)) null else rows.getLong(5),
                         effective = rows.getString(7)?.let(LocalDate::parse),
                         recorded = if (rows.isNull(8)) null else rows.getLong(8),
-                        peer = if (rows.isNull(9)) null else rows.getLong(9))
+                        peer = if (rows.isNull(9)) null else rows.getLong(9),
+                        original = if (rows.isNull(10)) null else rows.getLong(10))
                 }
                 balance = Math.addExact(balance, points)
                 money = Math.addExact(money, rows.getLong(2))

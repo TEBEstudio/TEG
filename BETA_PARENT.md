@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 12 — CorrectionTest, LoanLedgerTest i NavigationTest.correctionFromHistoryRequiresSeparateReview. Pokryte kwoty częściowe, odwrócenie przelewu, odmowa przekroczenia wartości, brak środków, wymuszone wycofanie transakcji, podwójna zgoda i obsługa przez rodzica w historii. Ręcznie sprawdzić także komunikaty wstrzymania, korektę po zmianie miesiąca i wpływ na raport.
+
 - 11 — NavigationTest.transferFromParentPermissionToReceiverHistory przechodzi od włączenia uprawnienia przez wybór odbiorcy, rezerwację 50 i akceptację rodzica do sald 10 i 50 oraz historii odbiorcy.
 
 - 11 — TransferTest sprawdza izolację, ochronę celów, progi, wyłączenie, dezaktywację, limit salda, wycofanie obu wpisów przy błędzie i równoczesne ponowienie.

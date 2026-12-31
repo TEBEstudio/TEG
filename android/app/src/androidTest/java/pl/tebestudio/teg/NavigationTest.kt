@@ -69,7 +69,7 @@ class NavigationTest {
     private val name = "local-family.db"
     private val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
     private val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
-    private val titles = listOf("LoanTest", "Sender", "Receiver")
+    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest")
 
     private fun prepareFamily() {
         val owner = DemoProfile.PARENT
@@ -111,6 +111,29 @@ class NavigationTest {
             click(context.getString(R.string.switch_profile), backward)
         }
         find(context.getString(R.string.parent))
+    }
+
+    @Test fun correctionFromHistoryRequiresSeparateReview() {
+        prepareFamily()
+        val source = DemoStore(context, name, demo = false).use { db ->
+            db.cash(DemoProfile.PARENT, db.read(4), Kind.DEPOSIT, 6000, "Test").requests.single().id
+        }
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            finance(true, 4)
+            click(context.getString(R.string.make_correction, source), forward)
+            fill("correct_amount", "20")
+            fill("correct_reason", "Test")
+            tap(R.string.submit_correction)
+            click(context.getString(R.string.approve_correction), backward)
+            find(context.getString(R.string.correction_ref, source), forward)
+            DemoStore(context, name, demo = false).use { db ->
+                val s = db.read(4)
+                assertTrue(s.minor == 4000L && s.history.last().original == source)
+                assertTrue(s.history.map { it.minor } == listOf(6000L, -2000L))
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
     @Test fun transferFromParentPermissionToReceiverHistory() {

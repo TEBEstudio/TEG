@@ -210,4 +210,18 @@
     <string name="approve_transfer">Approve transfer</string>
     <string name="correction">Correction</string>
     <string name="approve_correction">Approve correction</string>
+    <string name="correction_ref">Correction of transaction #%1$d</string>
+    <string name="correction_source">Transaction #%1$d · %2$s</string>
+    <string name="correction_effect">Change to balance %1$s · Points %2$d</string>
+    <string name="restore_goal">Return %1$s to the savings goal.</string>
+    <string name="loan_change">Change to outstanding principal %1$s · Interest %2$s</string>
+    <string name="reverse_transfer">Debit %1$s by %2$s. If funds are unavailable or the profile is inactive, the correction stays pending.</string>
+    <string name="correction_wait">On hold. Check available funds, balance limits, the goal and outstanding debt.</string>
+    <string name="make_correction">Correct transaction #%1$d</string>
+    <string name="correctable">Remaining amount %1$s</string>
+    <string name="whole_packets">Use a multiple of the original package value of %1$s.</string>
+    <string name="correction_invalid">Check the amount and the remaining transaction value.</string>
+    <string name="correction_hint">Submit for review. The balance changes only after approval. The original entry stays in your history.</string>
+    <string name="submit_correction">Submit correction</string>
+    <string name="correction_reason">Reason for correction</string>
 </resources>

@@ -47,7 +47,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
     }
     BackHandler(parent || reviewer || selected != null) { back() }
     key(parent, reviewer, selected) {
-        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+        Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
             Text(settings.name, style = MaterialTheme.typography.titleLarge)
@@ -173,29 +173,35 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
             BankPanel(actor, snapshot, store, ::update)
             if (snapshot.history.isNotEmpty()) {
                 Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
-                for (event in snapshot.history.asReversed()) {
+                val byId = snapshot.requests.associateBy { it.id }
+                for (event in snapshot.history.asReversed()) key(event.source, event.requestId, event.effective) {
+                    HorizontalDivider()
+                    event.effective?.let { Text(it.displayDate(), style = MaterialTheme.typography.labelMedium) }
+                    event.original?.let { Text(stringResource(R.string.correction_ref, it)) }
                     if (event.peer != null) {
                         val peer = roster.single { it.id == event.peer }
-                        event.effective?.let { Text(it.displayDate(), style = MaterialTheme.typography.labelMedium) }
                         Text(stringResource(if (event.minor < 0) R.string.transfer_sent else R.string.transfer_received,
-                            requireNotNull(event.requestId), peer.displayName().trim()))
+                            event.original ?: requireNotNull(event.requestId), peer.displayName().trim()))
                         Text(money(event.minor), style = MaterialTheme.typography.titleMedium)
-                        continue
+                    } else {
+                        val label = when (event.source) {
+                            "CORRECTION/POSTED" -> R.string.correction
+                            "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
+                            "DEPOSIT/POSTED" -> R.string.deposit
+                            "interest/post" -> R.string.interest
+                            "LOAN/POSTED" -> R.string.loan
+                            "REPAYMENT/POSTED" -> R.string.repayment
+                            "WITHDRAWAL/POSTED" -> R.string.withdrawal
+                            "PLANTS/APPROVED" -> R.string.plants
+                            "TABLE/APPROVED" -> R.string.table_task
+                            else -> null
+                        }
+                        if (label != null) Text(stringResource(R.string.history_row, stringResource(label),
+                            event.points, money(event.minor)))
                     }
-                    val label = when (event.source) {
-                        "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
-                        "DEPOSIT/POSTED" -> R.string.deposit
-                        "interest/post" -> R.string.interest
-                        "LOAN/POSTED" -> R.string.loan
-                        "REPAYMENT/POSTED" -> R.string.repayment
-                        "WITHDRAWAL/POSTED" -> R.string.withdrawal
-                        "PLANTS/APPROVED" -> R.string.plants
-                        "TABLE/APPROVED" -> R.string.table_task
-                        else -> continue
+                    if (actor == DemoProfile.PARENT && snapshot.child.active && block == null) {
+                        byId[event.requestId]?.let { CorrectionEditor(snapshot, it, store, ::update) }
                     }
-                    event.effective?.let { Text(it.displayDate(), style = MaterialTheme.typography.labelMedium) }
-                    Text(stringResource(R.string.history_row, stringResource(label), event.points,
-                        money(event.minor)))
                 }
             }
         }

@@ -52,7 +52,8 @@ data class Policies(val family: Rate? = null, val individual: Rate? = null) {
 data class CatalogItem(val title: String, val reward: Long)
 data class DemoEvent(val source: String, val points: Long, val minor: Long, val requestId: Long? = null,
     val goalId: Long? = null, val allocation: Long = 0, val reviewer: Int = 0,
-    val effective: java.time.LocalDate? = null, val recorded: Long? = null, val peer: Long? = null)
+    val effective: java.time.LocalDate? = null, val recorded: Long? = null, val peer: Long? = null,
+    val original: Long? = null)
 
 data class DemoAccounts(
     val family: FamilySnapshot, val points: Long, val minor: Long,

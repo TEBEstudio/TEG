@@ -123,11 +123,15 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                 }))
                 if (request.open && request.needsBoth) Text(stringResource(R.string.needs_both))
                 request.goalId?.let { id -> Text(s.goals.single { it.id == id }.name) }
-                request.recipient?.let {
+                if (request.kind == Kind.TRANSFER) request.recipient?.let {
                     Text(stringResource(R.string.transfer_sent, request.id, it.displayName()))
                 }
+                request.original?.let { id ->
+                    if (request.open && actor.childId == null) s.reversal(request)?.Preview(s)
+                    else Text(stringResource(R.string.correction_ref, id))
+                }
                 request.quote?.Summary() ?: Text(money(request.amount))
-                if (request.note.isNotEmpty()) Text(request.note)
+                if (request.note.isNotEmpty() && (request.original == null || actor.childId == null)) Text(request.note)
                 for (decision in Decision.values()) {
                     if (s.decide(actor, request, decision) == null) continue
                     OutlinedButton(onClick = { update { store.decide(actor, s, request.id, decision) } }) {
