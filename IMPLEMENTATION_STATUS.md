@@ -39,4 +39,4 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 33 | Powiadomienia | NOT RUN |
 | 34 | Integracja i regresja | NOT RUN |
 | 35 | APK i odbiór | NOT RUN |
-
+Etap 2/35 w toku. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna i logo ekranowe pochodzą z pakietu DEC-030. Odbiór wizualny nadal otwarty.

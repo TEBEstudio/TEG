@@ -10,4 +10,4 @@ git log -1 --oneline
 pwsh -File scripts/test-local.ps1
 ```
 Zaległe testy: odbiór wizualny, AC i G01–14.
-
+Checkpoint poprzedzający integrację motywu: 7bcfea1. Dalsza praca: kontrola renderu jasnego/ciemnego, publiczny wybór ścieżki, testy EN/PL.
