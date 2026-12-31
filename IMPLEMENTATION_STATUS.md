@@ -55,3 +55,7 @@ Etapy 21–22 w debug. Wpłata po potwierdzeniu przyjęcia, wypłata po zatwierd
 ## Pakiet GO-DEV po c23aa7b
 Wariant debug, SQLite v6. Profil dziecka (FR-FAM-04/21, BR6-78), progi indywidualnych operacji (FR-FAM-06), kursy i pełne pakiety z migawką (FR-EX-01–03, FR-UI-18, BR6-57), gotówka (FR-BANK-02/03) i cele (FR-GROW-01). Waluta rodziny testowej PLN. Uprawnienia i dane symulowane lokalnie. Brak trwałego usuwania profilu. Brak nowej infrastruktury i integracji z bankiem.
 Regresja po dodaniu grup testowych PASS na API 36. 5 testów JVM i 17 Android, w tym przejście przez formularze dziecka. Pierwsze uruchomienie na dotychczasowym emulatorze nie zmieściło APK. Testy powtórzono na osobnym AVD z wolnym miejscem. Po błędzie wyszukiwania etykiety w teście nawigacji poprawiono przechodzenie po drzewie dostępności Compose i powtórzono zestaw. Lint bez błędów, 8 ostrzeżeń dotyczących wersji zależności i wtyczki, reguł kopii systemowych oraz zasobów ikony. Brak workflow CI Android dla tej gałęzi. Wyniki lokalne nie zmieniają formalnego licznika odbiorów.
+
+
+## Zmiana kolejności DEC-035
+Cel bieżący: Beta rodzica-założyciela na jednym urządzeniu. Wprowadzić osobny licznik odbioru funkcji właściciela na podstawie wymagań MVP; nie zmieniać licznika 35 etapów bez nowych dowodów. Połączenia innych urządzeń odroczone do jawnego odbioru bety. Wyniki dotychczasowe bez zmian.
