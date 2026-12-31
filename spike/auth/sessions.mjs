@@ -11,7 +11,7 @@ async function auth(method,body){const r=await fetch(authBase+method+'?key=demo-
 async function signup(email){const a=await auth('signUp',email?{email,password:'Synthetic-only-2026!',returnSecureToken:true}:{returnSecureToken:true});assert.equal(a.status,200);return a;}
 const write=(path,fields)=>({update:{name:root+'/'+path,fields},currentDocument:{exists:false}});
 const patch=(path,fields)=>({update:{name:root+'/'+path,fields},updateMask:{fieldPaths:Object.keys(fields)},currentDocument:{exists:true}});
-const commit=async(token,writes)=>(await fetch(base+':commit',{method:'POST',headers:hdr(token),body:JSON.stringify({writes})})).status;
+const commit=async(token,writes)=>{const r=await fetch(base+':commit',{method:'POST',headers:hdr(token),body:JSON.stringify({writes})});if(r.status===400||r.status>=500)console.error('Firestore commit error',r.status,await r.text());return r.status;};
 const get=async(token,path)=>(await fetch(base+'/'+path,{headers:hdr(token)})).status;
 const pass=scenario=>console.log(JSON.stringify({scenario,result:'PASS'}));
 const adult=await signup('owner@example.invalid');
