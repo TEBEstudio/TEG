@@ -68,6 +68,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+BR6-55/56. Lokalnie zweryfikowano granicę 604 800 sekund aktywnej pracy, odrzucenie dłuższego limitu, znaki spoza BMP w opisie i komentarzu oraz ponowienie po wygaśnięciu. Starszym wpisom bez czasu rozpoczęcia nie przypisujemy sztucznych dat.
+
 Zakładka Rozwój obejmuje XP, premie, edycję i przyznawanie odznak oraz osobną decyzję o nagrodzie. W pierwszej regresji 0.3.0-dev przeszło 17 testów JVM i 66 Android API 36.
 
 WorkPanel EN/PL udostępnia rodzicowi edytor katalogu i stawki dziecka, kolejkę oraz decyzje z powodem. Dziecko ma opcję pracy bez punktów po wyraźnej zgodzie, zgłoszenie z komentarzem, poprawki i wycofanie. Wspólna historia wybranego profilu przechowuje odcinki pracy i przyznane punkty.

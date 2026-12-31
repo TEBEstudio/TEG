@@ -33,6 +33,22 @@ class WorkTest {
         } finally { context.deleteDatabase(name) }
     }
 
+    @Test fun sevenDayCeilingAndUnicodeLimits() = fixture(WorkRule("Test", 7)) { db, t ->
+        val rule = WorkRule("Test", 7, "🍀".repeat(2000), minutes = 10080)
+        assertTrue(rule.valid)
+        assertFalse(rule.copy(description = rule.description + "x").valid)
+        assertFalse(rule.copy(minutes = 10081).valid)
+        val s = db.act(child, t, db.read())
+        assertEquals(s, db.act(child, t, s, note = "🍀".repeat(1001)))
+        time = time.plusSeconds(7 * 86400 - 1)
+        assertEquals(TaskState.ACTIVE, db.read().family.state(t))
+        time = time.plusSeconds(1)
+        val expired = db.read()
+        assertEquals(TaskState.EXPIRED, expired.family.state(t))
+        assertEquals(604800000L, expired.work.runs.single().spent)
+        assertEquals(expired, db.act(child, t, s))
+    }
+
     @Test fun onlyConfirmedIntervalsCountTowardWorkBadge() = fixture(WorkRule("Test", 7)) { db, t ->
         var s = db.enableBadges(owner, db.read(), true)
         s = db.defineBadge(owner, s, null, BadgeRule("Test", Criterion.WORK_TIME, 60000))

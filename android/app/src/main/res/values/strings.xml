@@ -249,10 +249,10 @@
     <string name="accept_unpaid">I agree to work for 0 points</string>
     <string name="work_withdraw">Withdraw attempt</string>
     <string name="new_task">New family task</string>
-    <string name="work_policy">Applies to new starts for all children. Leave limits empty for unlimited work.</string>
+    <string name="work_policy">Applies to new starts for all children. Blank limits allow any number of attempts with up to 7 days of active work per attempt.</string>
     <string name="work_desc">Description</string>
     <string name="work_count">Paid attempts per period</string>
-    <string name="work_minutes">Active time limit (min)</string>
+    <string name="work_minutes">Active time (1–10,080 min)</string>
     <string name="work_invalid">Enter a title and 0–1,000,000 points. Optional limits must be positive, with at most 10,000 attempts.</string>
     <string name="save_task">Save task</string>
     <string name="work_rate">Rate for this child</string>
@@ -273,7 +273,7 @@
     <string name="xp_name">Level name</string>
     <string name="xp_defaults">Use default levels</string>
     <string name="bonus_reason">Reason for the bonus</string>
-    <string name="bonus_preview">Award %1$d points to %2$s</string>
+    <string name="bonus_preview">Bonus for %2$s · %1$d pts</string>
     <string name="bonus_confirm">Confirm bonus</string>
     <string name="xp_step">Level %1$d</string>
     <string name="xp_invalid">Check the thresholds and names.</string>

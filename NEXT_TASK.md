@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- SQLite v19 stosuje BR6-55/56. Limit aktywnego czasu 7 dni także przy pustym polu. Opis 2000, komentarz 1000 znaków po NFC.
+
 - M4-02. XP i premie od 5568f25, mechanizmy odznak od d2baca1. W Rozwoju włącz poziomy i odznaki, utwórz własną odznakę z nagrodą 8 pkt, przyznaj, potwierdź osobno punkty i sprawdź perspektywę dziecka. Następnie FR-TASK-08 i test aktualizacji.
 
 - M2-01–03, SQLite v16 od 0bb38d2. Katalog rodzinny, stawki, limity, wykonania, kolejka, komentarz przy zgłoszeniu i historia są połączone. Zachować APK 0.2.0-dev. Kolejny zakres to rozwój dziecka FR-GROW oraz propozycje i zdjęcia.

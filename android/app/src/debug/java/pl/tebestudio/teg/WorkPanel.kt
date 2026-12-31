@@ -73,7 +73,7 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
                         rule.limit?.let { Text(stringResource(R.string.quota_summary, it, stringResource(rule.window.label()),
                             stringResource(if (rule.shared) R.string.work_shared else R.string.work_personal))) }
                         if (rule.exclusive) Text(stringResource(R.string.work_exclusive))
-                        rule.minutes?.let { Text(stringResource(R.string.work_duration, it)) }
+                        Text(stringResource(R.string.work_duration, rule.minutes ?: MAX_WORK_MINUTES))
                         if (task in s.work.blocked) Text(stringResource(R.string.work_busy))
                         if (task in s.work.full) Text(stringResource(R.string.work_full))
                     } else {

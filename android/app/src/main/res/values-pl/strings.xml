@@ -249,10 +249,10 @@
     <string name="accept_unpaid">Zgadzam się na pracę za 0 punktów</string>
     <string name="work_withdraw">Wycofaj wykonanie</string>
     <string name="new_task">Nowe zadanie rodzinne</string>
-    <string name="work_policy">Dotyczy nowych wykonań wszystkich dzieci. Puste pola limitów oznaczają brak ograniczeń.</string>
+    <string name="work_policy">Dotyczy nowych wykonań wszystkich dzieci. Puste pola oznaczają dowolną liczbę wykonań i maksymalnie 7 dni pracy na każde z nich.</string>
     <string name="work_desc">Opis zadania</string>
     <string name="work_count">Płatne wykonania w okresie</string>
-    <string name="work_minutes">Limit czasu pracy (min)</string>
+    <string name="work_minutes">Czas pracy (1–10 080 min)</string>
     <string name="work_invalid">Podaj nazwę i 0–1 000 000 pkt. Opcjonalne limity muszą być dodatnie, maksymalnie 10 000 wykonań.</string>
     <string name="save_task">Zapisz zadanie</string>
     <string name="work_rate">Stawka dla tego dziecka</string>

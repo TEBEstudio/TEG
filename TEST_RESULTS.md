@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po dc4af0c Gradle offline `testDebugUnitTest` 17/17 oraz `connectedDebugAndroidTest` WorkTest i SavingsLedgerTest 18/18 API 36. Poniżej poprzedni pełny przebieg.
+
 2026-12-31 22:19 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

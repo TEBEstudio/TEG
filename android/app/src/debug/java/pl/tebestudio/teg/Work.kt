@@ -2,6 +2,8 @@ package pl.tebestudio.teg
 
 import java.time.LocalDate
 
+const val MAX_WORK_MINUTES = 7 * 24 * 60
+
 enum class Window { DAY, WEEK, MONTH;
     fun start(day: LocalDate): LocalDate = when (this) {
         DAY -> day
@@ -16,8 +18,8 @@ data class WorkRule(
     val exclusive: Boolean = false, val minutes: Int? = null
 ) {
     val valid get() = validText(title, 100) && points in 0..1_000_000 &&
-        (description.isBlank() || validText(description, 1000)) &&
-        (limit == null || limit in 1..10000) && (minutes == null || minutes > 0)
+        (description.isBlank() || validText(description, 2000)) &&
+        (limit == null || limit in 1..10000) && (minutes == null || minutes in 1..MAX_WORK_MINUTES)
 }
 
 data class WorkStep(val state: TaskState, val at: Long?, val note: String, val byParent: Boolean)

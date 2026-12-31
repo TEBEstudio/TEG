@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 18), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 19), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -57,6 +57,12 @@ class DemoStore(
         if (oldVersion < 16) db.addWork()
         if (oldVersion < 17) db.addGrowth()
         if (oldVersion < 18) db.addBadges()
+        if (oldVersion < 19) {
+            val maximum = MAX_WORK_MINUTES * 60000L
+            db.execSQL("""UPDATE work_runs SET maxMillis=? WHERE state IN ('ACTIVE','SUBMITTED','RETURNED')
+                AND (maxMillis IS NULL OR maxMillis>?)""", arrayOf(maximum, maximum))
+            db.execSQL("UPDATE task_rules SET minutes=? WHERE minutes>?", arrayOf(MAX_WORK_MINUTES,MAX_WORK_MINUTES))
+        }
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -383,7 +389,7 @@ class DemoStore(
                 db.execSQL("""INSERT INTO work_runs VALUES(?,?,?,?,?,?,?,?,?,?,'ACTIVE',0,?,0)""",
                     arrayOf(id,s.child.id,task.name,rule?.title ?: s.catalog[task]?.title.orEmpty(),
                         rule?.description.orEmpty(), rate, s.savings?.today?.toString(), if (unpaid) 1 else 0,
-                        if (rule?.exclusive == true) 1 else 0, rule?.minutes?.times(60000L), time))
+                        if (rule?.exclusive == true) 1 else 0, (rule?.minutes ?: MAX_WORK_MINUTES) * 60000L, time))
             } else {
                 db.updateRun(run.id, step, time, credit)
                 if (step == TaskState.APPROVED && s.growth.enabled) {
