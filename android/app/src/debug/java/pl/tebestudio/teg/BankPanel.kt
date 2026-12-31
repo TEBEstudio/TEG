@@ -140,6 +140,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                                 Kind.LOAN -> R.string.approve_loan
                                 Kind.REPAYMENT -> R.string.approve_payment
                                 Kind.TRANSFER -> R.string.approve_transfer
+                                Kind.CORRECTION -> R.string.approve_correction
                             }
                             Decision.HAND_OVER -> R.string.confirm_handover
                             Decision.CANCEL -> R.string.cancel_request
@@ -200,6 +201,7 @@ private fun TransferPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore,
 }
 
 fun Kind.label() = when (this) {
+    Kind.CORRECTION -> R.string.correction
     Kind.TRANSFER -> R.string.transfer
     Kind.LOAN -> R.string.loan
     Kind.REPAYMENT -> R.string.repayment

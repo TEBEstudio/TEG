@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 12), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 13), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -26,6 +26,7 @@ class DemoStore(
         db.addLoans()
         db.addAutoPolicy()
         db.addTransfers()
+        db.addCorrections()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -45,6 +46,7 @@ class DemoStore(
         if (oldVersion < 10) db.addLoans()
         if (oldVersion < 11) db.addAutoPolicy()
         if (oldVersion < 12) db.addTransfers()
+        if (oldVersion < 13) db.addCorrections()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -168,7 +170,7 @@ class DemoStore(
         var money = 0L
         db.rawQuery("""SELECT e.source,e.points,e.minor,e.note,e.id,e.request,e.goal,e.effective,e.recorded,
             CASE WHEN r.child=e.child THEN r.recipient ELSE r.child END
-            FROM events e LEFT JOIN requests r ON r.id=e.request AND r.kind='TRANSFER'
+            FROM events e LEFT JOIN requests r ON r.id=e.request AND r.recipient IS NOT NULL
             WHERE e.child=? ORDER BY e.id""", args).use { rows ->
             while (rows.moveToNext()) {
                 revision = rows.getLong(4)
@@ -349,12 +351,14 @@ class DemoStore(
             put("goal", request.goalId)
             put("loanRef", request.loanId)
             put("recipient", request.recipient?.id)
+            put("original", request.original)
             put("automatic", request.automatic)
             put("needsBoth", current.policy.needsBoth(request.kind, request.amount))
             put("approvals", request.approvals)
         })
         append(current, DemoEvent(request.kind.name + "/" + request.stage.name, 0,
-            if (request.stage == Stage.POSTED) request.delta else 0L, id, reviewer = request.approvals))
+            if (request.stage == Stage.POSTED) request.delta else 0L, id,
+            reviewer = if (request.kind == Kind.CORRECTION) OWNER else request.approvals))
         return id
     }
 
@@ -466,22 +470,32 @@ class DemoStore(
         }
     }
 
+    fun correct(actor: DemoProfile, expected: DemoAccounts, original: Long, amount: Long, reason: String) =
+        change(actor, expected) { db, state ->
+            if (actor != DemoProfile.PARENT || !validText(reason, 1000)) return@change
+            val reversal = state.reversal(original, amount) ?: return@change
+            db.submit(state, Request(0, Kind.CORRECTION, amount, note = normalized(reason),
+                original = original, recipient = reversal.original.recipient))
+        }
+
     fun decide(actor: DemoProfile, expected: DemoAccounts, id: Long, decision: Decision) = changeAt(actor, expected) { db, state, now ->
         val request = state.pending.find { it.id == id } ?: return@changeAt
         val stage = state.decide(actor, request, decision) ?: return@changeAt
         val reviewer = state.policy.bit(actor)
         val approvals = if (decision == Decision.APPROVE) request.approvals or reviewer else request.approvals
-        if (stage == Stage.POSTED && request.kind == Kind.TRANSFER) {
+        val posted = stage == Stage.POSTED
+        val reversal = if (posted && request.kind == Kind.CORRECTION) state.reversal(request) ?: return@changeAt else null
+        if (posted && (request.kind == Kind.TRANSFER || reversal?.original?.kind == Kind.TRANSFER)) {
             val to = request.recipient ?: return@changeAt
             if (to !in db.recipients(state.child.id) || db.closeMonths(to.id, now) != null) return@changeAt
             val receiver = collectOverdue(db, read(db, to.id, now), now)
-            if (request.amount > MAX_BALANCE - receiver.minor) return@changeAt
+            val incoming = if (reversal == null) request.amount else -request.amount
+            if (incoming !in -receiver.available..(MAX_BALANCE - receiver.minor)) return@changeAt
             // Both entries and the request commit in this single SQLite transaction.
-            db.append(receiver, DemoEvent("TRANSFER/RECEIVED", 0, request.amount, id, reviewer = reviewer))
+            db.append(receiver, DemoEvent(request.kind.name + "/RECEIVED", 0, incoming, id, reviewer = reviewer))
             collectOverdue(db, read(db, to.id, now), now)
         }
         db.execSQL("UPDATE requests SET stage=?, approvals=? WHERE id=?", arrayOf(stage.name, approvals, id))
-        val posted = stage == Stage.POSTED
         if (posted && request.kind == Kind.LOAN) {
             val start = requireNotNull(state.savings).today
             db.execSQL("UPDATE requests SET started=? WHERE id=?", arrayOf(start.toString(), id))
@@ -489,12 +503,13 @@ class DemoStore(
         if (posted && request.kind == Kind.REPAYMENT) {
             db.recordPayment(id, requireNotNull(request.loanId), requireNotNull(state.repaymentSplit(request)))
         }
-        val allocation = if (posted && request.goalId != null) -request.amount else 0L
+        val goalId = reversal?.original?.goalId ?: request.goalId
+        val allocation = reversal?.allocation ?: if (posted && goalId != null) -request.amount else 0L
         if (allocation != 0L) {
-            db.execSQL("UPDATE goals SET allocated=allocated+? WHERE id=?", arrayOf(allocation, request.goalId))
+            db.execSQL("UPDATE goals SET allocated=allocated+? WHERE id=?", arrayOf(allocation, goalId))
         }
         db.append(state, DemoEvent(request.kind.name + "/" + stage.name,
-            if (posted) -(request.quote?.points ?: 0L) else 0L,
-            if (posted) request.delta else 0L, id, request.goalId, allocation, reviewer))
+            if (posted) reversal?.points ?: -(request.quote?.points ?: 0L) else 0L,
+            if (posted) reversal?.minor ?: request.delta else 0L, id, goalId, allocation, reviewer))
     }
 }

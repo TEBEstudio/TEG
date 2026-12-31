@@ -25,7 +25,7 @@ data class Quote(val rate: Rate, val count: Long) {
     val minor get() = Math.multiplyExact(rate.minor, count)
 }
 
-enum class Kind { EXCHANGE, DEPOSIT, WITHDRAWAL, RELEASE, LOAN, REPAYMENT, TRANSFER }
+enum class Kind { EXCHANGE, DEPOSIT, WITHDRAWAL, RELEASE, LOAN, REPAYMENT, TRANSFER, CORRECTION }
 enum class Stage { PENDING, AWAITING_HANDOVER, POSTED, REJECTED, CANCELLED }
 enum class Decision { APPROVE, HAND_OVER, REJECT, CANCEL }
 
@@ -35,7 +35,7 @@ data class Request(
     val goalId: Long? = null, val needsBoth: Boolean = false, val approvals: Int = 0,
     val loanId: Long? = null, val terms: LoanTerms? = null, val accepted: Boolean = false,
     val started: java.time.LocalDate? = null, val automatic: Boolean = false, val autoSuspended: Boolean = false,
-    val recipient: Recipient? = null
+    val recipient: Recipient? = null, val original: Long? = null
 ) {
     val open get() = stage == Stage.PENDING || stage == Stage.AWAITING_HANDOVER
     val delta get() = when (kind) {
@@ -82,7 +82,7 @@ data class DemoAccounts(
         if (!accepts(actor) || actor == DemoProfile.SECOND || amount !in 1..MAX_OPERATION) return null
         if ((note.isNotBlank() || kind == Kind.DEPOSIT) && !validText(note, 1000)) return null
         when (kind) {
-            Kind.EXCHANGE, Kind.RELEASE, Kind.LOAN, Kind.REPAYMENT, Kind.TRANSFER -> return null
+            Kind.EXCHANGE, Kind.RELEASE, Kind.LOAN, Kind.REPAYMENT, Kind.TRANSFER, Kind.CORRECTION -> return null
             Kind.WITHDRAWAL -> if (actor.childId != child.id || amount > available) return null
             Kind.DEPOSIT -> if (amount > MAX_BALANCE - minor) return null
         }
@@ -100,7 +100,7 @@ data class DemoAccounts(
         val reviewer = policy.bit(actor)
         val both = request.needsBoth || policy.needsBoth(request.kind, request.amount)
         return when (decision) {
-            Decision.CANCEL -> Stage.CANCELLED.takeIf { actor.childId == child.id && request.stage == Stage.PENDING &&
+            Decision.CANCEL -> Stage.CANCELLED.takeIf { request.kind != Kind.CORRECTION && actor.childId == child.id && request.stage == Stage.PENDING &&
                 (request.approvals == 0 || request.kind == Kind.LOAN) }
             Decision.REJECT -> Stage.REJECTED.takeIf { reviewer != 0 }
             Decision.HAND_OVER -> Stage.POSTED.takeIf {
@@ -115,6 +115,7 @@ data class DemoAccounts(
                 request.kind == Kind.REPAYMENT && repaymentSplit(request) == null -> null
                 request.kind == Kind.TRANSFER && (request.recipient == null || available < 0) -> null
                 both && (request.approvals or reviewer) != BOTH -> Stage.PENDING
+                request.kind == Kind.CORRECTION -> Stage.POSTED.takeIf { reversal(request)?.fits(this) == true }
                 request.kind == Kind.REPAYMENT || request.kind == Kind.TRANSFER -> Stage.POSTED
                 request.kind == Kind.RELEASE -> Stage.POSTED.takeIf {
                     goals.any { it.id == request.goalId && !it.archived && it.free(this) >= request.amount }

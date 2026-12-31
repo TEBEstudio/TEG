@@ -208,4 +208,6 @@
     <string name="transfer_error">Check the amount, available funds and description (up to 1,000 characters).</string>
     <string name="request_transfer">Request transfer</string>
     <string name="approve_transfer">Approve transfer</string>
+    <string name="correction">Correction</string>
+    <string name="approve_correction">Approve correction</string>
 </resources>

@@ -64,6 +64,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+FR-BANK-06, BR6-27/47/48, R10-01–03/05. Księga korekt gotówkowych, wymian i przelewów z ochroną celów. Pierwsze 4 przypadki CorrectionTest przeszły na emulatorze API 36. Jest to dowód częściowy.
+
 FR-BANK-05, SQLite v12. Rezerwacja przelewu, zgody, pary zapisów i anulowanie po dezaktywacji przeszły 5 testów TransferTest na API 36. Raporty rodzinne i korekty wymagają osobnych dowodów.
 
 Po 1f95309 ekrany EN/PL obsługują włączenie przelewów dla nadawcy, wybór odbiorcy, wniosek, decyzje i obie historie z numerem przelewu. Regresja 17/17 JVM, 44/44 Android API 36. Sprawdzono rzeczywiste przejście po UI oraz kapitalizację obu sald przed zaksięgowaniem przelewu na początku nowego miesiąca i odczyt po restarcie bazy. Nie sprawdzono aktualizacji z zainstalowanej wersji v11 na urządzeniu właściciela.

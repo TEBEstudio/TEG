@@ -208,4 +208,6 @@
     <string name="transfer_error">Sprawdź kwotę, dostępne środki i opis (do 1000 znaków).</string>
     <string name="request_transfer">Złóż wniosek o przelew</string>
     <string name="approve_transfer">Zatwierdź przelew</string>
+    <string name="correction">Korekta</string>
+    <string name="approve_correction">Zatwierdź korektę</string>
 </resources>

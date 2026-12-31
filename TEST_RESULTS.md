@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po 0c146c9 testy selektywne Gradle offline `testDebugUnitTest -Pandroid.testInstrumentationRunnerArguments.class=pl.tebestudio.teg.CorrectionTest connectedDebugAndroidTest`. JVM 17/17, Android API 36 CorrectionTest 4/4. Poniżej poprzednia pełna regresja.
+
 2026-12-31 17:50 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
