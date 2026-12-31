@@ -43,3 +43,4 @@ Etap 2/35 w toku. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna
 
 
 GO-DEV zatwierdzony (DEC-034). Etapy i wyniki odbiorów bez zmian; GO-RELEASE nadal otwarty. Brak zamkniętych G nie blokuje lokalnego MVP.
+Etapy 13–18 częściowo: dwa syntetyczne zadania, jeden aktywny slot i jednokrotny zapis nagrody. Dwa testy JVM PASS. Odbiór etapów otwarty.

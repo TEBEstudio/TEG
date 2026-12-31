@@ -30,7 +30,7 @@ try {
     if ($Gradle) {
         & $Gradle --console=plain lintDebug testDebugUnitTest assembleDebug
         $failed = $LASTEXITCODE -ne 0
-        $results += if ($failed) { '- Gradle lintDebug testDebugUnitTest assembleDebug: FAIL' } else { '- Budowa i lint: PASS' }
+        $results += if ($failed) { '- Gradle lintDebug testDebugUnitTest assembleDebug: FAIL' } else { '- Budowa, lint i wykonanie pakietu testDebugUnitTest: PASS' }
     } else { $results += '- Gradle: NOT RUN'; $failed = $true }
     $emulators = @()
     if (Get-Command adb -ErrorAction SilentlyContinue) { $emulators = @(adb devices | Select-String '^(emulator-\d+)\s+device$') }
@@ -49,7 +49,7 @@ try {
     $results += "- FAIL: $($_.Exception.Message)"
     $failed = $true
 } finally {
-    $results += '- Testy jednostkowe domeny i G01–14: NOT RUN'
+    $results += '- G01–14: NOT RUN'
     $results | Set-Content $report -Encoding UTF8
     $env:JAVA_HOME = $originalJava
     Pop-Location
