@@ -29,11 +29,10 @@ class MainActivity : ComponentActivity() {
                 primary = Color(0xFF146B50), surface = Color.White
             )) {
                 Surface {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.size(192.dp))
-                    }
+                    FamilyEntry()
                 }
             }
         }
     }
 }
+

@@ -1,1 +1,23 @@
-<resources><string name="app_name">Task. Earn. Grow.</string></resources>
+<resources>
+    <string name="app_name">Task. Earn. Grow.</string>
+    <string name="demo_family">Practice family · local data</string>
+    <string name="parent">Parent profile</string>
+    <string name="child">Child profile</string>
+    <string name="plants">Water the plants</string>
+    <string name="table_task">Set the table</string>
+    <string name="reward">Reward: %1$d points</string>
+    <string name="available">Available</string>
+    <string name="active">In progress</string>
+    <string name="submitted">Waiting for review</string>
+    <string name="approved">Approved</string>
+    <string name="start_task">Start task</string>
+    <string name="submit_task">Submit for review</string>
+    <string name="approve">Approve task</string>
+    <string name="balances">Child account: %1$d points · %2$s</string>
+    <string name="pending_exchange">Exchange awaiting approval: 10 points for PLN 1.00</string>
+    <string name="posted_exchange">Exchange recorded: −10 points, +PLN 1.00</string>
+    <string name="request_exchange">Request exchange of 10 points for PLN 1.00</string>
+    <string name="accept_exchange">Approve exchange</string>
+    <string name="switch_profile">Switch practice profile</string>
+    <string name="save_error">Could not save. Try again.</string>
+</resources>

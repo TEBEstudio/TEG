@@ -1,1 +1,23 @@
-<resources><string name="app_name">Task. Earn. Grow.</string></resources>
+<resources>
+    <string name="app_name">Task. Earn. Grow.</string>
+    <string name="demo_family">Rodzina testowa · dane lokalne</string>
+    <string name="parent">Profil rodzica</string>
+    <string name="child">Profil dziecka</string>
+    <string name="plants">Podlej rośliny</string>
+    <string name="table_task">Nakryj do stołu</string>
+    <string name="reward">Nagroda: %1$d pkt</string>
+    <string name="available">Dostępne</string>
+    <string name="active">W trakcie</string>
+    <string name="submitted">Oczekuje na ocenę</string>
+    <string name="approved">Zatwierdzone</string>
+    <string name="start_task">Rozpocznij zadanie</string>
+    <string name="submit_task">Przekaż do oceny</string>
+    <string name="approve">Zatwierdź zadanie</string>
+    <string name="balances">Konto dziecka: %1$d pkt · %2$s</string>
+    <string name="pending_exchange">Wymiana oczekuje na zgodę: 10 pkt za 1,00 PLN</string>
+    <string name="posted_exchange">Zaksięgowano wymianę: −10 pkt, +1,00 PLN</string>
+    <string name="request_exchange">Złóż wniosek o wymianę 10 pkt na 1,00 PLN</string>
+    <string name="accept_exchange">Zatwierdź wymianę</string>
+    <string name="switch_profile">Zmień profil testowy</string>
+    <string name="save_error">Nie udało się zapisać. Spróbuj ponownie.</string>
+</resources>
