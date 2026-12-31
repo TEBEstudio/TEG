@@ -8,3 +8,4 @@ git status -sb
 git log -1 --oneline
 pwsh -NoProfile -File scripts/test-local.ps1
 ```
+Pakiet po 5a56ac6: poprawka, odrzucenie i edycja obu pozycji katalogu działają lokalnie. Następne: kurs, operacje gotówkowe, profile.

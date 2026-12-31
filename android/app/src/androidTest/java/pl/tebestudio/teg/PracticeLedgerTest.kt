@@ -6,6 +6,37 @@ import org.junit.Test
 import java.util.UUID
 
 class PracticeLedgerTest {
+    @Test fun catalogAndRepeatedReview() {
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val db = "test-${UUID.randomUUID()}.db"
+        val child = DemoProfile.CHILD
+        val parent = DemoProfile.PARENT
+        val task = DemoTask.PLANTS
+        try {
+            DemoStore(ctx, db).use { store ->
+                val item = CatalogItem("Test", 37)
+                assertTrue(store.edit(child, task, item).catalog.isEmpty())
+                var s = store.edit(parent, task, item)
+                repeat(2) {
+                    s = store.act(child, task, s)
+                    s = store.act(child, task, s)
+                    s = store.act(parent, task, s, Review.RETURN, "Again")
+                    assertEquals(TaskState.RETURNED, s.family.state(task))
+                    assertEquals("Again", s.notes[task])
+                }
+                s = store.act(child, task, s)
+                s = store.act(child, task, s)
+                val approved = store.act(parent, task, s)
+                assertEquals(37L, approved.points)
+                s = store.act(child, DemoTask.TABLE, approved)
+                s = store.act(child, DemoTask.TABLE, s)
+                s = store.act(parent, DemoTask.TABLE, s, Review.REJECT, "Incomplete")
+                assertEquals(TaskState.REJECTED, s.family.state(DemoTask.TABLE))
+                assertEquals(37L, s.points)
+            }
+        } finally { ctx.deleteDatabase(db) }
+    }
+
     @Test fun retryAndReopenPreserveTaskAndExchangeEntries() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val database = "test-${UUID.randomUUID()}.db"

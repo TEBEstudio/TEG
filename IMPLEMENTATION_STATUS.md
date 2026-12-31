@@ -47,3 +47,4 @@ Etapy 13–18 częściowo: dwa syntetyczne zadania, jeden aktywny slot i jednokr
 Etapy 10–11, 13–16, 18–20: zintegrowano lokalne panele debug, katalog, ocenę i jedną wymianę demonstracyjną. SQLite zapisuje zdarzenia transakcyjnie. Brak odbioru pełnego zakresu etapów.
 API 36: instrumentacja rzeczywistej SQLite, retry startu, zatwierdzenia, wymiany i odtworzenie po zamknięciu PASS.
 Etap 23: chronologiczna lista zaksięgowanych nagród i wymiany, najnowsza na górze. Kolejność oraz delty po ponownym otwarciu bazy sprawdzone na API 36.
+Etap 17 częściowo: uzasadnienie, wielokrotny zwrot, wznowienie przy wolnym slocie, końcowe odrzucenie. Etap 13: edycja nazw i nagród przed startem. API 36 PASS.

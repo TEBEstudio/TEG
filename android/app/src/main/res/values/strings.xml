@@ -23,4 +23,14 @@
     <string name="history">Transaction history</string>
     <string name="exchange_record">Point exchange</string>
     <string name="history_row">%1$s · %2$d points · %3$s</string>
+    <string name="returned">Changes requested</string>
+    <string name="rejected">Rejected</string>
+    <string name="resume_task">Resume task</string>
+    <string name="return_task">Request changes</string>
+    <string name="reject_task">Reject task</string>
+    <string name="reason">Reason for review</string>
+    <string name="edit_task">Edit task</string>
+    <string name="task_title">Task title</string>
+    <string name="points_label">Reward in points</string>
+    <string name="save">Save</string>
 </resources>

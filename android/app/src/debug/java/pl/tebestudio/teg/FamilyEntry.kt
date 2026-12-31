@@ -51,15 +51,26 @@ fun FamilyEntry() {
             val state = snapshot.family.state(task)
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
-                    Text(stringResource(if (task == DemoTask.PLANTS) R.string.plants else R.string.table_task))
-                    Text(stringResource(R.string.reward, task.points))
+                    val title = snapshot.catalog[task]?.title ?: stringResource(if (task == DemoTask.PLANTS) R.string.plants else R.string.table_task)
+                    val reward = snapshot.catalog[task]?.reward ?: task.points
+                    Text(title)
+                    Text(stringResource(R.string.reward, reward))
                     val (label, action) = when (state) {
                         TaskState.AVAILABLE -> R.string.available to R.string.start_task
                         TaskState.ACTIVE -> R.string.active to R.string.submit_task
                         TaskState.SUBMITTED -> R.string.submitted to R.string.approve
+                        TaskState.RETURNED -> R.string.returned to R.string.resume_task
+                        TaskState.REJECTED -> R.string.rejected to R.string.reject_task
                         TaskState.APPROVED -> R.string.approved to R.string.approve
                     }
                     Text(stringResource(label))
+                    snapshot.notes[task]?.let { Text(it) }
+                    if (actor == DemoProfile.PARENT && state == TaskState.AVAILABLE) {
+                        CatalogEditor(title, reward) { item -> accounts = store.edit(actor, task, item) }
+                    }
+                    if (actor == DemoProfile.PARENT && state == TaskState.SUBMITTED) {
+                        ReviewActions { review, reason -> accounts = store.act(actor, task, snapshot, review, reason) }
+                    }
                     if (snapshot.family.advance(actor, task) != snapshot.family) {
                         Button(onClick = { apply(task) }) { Text(stringResource(action)) }
                     }
@@ -96,3 +107,30 @@ fun FamilyEntry() {
 }
 
 private fun DemoProfile.label() = if (this == DemoProfile.CHILD) R.string.child else R.string.parent
+
+@Composable
+private fun ReviewActions(save: (Review, String) -> Unit) {
+    var reason by rememberSaveable { mutableStateOf("") }
+    OutlinedTextField(reason, { reason = it }, label = { Text(stringResource(R.string.reason)) })
+    for ((review, label) in listOf(Review.RETURN to R.string.return_task, Review.REJECT to R.string.reject_task)) {
+        TextButton(onClick = { save(review, reason) }, enabled = validText(reason, 1000)) { Text(stringResource(label)) }
+    }
+}
+
+@Composable
+private fun CatalogEditor(title: String, reward: Long, save: (CatalogItem) -> Unit) {
+    var editing by rememberSaveable { mutableStateOf(false) }
+    if (!editing) {
+        TextButton(onClick = { editing = true }) { Text(stringResource(R.string.edit_task)) }
+        return
+    }
+    var name by rememberSaveable { mutableStateOf(title) }
+    var points by rememberSaveable { mutableStateOf(reward.toString()) }
+    OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.task_title)) })
+    OutlinedTextField(points, { points = it }, label = { Text(stringResource(R.string.points_label)) })
+    val value = points.toLongOrNull()
+    Button(onClick = { save(CatalogItem(name, requireNotNull(value))); editing = false },
+        enabled = validText(name, 100) && value != null && value in 0..1_000_000) {
+        Text(stringResource(R.string.save))
+    }
+}

@@ -23,4 +23,14 @@
     <string name="history">Historia operacji</string>
     <string name="exchange_record">Wymiana punktów</string>
     <string name="history_row">%1$s · %2$d pkt · %3$s</string>
+    <string name="returned">Do poprawy</string>
+    <string name="rejected">Odrzucone</string>
+    <string name="resume_task">Wznów zadanie</string>
+    <string name="return_task">Zwróć do poprawy</string>
+    <string name="reject_task">Odrzuć zadanie</string>
+    <string name="reason">Uzasadnienie oceny</string>
+    <string name="edit_task">Edytuj zadanie</string>
+    <string name="task_title">Nazwa zadania</string>
+    <string name="points_label">Nagroda w punktach</string>
+    <string name="save">Zapisz</string>
 </resources>
