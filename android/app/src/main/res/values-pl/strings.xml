@@ -14,9 +14,6 @@
     <string name="submit_task">Przekaż do oceny</string>
     <string name="approve">Zatwierdź zadanie</string>
     <string name="balances">Konto dziecka: %1$d pkt · %2$s</string>
-    <string name="pending_exchange">Wymiana oczekuje na zgodę: 10 pkt za 1,00 PLN</string>
-    <string name="posted_exchange">Zaksięgowano wymianę: −10 pkt, +1,00 PLN</string>
-    <string name="request_exchange">Złóż wniosek o wymianę 10 pkt na 1,00 PLN</string>
     <string name="accept_exchange">Zatwierdź wymianę</string>
     <string name="switch_profile">Zmień profil testowy</string>
     <string name="save_error">Nie udało się zapisać. Spróbuj ponownie.</string>
@@ -44,4 +41,23 @@
     <string name="reactivate">Aktywuj ponownie</string>
     <string name="inactive">Profil nieaktywny · tylko odczyt</string>
     <string name="cancel">Anuluj</string>
+    <string name="family_rate">Kurs rodzinny</string>
+    <string name="child_rate">Kurs indywidualny</string>
+    <string name="packet_points">Punkty w pakiecie</string>
+    <string name="packet_money">Wartość pakietu (PLN)</string>
+    <string name="packet_count">Pełne pakiety (1–10 000)</string>
+    <string name="inherit_rate">Przywróć kurs rodzinny</string>
+    <string name="clear_rate">Usuń kurs rodzinny</string>
+    <string name="rate_missing">Rodzic musi najpierw ustawić kurs.</string>
+    <string name="packet_summary">%1$d × (%2$d pkt = %3$s)</string>
+    <string name="exchange_total">%1$d pkt → %2$s</string>
+    <string name="free_points">Dostępne punkty: %1$d</string>
+    <string name="current_rate">%1$s · %2$d pkt = %3$s</string>
+    <string name="invalid_quote">Sprawdź liczbę pakietów, dostępne punkty i limity kwot.</string>
+    <string name="exchange_submit">Złóż wniosek o wymianę</string>
+    <string name="requests">Wnioski</string>
+    <string name="booked">Zaksięgowano</string>
+    <string name="cancelled">Anulowano</string>
+    <string name="cancel_request">Wycofaj wniosek</string>
+    <string name="reject_request">Odrzuć wniosek</string>
 </resources>

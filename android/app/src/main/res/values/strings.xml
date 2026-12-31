@@ -14,9 +14,6 @@
     <string name="submit_task">Submit for review</string>
     <string name="approve">Approve task</string>
     <string name="balances">Child account: %1$d points · %2$s</string>
-    <string name="pending_exchange">Exchange awaiting approval: 10 points for PLN 1.00</string>
-    <string name="posted_exchange">Exchange recorded: −10 points, +PLN 1.00</string>
-    <string name="request_exchange">Request exchange of 10 points for PLN 1.00</string>
     <string name="accept_exchange">Approve exchange</string>
     <string name="switch_profile">Switch practice profile</string>
     <string name="save_error">Could not save. Try again.</string>
@@ -44,4 +41,23 @@
     <string name="reactivate">Reactivate profile</string>
     <string name="inactive">Inactive profile · read only</string>
     <string name="cancel">Cancel</string>
+    <string name="family_rate">Family rate</string>
+    <string name="child_rate">Individual rate</string>
+    <string name="packet_points">Points per package</string>
+    <string name="packet_money">Package value (PLN)</string>
+    <string name="packet_count">Whole packages (1–10,000)</string>
+    <string name="inherit_rate">Use family rate</string>
+    <string name="clear_rate">Remove family rate</string>
+    <string name="rate_missing">A parent must set a rate first.</string>
+    <string name="packet_summary">%1$d × (%2$d pts = %3$s)</string>
+    <string name="exchange_total">%1$d pts → %2$s</string>
+    <string name="free_points">Available points: %1$d</string>
+    <string name="current_rate">%1$s · %2$d pts = %3$s</string>
+    <string name="invalid_quote">Check package count, available points and amount limits.</string>
+    <string name="exchange_submit">Request exchange</string>
+    <string name="requests">Requests</string>
+    <string name="booked">Posted</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="cancel_request">Withdraw request</string>
+    <string name="reject_request">Reject request</string>
 </resources>

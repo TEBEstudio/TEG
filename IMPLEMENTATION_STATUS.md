@@ -23,7 +23,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 17 | Odrzucenie i poprawa | NOT RUN |
 | 18 | Konto punktowe | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 19 | Konto pieniężne | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
-| 20 | Wymiana punktów | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
+| 20 | Wymiana punktów | Kurs rodzinny i wyjątek, pełne pakiety, rezerwacja, migawka i decyzje w debug. Pełny odbiór NOT RUN |
 | 21 | Wpłaty | NOT RUN |
 | 22 | Wypłaty | NOT RUN |
 | 23 | Historia | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |

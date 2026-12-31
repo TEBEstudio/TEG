@@ -10,3 +10,6 @@
 
 ## Profile po c23aa7b
 Gradle 8.10.2 --offline testDebugUnitTest connectedDebugAndroidTest. JVM PASS. Pierwsza instalacja na API 36 FAIL (INSTALL_FAILED_INSUFFICIENT_STORAGE, 0 testów). Powtórka na osobnym AVD w następnym zestawie.
+
+Powtórka connectedDebugAndroidTest na osobnym AVD API 36 PASS (4/4).
+Po dodaniu kantoru gradle --offline testDebugUnitTest connectedDebugAndroidTest -q PASS. JVM 5/5, Android 7/7 (3 kantor, 2 profile, 2 regresja). W tym współbieżność i migracja v2.

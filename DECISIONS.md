@@ -10,3 +10,5 @@ Roboczy scenariusz finansowy debug: jedna wymiana 10 pkt za 100 groszy, jeden ro
 
 ## Rozwinięcie adaptera po c23aa7b (P, wyłącznie GO-DEV)
 SQLite v3 przypisuje dotychczasowe zdarzenia i katalog pierwszemu profilowi. Rodzic zarządza maksymalnie 10 profilami, łącznie z nieaktywnymi. Dezaktywacja zachowuje dane i blokuje zapis. Wersja profilu unieważnia stary widok również po reaktywacji. Wybór tożsamości jest symulacją w debug, bez zdalnego uwierzytelnienia i odwoływania prawdziwych sesji. Rok i awatar są opcjonalne.
+
+SQLite v4 zastępuje stały scenariusz wymiany. PLN pozostaje walutą rodziny syntetycznej. Kursu początkowo brak (BR6-57). Wyjątek dziecka ma pierwszeństwo, usunięcie wyjątku przywraca dziedziczenie. Dawny kurs 10 pkt za 100 gr dotyczy tylko migrowanych wniosków. Każdy nowy wniosek utrwala rozmiar i cenę pakietu oraz liczbę pakietów. Aktywne wnioski rezerwują punkty. Odrzucenie i wycofanie zwalniają rezerwację. Wniosek i wpisy dziennika łączy identyfikator. Blokada transakcji i porównanie stanu chronią lokalnie przed powtórzeniem akcji z tego samego widoku.

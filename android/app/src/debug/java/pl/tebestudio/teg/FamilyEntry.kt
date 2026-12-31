@@ -14,9 +14,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import java.math.BigDecimal
-import java.text.NumberFormat
-import java.util.Currency
 
 @Composable
 fun FamilyEntry() {
@@ -110,29 +107,19 @@ fun FamilyEntry() {
                 }
             }
         }
-        val currency = NumberFormat.getCurrencyInstance().apply { currency = Currency.getInstance("PLN") }
-        Text(stringResource(R.string.balances, snapshot.points, currency.format(BigDecimal.valueOf(snapshot.minor, 2))))
-        when (snapshot.exchange) {
-            Exchange.REQUESTED -> Text(stringResource(R.string.pending_exchange))
-            Exchange.POSTED -> Text(stringResource(R.string.posted_exchange))
-            Exchange.NONE -> Unit
-        }
-        if (snapshot.child.active && snapshot.exchangeEvent(actor) != null) {
-            Button(onClick = { update { store.act(actor, null, snapshot) } }) {
-                Text(stringResource(if (!parent) R.string.request_exchange else R.string.accept_exchange))
-            }
-        }
+        Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
+        BankPanel(actor, snapshot, store, ::update)
         if (snapshot.history.isNotEmpty()) {
             Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
             for (event in snapshot.history.asReversed()) {
                 val label = when (event.source) {
-                    "exchange/post" -> R.string.exchange_record
+                    "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
                     "PLANTS/APPROVED" -> R.string.plants
                     "TABLE/APPROVED" -> R.string.table_task
                     else -> continue
                 }
                 Text(stringResource(R.string.history_row, stringResource(label), event.points,
-                    currency.format(BigDecimal.valueOf(event.minor, 2))))
+                    money(event.minor)))
             }
         }
     }

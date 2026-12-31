@@ -8,4 +8,4 @@ git status -sb
 git log -1 --oneline
 pwsh -NoProfile -File scripts/test-local.ps1
 ```
-Pakiet po c23aa7b obejmuje profile dzieci, kantor, gotówkę i cele. Profile lokalne dodane. Następne są kursy i pełne pakiety.
+Po c23aa7b dodano profile i kantor. Następne są wpłaty, wypłaty i cele.
