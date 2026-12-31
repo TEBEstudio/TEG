@@ -1,0 +1,30 @@
+# Beta rodzica na jednym urządzeniu
+
+DEC-035, GO-DEV. Zakres obejmuje testy lokalne na fikcyjnych danych. **Odbiór właściciela 0/20**. Każdy wiersz wymaga sprawdzenia całego scenariusza w jednej wersji APK. PASS oznacza potwierdzony scenariusz, FAIL oznacza próbę z błędem, NOT RUN oznacza brak pełnego przebiegu. Testy częściowe w [TEST_RESULTS.md](TEST_RESULTS.md) dostarczają oddzielnych dowodów. Ten licznik jest niezależny od 35 etapów MVP, AC i G01–14.
+
+| ID | Scenariusz do wykonania przez właściciela | Odbiór |
+|---|---|---|
+| 01 | Uruchom czystą instalację, załóż rodzinę i profil właściciela, wybierz walutę i potwierdź strefę. Po restarcie sprawdź ustawienia i brak danych demo. | NOT RUN |
+| 02 | Przejdź przez Start, Zadania, Bank, Rodzinę i Więcej. Sprawdź powrót, stany puste i błędy w EN/PL, oba motywy, duży tekst i TalkBack. | NOT RUN |
+| 03 | Dodaj i edytuj dwoje dzieci. Sprawdź izolację ich rachunków, wyłącz wybraną funkcję oraz dezaktywuj i przywróć profil z historią. | NOT RUN |
+| 04 | Nadaj i cofnij prawa drugiego opiekuna w symulacji. Sprawdź progi pojedyncze i dzienne, różne osoby oraz cofnięcie zgody przed wydaniem. | NOT RUN |
+| 05 | Utwórz i zmień zadanie, stawkę i limity. Sprawdź rezerwację limitu i zachowanie warunków rozpoczętego zadania. | NOT RUN |
+| 06 | Oceń wykonanie, zwróć do poprawy, odrzuć lub anuluj z uzasadnieniem. Sprawdź historię i pojedynczą nagrodę po ponowieniu. | NOT RUN |
+| 07 | Sprawdź oba rachunki, dostępne środki, rezerwacje i historię po ponownym otwarciu aplikacji. | NOT RUN |
+| 08 | Ustaw kurs rodzinny i wyjątek. Złóż wniosek na dwa pakiety, zmień kurs i zatwierdź po pierwotnym kursie. Wycofaj kolejny wniosek. | NOT RUN |
+| 09 | Potwierdź wpłatę bezpośrednią i zgłoszoną. Zatwierdź wypłatę, sprawdź blokadę, wydaj raz i ponów zapis bez drugiego obciążenia. | NOT RUN |
+| 10 | Sprawdź postęp obu typów celów, częściową blokadę, anulowanie, zakup i zwolnienie za zgodą. | NOT RUN |
+| 11 | Wykonaj przelew między dziećmi. Powtórz próbę po dezaktywacji odbiorcy i sprawdź zwolnienie rezerwacji. | NOT RUN |
+| 12 | Wprowadź korektę częściową i pełną z odniesieniem do oryginału. Sprawdź brak nadmiernej korekty i ujemnego salda. | NOT RUN |
+| 13 | Zmień stopy rodziny i dziecka. Zamknij zaległe miesiące chronologicznie, także zerowe. Ponów po restarcie i sprawdź brak duplikatów. | NOT RUN |
+| 14 | Ustal limit, przyjmij wniosek pożyczkowy, sprawdź harmonogram, wcześniejszą spłatę, zaległość i zamknięcie długu. | NOT RUN |
+| 15 | Skonfiguruj XP, poziomy, odznaki i premię. Sprawdź przyznanie, odmowę i zachowanie historii po wyłączeniu. | NOT RUN |
+| 16 | Sprawdź zdjęcie wykonania, komentarze i retencję przy nierozstrzygniętym zgłoszeniu. | NOT RUN |
+| 17 | Utwórz lokalną kopię. Odtwórz na pustej bazie, porównaj salda i otwarte wnioski. Sprawdź odmowę przy uszkodzonej kopii. | NOT RUN |
+| 18 | Porównaj statystyki i raport miesięczny z księgą. Otwórz eksport CSV i PDF i sprawdź korekty oraz przelewy wewnętrzne. | NOT RUN |
+| 19 | Zmień ustawienia właściciela i powiadomień. Sprawdź zapis po restarcie, przypomnienie lokalne i odmowę uprawnień systemowych. | NOT RUN |
+| 20 | Zainstaluj wersjonowane APK według instrukcji. Sprawdź aktualizację istniejącej bazy, restart i pełną regresję krytycznych operacji. | NOT RUN |
+
+## Integracje odroczone
+
+Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia innych urządzeń. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.

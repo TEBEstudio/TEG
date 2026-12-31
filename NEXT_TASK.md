@@ -1,6 +1,8 @@
 # Kontynuacja GO-DEV
 
-Gałąź `dev/functional-mvp`, pakiet od `c23aa7b`. Bieżący checkpoint wskazuje `git rev-parse HEAD`. Nie scalać z main.
+Gałąź `dev/functional-mvp`. Bieżący checkpoint wskazuje `git rev-parse HEAD`. Nie scalać z main.
+
+Po 0442fcc sprawdzono PeriodMath, poprawiono zgodność z minSdk 29 i założono [listę odbiorową rodzica](BETA_PARENT.md). Następny krok to daty księgi i historia stóp dla FR-BANK-04, a następnie atomowa kapitalizacja zaległych miesięcy i panel rodzica. Przy migracji zachować wcześniejsze wpisy, nie przypisywać im wymyślonych dat. Przed kolejnymi zmianami sprawdzić zdalny HEAD.
 
 | Commit | Zakres |
 |---|---|
@@ -37,7 +39,7 @@ Dyspozycja właściciela: dopracować do gotowości testowej wszystkie funkcje r
 - Kontynuować autonomicznie małymi pakietami, commit/push często, bez force; przy nieznanym budżecie tokenów używać krótkich checkpointów, przed długim zadaniem zachować stan. Aktualizować NEXT_TASK.md, IMPLEMENTATION_STATUS.md, TEST_RESULTS.md. Nie angażować właściciela w rutynowe polecenia. Nie rozpoczynać nowych zasobów chmurowych, nie używać rzeczywistych danych rodzin, nie scalać main.
 
 ### Kolejny pakiet
-Wznów od checkpointu 570865606e035088431b22ca0a1189cbddc48840. Rozliczenia okresowe i odsetki, pożyczki, następnie pozostałe brakujące funkcje rodzica z zakresu powyżej. Równolegle zastąp wymóg gotowej rodziny syntetycznej kreatorem nowej lokalnej rodziny. Przygotuj listę odbiorową właściciela i uzupełniaj ją w każdym pakiecie. Dotychczasowe dowody zachowaj; nie wprowadzaj fikcyjnych wyników. Integracja wielourządzeniowa odroczona do akceptacji Beta rodzica.
+Rozliczenia okresowe i odsetki, pożyczki, następnie pozostałe brakujące funkcje rodzica z zakresu powyżej. Równolegle zastąp wymóg gotowej rodziny syntetycznej kreatorem nowej lokalnej rodziny. Uzupełniaj listę odbiorową właściciela w każdym pakiecie. Zachowaj dotychczasowe dowody. Integracja wielourządzeniowa odroczona do akceptacji Beta rodzica.
 
 
 Checkpoint: dodano PeriodMath i wektory JVM. Następne: chronologiczne daty księgi i stopy, atomowe zamykanie miesięcy oraz panel odsetek; potem pożyczki. Sam silnik obliczeń nie jest jeszcze funkcją UI.

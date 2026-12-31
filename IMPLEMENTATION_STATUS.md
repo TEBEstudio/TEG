@@ -27,8 +27,8 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 21 | Wpłaty | Gotówka w debug. Pełny odbiór NOT RUN |
 | 22 | Wypłaty | Rezerwacja, zgoda, wydanie w debug. Pełny odbiór NOT RUN |
 | 23 | Historia | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
-| 24 | Odsetki | NOT RUN |
-| 25 | Pożyczki | NOT RUN |
+| 24 | Odsetki | Obliczenia JVM PASS. Księgowanie i panel NOT RUN |
+| 25 | Pożyczki | Obliczenia JVM PASS. Obsługa pożyczek w aplikacji NOT RUN |
 | 26 | Cele oszczędnościowe | Dwa tryby, alokacje, zwolnienie, zakup i archiwizacja w debug. Pełny odbiór NOT RUN |
 | 27 | XP i poziomy | NOT RUN |
 | 28 | Osiągnięcia | NOT RUN |
@@ -60,4 +60,6 @@ Regresja po dodaniu grup testowych PASS na API 36. 5 testów JVM i 17 Android, w
 ## Zmiana kolejności DEC-035
 Cel bieżący: Beta rodzica-założyciela na jednym urządzeniu. Wprowadzić osobny licznik odbioru funkcji właściciela na podstawie wymagań MVP; nie zmieniać licznika 35 etapów bez nowych dowodów. Połączenia innych urządzeń odroczone do jawnego odbioru bety. Wyniki dotychczasowe bez zmian.
 
-Etapy 24–25: dodano czysty Kotlin ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Integracja SQLite i UI oraz testy wykonawcze nadal otwarte.
+Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Po 0442fcc poprawiono zgodność z API 29 i sprawdzono pięć testów PeriodMath na JVM. Integracja z SQLite i UI pozostaje otwarta.
+
+[Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.

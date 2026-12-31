@@ -7,6 +7,7 @@ import java.time.YearMonth
 /** Exact ACT/ACT calculations; caller must supply complete, verified closing balances. */
 object PeriodMath {
     private val denominator = BigInteger.valueOf(10_000L * 365 * 366)
+    private val half = denominator.shiftRight(1) // The ACT/ACT denominator is even.
     private val balanceLimit = 100_000_000L
     private val operationLimit = 10_000_000L
     data class Day(val date: LocalDate, val balance: Long, val basisPoints: Int)
@@ -25,8 +26,9 @@ object PeriodMath {
 
     private fun roundedNonnegative(numerator: BigInteger): Long {
         require(numerator.signum() >= 0)
-        return numerator.multiply(BigInteger.TWO).add(denominator)
-            .divide(denominator.multiply(BigInteger.TWO)).longValueExact()
+        val rounded = numerator.add(half).divide(denominator)
+        if (rounded.bitLength() > 63) throw ArithmeticException("Long overflow")
+        return rounded.toLong()
     }
 
     fun month(month: YearMonth, days: List<Day>): Capitalization {
@@ -71,8 +73,7 @@ object PeriodMath {
     }
 
     fun settle(exact: BigInteger, carry: BigInteger = BigInteger.ZERO, final: Boolean = false): Settlement {
-        require(exact.signum() >= 0 && carry.multiply(BigInteger.TWO) >= denominator.negate()
-            && carry.multiply(BigInteger.TWO) < denominator)
+        require(exact.signum() >= 0 && carry >= half.negate() && carry < half)
         val sum = exact.add(carry)
         // A previous half-up settlement can leave a negative half-grosz remainder.
         // Never book negative interest when no further interest has accrued.

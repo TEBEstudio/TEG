@@ -52,6 +52,28 @@ class PeriodMathTest {
         assertEquals(BigInteger.ZERO,last.carry)
     }
 
+    @Test fun halfUpBoundariesAndExactConversion() {
+        val day = LocalDate.of(2025, 1, 1)
+        val unit = PeriodMath.daily(PeriodMath.Day(day, 365, 10000))
+        val half = unit.shiftRight(1)
+        assertEquals(0L, PeriodMath.settle(half - BigInteger.ONE).minor)
+        assertEquals(PeriodMath.Settlement(1, -half), PeriodMath.settle(half))
+        assertEquals(0L, PeriodMath.settle(BigInteger.ZERO, -half).minor)
+        assertThrows(IllegalArgumentException::class.java) { PeriodMath.settle(BigInteger.ZERO, half) }
+        assertThrows(IllegalArgumentException::class.java) { PeriodMath.settle(BigInteger.ZERO, -half - BigInteger.ONE) }
+        val max = unit * BigInteger.valueOf(Long.MAX_VALUE)
+        assertEquals(Long.MAX_VALUE, PeriodMath.settle(max).minor)
+        assertThrows(ArithmeticException::class.java) { PeriodMath.settle(max + half) }
+    }
+
+    @Test fun savingsRoundOnlyAfterSummingAndLoanSplitsAtNewYear() {
+        // Two quarter-grosz days must round to a single grosz at month end.
+        assertEquals(1L, month("2025-01", { if (it < 2) 365 else 0 }, { 2500 }).minor)
+        val dec = LocalDate.of(2024, 12, 31)
+        val exact = PeriodMath.loanAccrual(365L * 366, 10000, dec, dec.plusDays(2))
+        assertEquals(731L, PeriodMath.settle(exact).minor)
+    }
+
     @Test fun rejectInvalidAndMissingDays() {
         val start = LocalDate.parse("2025-04-01")
         assertThrows(IllegalArgumentException::class.java) { PeriodMath.month(YearMonth.from(start), listOf(PeriodMath.Day(start,1,1))) }
