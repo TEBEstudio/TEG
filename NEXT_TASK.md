@@ -4,7 +4,7 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
-- M3-05 — po 27f1c63 dodano obliczanie salda długu na podstawie chronologicznych spłat. Dalej zapis wniosków i księgowanie.
+- M3-05 — obliczenia oraz lokalna obsługa wniosków i spłat w SQLite v10. Następnie uzgodnione potrącenia i panele.
 
 - Kreator rodziny i oddzielna baza demo od 9f6f063. SQLite z datami i kapitalizacją od b1e2e1e, panel odsetek od 5a59a48. Starsze operacje bez dat tworzą saldo otwarcia.
 - W widoku rodzica wybierz dziecko, Finanse, Stopy i kapitalizacja. Ustaw stopę rodzinną lub indywidualną. Zero wyłącza odsetki, przywrócenie dziedziczenia ponownie stosuje stopę rodzinną. Zmiany od jutra w potwierdzonej strefie.

@@ -140,4 +140,8 @@
     <string name="zone_hint">Wpisz nazwę IANA, np. Europe/Warsaw.</string>
     <string name="cancel_zone">Anuluj zaplanowaną zmianę</string>
     <string name="zone_error">Nie zapisano zmiany. Sprawdź datę i strefę czasu.</string>
+    <string name="loan">Pożyczka</string>
+    <string name="repayment">Spłata pożyczki</string>
+    <string name="approve_loan">Zatwierdź pożyczkę</string>
+    <string name="approve_payment">Zatwierdź spłatę</string>
 </resources>

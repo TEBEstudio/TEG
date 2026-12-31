@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 9), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 10), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -23,6 +23,7 @@ class DemoStore(
         db.addFamily()
         db.addSavings()
         db.addZoneSchedule()
+        db.addLoans()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -39,6 +40,7 @@ class DemoStore(
         if (oldVersion < 7) db.addFamily()
         if (oldVersion < 8) db.addSavings()
         if (oldVersion < 9) db.addZoneSchedule()
+        if (oldVersion < 10) db.addLoans()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -144,7 +146,10 @@ class DemoStore(
         }
         val args = arrayOf(childId.toString())
         val child = children(db).single { it.id == childId }
-        val version = db.rawQuery("SELECT version FROM children WHERE id=?", args).use { it.moveToFirst(); it.getLong(0) }
+        val (version, limit) = db.rawQuery("SELECT version,loanLimit FROM children WHERE id=?", args).use {
+            it.moveToFirst()
+            it.getLong(0) to it.getLong(1)
+        }
         val catalog = mutableMapOf<DemoTask, CatalogItem>()
         db.rawQuery("SELECT task,title,reward FROM catalog WHERE child=?", args).use { rows ->
             while (rows.moveToNext()) catalog[DemoTask.valueOf(rows.getString(0))] = CatalogItem(rows.getString(1), rows.getLong(2))
@@ -178,8 +183,10 @@ class DemoStore(
                 }
             }
         }
+        val requests = db.requests(childId)
         return DemoAccounts(FamilySnapshot(states, awards), balance, money, history, catalog, notes,
-            revision, child, version, Policies(db.rate(0), db.rate(childId)), db.requests(childId), db.goals(childId), db.approvalPolicy(), savings)
+            revision, child, version, Policies(db.rate(0), db.rate(childId)), requests, db.goals(childId),
+            db.approvalPolicy(), savings, limit, db.loans(requests))
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -280,7 +287,7 @@ class DemoStore(
             }
         }
 
-    private fun SQLiteDatabase.submit(current: DemoAccounts, request: Request) {
+    private fun SQLiteDatabase.submit(current: DemoAccounts, request: Request): Long {
         val id = insertOrThrow("requests", null, ContentValues().apply {
             put("child", current.child.id)
             put("kind", request.kind.name)
@@ -291,12 +298,52 @@ class DemoStore(
             put("note", request.note)
             put("stage", request.stage.name)
             put("goal", request.goalId)
+            put("loanRef", request.loanId)
+            put("automatic", request.automatic)
             put("needsBoth", current.policy.needsBoth(request.kind, request.amount))
             put("approvals", request.approvals)
         })
         append(current, DemoEvent(request.kind.name + "/" + request.stage.name, 0,
             if (request.stage == Stage.POSTED) request.delta else 0L, id, reviewer = request.approvals))
+        return id
     }
+
+    fun loanLimit(actor: DemoProfile, expected: DemoAccounts, limit: Long) = change(actor, expected) { db, state ->
+        if (actor != DemoProfile.PARENT || limit !in 0..MAX_BALANCE) return@change
+        db.execSQL("UPDATE children SET loanLimit=?, version=version+1 WHERE id=?", arrayOf(limit, state.child.id))
+    }
+
+    fun borrow(actor: DemoProfile, expected: DemoAccounts, amount: Long, purpose: String) =
+        change(actor, expected) { db, state ->
+            if (!state.canBorrow(actor, amount, purpose)) return@change
+            db.submit(state, Request(0, Kind.LOAN, amount, note = normalized(purpose)))
+        }
+
+    fun offer(actor: DemoProfile, expected: DemoAccounts, id: Long, terms: LoanTerms) =
+        change(actor, expected) { db, state ->
+            val loan = state.pending.find { it.kind == Kind.LOAN && it.id == id } ?: return@change
+            if (actor != DemoProfile.PARENT || !terms.valid(loan.amount) || loan.terms == terms) return@change
+            val both = loan.needsBoth || (terms.arrears == ArrearsPolicy.AUTO &&
+                state.policy.needsBoth(Kind.REPAYMENT, loan.amount))
+            db.execSQL("""UPDATE requests SET months=?,bps=?,reaction=?,accepted=0,approvals=0,
+                needsBoth=? WHERE id=?""", arrayOf(terms.months, terms.bps, terms.arrears.name, if (both) 1 else 0, id))
+            db.append(state, DemoEvent("LOAN/OFFER", 0, 0, id, reviewer = OWNER),
+                "${terms.months}/${terms.bps}/${terms.arrears.name}")
+        }
+
+    fun acceptTerms(actor: DemoProfile, expected: DemoAccounts, id: Long) = change(actor, expected) { db, state ->
+        if (actor.childId != state.child.id || state.pending.none {
+            it.kind == Kind.LOAN && it.id == id && it.terms != null && !it.accepted
+        }) return@change
+        db.execSQL("UPDATE requests SET accepted=1 WHERE id=?", arrayOf(id))
+        db.append(state, DemoEvent("LOAN/ACCEPT", 0, 0, id))
+    }
+
+    fun repay(actor: DemoProfile, expected: DemoAccounts, id: Long, amount: Long) =
+        change(actor, expected) { db, state ->
+            if (!state.canPay(actor, id, amount)) return@change
+            db.submit(state, Request(0, Kind.REPAYMENT, amount, loanId = id))
+        }
 
     fun cash(actor: DemoProfile, expected: DemoAccounts, kind: Kind, amount: Long, note: String) =
         change(actor, expected) { db, state ->
@@ -349,6 +396,13 @@ class DemoStore(
         val approvals = if (decision == Decision.APPROVE) request.approvals or reviewer else request.approvals
         db.execSQL("UPDATE requests SET stage=?, approvals=? WHERE id=?", arrayOf(stage.name, approvals, id))
         val posted = stage == Stage.POSTED
+        if (posted && request.kind == Kind.LOAN) {
+            val start = requireNotNull(state.savings).today
+            db.execSQL("UPDATE requests SET started=? WHERE id=?", arrayOf(start.toString(), id))
+        }
+        if (posted && request.kind == Kind.REPAYMENT) {
+            db.recordPayment(id, requireNotNull(request.loanId), requireNotNull(state.repaymentSplit(request)))
+        }
         val allocation = if (posted && request.goalId != null) -request.amount else 0L
         if (allocation != 0L) {
             db.execSQL("UPDATE goals SET allocated=allocated+? WHERE id=?", arrayOf(allocation, request.goalId))

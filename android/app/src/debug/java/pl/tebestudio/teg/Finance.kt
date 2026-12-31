@@ -25,18 +25,20 @@ data class Quote(val rate: Rate, val count: Long) {
     val minor get() = Math.multiplyExact(rate.minor, count)
 }
 
-enum class Kind { EXCHANGE, DEPOSIT, WITHDRAWAL, RELEASE }
+enum class Kind { EXCHANGE, DEPOSIT, WITHDRAWAL, RELEASE, LOAN, REPAYMENT }
 enum class Stage { PENDING, AWAITING_HANDOVER, POSTED, REJECTED, CANCELLED }
 enum class Decision { APPROVE, HAND_OVER, REJECT, CANCEL }
 
 data class Request(
     val id: Long, val kind: Kind, val amount: Long,
     val quote: Quote? = null, val note: String = "", val stage: Stage = Stage.PENDING,
-    val goalId: Long? = null, val needsBoth: Boolean = false, val approvals: Int = 0
+    val goalId: Long? = null, val needsBoth: Boolean = false, val approvals: Int = 0,
+    val loanId: Long? = null, val terms: LoanTerms? = null, val accepted: Boolean = false,
+    val started: java.time.LocalDate? = null, val automatic: Boolean = false
 ) {
     val open get() = stage == Stage.PENDING || stage == Stage.AWAITING_HANDOVER
     val delta get() = when (kind) {
-        Kind.WITHDRAWAL -> -amount
+        Kind.WITHDRAWAL, Kind.REPAYMENT -> -amount
         Kind.RELEASE -> 0L
         else -> amount
     }
@@ -56,11 +58,14 @@ data class DemoAccounts(
     val history: List<DemoEvent>, val catalog: Map<DemoTask, CatalogItem>,
     val notes: Map<DemoTask, String>, val revision: Long, val child: Child,
     val version: Long, val policies: Policies, val requests: List<Request>, val goals: List<Goal>,
-    val policy: ApprovalPolicy, val savings: Savings? = null
+    val policy: ApprovalPolicy, val savings: Savings? = null,
+    val loanLimit: Long = 0, val loans: List<Loan> = emptyList()
 ) {
     val pending get() = requests.filter { it.open }
     val availablePoints get() = points - pending.sumOf { it.quote?.points ?: 0L }
-    val reserved get() = pending.filter { it.kind == Kind.WITHDRAWAL && it.goalId == null }.sumOf { it.amount }
+    val reserved get() = pending.filter {
+        it.kind == Kind.REPAYMENT || (it.kind == Kind.WITHDRAWAL && it.goalId == null)
+    }.sumOf { it.amount }
     val allocated get() = goals.sumOf { it.allocated }
     val available get() = minor - reserved - allocated
 
@@ -75,7 +80,7 @@ data class DemoAccounts(
         if (!accepts(actor) || actor == DemoProfile.SECOND || amount !in 1..MAX_OPERATION) return null
         if ((note.isNotBlank() || kind == Kind.DEPOSIT) && !validText(note, 1000)) return null
         when (kind) {
-            Kind.EXCHANGE, Kind.RELEASE -> return null
+            Kind.EXCHANGE, Kind.RELEASE, Kind.LOAN, Kind.REPAYMENT -> return null
             Kind.WITHDRAWAL -> if (actor.childId != child.id || amount > available) return null
             Kind.DEPOSIT -> if (amount > MAX_BALANCE - minor) return null
         }
@@ -93,7 +98,8 @@ data class DemoAccounts(
         val reviewer = policy.bit(actor)
         val both = request.needsBoth || policy.needsBoth(request.kind, request.amount)
         return when (decision) {
-            Decision.CANCEL -> Stage.CANCELLED.takeIf { actor.childId == child.id && request.stage == Stage.PENDING && request.approvals == 0 }
+            Decision.CANCEL -> Stage.CANCELLED.takeIf { actor.childId == child.id && request.stage == Stage.PENDING &&
+                (request.approvals == 0 || request.kind == Kind.LOAN) }
             Decision.REJECT -> Stage.REJECTED.takeIf { reviewer != 0 }
             Decision.HAND_OVER -> Stage.POSTED.takeIf {
                 reviewer != 0 && request.stage == Stage.AWAITING_HANDOVER &&
@@ -102,7 +108,11 @@ data class DemoAccounts(
             }
             Decision.APPROVE -> when {
                 reviewer == 0 || request.stage != Stage.PENDING || (request.approvals and reviewer) != 0 -> null
+                request.kind == Kind.LOAN && (!request.accepted || request.terms?.valid(request.amount) != true ||
+                    savings == null || request.amount > MAX_BALANCE - minor) -> null
+                request.kind == Kind.REPAYMENT && repaymentSplit(request) == null -> null
                 both && (request.approvals or reviewer) != BOTH -> Stage.PENDING
+                request.kind == Kind.REPAYMENT -> Stage.POSTED
                 request.kind == Kind.RELEASE -> Stage.POSTED.takeIf {
                     goals.any { it.id == request.goalId && !it.archived && it.free(this) >= request.amount }
                 }

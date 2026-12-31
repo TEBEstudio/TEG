@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 14 — LoanLedgerTest obejmuje wyścig o limit, wycofanie, odnowienie zgód po zmianie warunków, odebranie uprawnienia, odrzucenie spłaty, ochronę celu, nadpłatę i trwałość po restarcie.
+
 - 14 — LoansTest sprawdza przeniesienie ułamków przez sześć spłat, zmianę długości harmonogramu, termin po krótkim miesiącu, wcześniejszą spłatę i zaległości.
 
 - 01 i 13 — w ustawieniach właściciela zaplanuj zmianę strefy na następny miesiąc i anuluj ją przed terminem. Sprawdź odmowę dla nieprawidłowego identyfikatora oraz zachowanie wcześniejszych rozliczeń.

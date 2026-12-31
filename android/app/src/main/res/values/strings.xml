@@ -140,4 +140,8 @@
     <string name="zone_hint">Use an IANA name such as Europe/Warsaw.</string>
     <string name="cancel_zone">Cancel scheduled change</string>
     <string name="zone_error">Could not save. Check the date and time zone.</string>
+    <string name="loan">Loan</string>
+    <string name="repayment">Loan repayment</string>
+    <string name="approve_loan">Approve loan</string>
+    <string name="approve_payment">Approve repayment</string>
 </resources>

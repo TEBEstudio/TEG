@@ -165,6 +165,8 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                         "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
                         "DEPOSIT/POSTED" -> R.string.deposit
                         "interest/post" -> R.string.interest
+                        "LOAN/POSTED" -> R.string.loan
+                        "REPAYMENT/POSTED" -> R.string.repayment
                         "WITHDRAWAL/POSTED" -> R.string.withdrawal
                         "PLANTS/APPROVED" -> R.string.plants
                         "TABLE/APPROVED" -> R.string.table_task

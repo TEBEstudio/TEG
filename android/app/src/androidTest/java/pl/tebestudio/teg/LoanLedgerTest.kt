@@ -1,0 +1,135 @@
+package pl.tebestudio.teg
+
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.*
+import org.junit.Test
+import java.time.*
+import java.util.UUID
+import java.util.concurrent.Executors
+
+class LoanLedgerTest {
+    private val parent = DemoProfile.PARENT
+    private val second = DemoProfile.SECOND
+    private val child = DemoProfile.CHILD
+    private val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+    private val name = "test-${UUID.randomUUID()}.db"
+    private val origin = Instant.parse("2025-01-31T12:00:00Z")
+    private var time = origin
+    private val clock = object : Clock() {
+        override fun instant() = time
+        override fun getZone(): ZoneId = ZoneOffset.UTC
+        override fun withZone(zone: ZoneId): Clock = Clock.fixed(time, zone)
+    }
+    private val terms = LoanTerms(6, 1000, ArrearsPolicy.MANUAL)
+    private fun database() = DemoStore(ctx, name, clock = clock)
+    private fun ledger(test: (DemoStore) -> Unit) {
+        try {
+            database().use {
+                assertTrue(it.createFamily(parent, FamilySettings("Test", "Owner", "PLN", "Europe/Warsaw")))
+                test(it)
+            }
+        } finally { ctx.deleteDatabase(name) }
+    }
+
+    private fun issue(db: DemoStore, offer: LoanTerms = terms): DemoAccounts {
+        val enabled = db.loanLimit(parent, db.read(), 60000)
+        var s = db.borrow(child, enabled, 60000, "Test")
+        val id = s.pending.single().id
+        s = db.offer(parent, s, id, offer)
+        s = db.acceptTerms(child, s, id)
+        return db.decide(parent, s, id, Decision.APPROVE)
+    }
+
+    @Test fun noDefaultCreditAndConcurrentReservations() = ledger { db ->
+        val s = db.read()
+        assertEquals(s, db.borrow(child, s, 100, "Test"))
+        assertEquals(s, db.loanLimit(child, s, 100))
+        val enabled = db.loanLimit(parent, s, 100)
+        assertEquals(enabled, db.borrow(parent, enabled, 10, "Test"))
+        assertEquals(enabled, db.borrow(child, enabled, 10, " "))
+        val pool = Executors.newFixedThreadPool(2)
+        try {
+            val attempts = List(2) { pool.submit<Long> {
+                database().use { it.borrow(child, enabled, 100, "Test").reservedLoans }
+            } }
+            attempts.forEach { assertEquals(100L, it.get()) }
+        } finally { pool.shutdownNow() }
+        val pending = db.read()
+        assertEquals(0L, pending.creditLeft)
+        assertEquals(pending, db.borrow(child, pending, 1, "Test"))
+        val cancelled = db.decide(child, pending, pending.pending.single().id, Decision.CANCEL)
+        assertEquals(100L, cancelled.creditLeft)
+        assertTrue(cancelled.history.isEmpty())
+    }
+
+    @Test fun consentResetTwoReviewersAndNoAmendments() = ledger { db ->
+        var s = db.loanLimit(parent, db.read(), 100000)
+        s = db.threshold(parent, s, Kind.LOAN, 1)
+        s = db.reviewer(parent, s, true)
+        s = db.borrow(child, s, 60000, "Test")
+        val id = s.pending.single().id
+        assertEquals(s, db.offer(child, s, id, terms))
+        assertEquals(s, db.offer(parent, s, id, terms.copy(months = 37)))
+        s = db.offer(parent, s, id, terms)
+        assertEquals(s, db.decide(parent, s, id, Decision.APPROVE))
+        s = db.acceptTerms(child, s, id)
+        s = db.decide(parent, s, id, Decision.APPROVE)
+        assertEquals(0L, s.minor)
+        assertEquals(s, db.decide(parent, s, id, Decision.APPROVE))
+        s = db.offer(parent, s, id, terms.copy(bps = 0))
+        assertEquals(0, s.pending.single().approvals)
+        assertFalse(s.pending.single().accepted)
+        s = db.acceptTerms(child, s, id)
+        s = db.decide(second, s, id, Decision.APPROVE)
+        s = db.reviewer(parent, s, false)
+        assertEquals(0, s.pending.single().approvals)
+        s = db.reviewer(parent, s, true)
+        s = db.decide(parent, s, id, Decision.APPROVE)
+        val posted = db.decide(second, s, id, Decision.APPROVE)
+        assertEquals(60000L, posted.minor)
+        assertEquals(40000L, posted.creditLeft)
+        assertEquals(posted, db.decide(second, s, id, Decision.APPROVE))
+        assertEquals(posted, db.decide(child, posted, id, Decision.CANCEL))
+        assertEquals(posted, db.offer(parent, posted, id, terms))
+    }
+
+    @Test fun paymentUsesSettlementDayAndPreservesSplitAcrossRestart() = ledger { db ->
+        var s = issue(db)
+        val id = s.loans.single().id
+        s = db.loanLimit(parent, s, 0)
+        s = db.repay(child, s, id, 10493)
+        assertEquals(49507L, s.available)
+        assertEquals(s, db.repay(child, s, id, 49508))
+        val payment = s.pending.single().id
+        time = origin.plus(Duration.ofDays(30))
+        val posted = db.decide(parent, s, payment, Decision.APPROVE)
+        val paid = posted.loans.single().payments.single()
+        assertEquals(493L, paid.interest)
+        assertEquals(10000L, paid.principal)
+        assertEquals(50000L, posted.outstanding)
+        assertEquals(0L, posted.reserved)
+        assertEquals(posted, db.decide(parent, s, payment, Decision.APPROVE))
+        db.close()
+        database().use { assertEquals(posted, it.read()) }
+    }
+
+    @Test fun repaymentCannotSpendEarmarkedMoneyOrExceedDebt() = ledger { db ->
+        var s = issue(db, terms.copy(bps = 0))
+        val id = s.loans.single().id
+        s = db.cash(parent, s, Kind.DEPOSIT, 100, "Test")
+        assertEquals(s, db.repay(child, s, id, 60001))
+        s = db.createGoal(child, s, "Test", 10000, true)
+        s = db.allocate(child, s, s.goals.single().id, 10000)
+        assertEquals(s, db.repay(child, s, id, 50101))
+        s = db.repay(child, s, id, 50100)
+        s = db.decide(parent, s, s.pending.single().id, Decision.REJECT)
+        assertEquals(50100L, s.available)
+        s = db.cash(parent, s, Kind.DEPOSIT, 10000, "Test")
+        s = db.repay(parent, s, id, 60000)
+        s = db.decide(parent, s, s.pending.single().id, Decision.APPROVE)
+        assertEquals(0L, s.outstanding)
+        assertEquals(100L, s.available)
+        assertEquals(10000L, s.allocated)
+        assertEquals(60000L, s.creditLeft)
+    }
+}
