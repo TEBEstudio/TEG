@@ -7,26 +7,26 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 1 | Fundament Android | PASS: debug APK, lint i start na API 36 |
 | 2 | Motyw Material 3 | NOT RUN |
 | 3 | Logo | Zintegrowano launcher; odbiór wizualny NOT RUN |
-| 4 | Zasoby EN/PL | NOT RUN |
-| 5 | Nawigacja | NOT RUN |
+| 4 | Zasoby EN/PL | Częściowo w debug; pełny odbiór NOT RUN |
+| 5 | Nawigacja | Częściowo w debug; pełny odbiór NOT RUN |
 | 6 | Konfiguracja projektu rodziny | NOT RUN |
 | 7 | Izolacja rodzin G14 | NOT RUN |
 | 8 | Logowanie rodzica | NOT RUN |
 | 9 | Parowanie dziecka | NOT RUN |
-| 10 | Panel rodzica | NOT RUN |
-| 11 | Panel dziecka | NOT RUN |
+| 10 | Panel rodzica | Częściowo w debug; pełny odbiór NOT RUN |
+| 11 | Panel dziecka | Częściowo w debug; pełny odbiór NOT RUN |
 | 12 | Członkowie rodziny | NOT RUN |
-| 13 | Katalog zadań | NOT RUN |
-| 14 | Start zadania | NOT RUN |
-| 15 | Realizacja i zakończenie | NOT RUN |
-| 16 | Zatwierdzanie | NOT RUN |
+| 13 | Katalog zadań | Częściowo w debug; pełny odbiór NOT RUN |
+| 14 | Start zadania | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
+| 15 | Realizacja i zakończenie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
+| 16 | Zatwierdzanie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 17 | Odrzucenie i poprawa | NOT RUN |
-| 18 | Konto punktowe | NOT RUN |
-| 19 | Konto pieniężne | NOT RUN |
-| 20 | Wymiana punktów | NOT RUN |
+| 18 | Konto punktowe | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
+| 19 | Konto pieniężne | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
+| 20 | Wymiana punktów | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 21 | Wpłaty | NOT RUN |
 | 22 | Wypłaty | NOT RUN |
-| 23 | Historia | NOT RUN |
+| 23 | Historia | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 24 | Odsetki | NOT RUN |
 | 25 | Pożyczki | NOT RUN |
 | 26 | Cele oszczędnościowe | NOT RUN |
@@ -46,3 +46,4 @@ GO-DEV zatwierdzony (DEC-034). Etapy i wyniki odbiorów bez zmian; GO-RELEASE na
 Etapy 13–18 częściowo: dwa syntetyczne zadania, jeden aktywny slot i jednokrotny zapis nagrody. Dwa testy JVM PASS. Odbiór etapów otwarty.
 Etapy 10–11, 13–16, 18–20: zintegrowano lokalne panele debug, katalog, ocenę i jedną wymianę demonstracyjną. SQLite zapisuje zdarzenia transakcyjnie. Brak odbioru pełnego zakresu etapów.
 API 36: instrumentacja rzeczywistej SQLite, retry startu, zatwierdzenia, wymiany i odtworzenie po zamknięciu PASS.
+Etap 23: chronologiczna lista zaksięgowanych nagród i wymiany, najnowsza na górze. Kolejność oraz delty po ponownym otwarciu bazy sprawdzone na API 36.

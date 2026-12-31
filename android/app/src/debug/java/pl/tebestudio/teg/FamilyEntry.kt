@@ -78,6 +78,19 @@ fun FamilyEntry() {
                 Text(stringResource(if (actor == DemoProfile.CHILD) R.string.request_exchange else R.string.accept_exchange))
             }
         }
+        if (snapshot.history.isNotEmpty()) {
+            Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
+            for (event in snapshot.history.asReversed()) {
+                val label = when (event.source) {
+                    "exchange/post" -> R.string.exchange_record
+                    "PLANTS/APPROVED" -> R.string.plants
+                    "TABLE/APPROVED" -> R.string.table_task
+                    else -> continue
+                }
+                Text(stringResource(R.string.history_row, stringResource(label), event.points,
+                    currency.format(BigDecimal.valueOf(event.minor, 2))))
+            }
+        }
         TextButton(onClick = { profile = null }) { Text(stringResource(R.string.switch_profile)) }
     }
 }

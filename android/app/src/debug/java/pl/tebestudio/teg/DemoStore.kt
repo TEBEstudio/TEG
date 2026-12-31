@@ -19,6 +19,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
     private fun read(db: SQLiteDatabase): DemoAccounts {
         val states = mutableMapOf<DemoTask, TaskState>()
         val awards = mutableMapOf<DemoTask, Long>()
+        val history = mutableListOf<DemoEvent>()
         var balance = 0L
         var money = 0L
         var exchange = Exchange.NONE
@@ -26,6 +27,9 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             while (rows.moveToNext()) {
                 val source = rows.getString(0)
                 val points = rows.getLong(1)
+                if (points != 0L || rows.getLong(2) != 0L) {
+                    history += DemoEvent(source, points, rows.getLong(2))
+                }
                 balance = Math.addExact(balance, points)
                 money = Math.addExact(money, rows.getLong(2))
                 when (source) {
@@ -41,7 +45,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
                 }
             }
         }
-        return DemoAccounts(FamilySnapshot(states, awards), balance, money, exchange)
+        return DemoAccounts(FamilySnapshot(states, awards), balance, money, exchange, history)
     }
 
     fun act(profile: DemoProfile, task: DemoTask?, expected: DemoAccounts): DemoAccounts {
@@ -71,7 +75,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
 
 enum class Exchange { NONE, REQUESTED, POSTED }
 data class DemoEvent(val source: String, val points: Long, val minor: Long)
-data class DemoAccounts(val family: FamilySnapshot, val points: Long, val minor: Long, val exchange: Exchange) {
+data class DemoAccounts(val family: FamilySnapshot, val points: Long, val minor: Long, val exchange: Exchange, val history: List<DemoEvent>) {
     fun exchangeEvent(profile: DemoProfile): DemoEvent? = when {
         points < 10 -> null
         exchange == Exchange.NONE && profile == DemoProfile.CHILD -> DemoEvent("exchange/request", 0, 0)

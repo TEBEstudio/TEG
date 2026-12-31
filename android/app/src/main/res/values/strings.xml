@@ -20,4 +20,7 @@
     <string name="accept_exchange">Approve exchange</string>
     <string name="switch_profile">Switch practice profile</string>
     <string name="save_error">Could not save. Try again.</string>
+    <string name="history">Transaction history</string>
+    <string name="exchange_record">Point exchange</string>
+    <string name="history_row">%1$s · %2$d points · %3$s</string>
 </resources>

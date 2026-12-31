@@ -31,6 +31,8 @@ class PracticeLedgerTest {
             }
             DemoStore(context, database).use { store ->
                 val restored = store.read()
+                assertEquals(listOf(10L, -10L), restored.history.map { it.points })
+                assertEquals(listOf(0L, 100L), restored.history.map { it.minor })
                 assertEquals(Exchange.POSTED, restored.exchange)
                 assertEquals(TaskState.APPROVED, restored.family.state(task))
                 assertEquals(0L, restored.points)
