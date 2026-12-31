@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- Podgląd zdjęcia przy ocenie, wersje w historii, wybór trybu i limitu w katalogu, ustawienia retencji. Wybór pliku z systemowego okna pozostaje do próby ręcznej.
+
 - SQLite v21, FR-TASK-05, AR-24/25 i R04-01/02. Szkic zdjęcia, walidacja zgłoszenia i retencja po decyzji. Bez Drive.
 
 - APK 0.3.1-dev (4) do prób lokalnych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Sprawdzono aktualizacje 0.2.0-dev → 0.3.0-dev → 0.3.1-dev na API 36. Zachować APK i podpis. Telefon fizyczny NOT RUN.

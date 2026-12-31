@@ -323,4 +323,18 @@
     <string name="proposal_no">Odrzuć propozycję</string>
     <string name="proposal_withdraw">Wycofaj propozycję</string>
     <string name="proposal_done">Wykonanie zaakceptowane</string>
+    <string name="photo_off">Zdjęcia wyłączone</string>
+    <string name="photo_optional">Zdjęcia opcjonalne</string>
+    <string name="photo_required">Zdjęcie wymagane</string>
+    <string name="photo_limit">Limit zdjęć na zgłoszenie</string>
+    <string name="photo_add">Wybierz zdjęcie testowe</string>
+    <string name="photo_failed">Nie udało się zapisać zdjęcia. Wybierz nieruchomy obraz do 12 MiB.</string>
+    <string name="photo_remove">Usuń ze szkicu</string>
+    <string name="photo_view">Pokaż zdjęcie %1$d</string>
+    <string name="photo_gone">Zdjęcie już niedostępne</string>
+    <string name="photo_count">Zdjęcia w szkicu · %1$d / %2$d</string>
+    <string name="photo_retention">Retencja zdjęć rodziny</string>
+    <string name="photo_days">Dni od ostatecznej decyzji</string>
+    <string name="photo_warning">Przy następnym otwarciu konta wygasłe zdjęcia wszystkich dzieci zostaną usunięte. Otwarte zgłoszenia i szkice są chronione.</string>
+    <string name="photo_busy">Zapisywanie zdjęcia…</string>
 </resources>

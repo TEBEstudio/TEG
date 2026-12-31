@@ -69,7 +69,7 @@ class NavigationTest {
     private val name = "local-family.db"
     private val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
     private val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
-    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest", "GrowthTest")
+    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest", "GrowthTest", "PhotoTest")
 
     private fun prepareFamily() {
         val owner = DemoProfile.PARENT
@@ -117,6 +117,35 @@ class NavigationTest {
         find(context.getString(R.string.parent))
     }
 
+    @Test fun parentOpensSubmittedPhotoAndChangesRetention() {
+        prepareFamily()
+        val actor = DemoProfile.child(7)
+        val task = DemoTask.TABLE
+        DemoStore(context, name, demo = false).use { db ->
+            val rule = WorkRule("PhotoTestA", 9, photos = PhotoMode.REQUIRED)
+            val active = db.act(actor, task, db.defineTask(DemoProfile.PARENT, db.read(7), task, rule))
+            val data = java.io.ByteArrayOutputStream()
+            val bitmap = android.graphics.Bitmap.createBitmap(24,24,android.graphics.Bitmap.Config.ARGB_8888)
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, data)
+            bitmap.recycle()
+            val draft = db.attachPhoto(actor, active, task, data.toByteArray().inputStream())
+            assertTrue(db.act(actor, task, draft).family.state(task) == TaskState.SUBMITTED)
+        }
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            openProfile(true, 7)
+            click(context.getString(R.string.work_queue, 1), forward)
+            click(context.getString(R.string.photo_view, 1), forward)
+            tap(R.string.close)
+            tap(R.string.work_catalog)
+            tap(R.string.photo_retention)
+            fill("photo_days", "30")
+            tap(R.string.save)
+            DemoStore(context, name, demo = false).use { assertTrue(it.read(7).work.retentionDays == 30) }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
     @Test fun manualBadgeRequiresIndependentPointDecision() {
         prepareFamily()
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
@@ -156,6 +185,7 @@ class NavigationTest {
             fill("work_title", "WorkA")
             fill("work_points", "15")
             fill("work_count", "1")
+            tap(R.string.photo_optional)
             tap(R.string.save_task)
             leave(true)
             openProfile(false, 5)

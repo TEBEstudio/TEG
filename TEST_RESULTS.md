@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- WorkTest i NavigationTest na API 36 PASS 16/16, w tym podgląd zdjęcia zgłoszenia i zmiana retencji. Gradle offline connectedDebugAndroidTest z filtrem obu klas.
+
 - WorkTest na API 36 PASS 9/9. Gradle offline connectedDebugAndroidTest z filtrem klasy WorkTest. Pełny wynik poniżej dotyczy poprzedniej wersji.
 
 2026-12-31 22:32 +01:00

@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 16 — Podgląd zdjęcia przy ocenie, wersje w historii, wybór trybu i limitu w katalogu, ustawienia retencji. Wybór pliku z systemowego okna pozostaje do próby ręcznej.
+
 - 16 — SQLite v21, FR-TASK-05, AR-24/25 i R04-01/02. Szkic zdjęcia, walidacja zgłoszenia i retencja po decyzji. Bez Drive.
 
 - 20 — APK 0.3.1-dev (4). Na API 36 przeszło 86/86 testów. W próbie aktualizacji z 0.2.0-dev przez 0.3.0-dev zachowano cztery profile i rozliczenia. Zadanie przekazane do oceny przed migracją dało po zatwierdzeniu jeden wpis +10. Odbiór właściciela i telefon fizyczny NOT RUN.

@@ -323,4 +323,18 @@
     <string name="proposal_no">Reject proposal</string>
     <string name="proposal_withdraw">Withdraw proposal</string>
     <string name="proposal_done">Work approved</string>
+    <string name="photo_off">Photos off</string>
+    <string name="photo_optional">Optional photos</string>
+    <string name="photo_required">Photo required</string>
+    <string name="photo_limit">Photos per submission</string>
+    <string name="photo_add">Choose a test photo</string>
+    <string name="photo_failed">Could not save this photo. Choose a still image up to 12 MiB.</string>
+    <string name="photo_remove">Remove from draft</string>
+    <string name="photo_view">View photo %1$d</string>
+    <string name="photo_gone">Photo no longer available</string>
+    <string name="photo_count">Draft photos · %1$d / %2$d</string>
+    <string name="photo_retention">Family photo retention</string>
+    <string name="photo_days">Days after the final decision</string>
+    <string name="photo_warning">On next account opening, expired photos will be removed for all children. Open submissions and drafts are protected.</string>
+    <string name="photo_busy">Saving photo…</string>
 </resources>

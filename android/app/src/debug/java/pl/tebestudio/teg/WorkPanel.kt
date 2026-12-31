@@ -55,7 +55,7 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
     }
     if (section == 2 || !s.child.active) {
         if (s.work.runs.isEmpty()) Text(stringResource(R.string.work_empty))
-        for (run in s.work.runs.asReversed()) key(run.id) { WorkHistory(run, zone) }
+        for (run in s.work.runs.asReversed()) key(run.id) { WorkHistory(run, zone, actor, s, store, update) }
         return
     }
     if (section == 3) {
@@ -76,6 +76,8 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
                     val description = run?.description ?: rule.description
                     if (description.isNotBlank()) Text(description)
                     Text(stringResource(R.string.reward, run?.rate ?: s.rateFor(task)))
+                    val mode = run?.mode ?: rule.photos
+                    if (mode != PhotoMode.OFF) Text(stringResource(mode.label()))
                     if (run == null) {
                         rule.limit?.let { Text(stringResource(R.string.quota_summary, it, stringResource(rule.window.label()),
                             stringResource(if (rule.shared) R.string.work_shared else R.string.work_personal))) }
@@ -94,12 +96,18 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
                         if (task in s.work.rules) IndividualRate(s, task, store, update)
                     }
                     key(run?.id, run?.state, s.revision) {
+                        if (run?.state == TaskState.SUBMITTED) {
+                            run.photos.filter { it.submission == run.steps.last().event }.forEachIndexed { i, photo ->
+                                PhotoPreview(actor, s, store, photo, i)
+                            }
+                        }
                         WorkActions(actor, task, run, s, store, update)
                     }
                 }
             }
         }
     }
+    if (owner && section == 0) PhotoSettings(s, store, update)
 }
 
 @Composable
@@ -126,9 +134,10 @@ private fun WorkActions(actor: DemoProfile, task: DemoTask, run: WorkRun?, s: De
         return
     }
     if (run?.state == TaskState.ACTIVE) {
+        if (run.mode != PhotoMode.OFF) DraftPhotos(actor, s, store, run, update)
         OutlinedTextField(note, { note = it }, label = { Text(stringResource(R.string.work_comment)) },
             modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("work_comment"))
-        Button(enabled = note.isBlank() || validText(note, 1000),
+        Button(enabled = run.canSubmit && (note.isBlank() || validText(note, 1000)),
             onClick = { update { store.act(actor, task, s, note = note) } }) { Text(stringResource(R.string.submit_task)) }
     } else if (run == null || run.state == TaskState.RETURNED) {
         val free = run == null && task in s.work.full
@@ -175,9 +184,17 @@ private fun RuleEditor(rule: WorkRule?, save: (WorkRule) -> Unit) {
     }
     FilterChip(exclusive, { exclusive = !exclusive }, label = { Text(stringResource(R.string.work_exclusive)) })
     NumericField(duration, R.string.work_minutes) { duration = it }
+    var mode by rememberSaveable { mutableStateOf(rule?.photos ?: PhotoMode.OFF) }
+    var limit by rememberSaveable { mutableStateOf((rule?.photoLimit ?: 3).toString()) }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (choice in PhotoMode.values()) FilterChip(mode == choice, { mode = choice },
+            label = { Text(stringResource(choice.label())) })
+    }
+    if (mode != PhotoMode.OFF) NumericField(limit, R.string.photo_limit) { limit = it }
     val item = WorkRule(name, points.toLongOrNull() ?: -1, desc,
         if (count.isEmpty()) null else count.toIntOrNull() ?: -1, period, shared, exclusive,
-        if (duration.isEmpty()) null else duration.toIntOrNull() ?: -1)
+        if (duration.isEmpty()) null else duration.toIntOrNull() ?: -1, mode,
+        if (mode == PhotoMode.OFF) 3 else limit.toIntOrNull() ?: 0)
     if (!item.valid) Text(stringResource(R.string.work_invalid))
     Button(enabled = item.valid && item != rule, onClick = { save(item); editing = false }) {
         Text(stringResource(R.string.save_task))
@@ -203,7 +220,8 @@ private fun IndividualRate(s: DemoAccounts, task: DemoTask, store: DemoStore, up
 }
 
 @Composable
-private fun WorkHistory(run: WorkRun, zone: String) {
+private fun WorkHistory(run: WorkRun, zone: String, actor: DemoProfile, s: DemoAccounts,
+                        store: DemoStore, update: SaveAccount) {
     val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withZone(ZoneId.of(zone))
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -214,6 +232,18 @@ private fun WorkHistory(run: WorkRun, zone: String) {
                 val date = step.at?.let { formatter.format(Instant.ofEpochMilli(it)) }.orEmpty()
                 Text(stringResource(R.string.work_step, date, stringResource(step.state.label())))
                 if (step.note.isNotEmpty()) Text(step.note)
+                run.photos.filter { it.submission == step.event }.forEachIndexed { i, photo ->
+                    PhotoPreview(actor, s, store, photo, i)
+                }
+            }
+            if (actor.childId == s.child.id && !run.state.open && run.drafts.isNotEmpty()) {
+                Text(stringResource(R.string.photo_count, run.drafts.size, run.photoLimit))
+                run.drafts.forEachIndexed { i, photo ->
+                    PhotoPreview(actor, s, store, photo, i)
+                    TextButton(onClick = { update { store.discardPhoto(actor, s, photo.id) } }) {
+                        Text(stringResource(R.string.photo_remove))
+                    }
+                }
             }
         }
     }
