@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 10), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 11), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -24,6 +24,7 @@ class DemoStore(
         db.addSavings()
         db.addZoneSchedule()
         db.addLoans()
+        db.addAutoPolicy()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -41,6 +42,7 @@ class DemoStore(
         if (oldVersion < 8) db.addSavings()
         if (oldVersion < 9) db.addZoneSchedule()
         if (oldVersion < 10) db.addLoans()
+        if (oldVersion < 11) db.addAutoPolicy()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -135,7 +137,7 @@ class DemoStore(
     fun read(childId: Long = 1): DemoAccounts = transaction { db ->
         val now = clock.instant()
         val block = db.closeMonths(childId, now)
-        read(db, childId, now, block)
+        collectOverdue(db, read(db, childId, now, block), now)
     }
 
     private fun read(db: SQLiteDatabase, childId: Long, now: Instant = clock.instant(),
@@ -215,11 +217,40 @@ class DemoStore(
             }
             if (!before.accepts(actor) || before.copy(savings = sameDayView) != expected) return@transaction before
             val block = db.closeMonths(id, now)
-            val settled = read(db, id, now, block)
+            val settled = collectOverdue(db, read(db, id, now, block), now)
             if (block != null) return@transaction settled
             write(db, settled)
-            read(db, id, now)
+            collectOverdue(db, read(db, id, now), now)
         }
+
+    // Only the signed arrears policy authorizes deductions. Use the family's day
+    // after savings closure; never debit ordinary holds or goal allocations.
+    private fun collectOverdue(db: SQLiteDatabase, initial: DemoAccounts, now: Instant): DemoAccounts {
+        val today = initial.savings?.today ?: return initial
+        if (!initial.child.active || initial.savings.blocked != null) return initial
+        var state = initial
+        val candidates = initial.loans.filter { it.terms.arrears == ArrearsPolicy.AUTO }
+            .map { it to it.debt(today) }.filter { it.second.overdue }
+            .sortedBy { it.second.rows.first().date }
+        for ((loan, debt) in candidates) {
+            if (state.available == 0L) break
+            val signed = state.requests.single { it.id == loan.id }
+            val due = debt.rows.filter { it.date < today }.sumOf { it.principal } + debt.interest
+            val required = signed.needsBoth || state.policy.needsBoth(Kind.REPAYMENT, due)
+            if (!signed.accepted || signed.autoSuspended || signed.approvals == 0 ||
+                (required && signed.approvals != BOTH) ||
+                ((signed.approvals and REVIEWER) != 0 && !state.policy.secondEnabled)) continue
+            val collectible = (due - state.pendingPayments(loan.id)).coerceAtLeast(0)
+            val amount = minOf(state.available, collectible)
+            val paid = debt.split(amount, automatic = true) ?: continue
+            val request = Request(0, Kind.REPAYMENT, amount, stage = Stage.POSTED, loanId = loan.id,
+                approvals = signed.approvals, automatic = true)
+            val paymentId = db.submit(state, request)
+            db.recordPayment(paymentId, loan.id, paid)
+            state = read(db, initial.child.id, now)
+        }
+        return state
+    }
 
     fun setInterest(actor: DemoProfile, expected: DemoAccounts, individual: Boolean, bps: Int?) =
         change(actor, expected) { db, state ->
@@ -273,6 +304,10 @@ class DemoStore(
                 db.execSQL("INSERT OR REPLACE INTO thresholds VALUES(?,?)", arrayOf(kind.name, minor))
                 db.execSQL("""UPDATE requests SET needsBoth=1 WHERE kind=? AND amount>?
                     AND stage IN ('PENDING','AWAITING_HANDOVER')""", arrayOf(kind.name, minor))
+                if (kind == Kind.REPAYMENT) {
+                    db.execSQL("""UPDATE requests SET needsBoth=1 WHERE kind='LOAN' AND reaction='AUTO'
+                        AND amount>? AND stage='PENDING'""", arrayOf(minor))
+                }
                 db.recheckHandover()
             }
         }
@@ -282,6 +317,8 @@ class DemoStore(
             if (actor != DemoProfile.PARENT) return@change
             db.execSQL("UPDATE reviewer SET enabled=?", arrayOf(if (enabled) 1 else 0))
             if (!enabled) {
+                db.execSQL("""UPDATE requests SET autoSuspended=1 WHERE kind='LOAN' AND reaction='AUTO'
+                    AND stage='POSTED' AND (approvals & 2)<>0""")
                 db.execSQL("UPDATE requests SET approvals=approvals & 1 WHERE stage IN ('PENDING','AWAITING_HANDOVER')")
                 db.recheckHandover()
             }

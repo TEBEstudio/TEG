@@ -24,7 +24,7 @@ internal fun SQLiteDatabase.rate(owner: Long): Rate? =
 
 internal fun SQLiteDatabase.requests(childId: Long): List<Request> = buildList {
     rawQuery("""SELECT id,kind,amount,packetPoints,packetMinor,packets,note,stage,goal,needsBoth,approvals,
-        loanRef,months,bps,reaction,accepted,started,automatic
+        loanRef,months,bps,reaction,accepted,started,automatic,autoSuspended
         FROM requests WHERE child=? ORDER BY id""", arrayOf(childId.toString())).use { rows ->
         while (rows.moveToNext()) {
             val quote = if (rows.isNull(3)) null else Quote(Rate(rows.getLong(3), rows.getLong(4)), rows.getLong(5))
@@ -33,7 +33,8 @@ internal fun SQLiteDatabase.requests(childId: Long): List<Request> = buildList {
                 if (rows.isNull(8)) null else rows.getLong(8), rows.getInt(9) == 1, rows.getInt(10),
                 if (rows.isNull(11)) null else rows.getLong(11),
                 if (rows.isNull(12)) null else LoanTerms(rows.getInt(12), rows.getInt(13), ArrearsPolicy.valueOf(rows.getString(14))),
-                rows.getInt(15) == 1, rows.getString(16)?.let(java.time.LocalDate::parse), rows.getInt(17) == 1))
+                rows.getInt(15) == 1, rows.getString(16)?.let(java.time.LocalDate::parse),
+                rows.getInt(17) == 1, rows.getInt(18) == 1))
         }
     }
 }

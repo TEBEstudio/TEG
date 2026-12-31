@@ -3,6 +3,10 @@ package pl.tebestudio.teg
 import android.database.sqlite.SQLiteDatabase
 import java.time.LocalDate
 
+internal fun SQLiteDatabase.addAutoPolicy() {
+    execSQL("ALTER TABLE requests ADD COLUMN autoSuspended INTEGER NOT NULL DEFAULT 0")
+}
+
 internal fun SQLiteDatabase.addLoans() {
     execSQL("ALTER TABLE children ADD COLUMN loanLimit INTEGER NOT NULL DEFAULT 0")
     execSQL("ALTER TABLE requests ADD COLUMN loanRef INTEGER")

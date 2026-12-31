@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 14 — sprawdzono brak potrącenia w terminie i bez zgody, częściowe potrącenie 30 ze 100 przy ograniczonym saldzie, wznowienie po zwolnieniu rezerwacji oraz cofnięcie uprawnień.
+
 - 14 — LoanLedgerTest obejmuje wyścig o limit, wycofanie, odnowienie zgód po zmianie warunków, odebranie uprawnienia, odrzucenie spłaty, ochronę celu, nadpłatę i trwałość po restarcie.
 
 - 14 — LoansTest sprawdza przeniesienie ułamków przez sześć spłat, zmianę długości harmonogramu, termin po krótkim miesiącu, wcześniejszą spłatę i zaległości.

@@ -113,6 +113,60 @@ class LoanLedgerTest {
         database().use { assertEquals(posted, it.read()) }
     }
 
+    @Test fun autoUsesOnlyFreeMoneyAfterDueDateAndWorksAfterRestart() = ledger { db ->
+        var s = issue(db, terms.copy(bps = 0, arrears = ArrearsPolicy.AUTO))
+        s = db.createGoal(child, s, "Test", 50000, true)
+        s = db.allocate(child, s, s.goals.single().id, 50000)
+        s = db.cash(child, s, Kind.WITHDRAWAL, 7000, "")
+        val withdrawal = s.pending.single().id
+        time = origin.plus(Duration.ofDays(28))
+        assertEquals(60000L, db.read().outstanding)
+        time = origin.plus(Duration.ofDays(29))
+        val partial = db.read()
+        assertEquals(57000L, partial.outstanding)
+        assertEquals(0L, partial.available)
+        assertEquals(50000L, partial.allocated)
+        assertEquals(7000L, partial.reserved)
+        assertTrue(partial.loans.single().payments.single().automatic)
+        database().use { assertEquals(partial, it.read()) }
+        val released = db.decide(parent, partial, withdrawal, Decision.REJECT)
+        assertEquals(50000L, released.outstanding)
+        assertEquals(50000L, released.minor)
+        assertEquals(0L, released.available)
+        assertEquals(2, released.loans.single().payments.size)
+        assertEquals(released, db.read())
+    }
+
+    @Test fun noAutomaticDebitForReminderOrManual() = ledger { db ->
+        issue(db, terms.copy(arrears = ArrearsPolicy.REMIND))
+        db.loanLimit(parent, db.read(), 120000)
+        var s = db.borrow(child, db.read(), 60000, "Test")
+        val id = s.pending.single().id
+        s = db.offer(parent, s, id, terms)
+        s = db.acceptTerms(child, s, id)
+        db.decide(parent, s, id, Decision.APPROVE)
+        time = origin.plus(Duration.ofDays(60))
+        val late = db.read()
+        assertEquals(120000L, late.minor)
+        assertTrue(late.loans.all { late.debt(it.id)!!.overdue && it.payments.isEmpty() })
+    }
+
+    @Test fun autoNeedsPriorApprovalsAndStopsOnRevocation() = ledger { db ->
+        var s = db.threshold(parent, db.read(), Kind.REPAYMENT, 1)
+        s = db.reviewer(parent, s, true)
+        assertTrue(s.policy.secondEnabled)
+        val offered = issue(db, terms.copy(arrears = ArrearsPolicy.AUTO))
+        assertTrue(offered.loans.isEmpty())
+        val id = offered.pending.single().id
+        s = db.decide(second, offered, id, Decision.APPROVE)
+        assertEquals(60000L, s.minor)
+        s = db.reviewer(parent, s, false)
+        db.reviewer(parent, s, true)
+        time = origin.plus(Duration.ofDays(60))
+        assertEquals(60000L, db.read().minor)
+        assertTrue(db.read().requests.first().autoSuspended)
+    }
+
     @Test fun repaymentCannotSpendEarmarkedMoneyOrExceedDebt() = ledger { db ->
         var s = issue(db, terms.copy(bps = 0))
         val id = s.loans.single().id

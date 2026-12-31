@@ -9,6 +9,8 @@ Roboczy adapter debug: stały rodzic, jedno dziecko i dwa jednorazowe zadania. N
 Roboczy scenariusz finansowy debug: jedna wymiana 10 pkt za 100 groszy, jeden rodzic zatwierdzający. Waluta i kurs to dane przykładowe.
 
 ## Rozwinięcie adaptera po c23aa7b (P, wyłącznie GO-DEV)
+SQLite v11. Uzgodnione potrącenia działają na tym urządzeniu przy otwarciu rachunku i operacjach, po wymaganej kapitalizacji. Uwzględniają zaległy kapitał z odsetkami na dzień rozliczenia, wolne środki i zarezerwowane ręczne spłaty tej pożyczki. Cofnięcie prawa współzatwierdzającego zawiesza mechanizm dla jego umów. Wymagana wtedy spłata ręczna. Przypomnienie ma postać komunikatu w aplikacji.
+
 SQLite v10. Dodatni limit dziecka włącza nowe wnioski. Zmniejszenie limitu nie zmienia już zarezerwowanych kwot ani umów. Wniosek rezerwuje limit do odrzucenia, wycofania lub uruchomienia. Rodzic proponuje warunki, dziecko akceptuje, a ostatnia wymagana zgoda dorosłego uruchamia pożyczkę na rachunku. Kotwicą terminów jest dzień uruchomienia. Spłata z rachunku rezerwuje pieniądze, a jej podział wynika z dnia zaksięgowania. Wcześniejsza spłata po rozliczeniu zaległych części skraca harmonogram od końca. Historia wpłat na poczet długu jest odtwarzana w kolejności księgowania.
 
 SQLite v9 zapisuje zmianę strefy od początku kolejnego miesiąca według poprzedniej strefy. Po zmianie na zachód data księgowa ma dolną granicę w pierwszym dniu nowego miesiąca. Historia nie jest przeliczana. To lokalny wariant realizacji BR6-26 i R08, bez decyzji o zaufanym źródle czasu.

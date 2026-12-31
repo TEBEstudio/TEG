@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+SQLite v11 — gradle --offline testDebugUnitTest z connectedDebugAndroidTest i filtrem pl.tebestudio.teg.LoanLedgerTest. 17/17 JVM i 7/7 testów pożyczek API 36 PASS.
+
 SQLite v10 — gradle --offline testDebugUnitTest z connectedDebugAndroidTest i filtrem pl.tebestudio.teg.LoanLedgerTest. 17/17 JVM i 4/4 testy pożyczek API 36 PASS.
 
 Po 27f1c63 — gradle --offline testDebugUnitTest PASS, 17/17 JVM, w tym 4 LoansTest. Poniżej poprzedni pełny przebieg.

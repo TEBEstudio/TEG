@@ -34,7 +34,7 @@ data class Request(
     val quote: Quote? = null, val note: String = "", val stage: Stage = Stage.PENDING,
     val goalId: Long? = null, val needsBoth: Boolean = false, val approvals: Int = 0,
     val loanId: Long? = null, val terms: LoanTerms? = null, val accepted: Boolean = false,
-    val started: java.time.LocalDate? = null, val automatic: Boolean = false
+    val started: java.time.LocalDate? = null, val automatic: Boolean = false, val autoSuspended: Boolean = false
 ) {
     val open get() = stage == Stage.PENDING || stage == Stage.AWAITING_HANDOVER
     val delta get() = when (kind) {
