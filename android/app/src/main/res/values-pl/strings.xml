@@ -113,4 +113,26 @@
     <string name="family_summary">%1$s · %2$s · symulacja lokalna</string>
     <string name="local_notice">Używaj tylko fikcyjnych danych. Profile i czas są symulowane lokalnie. Brak parowania i synchronizacji.</string>
     <string name="first_child">Dodaj dziecko, aby otworzyć jego konta.</string>
+    <string name="interest">Odsetki od oszczędności</string>
+    <string name="current_apr">Oprocentowanie roczne: %1$s · %2$s</string>
+    <string name="next_apr">%1$s od %2$s</string>
+    <string name="interest_details">Stopy i kapitalizacja</string>
+    <string name="interest_help">Odsetki obejmują całe saldo na koniec dnia, także rezerwacje i cele. Przy otwarciu konta lub operacji są księgowane z datą pierwszego dnia kolejnego miesiąca.</string>
+    <string name="individual_help">Wpisz 0, aby wyłączyć odsetki dla dziecka. Bez wyjątku obowiązuje stopa rodzinna.</string>
+    <string name="family_help">Dotyczy wszystkich dzieci bez własnej stopy.</string>
+    <string name="apr_input">Stopa roczna (%)</string>
+    <string name="invalid_apr">Wpisz od 0 do 100 z maksymalnie dwoma miejscami po przecinku.</string>
+    <string name="save_from">Zapisz od %1$s</string>
+    <string name="inherit_apr">Przywróć stopę rodzinną od %1$s</string>
+    <string name="rate_history">Historia zmian stóp</string>
+    <string name="no_changes">Nie zmieniano jeszcze stopy.</string>
+    <string name="rate_log">%1$s · %2$s · %3$s</string>
+    <string name="inherited">Dziedziczenie</string>
+    <string name="closed_months">Rozliczone miesiące</string>
+    <string name="no_periods">Brak zamkniętych miesięcy.</string>
+    <string name="month_log">%1$s · Saldo końcowe %2$s · Odsetki %3$s</string>
+    <string name="clock_block">Data urządzenia cofnęła się. Zapisy wstrzymane. Sprawdź datę i otwórz konto ponownie.</string>
+    <string name="limit_block">Odsetki przekroczyłyby limit salda. Miesiąc pozostaje otwarty, a zmiany na koncie są wstrzymane.</string>
+    <string name="child_apr">Stopa dziecka</string>
+    <string name="family_apr">Stopa rodzinna</string>
 </resources>

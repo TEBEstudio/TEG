@@ -9,7 +9,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 3 | Logo | Zintegrowano launcher; odbiór wizualny NOT RUN |
 | 4 | Zasoby EN/PL | Częściowo w debug; pełny odbiór NOT RUN |
 | 5 | Nawigacja | Częściowo w debug; pełny odbiór NOT RUN |
-| 6 | Konfiguracja projektu rodziny | NOT RUN |
+| 6 | Konfiguracja projektu rodziny | Lokalny kreator, waluta i strefa w debug. Integracja odroczona |
 | 7 | Izolacja rodzin G14 | NOT RUN |
 | 8 | Logowanie rodzica | NOT RUN |
 | 9 | Parowanie dziecka | NOT RUN |
@@ -27,7 +27,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 21 | Wpłaty | Gotówka w debug. Pełny odbiór NOT RUN |
 | 22 | Wypłaty | Rezerwacja, zgoda, wydanie w debug. Pełny odbiór NOT RUN |
 | 23 | Historia | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
-| 24 | Odsetki | Obliczenia JVM PASS. Księgowanie i panel NOT RUN |
+| 24 | Odsetki | Obliczenia JVM i kapitalizacja SQLite PASS. Odbiór właściciela NOT RUN |
 | 25 | Pożyczki | Obliczenia JVM PASS. Obsługa pożyczek w aplikacji NOT RUN |
 | 26 | Cele oszczędnościowe | Dwa tryby, alokacje, zwolnienie, zakup i archiwizacja w debug. Pełny odbiór NOT RUN |
 | 27 | XP i poziomy | NOT RUN |
@@ -60,11 +60,13 @@ Regresja po dodaniu grup testowych PASS na API 36. 5 testów JVM i 17 Android, w
 ## Zmiana kolejności DEC-035
 Cel bieżący: Beta rodzica-założyciela na jednym urządzeniu. Wprowadzić osobny licznik odbioru funkcji właściciela na podstawie wymagań MVP; nie zmieniać licznika 35 etapów bez nowych dowodów. Połączenia innych urządzeń odroczone do jawnego odbioru bety. Wyniki dotychczasowe bez zmian.
 
-Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Po 0442fcc poprawiono zgodność z API 29 i sprawdzono pięć testów PeriodMath na JVM. Integracja z SQLite i UI pozostaje otwarta.
+Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Po 0442fcc poprawiono zgodność z API 29 i sprawdzono pięć testów PeriodMath na JVM. Dla pożyczek integracja z SQLite i UI pozostaje otwarta.
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
 ### Kapitalizacja ACT/ACT
+Panel Finanse pokazuje odsetki, daty wpisów, miesięczne salda i stopy. Rodzic ustawia zmianę od następnego dnia. Po poprawkach przewijania i lokalizowania pola w teście pełny zestaw przeszedł na API 36. Scenariusze automatyczne nie zmieniają licznika odbioru.
+
 SQLite v8, historia stóp, daty i rozliczanie miesięcy. Zegar lokalny wyłącznie do symulacji. R08, BR6-19–25.
 
 ### Kreator rodziny

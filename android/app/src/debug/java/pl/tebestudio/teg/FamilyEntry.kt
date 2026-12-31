@@ -114,14 +114,17 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
             }
             if (!snapshot.child.active) Text(stringResource(R.string.inactive))
             var panel by rememberSaveable { mutableIntStateOf(if (reviewer) 1 else 0) }
-            if (!reviewer) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val block = snapshot.savings?.blocked
+            if (block != null) Text(stringResource(if (block == InterestBlock.CLOCK)
+                R.string.clock_block else R.string.limit_block), color = MaterialTheme.colorScheme.error)
+            if (!reviewer && block == null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(panel == 0, { panel = 0 }, label = { Text(stringResource(R.string.tasks)) })
                 FilterChip(panel == 2, { panel = 2 }, label = { Text(stringResource(R.string.goals)) })
                 FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })
             }
             Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
-            if (panel == 2) GoalsPanel(actor, snapshot, store, ::update)
-            if (panel == 0 && snapshot.child.active) for (task in DemoTask.values()) {
+            if (panel == 2 && block == null) GoalsPanel(actor, snapshot, store, ::update)
+            if (panel == 0 && block == null && snapshot.child.active) for (task in DemoTask.values()) {
                 val state = snapshot.family.state(task)
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
@@ -151,7 +154,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                     }
                 }
             }
-            if (panel != 1) return@Column
+            if (panel != 1 && block == null) return@Column
             BankPanel(actor, snapshot, store, ::update)
             if (snapshot.history.isNotEmpty()) {
                 Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
@@ -159,11 +162,13 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                     val label = when (event.source) {
                         "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
                         "DEPOSIT/POSTED" -> R.string.deposit
+                        "interest/post" -> R.string.interest
                         "WITHDRAWAL/POSTED" -> R.string.withdrawal
                         "PLANTS/APPROVED" -> R.string.plants
                         "TABLE/APPROVED" -> R.string.table_task
                         else -> continue
                     }
+                    event.effective?.let { Text(it.displayDate(), style = MaterialTheme.typography.labelMedium) }
                     Text(stringResource(R.string.history_row, stringResource(label), event.points,
                         money(event.minor)))
                 }

@@ -93,6 +93,50 @@ class SavingsLedgerTest {
         assertEquals(rollback, store.cash(child, rollback, Kind.WITHDRAWAL, 1, ""))
     }
 
+    @Test fun legacyCashIsOpeningBalanceWithoutFabricatedDates() {
+        try {
+            ctx.openOrCreateDatabase(name, 0, null).use { db ->
+                db.execSQL("CREATE TABLE catalog (task TEXT PRIMARY KEY,title TEXT NOT NULL,reward INTEGER NOT NULL)")
+                db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '')")
+                db.execSQL("""INSERT INTO events VALUES(1,'PLANTS/APPROVED#0',10,0,''),
+                    (2,'exchange/request#1',0,0,''),(3,'exchange/post#2',-10,100,'')""")
+                db.version = 2
+            }
+            database().use { store ->
+                assertTrue(store.createFamily(parent, family))
+                val old = store.read()
+                assertEquals(100L, old.minor)
+                assertTrue(old.history.all { it.effective == null && it.recorded == null })
+                store.setInterest(parent, old, false, 1200)
+                time = Instant.parse("2025-02-01T10:00:00Z")
+                val result = store.read()
+                assertEquals(101L, result.minor)
+                assertEquals(listOf(0L, 1L), result.savings!!.periods.map { it.credited })
+                assertEquals(old.history, result.history.take(2))
+            }
+        } finally { ctx.deleteDatabase(name) }
+    }
+
+    @Test fun failedInsertRollsBackPeriodAndRetryReplaysOnce() = runLedger { store ->
+        val s = store.setInterest(parent, store.read(), false, 1200)
+        store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")
+        val db = store.writableDatabase
+        db.execSQL("""CREATE TEMP TRIGGER fail_credit BEFORE INSERT ON events
+            WHEN NEW.source LIKE 'interest/%' BEGIN SELECT RAISE(ABORT,'test'); END""")
+        time = Instant.parse("2025-02-01T10:00:00Z")
+        try {
+            store.read()
+            fail("Expected aborted credit")
+        } catch (_: android.database.sqlite.SQLiteException) {
+            db.rawQuery("SELECT count(*) FROM periods", null).use {
+                it.moveToFirst()
+                assertEquals(0, it.getInt(0))
+            }
+        } finally { db.execSQL("DROP TRIGGER fail_credit") }
+        assertEquals(101019L, store.read().minor)
+        assertEquals(101019L, store.read().minor)
+    }
+
     @Test fun concurrentOpenClosesOnlyOnce() = runLedger { store ->
         val s = store.setInterest(parent, store.read(), false, 1200)
         store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")

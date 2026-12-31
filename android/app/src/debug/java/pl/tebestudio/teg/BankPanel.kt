@@ -6,6 +6,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -18,16 +21,22 @@ val LocalCurrency = staticCompositionLocalOf { "PLN" }
 @Composable
 fun money(minor: Long): String {
     val code = LocalCurrency.current
-    return remember(code, minor, java.util.Locale.getDefault()) { NumberFormat.getCurrencyInstance().apply {
-    currency = Currency.getInstance(code)
-    minimumFractionDigits = 2
-    maximumFractionDigits = 2
-    }.format(BigDecimal.valueOf(minor, 2)) }
+    val formatter = remember(code, java.util.Locale.getDefault()) {
+        NumberFormat.getCurrencyInstance().apply {
+            currency = Currency.getInstance(code)
+            minimumFractionDigits = 2
+            maximumFractionDigits = 2
+        }
+    }
+    return formatter.format(BigDecimal.valueOf(minor, 2))
 }
 
 @Composable
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 fun NumericField(value: String, label: Int, decimal: Boolean = false, change: (String) -> Unit) {
-    OutlinedTextField(value, change, singleLine = true, label = {
+    val field = if (label == R.string.apr_input) Modifier.semantics { testTagsAsResourceId = true }
+        .testTag("savings_rate") else Modifier
+    OutlinedTextField(value, change, modifier = field, singleLine = true, label = {
         Text(if (label in listOf(R.string.packet_money, R.string.cash_amount, R.string.target))
             stringResource(label, LocalCurrency.current) else stringResource(label))
     },
@@ -72,6 +81,8 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
     val parent = actor == DemoProfile.PARENT
     Text(stringResource(R.string.allocated, money(s.allocated)))
     Text(stringResource(R.string.cash_balance, money(s.available), money(s.reserved)))
+    SavingsPanel(actor, s, store, update)
+    if (s.savings?.blocked != null) return
     if (s.child.active && parent) ApprovalSettings(s, store, update)
     if (s.child.active && actor != DemoProfile.SECOND) CashPanel(actor, s, store, update)
     Text(stringResource(R.string.free_points, s.availablePoints))

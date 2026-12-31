@@ -113,4 +113,26 @@
     <string name="family_summary">%1$s · %2$s · local simulation</string>
     <string name="local_notice">Use fictional data only. Profiles and time are simulated locally. No device pairing or cloud sync.</string>
     <string name="first_child">Add a child to open their accounts.</string>
+    <string name="interest">Savings interest</string>
+    <string name="current_apr">Annual rate: %1$s · %2$s</string>
+    <string name="next_apr">%1$s from %2$s</string>
+    <string name="interest_details">Rates and monthly credits</string>
+    <string name="interest_help">Interest uses each day’s full closing balance, including reserved funds and goals. It is credited on the first day of the next month when the account reopens or a transaction starts.</string>
+    <string name="individual_help">Enter 0 to turn off interest for this child. The family rate applies when no override is set.</string>
+    <string name="family_help">Applies to all children without their own rate.</string>
+    <string name="apr_input">Annual rate (%)</string>
+    <string name="invalid_apr">Enter 0 to 100 with up to two decimal places.</string>
+    <string name="save_from">Save from %1$s</string>
+    <string name="inherit_apr">Use family rate from %1$s</string>
+    <string name="rate_history">Rate changes</string>
+    <string name="no_changes">No rate changes yet.</string>
+    <string name="rate_log">%1$s · %2$s · %3$s</string>
+    <string name="inherited">Inherit</string>
+    <string name="closed_months">Settled months</string>
+    <string name="no_periods">No closed months yet.</string>
+    <string name="month_log">%1$s · Closing balance %2$s · Interest %3$s</string>
+    <string name="clock_block">The device date moved backwards. Writes are paused. Check the date and reopen this account.</string>
+    <string name="limit_block">Interest would exceed the balance limit. The month is still open and account changes are blocked.</string>
+    <string name="child_apr">Child rate</string>
+    <string name="family_apr">Family rate</string>
 </resources>
