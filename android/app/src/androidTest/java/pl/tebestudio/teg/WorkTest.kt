@@ -33,6 +33,22 @@ class WorkTest {
         } finally { context.deleteDatabase(name) }
     }
 
+    @Test fun onlyConfirmedIntervalsCountTowardWorkBadge() = fixture(WorkRule("Test", 7)) { db, t ->
+        var s = db.enableBadges(owner, db.read(), true)
+        s = db.defineBadge(owner, s, null, BadgeRule("Test", Criterion.WORK_TIME, 60000))
+        s = db.act(child, t, s)
+        time = time.plusSeconds(45)
+        s = db.act(child, t, s)
+        time = time.plusSeconds(1500)
+        s = db.act(owner, t, s)
+        assertEquals(45000L, s.badges.list.last().progress)
+        s = db.act(child, t, s)
+        time = time.plusSeconds(15)
+        s = db.act(child, t, s)
+        assertNull(s.badges.list.last().earned)
+        assertNotNull(db.act(owner, t, s).badges.list.last().earned)
+    }
+
     @Test fun correctionsKeepClockAndLockUntilExpiry() =
         fixture(WorkRule("Test", 10, exclusive = true, minutes = 60)) { db, t ->
             var s = db.act(child, t, db.read())

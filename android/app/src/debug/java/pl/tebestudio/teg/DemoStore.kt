@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 17), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 18), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -31,6 +31,7 @@ class DemoStore(
         db.addDailyLimits()
         db.addWork()
         db.addGrowth()
+        db.addBadges()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -55,6 +56,7 @@ class DemoStore(
         if (oldVersion < 15) db.addDailyLimits()
         if (oldVersion < 16) db.addWork()
         if (oldVersion < 17) db.addGrowth()
+        if (oldVersion < 18) db.addBadges()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -150,8 +152,9 @@ class DemoStore(
     fun read(childId: Long = 1): DemoAccounts = transaction { db ->
         val now = clock.instant()
         db.expireWork(now)
+        val before = if (db.badges(childId).enabled) read(db, childId, now) else null
         val block = db.closeMonths(childId, now)
-        collectOverdue(db, read(db, childId, now, block), now)
+        finish(db, before, read(db, childId, now, block), now)
     }
 
     private fun read(db: SQLiteDatabase, childId: Long, now: Instant = clock.instant(),
@@ -222,7 +225,7 @@ class DemoStore(
             revision, child, version, Policies(db.rate(0), db.rate(childId)), requests, db.goals(childId),
             db.approvalPolicy(childId), savings, limit, db.loans(requests), canSend,
             if (canSend && child.active) db.recipients(childId) else emptyList(),
-            db.workBoard(childId, savings?.today, steps), db.growth(childId))
+            db.workBoard(childId, savings?.today, steps), db.growth(childId), db.badges(childId))
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -256,11 +259,16 @@ class DemoStore(
             }
             if (!before.accepts(actor) || before.copy(savings = sameDayView) != expected) return@transaction before
             val block = db.closeMonths(id, now)
-            val settled = collectOverdue(db, read(db, id, now, block), now)
+            val settled = finish(db, before, read(db, id, now, block), now)
             if (block != null) return@transaction settled
             write(db, settled, now)
-            collectOverdue(db, read(db, id, now), now)
+            finish(db, settled, read(db, id, now), now)
         }
+
+    private fun finish(db: SQLiteDatabase, before: DemoAccounts?, current: DemoAccounts, now: Instant): DemoAccounts {
+        val after = collectOverdue(db, current, now)
+        return if (before != null && db.evaluateBadges(before, after, now)) read(db, after.child.id, now) else after
+    }
 
     // Only the signed arrears policy authorizes deductions. Use the family's day
     // after savings closure; never debit ordinary holds or goal allocations.
@@ -410,6 +418,58 @@ class DemoStore(
             if (actor != DemoProfile.PARENT || !validText(reason, 1000) ||
                 points !in 1..(1_000_000_000L - s.points)) return@change
             db.append(s, DemoEvent("growth/bonus", points, 0, reviewer = OWNER), reason)
+        }
+
+    fun enableBadges(actor: DemoProfile, expected: DemoAccounts, enabled: Boolean) =
+        change(actor, expected) { db, s ->
+            if (actor != DemoProfile.PARENT || enabled == s.badges.enabled) return@change
+            db.execSQL("UPDATE children SET badges=?,version=version+1 WHERE id=?", arrayOf(if (enabled) 1 else 0,s.child.id))
+            if (enabled && s.badges.list.isEmpty()) {
+                db.execSQL("INSERT INTO badges(child,name,criterion,threshold,points,icon) VALUES(?,'','FIRST',1,0,0)",
+                    arrayOf(s.child.id))
+            }
+        }
+
+    fun defineBadge(actor: DemoProfile, expected: DemoAccounts, id: Long?, rule: BadgeRule) =
+        change(actor, expected) { db, s ->
+            if (actor != DemoProfile.PARENT || !s.badges.enabled || !rule.valid) return@change
+            val name = normalized(rule.name)
+            if (id == null) {
+                db.execSQL("""INSERT INTO badges(child,name,criterion,threshold,points,icon) VALUES(?,?,?,?,?,?)""",
+                    arrayOf(s.child.id,name,rule.criterion.name,rule.threshold,rule.reward,rule.icon))
+            } else {
+                val old = s.badges.list.singleOrNull { it.id == id } ?: return@change
+                val keep = old.rule.criterion == rule.criterion
+                db.execSQL("""UPDATE badges SET name=?,criterion=?,threshold=?,points=?,icon=?,progress=? WHERE id=?""",
+                    arrayOf(name,rule.criterion.name,rule.threshold,rule.reward,rule.icon,if (keep) old.progress else 0L,id))
+            }
+        }
+
+    fun manualBadge(actor: DemoProfile, expected: DemoAccounts, id: Long) =
+        changeAt(actor, expected) { db, s, now ->
+            if (actor == DemoProfile.PARENT && s.badges.enabled &&
+                s.badges.list.any { it.id == id && it.earned == null && it.rule.criterion == Criterion.MANUAL })
+                db.grantBadge(id, now)
+        }
+
+    fun flagBadge(actor: DemoProfile, expected: DemoAccounts, id: Long, flagged: Boolean) =
+        change(actor, expected) { db, s ->
+            if ((flagged || actor == DemoProfile.PARENT) && actor != DemoProfile.SECOND &&
+                s.badges.list.any { it.id == id && it.earned != null })
+                db.execSQL("UPDATE badges SET flagged=? WHERE id=?", arrayOf(if (flagged) 1 else 0,id))
+        }
+
+    fun badgeReward(actor: DemoProfile, expected: DemoAccounts, id: Long, accept: Boolean) =
+        changeAt(actor, expected) { db, s, now ->
+            if (actor != DemoProfile.PARENT) return@changeAt
+            val badge = s.badges.list.singleOrNull { it.id == id && it.decision == RewardState.WAITING }
+                ?: return@changeAt
+            if (accept) {
+                if (badge.reward !in 1..(1_000_000_000L - s.points)) return@changeAt
+                db.append(s, DemoEvent("growth/badge/$id", badge.reward, 0, reviewer = OWNER), badge.rule.name)
+            }
+            val result = if (accept) RewardState.ACCEPTED else RewardState.DECLINED
+            db.execSQL("UPDATE badges SET decision=?,decided=? WHERE id=?", arrayOf(result.name,now.toEpochMilli(),id))
         }
 
     fun configure(actor: DemoProfile, expected: DemoAccounts, individual: Boolean, rate: Rate?) =
@@ -597,13 +657,15 @@ class DemoStore(
         val reversal = if (posted && request.kind == Kind.CORRECTION) state.reversal(request) ?: return@changeAt else null
         if (posted && (request.kind == Kind.TRANSFER || reversal?.original?.kind == Kind.TRANSFER)) {
             val to = request.recipient ?: return@changeAt
-            if (to !in db.recipients(state.child.id) || db.closeMonths(to.id, now) != null) return@changeAt
-            val receiver = collectOverdue(db, read(db, to.id, now), now)
+            if (to !in db.recipients(state.child.id)) return@changeAt
+            val prior = read(db, to.id, now)
+            if (db.closeMonths(to.id, now) != null) return@changeAt
+            val receiver = finish(db, prior, read(db, to.id, now), now)
             val incoming = if (reversal == null) request.amount else -request.amount
             if (incoming !in -receiver.available..(MAX_BALANCE - receiver.minor)) return@changeAt
             // Both entries and the request commit in this single SQLite transaction.
             db.append(receiver, DemoEvent(request.kind.name + "/RECEIVED", 0, incoming, id, reviewer = reviewer))
-            collectOverdue(db, read(db, to.id, now), now)
+            finish(db, receiver, read(db, to.id, now), now)
         }
         db.execSQL("UPDATE requests SET stage=?, approvals=? WHERE id=?", arrayOf(stage.name, approvals, id))
         reversal?.loan?.let {

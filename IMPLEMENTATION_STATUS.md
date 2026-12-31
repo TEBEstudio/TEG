@@ -31,7 +31,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 25 | Pożyczki | Obliczenia JVM, ręczne spłaty i potrącenia SQLite PASS. Pełny odbiór NOT RUN |
 | 26 | Cele oszczędnościowe | Dwa tryby, alokacje, zwolnienie, zakup i archiwizacja w debug. Pełny odbiór NOT RUN |
 | 27 | XP i poziomy | Opcjonalne XP, progi i nazwy, informacja o zmianie. GrowthTest PASS na API 36, odbiór NOT RUN |
-| 28 | Osiągnięcia | NOT RUN |
+| 28 | Osiągnięcia | Osiem kryteriów R07, rozdzielenie punktów od zdobycia, flaga przeglądu. Testy SQLite PASS na API 36, odbiór NOT RUN |
 | 29 | Zdjęcia | NOT RUN |
 | 30 | Komentarze | NOT RUN |
 | 31 | Kopie zapasowe | NOT RUN |

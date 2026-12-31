@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Po 5568f25 Gradle offline `testDebugUnitTest` 17/17 oraz `connectedDebugAndroidTest` BadgeTest, GrowthTest, LoanLedgerTest, TransferTest i WorkTest 27/27 API 36. Odznaki, w tym zgoda po wyłączeniu, zmiana definicji, odrzucenie i równoczesna akceptacja.
+
 Po 82e42eb Gradle offline `testDebugUnitTest` 17/17 oraz `connectedDebugAndroidTest` GrowthTest, SavingsLedgerTest i WorkTest 18/18 API 36. XP 9→10, wyłączenie przed decyzją, bezpłatne wykonanie, zmiana progów, wymiana, odmowa i ponowienie premii.
 
 Po 0bb38d2 Gradle offline `testDebugUnitTest` 17/17 oraz `connectedDebugAndroidTest` z filtrem NavigationTest#familyTaskFromCatalogToReviewAndHistory 1/1 API 36.

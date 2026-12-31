@@ -277,4 +277,5 @@
     <string name="bonus_confirm">Potwierdź premię</string>
     <string name="xp_step">Poziom %1$d</string>
     <string name="xp_invalid">Sprawdź wartości progów i nazwy.</string>
+    <string name="badge_reward">Nagroda za odznakę</string>
 </resources>

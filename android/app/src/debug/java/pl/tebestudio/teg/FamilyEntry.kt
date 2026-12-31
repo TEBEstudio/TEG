@@ -125,7 +125,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                 FilterChip(panel == 0, { panel = 0 }, label = { Text(stringResource(R.string.tasks)) })
                 FilterChip(panel == 2, { panel = 2 }, label = { Text(stringResource(R.string.goals)) })
                 FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })
-                if (parent || snapshot.growth.enabled) FilterChip(panel == 3, { panel = 3 },
+                if (parent || snapshot.growth.enabled || snapshot.badges.enabled) FilterChip(panel == 3, { panel = 3 },
                     label = { Text(stringResource(R.string.growth)) })
             }
             Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
@@ -165,7 +165,8 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                         Text(stringResource(R.string.history_row, task.title(run?.title.orEmpty()),
                             event.points, money(event.minor)))
                     } else {
-                        val label = when (event.source) {
+                        val label = when (event.source.substringBeforeLast("/").takeIf { it == "growth/badge" } ?: event.source) {
+                            "growth/badge" -> R.string.badge_reward
                             "CORRECTION/POSTED" -> R.string.correction
                             "growth/bonus" -> R.string.bonus
                             "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record

@@ -277,4 +277,5 @@
     <string name="bonus_confirm">Confirm bonus</string>
     <string name="xp_step">Level %1$d</string>
     <string name="xp_invalid">Check the thresholds and names.</string>
+    <string name="badge_reward">Badge reward</string>
 </resources>

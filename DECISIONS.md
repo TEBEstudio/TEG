@@ -1,5 +1,7 @@
 # Decyzje realizacyjne
 
+SQLite v18. Odznaki opcjonalne na profilu dziecka, osiem kryteriów R07. Jeden identyfikator definicji, jedno zdobycie, pierwotna kwota do decyzji po zdobyciu niezależnie od późniejszych edycji. Osiągnięcie i nagroda punktowa to odrębne decyzje. Odrzucenie zostawia odznakę. Wstrzymanie nowych odznak nie anuluje oczekującej nagrody. Postęp z nowych potwierdzonych zdarzeń w okresie włączenia. Bez porównań profili.
+
 SQLite v17. XP są opcjonalne dla każdego dziecka. Wpis XP jest unikalny dla zatwierdzonego wykonania, bez względu na stawkę. Próg początkowy 0, domyślne progi R07, własne nazwy i progi. Zmiana poziomu nie zmienia XP. Dziecko potwierdza odczyt informacji o zmianie. Premia jest osobnym dodatnim wpisem z uzasadnieniem, autorem i czasem.
 
 SQLite v16. Rozpoczęcie zapisuje niezależne wykonanie pod identyfikatorem pierwszego zdarzenia. Wykonanie zachowuje tytuł, opis, stawkę, dzień startu, wyłączność, czas i zgodę na brak wynagrodzenia. Wyczerpany limit blokuje płatny start. Oczekujące wykonania i poprawki zachowują rezerwację, tylko praca zajmuje miejsce aktywności dziecka. Przy odczycie rachunku i przed operacją lokalny zegar symulacji rozlicza wygaśnięcia. Brak dowodu zaufanego czasu. Migracja odtwarza pojedyncze starsze wykonania z dziennika bez tworzenia nagród ani sztucznych dat.
