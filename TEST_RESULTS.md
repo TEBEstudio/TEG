@@ -19,3 +19,5 @@
 - G01–14: NOT RUN
 - Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN
 - Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)
+
+PeriodMath: nowe testy JVM NOT RUN; Android build NOT RUN dla tego checkpointu.

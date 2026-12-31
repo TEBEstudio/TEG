@@ -59,3 +59,5 @@ Regresja po dodaniu grup testowych PASS na API 36. 5 testów JVM i 17 Android, w
 
 ## Zmiana kolejności DEC-035
 Cel bieżący: Beta rodzica-założyciela na jednym urządzeniu. Wprowadzić osobny licznik odbioru funkcji właściciela na podstawie wymagań MVP; nie zmieniać licznika 35 etapów bez nowych dowodów. Połączenia innych urządzeń odroczone do jawnego odbioru bety. Wyniki dotychczasowe bez zmian.
+
+Etapy 24–25: dodano czysty Kotlin ACT/ACT, miesięczne HALF_UP, harmonogram kapitału, rozliczenie reszty i podział spłaty. Integracja SQLite i UI oraz testy wykonawcze nadal otwarte.

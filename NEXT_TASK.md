@@ -38,3 +38,6 @@ Dyspozycja właściciela: dopracować do gotowości testowej wszystkie funkcje r
 
 ### Kolejny pakiet
 Wznów od checkpointu 570865606e035088431b22ca0a1189cbddc48840. Rozliczenia okresowe i odsetki, pożyczki, następnie pozostałe brakujące funkcje rodzica z zakresu powyżej. Równolegle zastąp wymóg gotowej rodziny syntetycznej kreatorem nowej lokalnej rodziny. Przygotuj listę odbiorową właściciela i uzupełniaj ją w każdym pakiecie. Dotychczasowe dowody zachowaj; nie wprowadzaj fikcyjnych wyników. Integracja wielourządzeniowa odroczona do akceptacji Beta rodzica.
+
+
+Checkpoint: dodano PeriodMath i wektory JVM. Następne: chronologiczne daty księgi i stopy, atomowe zamykanie miesięcy oraz panel odsetek; potem pożyczki. Sam silnik obliczeń nie jest jeszcze funkcją UI.
