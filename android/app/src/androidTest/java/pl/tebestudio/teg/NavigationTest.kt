@@ -69,7 +69,7 @@ class NavigationTest {
     private val name = "local-family.db"
     private val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
     private val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
-    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest")
+    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest", "GrowthTest")
 
     private fun prepareFamily() {
         val owner = DemoProfile.PARENT
@@ -115,6 +115,35 @@ class NavigationTest {
             click(context.getString(R.string.switch_profile), backward)
         }
         find(context.getString(R.string.parent))
+    }
+
+    @Test fun manualBadgeRequiresIndependentPointDecision() {
+        prepareFamily()
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            openProfile(true, 6)
+            tap(R.string.growth)
+            tap(R.string.enable_xp)
+            tap(R.string.enable_badges)
+            tap(R.string.badge_create)
+            fill("badge_name", "BadgeA")
+            fill("badge_amount", "8")
+            tap(R.string.save)
+            tap(R.string.badge_award)
+            find(context.getString(R.string.badge_pending, 8L), forward)
+            DemoStore(context, name, demo = false).use { assertTrue(it.read(6).points == 0L) }
+            tap(R.string.badge_approve)
+            leave(true)
+            openProfile(false, 6)
+            tap(R.string.growth)
+            find(context.getString(R.string.badge_paid_reward, 8L), forward)
+            DemoStore(context, name, demo = false).use { db ->
+                val s = db.read(6)
+                assertTrue(s.points == 8L && s.growth.enabled && s.growth.xp == 0)
+                assertTrue(s.history.single().reason == "BadgeA")
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
     @Test fun familyTaskFromCatalogToReviewAndHistory() {

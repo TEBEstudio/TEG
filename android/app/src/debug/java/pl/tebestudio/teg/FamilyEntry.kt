@@ -165,7 +165,8 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                         Text(stringResource(R.string.history_row, task.title(run?.title.orEmpty()),
                             event.points, money(event.minor)))
                     } else {
-                        val label = when (event.source.substringBeforeLast("/").takeIf { it == "growth/badge" } ?: event.source) {
+                        val category = if (event.source.startsWith("growth/badge/")) "growth/badge" else event.source
+                        val label = when (category) {
                             "growth/badge" -> R.string.badge_reward
                             "CORRECTION/POSTED" -> R.string.correction
                             "growth/bonus" -> R.string.bonus

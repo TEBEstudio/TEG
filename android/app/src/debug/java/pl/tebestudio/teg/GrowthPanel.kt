@@ -35,6 +35,7 @@ fun GrowthPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: S
         }
         if (owner) LevelsEditor(g.levels) { levels -> update { store.levels(actor, s, true, levels) } }
     }
+    BadgePanel(actor, s, store, update)
     if (owner) BonusEditor(s, store, update)
 }
 

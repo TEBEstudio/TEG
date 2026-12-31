@@ -68,6 +68,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+Zakładka Rozwój obejmuje XP, premie, edycję i przyznawanie odznak oraz osobną decyzję o nagrodzie. W pierwszej regresji 0.3.0-dev przeszło 17 testów JVM i 66 Android API 36.
+
 WorkPanel EN/PL udostępnia rodzicowi edytor katalogu i stawki dziecka, kolejkę oraz decyzje z powodem. Dziecko ma opcję pracy bez punktów po wyraźnej zgodzie, zgłoszenie z komentarzem, poprawki i wycofanie. Wspólna historia wybranego profilu przechowuje odcinki pracy i przyznane punkty.
 
 FR-TASK-01–04/06–07, BR6-08–17, R02. SQLite v16 rozdziela definicję od przebiegu wykonania, obsługuje wspólne i indywidualne limity, rezerwacje, wyłączność i wiele odcinków pracy. WorkTest 4/4 na API 36 obejmuje też wyścig o zadanie i wycofanie księgowania po błędzie. Dowód częściowy.

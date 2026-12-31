@@ -4,7 +4,7 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
-- M4-02. XP i premie od 5568f25. Obsługa odznak i nagród w SQLite v18. Dokończyć ekran, sprawdzić regresję i aktualizację wersji testowej.
+- M4-02. XP i premie od 5568f25, mechanizmy odznak od d2baca1. W Rozwoju włącz poziomy i odznaki, utwórz własną odznakę z nagrodą 8 pkt, przyznaj, potwierdź osobno punkty i sprawdź perspektywę dziecka. Następnie FR-TASK-08 i test aktualizacji.
 
 - M2-01–03, SQLite v16 od 0bb38d2. Katalog rodzinny, stawki, limity, wykonania, kolejka, komentarz przy zgłoszeniu i historia są połączone. Zachować APK 0.2.0-dev. Kolejny zakres to rozwój dziecka FR-GROW oraz propozycje i zdjęcia.
 
