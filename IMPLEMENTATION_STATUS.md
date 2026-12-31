@@ -15,7 +15,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 9 | Parowanie dziecka | NOT RUN |
 | 10 | Panel rodzica | Częściowo w debug; pełny odbiór NOT RUN |
 | 11 | Panel dziecka | Częściowo w debug; pełny odbiór NOT RUN |
-| 12 | Członkowie rodziny | NOT RUN |
+| 12 | Członkowie rodziny | Profile lokalne, edycja i dezaktywacja w debug. Pełny odbiór NOT RUN |
 | 13 | Katalog zadań | Częściowo w debug; pełny odbiór NOT RUN |
 | 14 | Start zadania | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 15 | Realizacja i zakończenie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |

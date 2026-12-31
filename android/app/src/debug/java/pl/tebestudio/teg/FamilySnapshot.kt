@@ -1,6 +1,19 @@
 package pl.tebestudio.teg
 
-enum class DemoProfile { PARENT, CHILD }
+/** Synthetic identities only. There is no remote authentication in this build. */
+data class DemoProfile private constructor(val childId: Long?) {
+    companion object {
+        val PARENT = DemoProfile(null)
+        val CHILD = child(1)
+        fun child(id: Long) = DemoProfile(id)
+    }
+}
+
+data class Child(val id: Long, val name: String, val year: Int?, val avatar: String?, val active: Boolean)
+val avatars = listOf("🐱", "🐶", "🐢", "🐼", "🦊", "🐬")
+
+fun normalized(input: String) = java.text.Normalizer.normalize(input.trim(), java.text.Normalizer.Form.NFC)
+
 enum class TaskState { AVAILABLE, ACTIVE, SUBMITTED, RETURNED, REJECTED, APPROVED }
 enum class Review { APPROVE, RETURN, REJECT }
 enum class DemoTask(val points: Long) { PLANTS(10), TABLE(5) }
@@ -15,11 +28,11 @@ data class FamilySnapshot(
     fun advance(profile: DemoProfile, task: DemoTask, review: Review = Review.APPROVE, reward: Long = task.points): FamilySnapshot {
         val next = when (state(task)) {
             TaskState.AVAILABLE, TaskState.RETURNED -> {
-                if (profile != DemoProfile.CHILD || TaskState.ACTIVE in states.values) return this
+                if (profile.childId == null || TaskState.ACTIVE in states.values) return this
                 TaskState.ACTIVE
             }
             TaskState.ACTIVE -> {
-                if (profile != DemoProfile.CHILD) return this
+                if (profile.childId == null) return this
                 TaskState.SUBMITTED
             }
             TaskState.SUBMITTED -> {
@@ -40,7 +53,7 @@ data class FamilySnapshot(
 }
 
 fun validText(input: String, max: Int): Boolean {
-    val normalized = java.text.Normalizer.normalize(input.trim(), java.text.Normalizer.Form.NFC)
+    val normalized = normalized(input)
     return normalized.isNotEmpty() && normalized.codePointCount(0, normalized.length) <= max &&
         normalized.codePoints().noneMatch { it in 0xD800..0xDFFF }
 }

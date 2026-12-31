@@ -23,31 +23,64 @@ fun FamilyEntry() {
     val context = LocalContext.current
     val store = remember(context) { DemoStore(context) }
     DisposableEffect(store) { onDispose { store.close() } }
-    var accounts by remember(store) { mutableStateOf(store.read()) }
-    var profile by rememberSaveable { mutableStateOf<DemoProfile?>(null) }
+    var children by remember(store) { mutableStateOf(store.children()) }
+    var parent by rememberSaveable { mutableStateOf(false) }
+    var selected by rememberSaveable { mutableStateOf<Long?>(null) }
     var failed by remember { mutableStateOf(false) }
-    BackHandler(profile != null) { profile = null }
+    fun back() {
+        if (selected != null) selected = null else parent = false
+        failed = false
+    }
+    BackHandler(parent || selected != null) { back() }
+    key(parent, selected) {
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
         Text(stringResource(R.string.demo_family), style = MaterialTheme.typography.titleLarge)
-        val actor = profile
-        if (actor == null) {
-            for (p in DemoProfile.values()) {
-                Button(onClick = { profile = p }) { Text(stringResource(p.label())) }
+        if (failed) Text(stringResource(R.string.save_error), color = MaterialTheme.colorScheme.error)
+        val id = selected
+        val roster = children
+        fun save(child: Child) {
+            try {
+                failed = !store.saveChild(DemoProfile.PARENT, roster, child)
+                children = store.children()
+            } catch (_: SQLiteException) { failed = true }
+        }
+        if (id == null) {
+            if (parent) {
+                TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
+                Text(stringResource(R.string.manage_children), style = MaterialTheme.typography.titleLarge)
+                if (roster.size < 10) ChildEditor(save = ::save)
+            } else Button(onClick = { parent = true }) { Text(stringResource(R.string.parent)) }
+            for (child in roster) key(child) {
+                if (child.active || parent) Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp)) {
+                        Button(onClick = { selected = child.id }) { Text(child.displayName()) }
+                        if (parent) {
+                            ChildEditor(child, ::save)
+                            TextButton(onClick = { save(child.copy(active = !child.active)) }) {
+                                Text(stringResource(if (child.active) R.string.deactivate else R.string.reactivate))
+                            }
+                        }
+                    }
+                }
             }
             return@Column
         }
-        Text(stringResource(actor.label()), style = MaterialTheme.typography.headlineSmall)
+        val actor = if (parent) DemoProfile.PARENT else DemoProfile.child(id)
+        var accounts by remember(store, id) { mutableStateOf(store.read(id)) }
         val snapshot = accounts
-        val apply: (DemoTask?) -> Unit = { task ->
+        TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
+        Text(stringResource(actor.label()), style = MaterialTheme.typography.titleMedium)
+        Text(snapshot.child.displayName(), style = MaterialTheme.typography.headlineSmall)
+        fun update(write: () -> DemoAccounts) {
             try {
-                accounts = store.act(actor, task, snapshot)
-                failed = false
+                accounts = write()
+                failed = accounts == snapshot
             } catch (_: SQLiteException) { failed = true }
         }
-        if (failed) Text(stringResource(R.string.save_error))
-        for (task in DemoTask.values()) {
+        if (!snapshot.child.active) Text(stringResource(R.string.inactive))
+        if (snapshot.child.active) for (task in DemoTask.values()) {
             val state = snapshot.family.state(task)
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
@@ -66,13 +99,13 @@ fun FamilyEntry() {
                     Text(stringResource(label))
                     snapshot.notes[task]?.let { Text(it) }
                     if (actor == DemoProfile.PARENT && state == TaskState.AVAILABLE) {
-                        CatalogEditor(title, reward) { item -> accounts = store.edit(actor, task, item) }
+                        CatalogEditor(title, reward) { item -> update { store.edit(actor, task, item, snapshot) } }
                     }
                     if (actor == DemoProfile.PARENT && state == TaskState.SUBMITTED) {
-                        ReviewActions { review, reason -> accounts = store.act(actor, task, snapshot, review, reason) }
+                        ReviewActions { review, reason -> update { store.act(actor, task, snapshot, review, reason) } }
                     }
                     if (snapshot.family.advance(actor, task) != snapshot.family) {
-                        Button(onClick = { apply(task) }) { Text(stringResource(action)) }
+                        Button(onClick = { update { store.act(actor, task, snapshot) } }) { Text(stringResource(action)) }
                     }
                 }
             }
@@ -84,9 +117,9 @@ fun FamilyEntry() {
             Exchange.POSTED -> Text(stringResource(R.string.posted_exchange))
             Exchange.NONE -> Unit
         }
-        if (snapshot.exchangeEvent(actor) != null) {
-            Button(onClick = { apply(null) }) {
-                Text(stringResource(if (actor == DemoProfile.CHILD) R.string.request_exchange else R.string.accept_exchange))
+        if (snapshot.child.active && snapshot.exchangeEvent(actor) != null) {
+            Button(onClick = { update { store.act(actor, null, snapshot) } }) {
+                Text(stringResource(if (!parent) R.string.request_exchange else R.string.accept_exchange))
             }
         }
         if (snapshot.history.isNotEmpty()) {
@@ -102,11 +135,11 @@ fun FamilyEntry() {
                     currency.format(BigDecimal.valueOf(event.minor, 2))))
             }
         }
-        TextButton(onClick = { profile = null }) { Text(stringResource(R.string.switch_profile)) }
+    }
     }
 }
 
-private fun DemoProfile.label() = if (this == DemoProfile.CHILD) R.string.child else R.string.parent
+private fun DemoProfile.label() = if (childId != null) R.string.child else R.string.parent
 
 @Composable
 private fun ReviewActions(save: (Review, String) -> Unit) {
