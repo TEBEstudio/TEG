@@ -64,5 +64,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 [Odbiór właściciela według DEC-035](BETA_PARENT.md) — 0/20 scenariuszy. Licznik 35 etapów bez zmian.
 
+### Kapitalizacja ACT/ACT
+SQLite v8, historia stóp, daty i rozliczanie miesięcy. Zegar lokalny wyłącznie do symulacji. R08, BR6-19–25.
+
 ### Kreator rodziny
 SQLite v7, nowa rodzina bez dzieci, osobna baza demo, cztery waluty i potwierdzenie strefy. Etap 6 częściowo sprawdzony.

@@ -9,6 +9,8 @@ Roboczy adapter debug: stały rodzic, jedno dziecko i dwa jednorazowe zadania. N
 Roboczy scenariusz finansowy debug: jedna wymiana 10 pkt za 100 groszy, jeden rodzic zatwierdzający. Waluta i kurs to dane przykładowe.
 
 ## Rozwinięcie adaptera po c23aa7b (P, wyłącznie GO-DEV)
+SQLite v8 przechowuje dzień efektywny i chwilę zapisu osobno. Zapisy bez dat pozostają saldem otwarcia. Oprocentowanie startuje od zera. Zmiany stopy obowiązują od jutra w potwierdzonej strefie, indywidualne zero wyłącza naliczanie, brak wyjątku przywraca dziedziczenie. Odczyt rachunku i operacja rozliczają zaległe miesiące chronologicznie pod blokadą transakcji. Unikalna para dziecko i miesiąc chroni przed powtórką, wynik zerowy nie dodaje zdarzenia księgowego. Przy limicie zatrzymujemy się na otwartym miesiącu. Zegar jest wstrzykiwany do symulacji. Wykrycie cofnięcia dnia blokuje zapis, ale nie dowodzi wiarygodności zegara urządzenia.
+
 SQLite v7 rozdziela nową rodzinę w local-family.db od opcjonalnej synthetic-family.db. Kreator wymaga potwierdzenia strefy IANA i wyboru waluty z BR6-49. Waluta jest stała po utworzeniu w tym wariancie. Dane demo pozostają w PLN. Utworzenie rodziny nie dodaje profili dzieci. Obie bazy służą wyłącznie do danych fikcyjnych na jednym urządzeniu.
 
 SQLite v6 dodaje ustawiane przez właściciela rodzinne progi pojedynczych operacji per typ. Wymóg działa powyżej progu, pozostaje po złagodzeniu i podlega weryfikacji przed wydaniem. Dwa identyfikatory dorosłych symulują rozdział zgód. Drugi rodzic może rozpatrywać wnioski po upoważnieniu. Cofnięcie upoważnienia cofa jego niezakończone zgody, nie zwalnia rezerwacji. Bez zaufanej tożsamości i czasu brak dowodu rozdziału osób w produkcji oraz opcjonalnej agregacji dziennej.

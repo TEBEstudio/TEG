@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+Kapitalizacja ACT/ACT — gradle --offline testDebugUnitTest connectedDebugAndroidTest PASS. JVM 13/13, API 36 23/23, w tym 5 SavingsLedgerTest.
+
 Kreator rodziny — gradle --offline testDebugUnitTest assembleDebugAndroidTest oraz connectedDebugAndroidTest. JVM 10/10 i API 36 18/18 PASS po poprawieniu synchronizacji wejścia do demo.
 
 2026-12-31 13:32 +01:00

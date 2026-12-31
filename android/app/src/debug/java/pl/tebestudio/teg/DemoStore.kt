@@ -4,13 +4,15 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import java.time.Instant
+import java.time.LocalDate
 
 class DemoStore(
     context: Context,
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 7), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 8), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -19,6 +21,7 @@ class DemoStore(
         db.addGoals()
         db.addApprovals()
         db.addFamily()
+        db.addSavings()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -33,6 +36,7 @@ class DemoStore(
         if (oldVersion < 5) db.addGoals()
         if (oldVersion < 6) db.addApprovals()
         if (oldVersion < 7) db.addFamily()
+        if (oldVersion < 8) db.addSavings()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -58,8 +62,11 @@ class DemoStore(
     override fun createFamily(actor: DemoProfile, settings: FamilySettings): Boolean = transaction { db ->
         if (actor != DemoProfile.PARENT || db.settings() != null || !settings.valid ||
             (demo && settings.currency != "PLN")) return@transaction false
-        db.execSQL("INSERT INTO family VALUES(1,?,?,?,?,?)", arrayOf(
+        db.execSQL("INSERT INTO family(id,name,owner,currency,zone,created) VALUES(1,?,?,?,?,?)", arrayOf(
             normalized(settings.name), normalized(settings.owner), settings.currency, settings.zone, clock.millis()))
+        val opened = requireNotNull(db.businessDay(clock.instant())).toString()
+        db.execSQL("UPDATE family SET latestDay=?", arrayOf(opened))
+        db.execSQL("UPDATE children SET opened=? WHERE opened IS NULL", arrayOf(opened))
         true
     }
 
@@ -87,6 +94,7 @@ class DemoStore(
         if (child.year != null && child.year !in 1000..java.time.Year.now().value) return@transaction false
         if (child.avatar != null && child.avatar !in avatars) return@transaction false
         val values = ContentValues().apply {
+            if (old == null) put("opened", db.businessDay(clock.instant())?.toString())
             put("name", normalized(child.name))
             put("year", child.year)
             put("avatar", child.avatar)
@@ -100,9 +108,18 @@ class DemoStore(
         true
     }
 
-    fun read(childId: Long = 1): DemoAccounts = transaction { read(it, childId) }
+    fun read(childId: Long = 1): DemoAccounts = transaction { db ->
+        val now = clock.instant()
+        val block = db.closeMonths(childId, now)
+        read(db, childId, now, block)
+    }
 
-    private fun read(db: SQLiteDatabase, childId: Long): DemoAccounts {
+    private fun read(db: SQLiteDatabase, childId: Long, now: Instant = clock.instant(),
+                     blocked: InterestBlock? = null): DemoAccounts {
+        val savings = db.businessDay(now)?.let { day ->
+            val plan = db.savings(childId, day)
+            if (blocked == null) plan else plan.copy(blocked = blocked)
+        }
         val args = arrayOf(childId.toString())
         val child = children(db).single { it.id == childId }
         val version = db.rawQuery("SELECT version FROM children WHERE id=?", args).use { it.moveToFirst(); it.getLong(0) }
@@ -117,17 +134,19 @@ class DemoStore(
         val history = mutableListOf<DemoEvent>()
         var balance = 0L
         var money = 0L
-        db.rawQuery("SELECT source, points, minor, note, id, request, goal FROM events WHERE child=? ORDER BY id", args).use { rows ->
+        db.rawQuery("SELECT source, points, minor, note, id, request, goal, effective, recorded FROM events WHERE child=? ORDER BY id", args).use { rows ->
             while (rows.moveToNext()) {
                 revision = rows.getLong(4)
                 val source = rows.getString(0).substringBefore("#")
                 val points = rows.getLong(1)
                 if (points != 0L || rows.getLong(2) != 0L) {
-                    history += DemoEvent(source, points, rows.getLong(2), if (rows.isNull(5)) null else rows.getLong(5))
+                    history += DemoEvent(source, points, rows.getLong(2), if (rows.isNull(5)) null else rows.getLong(5),
+                        effective = rows.getString(7)?.let(LocalDate::parse),
+                        recorded = if (rows.isNull(8)) null else rows.getLong(8))
                 }
                 balance = Math.addExact(balance, points)
                 money = Math.addExact(money, rows.getLong(2))
-                if (rows.isNull(5) && rows.isNull(6)) {
+                if (rows.isNull(5) && rows.isNull(6) && source != "interest/post") {
                     val (key, step) = source.split("/")
                     val task = DemoTask.valueOf(key)
                     val state = TaskState.valueOf(step)
@@ -138,7 +157,7 @@ class DemoStore(
             }
         }
         return DemoAccounts(FamilySnapshot(states, awards), balance, money, history, catalog, notes,
-            revision, child, version, Policies(db.rate(0), db.rate(childId)), db.requests(childId), db.goals(childId), db.approvalPolicy())
+            revision, child, version, Policies(db.rate(0), db.rate(childId)), db.requests(childId), db.goals(childId), db.approvalPolicy(), savings)
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -155,17 +174,40 @@ class DemoStore(
         read(db, current.child.id)
     }
 
-    private fun change(actor: DemoProfile, expected: DemoAccounts, write: (SQLiteDatabase) -> Unit): DemoAccounts =
+    private fun change(actor: DemoProfile, expected: DemoAccounts, write: (SQLiteDatabase, DemoAccounts) -> Unit): DemoAccounts =
         transaction { db ->
-            val current = read(db, expected.child.id)
-            if (current != expected || !current.accepts(actor)) return@transaction current
-            write(db)
-            read(db, current.child.id)
+            val now = clock.instant()
+            val id = expected.child.id
+            val before = read(db, id, now)
+            // A calendar rollover alone does not invalidate a command. All amounts and
+            // approvals are rechecked against the settled snapshot below.
+            val sameDayView = expected.savings?.let { prior ->
+                before.savings?.copy(today = prior.today)
+            }
+            if (!before.accepts(actor) || before.copy(savings = sameDayView) != expected) return@transaction before
+            val block = db.closeMonths(id, now)
+            val settled = read(db, id, now, block)
+            if (block != null) return@transaction settled
+            write(db, settled)
+            read(db, id, now)
+        }
+
+    fun setInterest(actor: DemoProfile, expected: DemoAccounts, individual: Boolean, bps: Int?) =
+        change(actor, expected) { db, state ->
+            val plan = state.savings ?: return@change
+            if (actor != DemoProfile.PARENT || (!individual && bps == null) ||
+                (bps != null && bps !in 0..10_000)) return@change
+            val from = plan.today.plusDays(1)
+            if (plan.rate(from, individual) == bps) return@change
+            db.execSQL("INSERT INTO savings_rates(owner,effective,bps,recorded) VALUES(?,?,?,?)",
+                arrayOf(if (individual) state.child.id else 0L, from.toString(), bps, clock.millis()))
         }
 
     private fun SQLiteDatabase.append(current: DemoAccounts, event: DemoEvent, note: String = "") {
         insertOrThrow("events", null, ContentValues().apply {
             put("child", current.child.id)
+            put("recorded", clock.millis())
+            put("effective", current.savings?.today?.toString())
             put("source", event.source + "#" + current.child.id + ":" + current.revision)
             put("note", normalized(note))
             put("points", event.points)
@@ -178,24 +220,24 @@ class DemoStore(
     }
 
     fun act(profile: DemoProfile, task: DemoTask, expected: DemoAccounts, review: Review = Review.APPROVE, note: String = "") =
-        change(profile, expected) { db ->
+        change(profile, expected) { db, state ->
             if (review != Review.APPROVE && (profile != DemoProfile.PARENT ||
-                expected.family.state(task) != TaskState.SUBMITTED || !validText(note, 1000))) return@change
-            val next = expected.family.advance(profile, task, review, expected.catalog[task]?.reward ?: task.points)
-            if (next == expected.family) return@change
-            db.append(expected, DemoEvent("${task.name}/${next.state(task).name}", next.points - expected.family.points, 0), note)
+                state.family.state(task) != TaskState.SUBMITTED || !validText(note, 1000))) return@change
+            val next = state.family.advance(profile, task, review, state.catalog[task]?.reward ?: task.points)
+            if (next == state.family) return@change
+            db.append(state, DemoEvent("${task.name}/${next.state(task).name}", next.points - state.family.points, 0), note)
         }
 
     fun configure(actor: DemoProfile, expected: DemoAccounts, individual: Boolean, rate: Rate?) =
-        change(actor, expected) { db ->
+        change(actor, expected) { db, state ->
             if (actor != DemoProfile.PARENT || rate?.valid == false) return@change
-            val owner = if (individual) expected.child.id else 0L
+            val owner = if (individual) state.child.id else 0L
             if (rate == null) db.delete("rates", "owner=?", arrayOf(owner.toString()))
             else db.execSQL("INSERT OR REPLACE INTO rates VALUES(?,?,?)", arrayOf(owner, rate.points, rate.minor))
         }
 
     fun threshold(actor: DemoProfile, expected: DemoAccounts, kind: Kind, minor: Long?) =
-        change(actor, expected) { db ->
+        change(actor, expected) { db, _ ->
             if (actor != DemoProfile.PARENT || (minor != null && minor !in 0..MAX_OPERATION)) return@change
             if (minor == null) db.delete("thresholds", "kind=?", arrayOf(kind.name))
             else {
@@ -207,7 +249,7 @@ class DemoStore(
         }
 
     fun reviewer(actor: DemoProfile, expected: DemoAccounts, enabled: Boolean) =
-        change(actor, expected) { db ->
+        change(actor, expected) { db, _ ->
             if (actor != DemoProfile.PARENT) return@change
             db.execSQL("UPDATE reviewer SET enabled=?", arrayOf(if (enabled) 1 else 0))
             if (!enabled) {
@@ -235,53 +277,53 @@ class DemoStore(
     }
 
     fun cash(actor: DemoProfile, expected: DemoAccounts, kind: Kind, amount: Long, note: String) =
-        change(actor, expected) { db ->
-            val request = expected.cashRequest(actor, kind, amount, note) ?: return@change
-            db.submit(expected, request)
+        change(actor, expected) { db, state ->
+            val request = state.cashRequest(actor, kind, amount, note) ?: return@change
+            db.submit(state, request)
         }
 
-    fun exchange(actor: DemoProfile, expected: DemoAccounts, count: Long) = change(actor, expected) { db ->
-        if (actor.childId != expected.child.id) return@change
-        val quote = expected.quote(count) ?: return@change
-        db.submit(expected, Request(0, Kind.EXCHANGE, quote.minor, quote))
+    fun exchange(actor: DemoProfile, expected: DemoAccounts, count: Long) = change(actor, expected) { db, state ->
+        if (actor.childId != state.child.id) return@change
+        val quote = state.quote(count) ?: return@change
+        db.submit(state, Request(0, Kind.EXCHANGE, quote.minor, quote))
     }
 
     fun createGoal(actor: DemoProfile, expected: DemoAccounts, name: String, target: Long, separate: Boolean) =
-        change(actor, expected) { db ->
+        change(actor, expected) { db, state ->
             if (actor == DemoProfile.SECOND || !validText(name, 100) || target !in 1..MAX_BALANCE) return@change
             val id = db.insertOrThrow("goals", null, ContentValues().apply {
-                put("child", expected.child.id)
+                put("child", state.child.id)
                 put("name", normalized(name))
                 put("target", target)
                 put("separate", separate)
             })
-            db.append(expected, DemoEvent("goal/create", 0, 0, goalId = id))
+            db.append(state, DemoEvent("goal/create", 0, 0, goalId = id))
         }
 
     fun allocate(actor: DemoProfile, expected: DemoAccounts, id: Long, amount: Long) =
-        change(actor, expected) { db ->
-            if (actor.childId != expected.child.id || amount !in 1..MAX_OPERATION || amount > expected.available ||
-                expected.goals.none { it.id == id && !it.archived && it.separate }) return@change
+        change(actor, expected) { db, state ->
+            if (actor.childId != state.child.id || amount !in 1..MAX_OPERATION || amount > state.available ||
+                state.goals.none { it.id == id && !it.archived && it.separate }) return@change
             db.execSQL("UPDATE goals SET allocated=allocated+? WHERE id=?", arrayOf(amount, id))
-            db.append(expected, DemoEvent("goal/allocate", 0, 0, goalId = id, allocation = amount))
+            db.append(state, DemoEvent("goal/allocate", 0, 0, goalId = id, allocation = amount))
         }
 
-    fun archive(actor: DemoProfile, expected: DemoAccounts, id: Long) = change(actor, expected) { db ->
-        if (actor == DemoProfile.SECOND || expected.goals.none { it.id == id && it.canArchive(expected) }) return@change
+    fun archive(actor: DemoProfile, expected: DemoAccounts, id: Long) = change(actor, expected) { db, state ->
+        if (actor == DemoProfile.SECOND || state.goals.none { it.id == id && it.canArchive(state) }) return@change
         db.execSQL("UPDATE goals SET archived=1 WHERE id=?", arrayOf(id))
-        db.append(expected, DemoEvent("goal/archive", 0, 0, goalId = id))
+        db.append(state, DemoEvent("goal/archive", 0, 0, goalId = id))
     }
 
     fun fromGoal(actor: DemoProfile, expected: DemoAccounts, id: Long, kind: Kind, amount: Long) =
-        change(actor, expected) { db ->
-            val request = expected.goalRequest(actor, id, kind, amount) ?: return@change
-            db.submit(expected, request)
+        change(actor, expected) { db, state ->
+            val request = state.goalRequest(actor, id, kind, amount) ?: return@change
+            db.submit(state, request)
         }
 
-    fun decide(actor: DemoProfile, expected: DemoAccounts, id: Long, decision: Decision) = change(actor, expected) { db ->
-        val request = expected.pending.find { it.id == id } ?: return@change
-        val stage = expected.decide(actor, request, decision) ?: return@change
-        val reviewer = expected.policy.bit(actor)
+    fun decide(actor: DemoProfile, expected: DemoAccounts, id: Long, decision: Decision) = change(actor, expected) { db, state ->
+        val request = state.pending.find { it.id == id } ?: return@change
+        val stage = state.decide(actor, request, decision) ?: return@change
+        val reviewer = state.policy.bit(actor)
         val approvals = if (decision == Decision.APPROVE) request.approvals or reviewer else request.approvals
         db.execSQL("UPDATE requests SET stage=?, approvals=? WHERE id=?", arrayOf(stage.name, approvals, id))
         val posted = stage == Stage.POSTED
@@ -289,7 +331,7 @@ class DemoStore(
         if (allocation != 0L) {
             db.execSQL("UPDATE goals SET allocated=allocated+? WHERE id=?", arrayOf(allocation, request.goalId))
         }
-        db.append(expected, DemoEvent(request.kind.name + "/" + stage.name,
+        db.append(state, DemoEvent(request.kind.name + "/" + stage.name,
             if (posted) -(request.quote?.points ?: 0L) else 0L,
             if (posted) request.delta else 0L, id, request.goalId, allocation, reviewer))
     }

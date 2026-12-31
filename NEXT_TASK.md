@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+Kapitalizacja ACT/ACT — silnik zintegrowany z księgą. Następny panel stóp i historia.
+
 Kreator rodziny — ustawienia właściciela i osobna baza lokalna działają. Dalej daty i kapitalizacja.
 
 Gałąź `dev/functional-mvp`. Bieżący checkpoint wskazuje `git rev-parse HEAD`. Nie scalać z main.

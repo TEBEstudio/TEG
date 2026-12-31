@@ -1,0 +1,107 @@
+package pl.tebestudio.teg
+
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.*
+import org.junit.Test
+import java.time.*
+import java.util.UUID
+import java.util.concurrent.Executors
+
+class SavingsLedgerTest {
+    private val parent = DemoProfile.PARENT
+    private val child = DemoProfile.CHILD
+    private val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+    private val family = FamilySettings("Test", "Owner", "PLN", "Europe/Warsaw")
+    private val name = "test-${UUID.randomUUID()}.db"
+    private var time = Instant.parse("2024-12-31T12:00:00Z")
+    private val clock = object : Clock() {
+        override fun instant() = time
+        override fun getZone(): ZoneId = ZoneOffset.UTC
+        override fun withZone(zone: ZoneId): Clock = fixed(time, zone)
+    }
+
+    private fun database() = DemoStore(ctx, name, clock = clock)
+    private fun runLedger(test: (DemoStore) -> Unit) {
+        try {
+            database().use {
+                assertTrue(it.createFamily(parent, family))
+                test(it)
+            }
+        } finally { ctx.deleteDatabase(name) }
+    }
+
+    @Test fun delayedPostingAndRetryAcrossRestart() = runLedger { store ->
+        var s = store.setInterest(parent, store.read(), false, 1200)
+        assertEquals(0, s.savings!!.effective(LocalDate.parse("2024-12-31")))
+        assertEquals(1200, s.savings!!.effective(LocalDate.parse("2025-01-01")))
+        s = store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")
+        time = Instant.parse("2025-04-04T10:00:00Z")
+        val posted = store.cash(parent, s, Kind.DEPOSIT, 100, "Test")
+        assertEquals(listOf(0L, 1019L, 930L, 1039L), posted.savings!!.periods.map { it.credited })
+        assertEquals(103088L, posted.minor)
+        assertEquals(posted, store.cash(parent, s, Kind.DEPOSIT, 100, "Test"))
+        val entries = posted.history.filter { it.source == "interest/post" }
+        assertEquals(listOf("2025-02-01","2025-03-01","2025-04-01"), entries.map { it.effective.toString() })
+        assertTrue(entries.all { it.recorded == time.toEpochMilli() })
+        store.close()
+        database().use { assertEquals(posted, it.read()) }
+    }
+
+    @Test fun reservationsAndGoalsDoNotReduceInterest() = runLedger { store ->
+        time = Instant.parse("2025-03-31T21:59:00Z")
+        var s = store.read()
+        assertEquals(s, store.setInterest(child, s, false, 500))
+        assertEquals(s, store.setInterest(DemoProfile.SECOND, s, true, 500))
+        assertEquals(s, store.setInterest(parent, s, false, 10001))
+        s = store.setInterest(parent, s, false, 500)
+        time = Instant.parse("2025-03-31T22:00:00Z")
+        s = store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")
+        assertEquals("2025-04-01", s.history.single().effective.toString())
+        s = store.createGoal(child, s, "Test", 30000, true)
+        s = store.allocate(child, s, s.goals.single().id, 30000)
+        s = store.cash(child, s, Kind.WITHDRAWAL, 20000, "")
+        assertEquals(50000L, s.available)
+        time = Instant.parse("2025-05-01T10:00:00Z")
+        assertEquals(50411L, store.read().available)
+    }
+
+    @Test fun overrideOffThenReturnToFamily() = runLedger { store ->
+        assertTrue(store.saveChild(parent, store.children(), Child(0, "Test", null, null, true)))
+        val familyRate = store.setInterest(parent, store.read(), false, 500)
+        val off = store.setInterest(parent, familyRate, true, 0)
+        val jan = LocalDate.of(2025, 1, 1)
+        assertEquals(0, off.savings!!.effective(jan))
+        assertEquals(500, store.read(2).savings!!.effective(jan))
+        time = Instant.parse("2025-01-01T12:00:00Z")
+        val inherited = store.setInterest(parent, off, true, null)
+        assertEquals(0, inherited.savings!!.effective(jan))
+        assertEquals(500, inherited.savings!!.effective(jan.plusDays(1)))
+    }
+
+    @Test fun excessBalanceAndClockRollbackBlockCash() = runLedger { store ->
+        var s = store.setInterest(parent, store.read(), false, 10000)
+        repeat(10) { s = store.cash(parent, s, Kind.DEPOSIT, MAX_OPERATION, "Test") }
+        time = Instant.parse("2025-02-01T10:00:00Z")
+        val blocked = store.cash(child, s, Kind.WITHDRAWAL, 1, "")
+        assertEquals(InterestBlock.LIMIT, blocked.savings!!.blocked)
+        assertTrue(blocked.pending.isEmpty())
+        assertEquals(MAX_BALANCE, blocked.minor)
+        assertEquals(1, blocked.savings!!.periods.size)
+        time = Instant.parse("2025-01-04T10:00:00Z")
+        val rollback = store.read()
+        assertEquals(InterestBlock.CLOCK, rollback.savings!!.blocked)
+        assertEquals(rollback, store.cash(child, rollback, Kind.WITHDRAWAL, 1, ""))
+    }
+
+    @Test fun concurrentOpenClosesOnlyOnce() = runLedger { store ->
+        val s = store.setInterest(parent, store.read(), false, 1200)
+        store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")
+        time = Instant.parse("2025-02-01T10:00:00Z")
+        val pool = Executors.newFixedThreadPool(2)
+        try {
+            val attempts = List(2) { pool.submit<Long> { database().use { it.read().minor } } }
+            attempts.forEach { assertEquals(101019L, it.get()) }
+            assertEquals(2, store.read().history.size)
+        } finally { pool.shutdownNow() }
+    }
+}

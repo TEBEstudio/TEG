@@ -48,14 +48,15 @@ data class Policies(val family: Rate? = null, val individual: Rate? = null) {
 
 data class CatalogItem(val title: String, val reward: Long)
 data class DemoEvent(val source: String, val points: Long, val minor: Long, val requestId: Long? = null,
-    val goalId: Long? = null, val allocation: Long = 0, val reviewer: Int = 0)
+    val goalId: Long? = null, val allocation: Long = 0, val reviewer: Int = 0,
+    val effective: java.time.LocalDate? = null, val recorded: Long? = null)
 
 data class DemoAccounts(
     val family: FamilySnapshot, val points: Long, val minor: Long,
     val history: List<DemoEvent>, val catalog: Map<DemoTask, CatalogItem>,
     val notes: Map<DemoTask, String>, val revision: Long, val child: Child,
     val version: Long, val policies: Policies, val requests: List<Request>, val goals: List<Goal>,
-    val policy: ApprovalPolicy
+    val policy: ApprovalPolicy, val savings: Savings? = null
 ) {
     val pending get() = requests.filter { it.open }
     val availablePoints get() = points - pending.sumOf { it.quote?.points ?: 0L }

@@ -31,4 +31,6 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 13 — SavingsTest i SavingsLedgerTest pokrywają stopy, saldo z celami i rezerwacjami, zmianę czasu, trzy zaległe miesiące, zapis zerowy, ponowienie, współbieżność, cofnięcie dnia i limit salda.
+
 - 01 — FamilySetupTest sprawdza start bez dzieci, ograniczenia właściciela, walutę, strefę, izolację i ponowne otwarcie SQLite. NavigationTest przechodzi przez wejście do osobnej rodziny demo.
