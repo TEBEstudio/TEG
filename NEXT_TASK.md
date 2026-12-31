@@ -4,9 +4,11 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- APK 0.2.0-dev (2) do pierwszych prób na telefonie. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Budowanie i regresja na odizolowanym emulatorze, następnie `pwsh -NoProfile -File scripts/prepare-device.ps1`. Zainstalowano na emulatorze API 36, test fizyczny NOT RUN. Zachować obecne APK i jego podpis na potrzeby aktualizacji.
+
 - R01-01–08 — SQLite v15 dodaje opcjonalny próg dzienny dziecka dla wybranych typów, dostępny w ustawieniach zgód. Na testach sprawdź próg 200, wpłatę 140 i wypłatę 80, drugą zgodę oraz osobne środki rodzeństwa.
 
-- FR-BANK-06 — SQLite v13 od c80cb44 obejmuje korekty wpłat, wypłat, wymiany i przelewów. SQLite v14 od a431573 dodaje korekty pożyczek i spłat. W Finansach rodzica w Historii operacji wybierz Skoryguj, podaj kwotę i uzasadnienie, zatwierdź we Wnioskach. Próba 60 − 20 daje 40. Następnie wersjonowane APK i próba aktualizacji z v12.
+- FR-BANK-06 — SQLite v13 od c80cb44 obejmuje korekty wpłat, wypłat, wymiany i przelewów. SQLite v14 od a431573 dodaje korekty pożyczek i spłat. Formularz od 2fa65ca. W Finansach rodzica w Historii operacji wybierz Skoryguj, podaj kwotę i uzasadnienie, zatwierdź we Wnioskach. Próba 60 − 20 daje 40.
 
 - FR-BANK-05 — księga przelewów od 1f95309 w SQLite v12, BR6-01/45/46. W Finansach nadawcy rodzic włącza przelewy. Na koncie z fikcyjnym saldem 60 dziecko wybiera drugie aktywne dziecko i wnioskuje o 50. Po zatwierdzeniu przez rodzica przy zerowym saldzie początkowym odbiorcy oczekiwane salda to 10 i 50. Obie historie mają ten sam numer przelewu i przeciwne znaki. Wyłączenie funkcji blokuje nowe wnioski. Dezaktywacja odbiorcy anuluje oczekujące przelewy do niego.
 
@@ -28,6 +30,8 @@ pwsh -NoProfile -File scripts/test-local.ps1 -Offline
 Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Używać fikcyjnych danych. Czasy w testach finansowych pochodzą z wstrzykniętego zegara. Zegar systemowy wersji debug nie jest źródłem zaufanym.
 
 ## Dalsze prace
+
+Przed pełnym odbiorem bety uzupełnić nawigację, limity i historię wykonań zadań, osiągnięcia, zdjęcia, komentarze, kopie i odtwarzanie, raporty i eksport, ustawienia oraz powiadomienia. Pierwszą próbę na urządzeniu rejestrować oddzielnie od odbioru 20 scenariuszy.
 
 SQLite v9 zawiera harmonogram stref. W menu właściciela zmiana lub anulowanie planu jest dostępne przed wejściem na konto dziecka.
 

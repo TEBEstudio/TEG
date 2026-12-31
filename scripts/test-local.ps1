@@ -8,6 +8,7 @@ $results = @('# Wyniki lokalne', '', (Get-Date -Format 'yyyy-MM-dd HH:mm zzz'))
 $failed = $false
 Push-Location (Join-Path $root android)
 $originalJava = $env:JAVA_HOME
+$originalSerial = $env:ANDROID_SERIAL
 function Get-TestGroups([string]$Path, [string]$Platform) {
     $files = Get-ChildItem -LiteralPath $Path -Recurse -Filter 'TEST-*.xml'
     $cases = @(foreach ($file in $files) {
@@ -59,9 +60,13 @@ try {
         if (!$failed) { $results += Get-TestGroups 'app/build/test-results/testDebugUnitTest' 'JVM' }
     } else { $results += '- Gradle: NOT RUN'; $failed = $true }
     $emulators = @()
-    if (Get-Command adb -ErrorAction SilentlyContinue) { $emulators = @(adb devices | Select-String '^(emulator-\d+)\s+device$') }
+    if (Get-Command adb -ErrorAction SilentlyContinue) {
+        $devices = @(adb devices | Select-Object -Skip 1 | Where-Object { $_.Trim() })
+        if ($devices.Count -eq 1) { $emulators = @($devices | Select-String '^(emulator-\d+)\s+device$') }
+    }
     if (!$failed -and $emulators.Count -eq 1) {
         $serial = $emulators[0].Matches[0].Groups[1].Value
+        $env:ANDROID_SERIAL = $serial
         $ready = adb -s $serial shell getprop sys.boot_completed
         if (([string]$ready).Trim() -eq '1') {
             & $Gradle @flags connectedDebugAndroidTest
@@ -73,8 +78,11 @@ try {
             $launch = adb -s $serial shell am start -W -n pl.tebestudio.teg/.MainActivity
             if ($LASTEXITCODE -or !($launch -match '^Status: ok')) { throw 'Start MainActivity' }
             $results += '- Instalacja i start MainActivity na emulatorze: PASS'
+            $apk = Get-FileHash 'app/build/outputs/apk/debug/app-debug.apk'
+            $metadata = Get-Content 'app/build/outputs/apk/debug/output-metadata.json' -Raw | ConvertFrom-Json
+            $results += "- APK debug $($metadata.elements[0].versionName) SHA-256 $($apk.Hash)"
         } else { $results += '- Start na emulatorze: NOT RUN (rozruch)' }
-    } else { $results += '- Start na emulatorze: NOT RUN' }
+    } else { $results += '- Start na emulatorze: NOT RUN (wymagany jeden emulator, bez innych urządzeń)' }
 } catch {
     $results += "- FAIL: $($_.Exception.Message)"
     $failed = $true
@@ -85,6 +93,7 @@ try {
     $results += "- Polecenie: pwsh -NoProfile -File scripts/test-local.ps1$option (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)"
     $results | Set-Content $report -Encoding UTF8
     $env:JAVA_HOME = $originalJava
+    $env:ANDROID_SERIAL = $originalSerial
     Pop-Location
 }
 if ($failed) { exit 1 }

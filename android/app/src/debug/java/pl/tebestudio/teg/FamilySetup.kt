@@ -51,6 +51,13 @@ fun ZoneEditor(repository: FamilyRepository) {
 }
 
 @Composable
+fun TestVersion() {
+    Text(stringResource(R.string.test_build, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
 fun FamilySetup(repository: FamilyRepository, demo: Boolean, switch: () -> Unit, onReady: (FamilySettings) -> Unit) {
     BackHandler(demo, switch)
     var name by rememberSaveable { mutableStateOf("") }
@@ -64,13 +71,14 @@ fun FamilySetup(repository: FamilyRepository, demo: Boolean, switch: () -> Unit,
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
         Text(stringResource(if (demo) R.string.demo_family else R.string.local_family), style = MaterialTheme.typography.headlineSmall)
+        TestVersion()
         Text(stringResource(R.string.local_notice))
         TextButton(onClick = switch) { Text(stringResource(if (demo) R.string.local_family else R.string.open_demo)) }
         if (!demo) {
             OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(stringResource(R.string.family_name)) })
             OutlinedTextField(owner, { owner = it }, singleLine = true, label = { Text(stringResource(R.string.owner_name)) })
             Text(stringResource(R.string.family_currency), style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (value in supportedCurrencies) FilterChip(code == value, { code = value }, label = { Text(value) })
             }
         }

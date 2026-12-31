@@ -1,8 +1,6 @@
 # Wyniki lokalne
 
-Po 2fa65ca selektywnie Gradle offline `testDebugUnitTest` i `connectedDebugAndroidTest` dla ApprovalTest, LoanLedgerTest, SavingsLedgerTest. 17/17 JVM i 26/26 Android API 36. Poniżej poprzedni pełny przebieg.
-
-2026-12-31 18:03 +01:00
+2026-12-31 21:57 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
 - Argumenty formatów EN/PL: PASS
@@ -23,9 +21,14 @@ Po 2fa65ca selektywnie Gradle offline `testDebugUnitTest` i `connectedDebugAndro
 - Android NavigationTest 4/4
 - Android PracticeLedgerTest 2/2
 - Android ProfileTest 2/2
-- Android SavingsLedgerTest 10/10
+- Android SavingsLedgerTest 12/12
 - Android TransferTest 5/5
 - Instalacja i start MainActivity na emulatorze: PASS
+- APK debug 0.2.0-dev SHA-256 B6A3DC52CFA77CC2D0FE661013A7A96F4354D0BB92A2A297F6AC22118891A65D
+- Razem 17/17 JVM i 54/54 Android API 36. Lint 0 błędów, 8 ostrzeżeń. Brak testu na telefonie i emulatorze API 29.
+- `pwsh -NoProfile -File scripts/prepare-device.ps1` PASS. Podpis APK v2, zipalign, pakiet, wersja, minSdk 29 i brak uprawnienia INTERNET zweryfikowane.
+- Aktualizacja na tymczasowym TEG36. Wersja 0.1-dev z 0c146c9 i jej NavigationTest przez `adb shell am instrument -w` 3/3. Następnie `adb install -r` APK 0.2.0-dev, dwa zimne starty MainActivity. SQLite 12 → 15, `PRAGMA integrity_check` zwróciło ok przed aktualizacją, po aktualizacji i po restarcie.
+- Porównanie SQL EXCEPT w obie strony dla wcześniejszych kolumn events, payments, requests, children, family, transfer_scope, goals, savings_rates, periods. Bez różnic w obu odczytach. Zachowano 10 zdarzeń, 4 wnioski, 1 spłatę i salda 500, 10 oraz 50 PLN. Próba na danych fikcyjnych.
 - G01–14: NOT RUN
 - Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN
 - Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)

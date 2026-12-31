@@ -37,9 +37,13 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 31 | Kopie zapasowe | NOT RUN |
 | 32 | Statystyki i raporty | NOT RUN |
 | 33 | Powiadomienia | NOT RUN |
-| 34 | Integracja i regresja | NOT RUN |
-| 35 | APK i odbiór | NOT RUN |
-Etap 2/35 w toku. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna i logo ekranowe pochodzą z pakietu DEC-030. Odbiór wizualny nadal otwarty.
+| 34 | Integracja i regresja | Lokalnie 71/71 testów, zdalna integracja i pełny odbiór NOT RUN |
+| 35 | APK i odbiór | Debug 0.2.0-dev (2), instalacja i aktualizacja na API 36 PASS. Telefon i pełny odbiór NOT RUN |
+Etap 2/35 pozostaje otwarty w formalnej kolejności odbioru. Równolegle wdrożono część etapów 2–26 i wykonano próby z etapów 34–35. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna i logo ekranowe pochodzą z pakietu DEC-030. Odbiór wizualny nadal otwarty.
+
+## Pierwsze próby na telefonie
+
+Lokalny APK 0.2.0-dev (2) jest przygotowany do sprawdzenia bieżącego zakresu na danych syntetycznych. [Instrukcja](TESTY_TELEFON.md). Wykonano 17 testów JVM, 54 Android API 36 i próbę aktualizacji z 0.1-dev z zachowaniem danych SQLite v12 → v15. Telefon fizyczny NOT RUN. Odbiór właściciela 0/20.
 
 
 GO-DEV zatwierdzony (DEC-034). Etapy i wyniki odbiorów bez zmian; GO-RELEASE nadal otwarty. Brak zamkniętych G nie blokuje lokalnego MVP.

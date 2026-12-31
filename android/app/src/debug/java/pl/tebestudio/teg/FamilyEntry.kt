@@ -34,6 +34,7 @@ fun FamilyEntry() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean, switch: () -> Unit) {
     var children by remember(store) { mutableStateOf(store.children()) }
@@ -67,6 +68,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                 } catch (_: SQLiteException) { failed = true }
             }
             if (id == null) {
+                TestVersion()
                 if (parent) {
                     Text(settings.owner, style = MaterialTheme.typography.titleMedium)
                     ZoneEditor(store)
@@ -119,7 +121,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
             val block = snapshot.savings?.blocked
             if (block != null) Text(stringResource(if (block == InterestBlock.CLOCK)
                 R.string.clock_block else R.string.limit_block), color = MaterialTheme.colorScheme.error)
-            if (!reviewer && block == null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!reviewer && block == null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(panel == 0, { panel = 0 }, label = { Text(stringResource(R.string.tasks)) })
                 FilterChip(panel == 2, { panel = 2 }, label = { Text(stringResource(R.string.goals)) })
                 FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })

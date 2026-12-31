@@ -227,4 +227,5 @@
     <string name="daily_limit">Daily threshold for this child · %1$s</string>
     <string name="daily_off">Off</string>
     <string name="daily_help">Select the transaction types to add together. Two approvals are required above the threshold, including today’s reservations in the family time zone. Lowering requirements will not remove a pending second approval.</string>
+    <string name="test_build">Test %1$s (%2$d) · Fictional data only</string>
 </resources>

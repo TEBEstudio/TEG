@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 20 — wersjonowane APK 0.2.0-dev (2) i [instrukcja prób fizycznych](TESTY_TELEFON.md). Na API 36 sprawdzono instalację, aktualizację z 0.1-dev, zgodność danych w dziewięciu tabelach, restart i 71 testów automatycznych. Telefon właściciela NOT RUN.
+
 - 04 — próg dzienny dziecka, suma wpłat i rezerwacji wypłat, ponowna walidacja przed wydaniem, zachowanie dwóch zgód po północy i po złagodzeniu ustawień. Drugi opiekun jest lokalną symulacją.
 
 - 12 — CorrectionTest, LoanLedgerTest i NavigationTest.correctionFromHistoryRequiresSeparateReview. Pokryte kwoty częściowe, odwrócenie przelewu, odmowa przekroczenia wartości, brak środków, wymuszone wycofanie transakcji, podwójna zgoda i obsługa przez rodzica w historii. Ręcznie sprawdzić także komunikaty wstrzymania, korektę po zmianie miesiąca i wpływ na raport.
