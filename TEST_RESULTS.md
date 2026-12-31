@@ -1,2 +1,8 @@
-# Wyniki
-Nowa gałąź MVP: Android, AC i G01–14 NOT RUN. Historyczne prototypy dostępne pod 3a34722 (środowisko), d5096c4 (parowanie), 66e03d4 (sesje), 109aed1 (arytmetyka). Wyniki prototypów wymagają przypisania do konkretnych kryteriów.
+# Wyniki lokalne
+
+2026-12-31 01:23 +01:00
+- Manifest zasobów marki: PASS
+- Klucze EN/PL: PASS
+- Budowa i lint: PASS
+- Instalacja i start MainActivity na emulatorze: PASS
+- Testy jednostkowe domeny i G01–14: NOT RUN

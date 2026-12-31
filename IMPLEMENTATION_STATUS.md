@@ -1,12 +1,12 @@
 # Stan MVP
 
-Postęp = odebrane etapy / 35. Stan początkowy 0/35 (0%). Oddzielne prototypy nie stanowią odbioru aplikacji.
+Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne prototypy nie stanowią odbioru aplikacji.
 
 | Etap | Zakres | Odbiór |
 |---|---|---|
-| 1 | Fundament Android | NOT RUN |
+| 1 | Fundament Android | PASS: debug APK, lint i start na API 36 |
 | 2 | Motyw Material 3 | NOT RUN |
-| 3 | Logo | NOT RUN |
+| 3 | Logo | Zintegrowano launcher; odbiór wizualny NOT RUN |
 | 4 | Zasoby EN/PL | NOT RUN |
 | 5 | Nawigacja | NOT RUN |
 | 6 | Konfiguracja projektu rodziny | NOT RUN |
@@ -39,3 +39,4 @@ Postęp = odebrane etapy / 35. Stan początkowy 0/35 (0%). Oddzielne prototypy n
 | 33 | Powiadomienia | NOT RUN |
 | 34 | Integracja i regresja | NOT RUN |
 | 35 | APK i odbiór | NOT RUN |
+
