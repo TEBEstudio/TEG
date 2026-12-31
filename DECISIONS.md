@@ -1,0 +1,2 @@
+# Decyzje realizacyjne
+Plan 35 etapów rozbija kolejność funkcjonalną właściciela na jednostki odbioru. Obowiązują DEC-027, DEC-033 i BR6-90. Fundament lokalny na osobnej gałęzi. Domena wymaga decyzji GO w docs/22-feasibility-gate.md. Odroczenie rozszerzonego audytu i odzyskiwania dotyczy kolejności prac. Produkcja wymaga zatwierdzonych dowodów. G14 wymaga dwóch niezależnych projektów bez rozliczeń.

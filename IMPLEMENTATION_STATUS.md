@@ -1,0 +1,41 @@
+# Stan MVP
+
+Postęp = odebrane etapy / 35. Stan początkowy 0/35 (0%). Oddzielne prototypy nie stanowią odbioru aplikacji.
+
+| Etap | Zakres | Odbiór |
+|---|---|---|
+| 1 | Fundament Android | NOT RUN |
+| 2 | Motyw Material 3 | NOT RUN |
+| 3 | Logo | NOT RUN |
+| 4 | Zasoby EN/PL | NOT RUN |
+| 5 | Nawigacja | NOT RUN |
+| 6 | Konfiguracja projektu rodziny | NOT RUN |
+| 7 | Izolacja rodzin G14 | NOT RUN |
+| 8 | Logowanie rodzica | NOT RUN |
+| 9 | Parowanie dziecka | NOT RUN |
+| 10 | Panel rodzica | NOT RUN |
+| 11 | Panel dziecka | NOT RUN |
+| 12 | Członkowie rodziny | NOT RUN |
+| 13 | Katalog zadań | NOT RUN |
+| 14 | Start zadania | NOT RUN |
+| 15 | Realizacja i zakończenie | NOT RUN |
+| 16 | Zatwierdzanie | NOT RUN |
+| 17 | Odrzucenie i poprawa | NOT RUN |
+| 18 | Konto punktowe | NOT RUN |
+| 19 | Konto pieniężne | NOT RUN |
+| 20 | Wymiana punktów | NOT RUN |
+| 21 | Wpłaty | NOT RUN |
+| 22 | Wypłaty | NOT RUN |
+| 23 | Historia | NOT RUN |
+| 24 | Odsetki | NOT RUN |
+| 25 | Pożyczki | NOT RUN |
+| 26 | Cele oszczędnościowe | NOT RUN |
+| 27 | XP i poziomy | NOT RUN |
+| 28 | Osiągnięcia | NOT RUN |
+| 29 | Zdjęcia | NOT RUN |
+| 30 | Komentarze | NOT RUN |
+| 31 | Kopie zapasowe | NOT RUN |
+| 32 | Statystyki i raporty | NOT RUN |
+| 33 | Powiadomienia | NOT RUN |
+| 34 | Integracja i regresja | NOT RUN |
+| 35 | APK i odbiór | NOT RUN |
