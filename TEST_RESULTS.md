@@ -1,8 +1,9 @@
 # Wyniki lokalne
 
-2026-12-31 01:32 +01:00
+2026-12-31 01:33 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
 - Budowa, lint i wykonanie pakietu testDebugUnitTest: PASS
-- Start na emulatorze: NOT RUN
+- Test dziennika SQLite na urządzeniu: PASS
+- Instalacja i start MainActivity na emulatorze: PASS
 - G01–14: NOT RUN

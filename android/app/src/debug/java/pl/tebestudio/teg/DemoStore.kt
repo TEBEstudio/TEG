@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
 /** One synthetic family, one child, one exchange request at a fixed demo rate. */
-class DemoStore(context: Context) : SQLiteOpenHelper(context, "synthetic-family.db", null, 1) {
+class DemoStore(context: Context, database: String = "synthetic-family.db") : SQLiteOpenHelper(context, database, null, 1) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
     }

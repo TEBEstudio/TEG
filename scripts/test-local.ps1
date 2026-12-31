@@ -38,6 +38,9 @@ try {
         $serial = $emulators[0].Matches[0].Groups[1].Value
         $ready = adb -s $serial shell getprop sys.boot_completed
         if (([string]$ready).Trim() -eq '1') {
+            & $Gradle --console=plain connectedDebugAndroidTest
+            if ($LASTEXITCODE) { throw 'connectedDebugAndroidTest' }
+            $results += '- Test dziennika SQLite na urządzeniu: PASS'
             adb -s $serial install -r app/build/outputs/apk/debug/app-debug.apk
             if ($LASTEXITCODE) { throw 'Instalacja APK' }
             $launch = adb -s $serial shell am start -W -n pl.tebestudio.teg/.MainActivity

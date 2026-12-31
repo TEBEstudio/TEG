@@ -45,3 +45,4 @@ Etap 2/35 w toku. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna
 GO-DEV zatwierdzony (DEC-034). Etapy i wyniki odbiorów bez zmian; GO-RELEASE nadal otwarty. Brak zamkniętych G nie blokuje lokalnego MVP.
 Etapy 13–18 częściowo: dwa syntetyczne zadania, jeden aktywny slot i jednokrotny zapis nagrody. Dwa testy JVM PASS. Odbiór etapów otwarty.
 Etapy 10–11, 13–16, 18–20: zintegrowano lokalne panele debug, katalog, ocenę i jedną wymianę demonstracyjną. SQLite zapisuje zdarzenia transakcyjnie. Brak odbioru pełnego zakresu etapów.
+API 36: instrumentacja rzeczywistej SQLite, retry startu, zatwierdzenia, wymiany i odtworzenie po zamknięciu PASS.
