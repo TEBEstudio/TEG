@@ -30,6 +30,31 @@ class SavingsLedgerTest {
         } finally { ctx.deleteDatabase(name) }
     }
 
+    @Test fun transferClosesBothMonthsBeforeMovingMoneyAndSurvivesRestart() = runLedger { store ->
+        assertTrue(store.saveChild(parent, store.children(), Child(0, "Test", null, null, true)))
+        var s = store.setInterest(parent, store.read(), false, 1200)
+        s = store.cash(parent, s, Kind.DEPOSIT, 100000, "Test")
+        store.cash(parent, store.read(2), Kind.DEPOSIT, 100000, "Test")
+        s = store.enableTransfers(parent, s, true)
+        val held = store.transfer(child, s, s.recipients.single(), 5000, "")
+        val id = held.pending.single().id
+        time = Instant.parse("2025-01-31T23:00:00Z")
+        val sent = store.decide(parent, held, id, Decision.APPROVE)
+        val received = store.read(2)
+        for (account in listOf(sent, received)) {
+            assertEquals(listOf(0L, 1019L), account.savings!!.periods.map { it.credited })
+            assertEquals("2025-02-01", account.history.last().effective.toString())
+            assertEquals(id, account.history.last().requestId)
+        }
+        assertEquals(96019L, sent.minor)
+        assertEquals(106019L, received.minor)
+        store.close()
+        database().use {
+            assertEquals(sent, it.decide(parent, held, id, Decision.APPROVE))
+            assertEquals(received, it.read(2))
+        }
+    }
+
     @Test fun delayedPostingAndRetryAcrossRestart() = runLedger { store ->
         var s = store.setInterest(parent, store.read(), false, 1200)
         assertEquals(0, s.savings!!.effective(LocalDate.parse("2024-12-31")))

@@ -197,6 +197,15 @@
     <string name="closed_requests">Past requests</string>
     <string name="payment_review">Estimated split if approved today</string>
     <string name="transfer">Transfer</string>
-    <string name="transfer_to">To %1$s</string>
+    <string name="transfer_sent">Transfer #%1$d · To %2$s</string>
+    <string name="transfer_received">Transfer #%1$d · From %2$s</string>
+    <string name="allow_transfers">Allow this child to send transfers</string>
+    <string name="transfer_policy">Turning this off blocks new requests. Review pending transfers individually.</string>
+    <string name="no_recipient">There are no other active children in this family.</string>
+    <string name="choose_recipient">Choose a recipient</string>
+    <string name="transfer_note">Description (optional)</string>
+    <string name="transfer_review">Reserve %1$s for %2$s until a parent decides. You will have %3$s available.</string>
+    <string name="transfer_error">Check the amount, available funds and description (up to 1,000 characters).</string>
+    <string name="request_transfer">Request transfer</string>
     <string name="approve_transfer">Approve transfer</string>
 </resources>

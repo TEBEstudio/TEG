@@ -66,41 +66,87 @@ class NavigationTest {
         error("Disabled or stale control: $label")
     }
 
-    @Test fun loanFromLimitToRepayment() {
-        val name = "local-family.db"
+    private val name = "local-family.db"
+    private val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+    private val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+    private val titles = listOf("LoanTest", "Sender", "Receiver")
+
+    private fun prepareFamily() {
         val owner = DemoProfile.PARENT
-        val title = "LoanTest"
+        val settings = FamilySettings("Test", "Owner", "PLN", "Europe/Warsaw")
         DemoStore(context, name, demo = false).use { db ->
-            assertTrue(db.createFamily(owner, FamilySettings("Test", "Owner", "PLN", "Europe/Warsaw")))
-            assertTrue(db.saveChild(owner, emptyList(), Child(0, title, null, null, true)))
-        }
-        val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
-        val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
-        fun tap(id: Int) = click(context.getString(id), forward)
-        fun fill(tag: String, text: String) {
-            val field = find(tag, forward)
-            assertTrue(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
-                putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
-            }))
-            instrumentation.waitForIdleSync()
-            instrumentation.uiAutomation.waitForIdle(150, 4000)
-        }
-        fun enter(asParent: Boolean) {
-            if (asParent) {
-                click(context.getString(R.string.parent))
-                find(context.getString(R.string.manage_children))
+            if (db.family() == null) {
+                assertTrue(db.createFamily(owner, settings))
+                for (title in titles) assertTrue(db.saveChild(owner, db.children(), Child(0, title, null, null, true)))
             }
-            click(context.getString(R.string.child_name, "", title, 1L).trim(), forward)
-            tap(R.string.finance)
-            tap(R.string.loans)
+            assertTrue(db.family() == settings && db.children().map { it.name } == titles)
         }
-        fun leave(asParent: Boolean) {
+    }
+
+    private fun tap(id: Int) = click(context.getString(id), forward)
+    private fun fill(tag: String, text: String) {
+        val field = find(tag, forward)
+        assertTrue(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
+            putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
+        }))
+        instrumentation.waitForIdleSync()
+        instrumentation.uiAutomation.waitForIdle(150, 4000)
+    }
+
+    private fun profile(id: Int) = context.getString(R.string.child_name, "", titles[id - 1], id.toLong()).trim()
+
+    private fun finance(asParent: Boolean, id: Int) {
+        if (asParent) {
+            click(context.getString(R.string.parent))
+            find(context.getString(R.string.manage_children))
+        }
+        click(profile(id), forward)
+        tap(R.string.finance)
+    }
+
+    private fun leave(asParent: Boolean) {
+        click(context.getString(R.string.switch_profile), backward)
+        if (asParent) {
+            find(context.getString(R.string.manage_children))
             click(context.getString(R.string.switch_profile), backward)
-            if (asParent) {
-                find(context.getString(R.string.manage_children))
-                click(context.getString(R.string.switch_profile), backward)
+        }
+        find(context.getString(R.string.parent))
+    }
+
+    @Test fun transferFromParentPermissionToReceiverHistory() {
+        prepareFamily()
+        DemoStore(context, name, demo = false).use { db ->
+            db.cash(DemoProfile.PARENT, db.read(2), Kind.DEPOSIT, 6000, "Test")
+        }
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            finance(true, 2)
+            tap(R.string.allow_transfers)
+            leave(true)
+            finance(false, 2)
+            tap(R.string.transfer)
+            click(profile(3), forward)
+            fill("transfer_amount", "50")
+            tap(R.string.request_transfer)
+            leave(false)
+            finance(true, 2)
+            tap(R.string.approve_transfer)
+            leave(true)
+            val id = DemoStore(context, name, demo = false).use { db ->
+                assertTrue(db.read(2).minor == 1000L && db.read(3).minor == 5000L)
+                requireNotNull(db.read(3).history.single().requestId)
             }
-            find(context.getString(R.string.parent))
+            finance(false, 3)
+            find(context.getString(R.string.transfer_received, id, profile(2)), forward)
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
+    @Test fun loanFromLimitToRepayment() {
+        prepareFamily()
+        fun enter(asParent: Boolean) {
+            finance(asParent, 1)
+            tap(R.string.loans)
         }
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

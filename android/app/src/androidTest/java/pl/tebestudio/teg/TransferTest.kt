@@ -61,6 +61,8 @@ class TransferTest {
         assertEquals(0L, posted.points + other.points)
         assertEquals(id, other.history.single().requestId)
         assertEquals(id, posted.history.last().requestId)
+        assertEquals(1L, other.history.single().peer)
+        assertEquals(2L, posted.history.last().peer)
         assertEquals(posted, db.decide(reviewer, s, id, Decision.APPROVE))
     }
 

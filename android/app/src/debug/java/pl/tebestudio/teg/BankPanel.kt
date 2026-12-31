@@ -87,6 +87,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
     if (s.savings?.blocked != null) return
     if (s.child.active && parent) ApprovalSettings(s, store, update)
     if (s.child.active && actor != DemoProfile.SECOND) CashPanel(actor, s, store, update)
+    if (s.child.active && actor != DemoProfile.SECOND) TransferPanel(actor, s, store, update)
     Text(stringResource(R.string.free_points, s.availablePoints))
     val policy = s.policies
     val rate = policy.effective
@@ -122,7 +123,9 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                 }))
                 if (request.open && request.needsBoth) Text(stringResource(R.string.needs_both))
                 request.goalId?.let { id -> Text(s.goals.single { it.id == id }.name) }
-                request.recipient?.let { Text(stringResource(R.string.transfer_to, it.displayName())) }
+                request.recipient?.let {
+                    Text(stringResource(R.string.transfer_sent, request.id, it.displayName()))
+                }
                 request.quote?.Summary() ?: Text(money(request.amount))
                 if (request.note.isNotEmpty()) Text(request.note)
                 for (decision in Decision.values()) {
@@ -151,6 +154,50 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
 
 @Composable
 fun Recipient.displayName() = stringResource(R.string.child_name, "", name.ifBlank { stringResource(R.string.child) }, id).trim()
+
+@Composable
+private fun TransferPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
+    if (actor == DemoProfile.PARENT) {
+        FilterChip(selected = s.transfersEnabled,
+            onClick = { update { store.enableTransfers(actor, s, !s.transfersEnabled) } },
+            label = { Text(stringResource(R.string.allow_transfers)) })
+        Text(stringResource(R.string.transfer_policy))
+        return
+    }
+    if (!s.transfersEnabled) return
+    var expanded by rememberSaveable(s.revision) { mutableStateOf(false) }
+    OutlinedButton(onClick = { expanded = !expanded }) {
+        Text(stringResource(if (expanded) R.string.close else R.string.transfer))
+    }
+    if (!expanded) return
+    if (s.recipients.isEmpty()) {
+        Text(stringResource(R.string.no_recipient))
+        return
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            var selected by rememberSaveable { mutableStateOf<Long?>(null) }
+            var amount by rememberSaveable { mutableStateOf("") }
+            var note by rememberSaveable { mutableStateOf("") }
+            Text(stringResource(R.string.choose_recipient), style = MaterialTheme.typography.titleMedium)
+            for (to in s.recipients) key(to.id) {
+                FilterChip(selected == to.id, { selected = to.id }, label = { Text(to.displayName()) })
+            }
+            NumericField(amount, R.string.cash_amount, true, "transfer_amount") { amount = it }
+            OutlinedTextField(note, { note = it }, label = { Text(stringResource(R.string.transfer_note)) })
+            val to = s.recipients.find { it.id == selected }
+            val value = parseMoney(amount) ?: 0L
+            val valid = to != null && s.canTransfer(actor, to, value, note)
+            if (valid) Text(stringResource(R.string.transfer_review, money(value), requireNotNull(to).displayName(),
+                money(s.available - value)))
+            else if (to != null && amount.isNotEmpty()) Text(stringResource(R.string.transfer_error),
+                color = MaterialTheme.colorScheme.error)
+            Button(enabled = valid, onClick = {
+                update { store.transfer(actor, s, requireNotNull(to), value, note) }
+            }) { Text(stringResource(R.string.request_transfer)) }
+        }
+    }
+}
 
 fun Kind.label() = when (this) {
     Kind.TRANSFER -> R.string.transfer

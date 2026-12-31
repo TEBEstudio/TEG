@@ -4,7 +4,7 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
-- FR-BANK-05 — księga przelewów w SQLite v12, BR6-01/45/46. Dokończyć formularz i rozróżnienie kierunków w historii. Ostatni pełny test aplikacji dotyczy 7a60e1e.
+- FR-BANK-05 — księga przelewów od 1f95309 w SQLite v12, BR6-01/45/46. W Finansach nadawcy rodzic włącza przelewy. Na koncie z fikcyjnym saldem 60 dziecko wybiera drugie aktywne dziecko i wnioskuje o 50. Po zatwierdzeniu przez rodzica przy zerowym saldzie początkowym odbiorcy oczekiwane salda to 10 i 50. Obie historie mają ten sam numer przelewu i przeciwne znaki. Wyłączenie funkcji blokuje nowe wnioski. Dezaktywacja odbiorcy anuluje oczekujące przelewy do niego.
 
 - M3-05 — pożyczki w SQLite v11, FR-LOAN-01–03 i R09. Obliczenia aceacdc, obsługa wniosków 0d7ac36 i potrącenia f0929c4. Panel rodzica i dziecka jest dostępny w Finansach.
 - Próba na danych fikcyjnych. Włącz limit 600 dla dziecka i złóż wniosek o 600 z jego profilu. Jako rodzic zaproponuj 6 miesięcy przy 10% rocznie. Zaakceptuj warunki z profilu dziecka, zatwierdź jako rodzic, sprawdź harmonogram i zatwierdź spłatę 100 w dniu uruchomienia. Oczekiwany kapitał 500 i brak odsetek za ten dzień. Ewentualne progi zgód ustaw w Finansach.
@@ -27,4 +27,4 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 SQLite v9 zawiera harmonogram stref. W menu właściciela zmiana lub anulowanie planu jest dostępne przed wejściem na konto dziecka.
 
-Kolejne luki w banku rodzinnym to przelewy między dziećmi (FR-BANK-05) i korekty operacji, w tym pożyczek (FR-BANK-06 i R10). Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Nie rozpoczynać integracji wielourządzeniowej przed jawnym odbiorem bety przez właściciela. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.
+Kolejny pakiet obejmuje korekty operacji (FR-BANK-06 i R10), w tym obie strony przelewu i spójność harmonogramu pożyczki. W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69). Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Nie rozpoczynać integracji wielourządzeniowej przed jawnym odbiorem bety przez właściciela. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.

@@ -66,6 +66,8 @@ Etapy 24–25 obejmują obliczenia ACT/ACT, miesięczne HALF_UP, harmonogram kap
 
 FR-BANK-05, SQLite v12. Rezerwacja przelewu, zgody, pary zapisów i anulowanie po dezaktywacji przeszły 5 testów TransferTest na API 36. Raporty rodzinne i korekty wymagają osobnych dowodów.
 
+Po 1f95309 ekrany EN/PL obsługują włączenie przelewów dla nadawcy, wybór odbiorcy, wniosek, decyzje i obie historie z numerem przelewu. Regresja 17/17 JVM, 44/44 Android API 36. Sprawdzono rzeczywiste przejście po UI oraz kapitalizację obu sald przed zaksięgowaniem przelewu na początku nowego miesiąca i odczyt po restarcie bazy. Nie sprawdzono aktualizacji z zainstalowanej wersji v11 na urządzeniu właściciela.
+
 Regresja M3-05 na danych syntetycznych 2026-12-31. Po poprawie przewijania i odświeżania drzewa dostępności w testach przeszły oba scenariusze UI. Pełne wykonanie `pwsh -NoProfile -File scripts/test-local.ps1 -Offline` dało 17/17 JVM i 37/37 Android API 36, w tym 9 testów LoanLedgerTest. Instalacja i uruchomienie APK przeszły. Lint zgłosił 0 błędów i 8 ostrzeżeń. Przypomnienia widoczne w aplikacji, potrącenia rozliczane przy dostępie do konta. Brak testu urządzenia API 29 i zdalnej weryfikacji zgód.
 
 ### Kapitalizacja ACT/ACT

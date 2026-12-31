@@ -174,6 +174,14 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
             if (snapshot.history.isNotEmpty()) {
                 Text(stringResource(R.string.history), style = MaterialTheme.typography.titleMedium)
                 for (event in snapshot.history.asReversed()) {
+                    if (event.peer != null) {
+                        val peer = roster.single { it.id == event.peer }
+                        event.effective?.let { Text(it.displayDate(), style = MaterialTheme.typography.labelMedium) }
+                        Text(stringResource(if (event.minor < 0) R.string.transfer_sent else R.string.transfer_received,
+                            requireNotNull(event.requestId), peer.displayName().trim()))
+                        Text(money(event.minor), style = MaterialTheme.typography.titleMedium)
+                        continue
+                    }
                     val label = when (event.source) {
                         "exchange/post", "EXCHANGE/POSTED" -> R.string.exchange_record
                         "DEPOSIT/POSTED" -> R.string.deposit

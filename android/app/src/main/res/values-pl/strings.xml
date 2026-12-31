@@ -197,6 +197,15 @@
     <string name="closed_requests">Zakończone wnioski</string>
     <string name="payment_review">Podział przy zatwierdzeniu dzisiaj</string>
     <string name="transfer">Przelew</string>
-    <string name="transfer_to">Odbiorca %1$s</string>
+    <string name="transfer_sent">Przelew nr %1$d · Do %2$s</string>
+    <string name="transfer_received">Przelew nr %1$d · Od %2$s</string>
+    <string name="allow_transfers">Zezwól dziecku na wysyłanie przelewów</string>
+    <string name="transfer_policy">Wyłączenie blokuje nowe wnioski. Oczekujące przelewy rozpatrz indywidualnie.</string>
+    <string name="no_recipient">W rodzinie nie ma innych aktywnych dzieci.</string>
+    <string name="choose_recipient">Wybierz odbiorcę</string>
+    <string name="transfer_note">Opis (opcjonalny)</string>
+    <string name="transfer_review">Do decyzji rodzica zarezerwujesz %1$s dla %2$s. Do dyspozycji pozostanie %3$s.</string>
+    <string name="transfer_error">Sprawdź kwotę, dostępne środki i opis (do 1000 znaków).</string>
+    <string name="request_transfer">Złóż wniosek o przelew</string>
     <string name="approve_transfer">Zatwierdź przelew</string>
 </resources>

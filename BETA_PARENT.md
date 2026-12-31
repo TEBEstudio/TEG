@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 11 — NavigationTest.transferFromParentPermissionToReceiverHistory przechodzi od włączenia uprawnienia przez wybór odbiorcy, rezerwację 50 i akceptację rodzica do sald 10 i 50 oraz historii odbiorcy.
+
 - 11 — TransferTest sprawdza izolację, ochronę celów, progi, wyłączenie, dezaktywację, limit salda, wycofanie obu wpisów przy błędzie i równoczesne ponowienie.
 
 - 14 — NavigationTest.loanFromLimitToRepayment przechodzi w ekranach rodzica i dziecka od ustalenia limitu przez ofertę i zgody do pierwszej raty oraz wcześniejszej spłaty. Porównuje termin i kwotę pierwszej raty z harmonogramem i weryfikuje zapis w SQLite. Osobno sprawdzić ręcznie przypomnienie i częściowe potrącenie w terminie zaległości.
