@@ -63,7 +63,8 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
     val parent = actor == DemoProfile.PARENT
     Text(stringResource(R.string.allocated, money(s.allocated)))
     Text(stringResource(R.string.cash_balance, money(s.available), money(s.reserved)))
-    if (s.child.active) CashPanel(actor, s, store, update)
+    if (s.child.active && parent) ApprovalSettings(s, store, update)
+    if (s.child.active && actor != DemoProfile.SECOND) CashPanel(actor, s, store, update)
     Text(stringResource(R.string.free_points, s.availablePoints))
     val policy = s.policies
     val rate = policy.effective
@@ -75,7 +76,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
     if (s.child.active && parent) {
         RateEditor(policy.family, false) { update { store.configure(actor, s, false, it) } }
         RateEditor(policy.individual, true) { update { store.configure(actor, s, true, it) } }
-    } else if (s.child.active && rate != null) {
+    } else if (actor.childId != null && s.child.active && rate != null) {
         var count by rememberSaveable(s.revision) { mutableStateOf("1") }
         NumericField(count, R.string.packet_count) { count = it }
         val quote = s.quote(count.toLongOrNull() ?: 0)
@@ -91,11 +92,12 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                 Text(stringResource(request.kind.label()), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(when (request.stage) {
                     Stage.AWAITING_HANDOVER -> R.string.handover_pending
-                    Stage.PENDING -> R.string.submitted
+                    Stage.PENDING -> if (request.approvals != 0) R.string.second_pending else R.string.submitted
                     Stage.POSTED -> R.string.booked
                     Stage.REJECTED -> R.string.rejected
                     Stage.CANCELLED -> R.string.cancelled
                 }))
+                if (request.open && request.needsBoth) Text(stringResource(R.string.needs_both))
                 request.goalId?.let { id -> Text(s.goals.single { it.id == id }.name) }
                 request.quote?.Summary() ?: Text(money(request.amount))
                 if (request.note.isNotEmpty()) Text(request.note)
@@ -103,7 +105,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                     if (s.decide(actor, request, decision) == null) continue
                     OutlinedButton(onClick = { update { store.decide(actor, s, request.id, decision) } }) {
                         Text(stringResource(when (decision) {
-                            Decision.APPROVE -> when (request.kind) {
+                            Decision.APPROVE -> if (request.kind == Kind.DEPOSIT && request.approvals != 0) R.string.second_confirm else when (request.kind) {
                                 Kind.RELEASE -> R.string.release_approve
                                 Kind.DEPOSIT -> R.string.confirm_deposit
                                 Kind.WITHDRAWAL -> R.string.approve_withdrawal

@@ -1,9 +1,10 @@
 package pl.tebestudio.teg
 
 /** Synthetic identities only. There is no remote authentication in this build. */
-data class DemoProfile private constructor(val childId: Long?) {
+data class DemoProfile private constructor(val childId: Long?, private val second: Boolean = false) {
     companion object {
         val PARENT = DemoProfile(null)
+        val SECOND = DemoProfile(null, true)
         val CHILD = child(1)
         fun child(id: Long) = DemoProfile(id)
     }

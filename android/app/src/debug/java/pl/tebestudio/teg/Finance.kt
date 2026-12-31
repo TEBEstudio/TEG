@@ -32,7 +32,7 @@ enum class Decision { APPROVE, HAND_OVER, REJECT, CANCEL }
 data class Request(
     val id: Long, val kind: Kind, val amount: Long,
     val quote: Quote? = null, val note: String = "", val stage: Stage = Stage.PENDING,
-    val goalId: Long? = null
+    val goalId: Long? = null, val needsBoth: Boolean = false, val approvals: Int = 0
 ) {
     val open get() = stage == Stage.PENDING || stage == Stage.AWAITING_HANDOVER
     val delta get() = when (kind) {
@@ -48,13 +48,14 @@ data class Policies(val family: Rate? = null, val individual: Rate? = null) {
 
 data class CatalogItem(val title: String, val reward: Long)
 data class DemoEvent(val source: String, val points: Long, val minor: Long, val requestId: Long? = null,
-    val goalId: Long? = null, val allocation: Long = 0)
+    val goalId: Long? = null, val allocation: Long = 0, val reviewer: Int = 0)
 
 data class DemoAccounts(
     val family: FamilySnapshot, val points: Long, val minor: Long,
     val history: List<DemoEvent>, val catalog: Map<DemoTask, CatalogItem>,
     val notes: Map<DemoTask, String>, val revision: Long, val child: Child,
-    val version: Long, val policies: Policies, val requests: List<Request>, val goals: List<Goal>
+    val version: Long, val policies: Policies, val requests: List<Request>, val goals: List<Goal>,
+    val policy: ApprovalPolicy
 ) {
     val pending get() = requests.filter { it.open }
     val availablePoints get() = points - pending.sumOf { it.quote?.points ?: 0L }
@@ -70,31 +71,37 @@ data class DemoAccounts(
     }
 
     fun cashRequest(actor: DemoProfile, kind: Kind, amount: Long, note: String): Request? {
-        if (!accepts(actor) || amount !in 1..MAX_OPERATION) return null
+        if (!accepts(actor) || actor == DemoProfile.SECOND || amount !in 1..MAX_OPERATION) return null
         if ((note.isNotBlank() || kind == Kind.DEPOSIT) && !validText(note, 1000)) return null
         when (kind) {
             Kind.EXCHANGE, Kind.RELEASE -> return null
             Kind.WITHDRAWAL -> if (actor.childId != child.id || amount > available) return null
             Kind.DEPOSIT -> if (amount > MAX_BALANCE - minor) return null
         }
-        val stage = if (actor == DemoProfile.PARENT) Stage.POSTED else Stage.PENDING
-        return Request(0, kind, amount, note = normalized(note), stage = stage)
+        val both = policy.needsBoth(kind, amount)
+        val stage = if (actor == DemoProfile.PARENT && !both) Stage.POSTED else Stage.PENDING
+        return Request(0, kind, amount, note = normalized(note), stage = stage,
+            needsBoth = both, approvals = policy.bit(actor))
     }
 
     fun quote(count: Long) = policies.effective?.quote(count, availablePoints, minor)
-    fun accepts(actor: DemoProfile) = child.active && (actor == DemoProfile.PARENT || actor.childId == child.id)
+    fun accepts(actor: DemoProfile) = child.active && (policy.bit(actor) != 0 || actor.childId == child.id)
 
     fun decide(actor: DemoProfile, request: Request, decision: Decision): Stage? {
         if (!accepts(actor) || !request.open) return null
+        val reviewer = policy.bit(actor)
+        val both = request.needsBoth || policy.needsBoth(request.kind, request.amount)
         return when (decision) {
-            Decision.CANCEL -> Stage.CANCELLED.takeIf { actor.childId == child.id && request.stage == Stage.PENDING }
-            Decision.REJECT -> Stage.REJECTED.takeIf { actor == DemoProfile.PARENT }
+            Decision.CANCEL -> Stage.CANCELLED.takeIf { actor.childId == child.id && request.stage == Stage.PENDING && request.approvals == 0 }
+            Decision.REJECT -> Stage.REJECTED.takeIf { reviewer != 0 }
             Decision.HAND_OVER -> Stage.POSTED.takeIf {
-                actor == DemoProfile.PARENT && request.stage == Stage.AWAITING_HANDOVER &&
+                reviewer != 0 && request.stage == Stage.AWAITING_HANDOVER &&
+                    request.approvals != 0 && (!both || request.approvals == BOTH) &&
                     request.kind == Kind.WITHDRAWAL && request.amount <= minor
             }
             Decision.APPROVE -> when {
-                actor != DemoProfile.PARENT || request.stage != Stage.PENDING -> null
+                reviewer == 0 || request.stage != Stage.PENDING || (request.approvals and reviewer) != 0 -> null
+                both && (request.approvals or reviewer) != BOTH -> Stage.PENDING
                 request.kind == Kind.RELEASE -> Stage.POSTED.takeIf {
                     goals.any { it.id == request.goalId && !it.archived && it.free(this) >= request.amount }
                 }

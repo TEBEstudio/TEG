@@ -94,4 +94,12 @@
     <string name="goal_pending">See pending requests in Finances.</string>
     <string name="archive">Archive goal</string>
     <string name="archived">Archived</string>
+    <string name="second_adult">Second parent · finances</string>
+    <string name="approval_settings">Family approval settings</string>
+    <string name="allow_second">Authorize second parent</string>
+    <string name="threshold_hint">Two approvals above the amount in PLN. Enter 0 for every request. Without a second parent the request waits.</string>
+    <string name="disable_threshold">Remove threshold</string>
+    <string name="second_pending">Waiting for another parent</string>
+    <string name="needs_both">Two different parents required</string>
+    <string name="second_confirm">Approve recorded receipt</string>
 </resources>

@@ -8,4 +8,4 @@ git status -sb
 git log -1 --oneline
 pwsh -NoProfile -File scripts/test-local.ps1
 ```
-Po c23aa7b dodano profile, kantor, obsługę gotówki i cele. Następne są kontrola zgód i regresja.
+Profile, kantor, gotówka, cele i progi pojedynczych operacji są w debug. Następna jest końcowa regresja i raport.

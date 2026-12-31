@@ -23,13 +23,13 @@ internal fun SQLiteDatabase.rate(owner: Long): Rate? =
     }
 
 internal fun SQLiteDatabase.requests(childId: Long): List<Request> = buildList {
-    rawQuery("""SELECT id,kind,amount,packetPoints,packetMinor,packets,note,stage,goal
+    rawQuery("""SELECT id,kind,amount,packetPoints,packetMinor,packets,note,stage,goal,needsBoth,approvals
         FROM requests WHERE child=? ORDER BY id""", arrayOf(childId.toString())).use { rows ->
         while (rows.moveToNext()) {
             val quote = if (rows.isNull(3)) null else Quote(Rate(rows.getLong(3), rows.getLong(4)), rows.getLong(5))
             add(Request(rows.getLong(0), Kind.valueOf(rows.getString(1)), rows.getLong(2),
                 quote, rows.getString(6), Stage.valueOf(rows.getString(7)),
-                if (rows.isNull(8)) null else rows.getLong(8)))
+                if (rows.isNull(8)) null else rows.getLong(8), rows.getInt(9) == 1, rows.getInt(10)))
         }
     }
 }

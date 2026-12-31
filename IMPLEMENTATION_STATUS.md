@@ -48,5 +48,6 @@ Etapy 10–11, 13–16, 18–20: zintegrowano lokalne panele debug, katalog, oce
 API 36: instrumentacja rzeczywistej SQLite, retry startu, zatwierdzenia, wymiany i odtworzenie po zamknięciu PASS.
 Etap 23: chronologiczna lista zaksięgowanych nagród i wymiany, najnowsza na górze. Kolejność oraz delty po ponownym otwarciu bazy sprawdzone na API 36.
 Etap 17 częściowo: uzasadnienie, wielokrotny zwrot, wznowienie przy wolnym slocie, końcowe odrzucenie. Etap 13: edycja nazw i nagród przed startem. API 36 PASS.
+FR-FAM-06, BR6-03–06, R01. Dwie syntetyczne tożsamości i próg pojedynczy per typ w debug. Opcjonalny próg dzienny i weryfikacja zdalna NOT RUN.
 Etap 26, BR6-41–44 i R10-06–09. Przykłady izolacji alokacji, blokad i wypłat z celu PASS lokalnie.
 Etapy 21–22 w debug. Wpłata po potwierdzeniu przyjęcia, wypłata po zatwierdzeniu i potwierdzeniu wydania. Brak automatycznej zmiany kwoty.

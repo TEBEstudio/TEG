@@ -5,13 +5,14 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DemoStore(context: Context, database: String = "synthetic-family.db") : SQLiteOpenHelper(context, database, null, 5) {
+class DemoStore(context: Context, database: String = "synthetic-family.db") : SQLiteOpenHelper(context, database, null, 6) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
         addProfiles(db)
         db.addFinance()
         db.addGoals()
+        db.addApprovals()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -24,6 +25,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         if (oldVersion < 3) addProfiles(db)
         if (oldVersion < 4) db.addFinance()
         if (oldVersion < 5) db.addGoals()
+        if (oldVersion < 6) db.addApprovals()
     }
 
     private fun addProfiles(db: SQLiteDatabase) {
@@ -43,6 +45,8 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
                 if (rows.isNull(2)) null else rows.getInt(2), rows.getString(3), rows.getInt(4) == 1))
         }
     }
+
+    fun reviewerEnabled() = readableDatabase.approvalPolicy().secondEnabled
 
     fun children() = children(readableDatabase)
 
@@ -116,7 +120,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             }
         }
         return DemoAccounts(FamilySnapshot(states, awards), balance, money, history, catalog, notes,
-            revision, child, version, Policies(db.rate(0), db.rate(childId)), db.requests(childId), db.goals(childId))
+            revision, child, version, Policies(db.rate(0), db.rate(childId)), db.requests(childId), db.goals(childId), db.approvalPolicy())
     }
 
     fun edit(profile: DemoProfile, task: DemoTask, item: CatalogItem, expected: DemoAccounts = read()): DemoAccounts = transaction { db ->
@@ -151,6 +155,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             put("request", event.requestId)
             put("goal", event.goalId)
             put("allocation", event.allocation)
+            put("reviewer", event.reviewer)
         })
     }
 
@@ -171,6 +176,28 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             else db.execSQL("INSERT OR REPLACE INTO rates VALUES(?,?,?)", arrayOf(owner, rate.points, rate.minor))
         }
 
+    fun threshold(actor: DemoProfile, expected: DemoAccounts, kind: Kind, minor: Long?) =
+        change(actor, expected) { db ->
+            if (actor != DemoProfile.PARENT || (minor != null && minor !in 0..MAX_OPERATION)) return@change
+            if (minor == null) db.delete("thresholds", "kind=?", arrayOf(kind.name))
+            else {
+                db.execSQL("INSERT OR REPLACE INTO thresholds VALUES(?,?)", arrayOf(kind.name, minor))
+                db.execSQL("""UPDATE requests SET needsBoth=1 WHERE kind=? AND amount>?
+                    AND stage IN ('PENDING','AWAITING_HANDOVER')""", arrayOf(kind.name, minor))
+                db.recheckHandover()
+            }
+        }
+
+    fun reviewer(actor: DemoProfile, expected: DemoAccounts, enabled: Boolean) =
+        change(actor, expected) { db ->
+            if (actor != DemoProfile.PARENT) return@change
+            db.execSQL("UPDATE reviewer SET enabled=?", arrayOf(if (enabled) 1 else 0))
+            if (!enabled) {
+                db.execSQL("UPDATE requests SET approvals=approvals & 1 WHERE stage IN ('PENDING','AWAITING_HANDOVER')")
+                db.recheckHandover()
+            }
+        }
+
     private fun SQLiteDatabase.submit(current: DemoAccounts, request: Request) {
         val id = insertOrThrow("requests", null, ContentValues().apply {
             put("child", current.child.id)
@@ -182,9 +209,11 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
             put("note", request.note)
             put("stage", request.stage.name)
             put("goal", request.goalId)
+            put("needsBoth", current.policy.needsBoth(request.kind, request.amount))
+            put("approvals", request.approvals)
         })
         append(current, DemoEvent(request.kind.name + "/" + request.stage.name, 0,
-            if (request.stage == Stage.POSTED) request.delta else 0L, id))
+            if (request.stage == Stage.POSTED) request.delta else 0L, id, reviewer = request.approvals))
     }
 
     fun cash(actor: DemoProfile, expected: DemoAccounts, kind: Kind, amount: Long, note: String) =
@@ -201,7 +230,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
 
     fun createGoal(actor: DemoProfile, expected: DemoAccounts, name: String, target: Long, separate: Boolean) =
         change(actor, expected) { db ->
-            if (!validText(name, 100) || target !in 1..MAX_BALANCE) return@change
+            if (actor == DemoProfile.SECOND || !validText(name, 100) || target !in 1..MAX_BALANCE) return@change
             val id = db.insertOrThrow("goals", null, ContentValues().apply {
                 put("child", expected.child.id)
                 put("name", normalized(name))
@@ -220,7 +249,7 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         }
 
     fun archive(actor: DemoProfile, expected: DemoAccounts, id: Long) = change(actor, expected) { db ->
-        if (expected.goals.none { it.id == id && it.canArchive(expected) }) return@change
+        if (actor == DemoProfile.SECOND || expected.goals.none { it.id == id && it.canArchive(expected) }) return@change
         db.execSQL("UPDATE goals SET archived=1 WHERE id=?", arrayOf(id))
         db.append(expected, DemoEvent("goal/archive", 0, 0, goalId = id))
     }
@@ -234,7 +263,9 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
     fun decide(actor: DemoProfile, expected: DemoAccounts, id: Long, decision: Decision) = change(actor, expected) { db ->
         val request = expected.pending.find { it.id == id } ?: return@change
         val stage = expected.decide(actor, request, decision) ?: return@change
-        db.execSQL("UPDATE requests SET stage=? WHERE id=?", arrayOf(stage.name, id))
+        val reviewer = expected.policy.bit(actor)
+        val approvals = if (decision == Decision.APPROVE) request.approvals or reviewer else request.approvals
+        db.execSQL("UPDATE requests SET stage=?, approvals=? WHERE id=?", arrayOf(stage.name, approvals, id))
         val posted = stage == Stage.POSTED
         val allocation = if (posted && request.goalId != null) -request.amount else 0L
         if (allocation != 0L) {
@@ -242,6 +273,6 @@ class DemoStore(context: Context, database: String = "synthetic-family.db") : SQ
         }
         db.append(expected, DemoEvent(request.kind.name + "/" + stage.name,
             if (posted) -(request.quote?.points ?: 0L) else 0L,
-            if (posted) request.delta else 0L, id, request.goalId, allocation))
+            if (posted) request.delta else 0L, id, request.goalId, allocation, reviewer))
     }
 }

@@ -94,4 +94,12 @@
     <string name="goal_pending">Oczekujące wnioski znajdziesz w sekcji Finanse.</string>
     <string name="archive">Archiwizuj cel</string>
     <string name="archived">Zarchiwizowano</string>
+    <string name="second_adult">Drugi rodzic · finanse</string>
+    <string name="approval_settings">Zasady zgód w rodzinie</string>
+    <string name="allow_second">Upoważnij drugiego rodzica</string>
+    <string name="threshold_hint">Dwie zgody powyżej podanej kwoty w PLN. Wpisz 0 dla każdego wniosku. Przy braku drugiego rodzica wniosek czeka.</string>
+    <string name="disable_threshold">Usuń próg</string>
+    <string name="second_pending">Oczekuje na drugiego rodzica</string>
+    <string name="needs_both">Wymagane zgody dwóch różnych rodziców</string>
+    <string name="second_confirm">Zatwierdź przyjętą wpłatę</string>
 </resources>

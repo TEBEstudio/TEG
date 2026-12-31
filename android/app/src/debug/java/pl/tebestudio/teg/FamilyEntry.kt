@@ -22,14 +22,15 @@ fun FamilyEntry() {
     DisposableEffect(store) { onDispose { store.close() } }
     var children by remember(store) { mutableStateOf(store.children()) }
     var parent by rememberSaveable { mutableStateOf(false) }
+    var reviewer by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<Long?>(null) }
     var failed by remember { mutableStateOf(false) }
     fun back() {
-        if (selected != null) selected = null else parent = false
+        if (selected != null) selected = null else { parent = false; reviewer = false }
         failed = false
     }
-    BackHandler(parent || selected != null) { back() }
-    key(parent, selected) {
+    BackHandler(parent || reviewer || selected != null) { back() }
+    key(parent, reviewer, selected) {
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp))
@@ -48,7 +49,13 @@ fun FamilyEntry() {
                 TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
                 Text(stringResource(R.string.manage_children), style = MaterialTheme.typography.titleLarge)
                 if (roster.size < 10) ChildEditor(save = ::save)
-            } else Button(onClick = { parent = true }) { Text(stringResource(R.string.parent)) }
+            } else if (reviewer) {
+                TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
+                Text(stringResource(R.string.second_adult))
+            } else {
+                Button(onClick = { parent = true }) { Text(stringResource(R.string.parent)) }
+                if (store.reviewerEnabled()) Button(onClick = { reviewer = true }) { Text(stringResource(R.string.second_adult)) }
+            }
             for (child in roster) key(child) {
                 if (child.active || parent) Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
@@ -64,10 +71,15 @@ fun FamilyEntry() {
             }
             return@Column
         }
-        val actor = if (parent) DemoProfile.PARENT else DemoProfile.child(id)
+        val actor = when {
+            parent -> DemoProfile.PARENT
+            reviewer -> DemoProfile.SECOND
+            else -> DemoProfile.child(id)
+        }
         var accounts by remember(store, id) { mutableStateOf(store.read(id)) }
         val snapshot = accounts
         TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
+        if (reviewer && !snapshot.policy.secondEnabled) return@Column
         Text(stringResource(actor.label()), style = MaterialTheme.typography.titleMedium)
         Text(snapshot.child.displayName(), style = MaterialTheme.typography.headlineSmall)
         fun update(write: () -> DemoAccounts) {
@@ -77,8 +89,8 @@ fun FamilyEntry() {
             } catch (_: SQLiteException) { failed = true }
         }
         if (!snapshot.child.active) Text(stringResource(R.string.inactive))
-        var panel by rememberSaveable { mutableStateOf(0) }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        var panel by rememberSaveable { mutableStateOf(if (reviewer) 1 else 0) }
+        if (!reviewer) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(panel == 0, { panel = 0 }, label = { Text(stringResource(R.string.tasks)) })
             FilterChip(panel == 2, { panel = 2 }, label = { Text(stringResource(R.string.goals)) })
             FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })
@@ -136,7 +148,11 @@ fun FamilyEntry() {
     }
 }
 
-private fun DemoProfile.label() = if (childId != null) R.string.child else R.string.parent
+private fun DemoProfile.label() = when (this) {
+    DemoProfile.PARENT -> R.string.parent
+    DemoProfile.SECOND -> R.string.second_adult
+    else -> R.string.child
+}
 
 @Composable
 private fun ReviewActions(save: (Review, String) -> Unit) {
