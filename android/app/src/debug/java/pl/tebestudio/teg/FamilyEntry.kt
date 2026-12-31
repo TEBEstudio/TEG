@@ -128,40 +128,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
             }
             Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
             if (panel == 2 && block == null) GoalsPanel(actor, snapshot, store, ::update)
-            if (panel == 0 && block == null && snapshot.child.active) for (task in DemoTask.values()) {
-                val state = snapshot.family.state(task)
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp)) {
-                        val title = snapshot.catalog[task]?.title ?: stringResource(if (task == DemoTask.PLANTS) R.string.plants else R.string.table_task)
-                        val reward = snapshot.catalog[task]?.reward ?: task.points
-                        Text(title)
-                        Text(stringResource(R.string.reward, reward))
-                        val (label, action) = when (state) {
-                            TaskState.AVAILABLE -> R.string.available to R.string.start_task
-                            TaskState.ACTIVE -> R.string.active to R.string.submit_task
-                            TaskState.SUBMITTED -> R.string.submitted to R.string.approve
-                            TaskState.RETURNED -> R.string.returned to R.string.resume_task
-                            TaskState.REJECTED -> R.string.rejected to R.string.reject_task
-                            TaskState.APPROVED -> R.string.approved to R.string.approve
-                            TaskState.CANCELLED -> R.string.cancelled to R.string.start_task
-                            TaskState.EXPIRED -> R.string.expired to R.string.start_task
-                        }
-                        Text(stringResource(label))
-                        snapshot.notes[task]?.let { Text(it) }
-                        if (actor == DemoProfile.PARENT && state == TaskState.AVAILABLE) {
-                            CatalogEditor(title, reward) { item -> update { store.edit(actor, task, item, snapshot) } }
-                        }
-                        if (actor == DemoProfile.PARENT && state == TaskState.SUBMITTED) {
-                            ReviewActions { review, reason -> update { store.act(actor, task, snapshot, review, reason) } }
-                        }
-                        if (snapshot.family.advance(actor, task) != snapshot.family) {
-                            Button(onClick = { update { store.act(actor, task, snapshot) } }) {
-                                Text(stringResource(if (!state.open) R.string.start_task else action))
-                            }
-                        }
-                    }
-                }
-            }
+            if (panel == 0 && block == null) WorkPanel(actor, snapshot, store, settings.zone, ::update)
             if (panel != 1 && block == null) return@Column
             var showLoans by rememberSaveable { mutableStateOf(false) }
             if (block == null) {
@@ -189,6 +156,11 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                         Text(stringResource(if (event.minor < 0) R.string.transfer_sent else R.string.transfer_received,
                             event.original ?: requireNotNull(event.requestId), peer.displayName().trim()))
                         Text(money(event.minor), style = MaterialTheme.typography.titleMedium)
+                    } else if (event.source.endsWith("/APPROVED")) {
+                        val run = snapshot.work.runs.singleOrNull { it.id == event.runId }
+                        val task = DemoTask.valueOf(event.source.substringBefore('/'))
+                        Text(stringResource(R.string.history_row, task.title(run?.title.orEmpty()),
+                            event.points, money(event.minor)))
                     } else {
                         val label = when (event.source) {
                             "CORRECTION/POSTED" -> R.string.correction
@@ -198,8 +170,6 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                             "LOAN/POSTED" -> R.string.loan
                             "REPAYMENT/POSTED" -> R.string.repayment
                             "WITHDRAWAL/POSTED" -> R.string.withdrawal
-                            "PLANTS/APPROVED" -> R.string.plants
-                            "TABLE/APPROVED" -> R.string.table_task
                             else -> null
                         }
                         if (label != null) Text(stringResource(R.string.history_row, stringResource(label),
@@ -218,31 +188,4 @@ private fun DemoProfile.label() = when (this) {
     DemoProfile.PARENT -> R.string.parent
     DemoProfile.SECOND -> R.string.second_adult
     else -> R.string.child
-}
-
-@Composable
-private fun ReviewActions(save: (Review, String) -> Unit) {
-    var reason by rememberSaveable { mutableStateOf("") }
-    OutlinedTextField(reason, { reason = it }, label = { Text(stringResource(R.string.reason)) })
-    for ((review, label) in listOf(Review.RETURN to R.string.return_task, Review.REJECT to R.string.reject_task)) {
-        TextButton(onClick = { save(review, reason) }, enabled = validText(reason, 1000)) { Text(stringResource(label)) }
-    }
-}
-
-@Composable
-private fun CatalogEditor(title: String, reward: Long, save: (CatalogItem) -> Unit) {
-    var editing by rememberSaveable { mutableStateOf(false) }
-    if (!editing) {
-        TextButton(onClick = { editing = true }) { Text(stringResource(R.string.edit_task)) }
-        return
-    }
-    var name by rememberSaveable { mutableStateOf(title) }
-    var points by rememberSaveable { mutableStateOf(reward.toString()) }
-    OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.task_title)) })
-    OutlinedTextField(points, { points = it }, label = { Text(stringResource(R.string.points_label)) })
-    val value = points.toLongOrNull()
-    Button(onClick = { save(CatalogItem(name, requireNotNull(value))); editing = false },
-        enabled = validText(name, 100) && value != null && value in 0..1_000_000) {
-        Text(stringResource(R.string.save))
-    }
 }

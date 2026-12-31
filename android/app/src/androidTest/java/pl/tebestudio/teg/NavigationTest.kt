@@ -69,7 +69,7 @@ class NavigationTest {
     private val name = "local-family.db"
     private val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
     private val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
-    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest")
+    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest")
 
     private fun prepareFamily() {
         val owner = DemoProfile.PARENT
@@ -95,12 +95,16 @@ class NavigationTest {
 
     private fun profile(id: Int) = context.getString(R.string.child_name, "", titles[id - 1], id.toLong()).trim()
 
-    private fun finance(asParent: Boolean, id: Int) {
+    private fun openProfile(asParent: Boolean, id: Int) {
         if (asParent) {
             click(context.getString(R.string.parent))
             find(context.getString(R.string.manage_children))
         }
         click(profile(id), forward)
+    }
+
+    private fun finance(asParent: Boolean, id: Int) {
+        openProfile(asParent, id)
         tap(R.string.finance)
     }
 
@@ -111,6 +115,40 @@ class NavigationTest {
             click(context.getString(R.string.switch_profile), backward)
         }
         find(context.getString(R.string.parent))
+    }
+
+    @Test fun familyTaskFromCatalogToReviewAndHistory() {
+        prepareFamily()
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            openProfile(true, 5)
+            tap(R.string.new_task)
+            fill("work_title", "WorkA")
+            fill("work_points", "15")
+            fill("work_count", "1")
+            tap(R.string.save_task)
+            leave(true)
+            openProfile(false, 5)
+            find("WorkA", forward)
+            tap(R.string.start_task)
+            fill("work_comment", "CommentA")
+            tap(R.string.submit_task)
+            leave(false)
+            openProfile(true, 5)
+            click(context.getString(R.string.work_queue, 1), forward)
+            find("CommentA", forward)
+            fill("work_award", "17")
+            tap(R.string.approve)
+            click(context.getString(R.string.work_history), backward)
+            find("WorkA", forward)
+            find("CommentA", forward)
+            DemoStore(context, name, demo = false).use { db ->
+                val s = db.read(5)
+                assertTrue(s.points == 17L && s.work.runs.single().title == "WorkA")
+                assertTrue(s.history.single().runId == s.work.runs.single().id)
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
     @Test fun correctionFromHistoryRequiresSeparateReview() {

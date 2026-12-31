@@ -190,7 +190,9 @@ class DemoStore(
                         effective = rows.getString(7)?.let(LocalDate::parse),
                         recorded = if (rows.isNull(8)) null else rows.getLong(8),
                         peer = if (rows.isNull(9)) null else rows.getLong(9),
-                        original = if (rows.isNull(10)) null else rows.getLong(10))
+                        original = if (rows.isNull(10)) null else rows.getLong(10),
+                        runId = if (source.endsWith("/APPROVED"))
+                            starts[DemoTask.valueOf(source.substringBefore('/'))] ?: revision else null)
                 }
                 balance = Math.addExact(balance, points)
                 money = Math.addExact(money, rows.getLong(2))

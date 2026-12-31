@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 05–06 — WorkTest i NavigationTest.familyTaskFromCatalogToReviewAndHistory. Utworzenie rodzinnego zadania za 15 punktów z limitem jednego płatnego wykonania dziennie. Dziecko przesyła komentarz. Rodzic ustala 17 punktów przy ocenie. Sprawdzono historię i powiązanie wpisu punktowego z wykonaniem. Propozycje dzieci i załączniki pozostają osobno.
+
 - 20 — wersjonowane APK 0.2.0-dev (2) i [instrukcja prób fizycznych](TESTY_TELEFON.md). Na API 36 sprawdzono instalację, aktualizację z 0.1-dev, zgodność danych w dziewięciu tabelach, restart i 71 testów automatycznych. Telefon właściciela NOT RUN.
 
 - 04 — próg dzienny dziecka, suma wpłat i rezerwacji wypłat, ponowna walidacja przed wydaniem, zachowanie dwóch zgód po północy i po złagodzeniu ustawień. Drugi opiekun jest lokalną symulacją.
