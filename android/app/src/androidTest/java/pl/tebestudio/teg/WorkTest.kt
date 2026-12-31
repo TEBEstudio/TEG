@@ -20,6 +20,86 @@ class WorkTest {
     private val child = DemoProfile.CHILD
     private val other = DemoProfile.child(2)
     private fun database() = DemoStore(context, name, clock = clock)
+    private fun image(): java.io.InputStream {
+        val bitmap = android.graphics.Bitmap.createBitmap(20, 20, android.graphics.Bitmap.Config.ARGB_8888)
+        val out = java.io.ByteArrayOutputStream()
+        bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out)
+        bitmap.recycle()
+        return out.toByteArray().inputStream()
+    }
+
+    @Test fun requiredPhotoIsPrivateUntilSubmissionAndPolicyIsFrozen() =
+        fixture(WorkRule("Test", 7, photos = PhotoMode.REQUIRED, photoLimit = 1)) { db, t ->
+            var s = db.act(child, t, db.read())
+            s = db.defineTask(owner, s, t, WorkRule("Test", 9))
+            assertEquals(s, db.act(child, t, s))
+            assertEquals(s, db.attachPhoto(owner, s, t, image()))
+            assertEquals(s, db.attachPhoto(other, s, t, image()))
+            assertEquals(s, db.attachPhoto(child, s, t, byteArrayOf(1,2).inputStream()))
+            val prior = s
+            s = db.attachPhoto(child, prior, t, image())
+            assertEquals(s, db.attachPhoto(child, prior, t, image()))
+            assertEquals(s, db.attachPhoto(child, s, t, image()))
+            val id = s.work.open(t)!!.drafts.single().id
+            assertNull(db.photo(owner, 1, id))
+            assertNotNull(db.photo(child, 1, id))
+            database().use { assertEquals(s, it.read()) }
+            s = db.discardPhoto(child, s, id)
+            assertNull(db.photo(child, 1, id))
+            s = db.attachPhoto(child, s, t, image())
+            val saved = s.work.open(t)!!.drafts.single().id
+            s = db.act(child, t, s)
+            assertNotNull(db.photo(owner, 1, saved))
+            assertNull(db.photo(other, 1, saved))
+            assertNull(db.photo(other, 2, saved))
+            assertNull(db.photo(DemoProfile.SECOND, 1, saved))
+            assertEquals(s, db.discardPhoto(child, s, saved))
+            s = db.act(owner, t, s)
+            assertEquals(7L, s.points)
+            s = db.act(child, t, s)
+            assertEquals(s, db.attachPhoto(child, s, t, image()))
+        }
+
+    @Test fun photoRetentionStartsAtFinalDecisionAndKeepsHistory() =
+        fixture(WorkRule("Test", 7, photos = PhotoMode.REQUIRED)) { db, t ->
+            var s = db.act(child, t, db.read())
+            assertEquals(90, s.work.retentionDays)
+            assertEquals(s, db.photoRetention(child, s, 1))
+            assertEquals(s, db.photoRetention(owner, s, 0))
+            s = db.act(child, t, db.attachPhoto(child, s, t, image()), note = "First")
+            assertEquals(TaskState.SUBMITTED, s.family.state(t))
+            time = time.plusSeconds(100 * 86400)
+            s = db.read()
+            val id = s.work.open(t)!!.photos.single().id
+            assertNotNull(db.photo(owner, 1, id))
+            s = db.act(owner, t, s, Review.RETURN, "Again")
+            assertEquals(TaskState.RETURNED, s.family.state(t))
+            time = time.plusSeconds(100 * 86400)
+            assertNotNull(db.read().work.open(t))
+            assertNotNull(db.photo(owner, 1, id))
+            s = db.act(child, t, db.read())
+            assertEquals(s, db.act(child, t, s))
+            s = db.act(child, t, db.attachPhoto(child, s, t, image()), note = "Second")
+            val run = s.work.open(t)!!
+            assertEquals(run.steps.filter { it.state == TaskState.SUBMITTED }.map { it.event },
+                run.photos.map { it.submission })
+            s = db.act(owner, t, s)
+            time = time.plusSeconds(90 * 86400 - 1)
+            assertTrue(db.read().work.runs.single().photos.all { it.available })
+            time = time.plusSeconds(1)
+            val expired = db.read()
+            assertNull(db.photo(owner, 1, id))
+            assertTrue(expired.work.runs.single().photos.none { it.available })
+            assertEquals(s.history, expired.history)
+            assertEquals(s.work.runs.single().steps, expired.work.runs.single().steps)
+        }
+
+    @Test fun optionalPhotoMayBeOmittedAndOwnerCanConfigureRetention() =
+        fixture(WorkRule("Test", 7, photos = PhotoMode.OPTIONAL)) { db, t ->
+            val s = db.photoRetention(owner, db.read(), 30)
+            assertEquals(30, s.work.retentionDays)
+            assertEquals(TaskState.SUBMITTED, db.act(child, t, db.act(child, t, s)).family.state(t))
+        }
     private fun fixture(rule: WorkRule, test: (DemoStore, DemoTask) -> Unit) {
         try {
             database().use { db ->

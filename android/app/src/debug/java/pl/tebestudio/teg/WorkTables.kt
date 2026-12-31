@@ -57,7 +57,7 @@ internal fun SQLiteDatabase.expireWork(now: Instant) {
     for ((id, child, key) in expired) {
         execSQL("""INSERT INTO events(child,source,points,minor,effective,recorded)
             VALUES(?,?,0,0,?,?)""", arrayOf(child,"$key/EXPIRED#run:$id",businessDay(now)?.toString(),time))
-        execSQL("UPDATE work_runs SET state='EXPIRED',spent=maxMillis,since=NULL WHERE id=?",arrayOf(id))
+        execSQL("UPDATE work_runs SET state='EXPIRED',spent=maxMillis,since=NULL,closedAt=? WHERE id=?",arrayOf(time,id))
     }
 }
 
@@ -69,15 +69,17 @@ internal fun SQLiteDatabase.workBoard(child: Long, day: LocalDate?, steps: Map<L
     val full = mutableSetOf<DemoTask>()
     val usage = mutableMapOf<DemoTask, Int>()
     val args = arrayOf(child.toString())
-    rawQuery("SELECT task,title,points,description,quota,period,shared,exclusiveWork,minutes FROM task_rules ORDER BY rowid", null).use {
+    val photos = photoRefs(child)
+    rawQuery("SELECT task,title,points,description,quota,period,shared,exclusiveWork,minutes,photoMode,photoLimit FROM task_rules ORDER BY rowid", null).use {
         while (it.moveToNext()) rules[DemoTask.valueOf(it.getString(0))] = WorkRule(it.getString(1), it.getLong(2),
             it.getString(3), if (it.isNull(4)) null else it.getInt(4), Window.valueOf(it.getString(5)),
-            it.getInt(6) == 1, it.getInt(7) == 1, if (it.isNull(8)) null else it.getInt(8))
+            it.getInt(6) == 1, it.getInt(7) == 1, if (it.isNull(8)) null else it.getInt(8),
+            PhotoMode.valueOf(it.getString(9)), it.getInt(10))
     }
     rawQuery("SELECT task,points FROM task_rates WHERE child=?",args).use {
         while (it.moveToNext()) overrides[DemoTask.valueOf(it.getString(0))] = it.getLong(1)
     }
-    rawQuery("""SELECT id,child,task,title,description,rate,day,free,exclusiveWork,maxMillis,state,spent,since,awarded
+    rawQuery("""SELECT id,child,task,title,description,rate,day,free,exclusiveWork,maxMillis,state,spent,since,awarded,photoMode,photoLimit
         FROM work_runs WHERE child=? OR state IN ('ACTIVE','SUBMITTED','RETURNED')
         OR (state='APPROVED' AND day>=?) ORDER BY id""",
         arrayOf(child.toString(),day?.minusDays(31)?.toString().orEmpty())).use {
@@ -99,7 +101,8 @@ internal fun SQLiteDatabase.workBoard(child: Long, day: LocalDate?, steps: Map<L
                 val id = it.getLong(0)
                 runs += WorkRun(id,task,it.getString(3),it.getString(4),it.getLong(5),start,free,
                     if (it.isNull(9)) null else it.getLong(9),state,it.getLong(11),
-                    if (it.isNull(12)) null else it.getLong(12),it.getLong(13),steps[id].orEmpty())
+                    if (it.isNull(12)) null else it.getLong(12),it.getLong(13),steps[id].orEmpty(),
+                    PhotoMode.valueOf(it.getString(14)),it.getInt(15),photos[id].orEmpty())
             }
         }
     }
@@ -107,5 +110,5 @@ internal fun SQLiteDatabase.workBoard(child: Long, day: LocalDate?, steps: Map<L
     for (p in proposals) if (p.state == ProposalState.AGREED) {
         rules[p.task] = WorkRule(p.title, p.offered, p.description)
     }
-    return WorkBoard(rules, overrides, runs, blocked, full, proposals)
+    return WorkBoard(rules, overrides, runs, blocked, full, proposals, retentionDays())
 }

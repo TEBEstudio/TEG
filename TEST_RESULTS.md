@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- WorkTest na API 36 PASS 9/9. Gradle offline connectedDebugAndroidTest z filtrem klasy WorkTest. Pełny wynik poniżej dotyczy poprzedniej wersji.
+
 2026-12-31 22:32 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

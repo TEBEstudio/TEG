@@ -12,7 +12,7 @@ class DemoStore(
     database: String = "synthetic-family.db",
     private val demo: Boolean = true,
     private val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 20), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 21), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -33,6 +33,7 @@ class DemoStore(
         db.addGrowth()
         db.addBadges()
         db.addProposals()
+        db.addPhotos()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -59,6 +60,7 @@ class DemoStore(
         if (oldVersion < 17) db.addGrowth()
         if (oldVersion < 18) db.addBadges()
         if (oldVersion < 20) db.addProposals()
+        if (oldVersion < 21) db.addPhotos()
         if (oldVersion < 19) {
             val maximum = MAX_WORK_MINUTES * 60000L
             db.execSQL("""UPDATE work_runs SET maxMillis=? WHERE state IN ('ACTIVE','SUBMITTED','RETURNED')
@@ -160,6 +162,7 @@ class DemoStore(
     fun read(childId: Long = 1): DemoAccounts = transaction { db ->
         val now = clock.instant()
         db.expireWork(now)
+        db.purgeClosedPhotos(now)
         val before = if (db.badges(childId).enabled) read(db, childId, now) else null
         val block = db.closeMonths(childId, now)
         finish(db, before, read(db, childId, now, block), now)
@@ -221,7 +224,7 @@ class DemoStore(
                     steps.getOrPut(starts.getValue(task)) { mutableListOf() } += WorkStep(state,
                         if (rows.isNull(8)) null else rows.getLong(8), rows.getString(3),
                         state in listOf(TaskState.APPROVED,TaskState.REJECTED,TaskState.RETURNED) ||
-                            rows.getInt(11) == OWNER)
+                            rows.getInt(11) == OWNER, revision)
                     states[task] = state
                     if (rows.getString(3).isNotBlank()) notes[task] = rows.getString(3)
                     if (state == TaskState.APPROVED) awards[task] = (awards[task] ?: 0L) + points
@@ -250,7 +253,7 @@ class DemoStore(
         read(db, current.child.id)
     }
 
-    private fun change(actor: DemoProfile, expected: DemoAccounts, write: (SQLiteDatabase, DemoAccounts) -> Unit): DemoAccounts =
+    internal fun change(actor: DemoProfile, expected: DemoAccounts, write: (SQLiteDatabase, DemoAccounts) -> Unit): DemoAccounts =
         changeAt(actor, expected) { db, state, _ -> write(db, state) }
 
     private fun changeAt(actor: DemoProfile, expected: DemoAccounts,
@@ -387,9 +390,10 @@ class DemoStore(
             if (task != null && task !in DemoTask.values() && task !in s.work.rules) return@change
             if (s.work.proposals.any { it.task == task }) return@change
             val key = task?.name ?: "T" + java.util.UUID.randomUUID()
-            db.execSQL("""INSERT OR REPLACE INTO task_rules VALUES(?,?,?,?,?,?,?,?,?)""",
+            db.execSQL("""INSERT OR REPLACE INTO task_rules VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
                 arrayOf(key, normalized(rule.title), rule.points, normalized(rule.description), rule.limit,
-                    rule.window.name, if (rule.shared) 1 else 0, if (rule.exclusive) 1 else 0, rule.minutes))
+                    rule.window.name, if (rule.shared) 1 else 0, if (rule.exclusive) 1 else 0, rule.minutes,
+                    rule.photos.name, rule.photoLimit))
         }
 
     fun taskRate(actor: DemoProfile, expected: DemoAccounts, task: DemoTask, points: Long?) =
@@ -421,17 +425,22 @@ class DemoStore(
             val next = s.family.advance(profile, task, review, reward)
             if (next == s.family) return@changeAt
             val step = next.state(task)
+            if (step == TaskState.SUBMITTED && run?.canSubmit != true) return@changeAt
             val credit = if (step == TaskState.APPROVED) reward else 0L
             if (credit > 1_000_000_000L - s.points) return@changeAt
             val event = DemoEvent("${task.name}/${step.name}", credit, 0, reviewer = if (owner) OWNER else 0)
             val id = db.append(s, event, note, time)
             if (run == null) {
-                db.execSQL("""INSERT INTO work_runs VALUES(?,?,?,?,?,?,?,?,?,?,'ACTIVE',0,?,0)""",
+                db.execSQL("""INSERT INTO work_runs VALUES(?,?,?,?,?,?,?,?,?,?,'ACTIVE',0,?,0,?,?,NULL)""",
                     arrayOf(id,s.child.id,task.name,rule?.title ?: s.catalog[task]?.title.orEmpty(),
                         rule?.description.orEmpty(), rate, s.savings?.today?.toString(), if (unpaid) 1 else 0,
-                        if (rule?.exclusive == true) 1 else 0, (rule?.minutes ?: MAX_WORK_MINUTES) * 60000L, time))
+                        if (rule?.exclusive == true) 1 else 0, (rule?.minutes ?: MAX_WORK_MINUTES) * 60000L, time,
+                        (rule?.photos ?: PhotoMode.OFF).name, rule?.photoLimit ?: 3))
             } else {
                 db.updateRun(run.id, step, time, credit)
+                if (step == TaskState.SUBMITTED) db.execSQL(
+                    "UPDATE work_photos SET submission=? WHERE run=? AND submission IS NULL", arrayOf(id,run.id))
+                if (!step.open) db.execSQL("UPDATE work_runs SET closedAt=? WHERE id=?", arrayOf(time,run.id))
                 if (step == TaskState.APPROVED) s.work.proposals.find { it.task == task }?.let {
                     db.proposalStep(it.id, ProposalState.COMPLETED, it.offered, true, time)
                 }

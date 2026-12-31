@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- SQLite v21, FR-TASK-05, AR-24/25 i R04-01/02. Szkic zdjęcia, walidacja zgłoszenia i retencja po decyzji. Bez Drive.
+
 - APK 0.3.1-dev (4) do prób lokalnych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Sprawdzono aktualizacje 0.2.0-dev → 0.3.0-dev → 0.3.1-dev na API 36. Zachować APK i podpis. Telefon fizyczny NOT RUN.
 - M2-01–03 od 0bb38d2 i 82e42eb. SQLite v16 obsługuje katalog, stawki, limity, wykonania, kolejkę, komentarz i historię. Od 08bc21d SQLite v19 stosuje BR6-55/56, maksymalnie 7 dni aktywnego czasu i limity 2000/1000 znaków po NFC.
 - M4-02 od 5568f25, d2baca1 i dc4af0c. SQLite v17–18 dodaje XP, poziomy, premie i odznaki z osobnym zatwierdzaniem punktów.
