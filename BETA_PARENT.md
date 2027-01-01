@@ -38,9 +38,9 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 | 05 | WorkTest i ProposalTest, wyścig o zadanie i wersje ofert | Zmiana reguły w trakcie pracy i opis limitów |
 | 06 | WorkTest i NavigationTest, nagroda po ocenie i historia | Zwrot, uzasadnienie, ponowna ocena z kolejki rodzinnej |
 | 07 | PracticeLedgerTest, ponowienie i restart | Widok dostępnych środków i wyszukanie wpisu po dacie |
-| 08 | ExchangeTest i RateTest, dwa pakiety, migawka i konkurencyjne wnioski | Porównanie podsumowania starego i nowego kursu |
+| 08 | ExchangeTest, RateTest i NavigationTest, dwa pakiety, migawka i konkurencyjne wnioski | Porównanie podsumowania starego i nowego kursu |
 | 09 | CashTest i NavigationTest, potwierdzenie wpłaty z kolejki i osobne wydanie | Sprawdzenie salda pomiędzy zgodą a wydaniem |
-| 10 | GoalsTest, oba typy celów, zakup i blokady | Anulowanie po częściowym odłożeniu i dostępność pieniędzy |
+| 10 | GoalsTest i NavigationTest, oba typy celów, zakup i blokady | Anulowanie po częściowym odłożeniu i dostępność pieniędzy |
 | 11 | TransferTest i NavigationTest, odbiorca i wycofanie blokady | Widoczność tego samego numeru u obu dzieci |
 | 12 | CorrectionTest i NavigationTest, odniesienie do oryginału, pozostała kwota | Kolejne korekty do pełnej wartości, odmowa nadwyżki |
 | 13 | SavingsLedgerTest, strefy, zmiany stóp i powtórzenie zamknięcia | Sprawdzenie miesięcy bez zmiany zegara telefonu |
@@ -57,6 +57,8 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia innych urządzeń. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
 
 ## Dowody częściowe
+
+- 01–20 — 0.6.0-dev (7), kod b8726f6. 112/112 testów automatycznych PASS. Aktualizacja 0.5.0-dev (6) → 0.6.0-dev (7) na API 36 przez `adb install -r` PASS. SQLite v23, 32 tabele łącznie z systemowymi, `integrity_check` ok i identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Po restarcie i przełączeniu na PL otwarto z kolejki zadanie z komentarzem dziecka. Odbiór właściciela nadal 0/20.
 
 - 09–10, 18 — Wpłata zgłoszona przez dziecko i zakup z wydzielonego celu aż do wydania gotówki w NavigationTest. Przejście z kolejki do raportu rodziny pozostawia Bank bez wybranego dziecka. W serii z GoalsTest 5/5 PASS na API 36.
 

@@ -4,9 +4,11 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- 0.6.0-dev (7) gotowa do prób na telefonie. Kod b8726f6, regresja offline 112/112 PASS. Lokalny pakiet `android/physical/TEG-0.6.0-dev-7-3FE06DBF.apk`. Odbiór właściciela 0/20 i telefon NOT RUN.
+
 - Po próbie z wieloma sprawami usunięto identyfikator szczegółów z klucza stanu kolejki. NavigationTest z oczekującym zadaniem i wpłatami dwojga dzieci 2/2 PASS.
 
-- 0.6.0-dev (7). Rozróżniono wpłatę bezpośrednią i potwierdzanie zgłoszenia dziecka. Przy powrocie do kolejki pozostają filtry. Raport rodzinny ze Startu nie wymusza wyboru pierwszego dziecka. GoalsTest i dwie próby UI 5/5 PASS. W toku ostatnia pełna regresja i weryfikacja APK.
+- 0.6.0-dev (7). Rozróżniono wpłatę bezpośrednią i potwierdzanie zgłoszenia dziecka. Przy powrocie do kolejki pozostają filtry. Raport rodzinny ze Startu nie wymusza wyboru pierwszego dziecka. GoalsTest i dwie próby UI 5/5 PASS.
 
 - 0.6.0-dev, pierwszy pełny przebieg 111/111. Nagłówek i karty Start sprawdzone w PL, szerokość 320 dp, tekst 200%, motyw ciemny.
 
@@ -34,7 +36,7 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 - SQLite v21 od a686cc4 i 6e9ff77, FR-TASK-05, AR-24/25 i R04-01/02. Szkic zdjęcia, walidacja zgłoszenia i retencja po decyzji. Bez Drive.
 
-- APK 0.5.0-dev (6) do prób lokalnych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Sprawdzono aktualizacje 0.2.0-dev → 0.3.0-dev → 0.3.1-dev na API 36. Zachować APK i podpis. Telefon fizyczny NOT RUN.
+- APK 0.6.0-dev (7) do prób lokalnych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Sprawdzono aktualizacje 0.2.0-dev → 0.3.0-dev → 0.3.1-dev na API 36. Zachować APK i podpis. Telefon fizyczny NOT RUN.
 - M2-01–03 od 0bb38d2 i 82e42eb. SQLite v16 obsługuje katalog, stawki, limity, wykonania, kolejkę, komentarz i historię. Od 08bc21d SQLite v19 stosuje BR6-55/56, maksymalnie 7 dni aktywnego czasu i limity 2000/1000 znaków po NFC.
 - M4-02 od 5568f25, d2baca1 i dc4af0c. SQLite v17–18 dodaje XP, poziomy, premie i odznaki z osobnym zatwierdzaniem punktów.
 - FR-TASK-08, BR6-18 od 9db519a. SQLite v20 zachowuje wersje propozycji i decyzji. Uzgodnione zadanie jest dostępne dla autora do pierwszego zatwierdzonego wykonania. Sprawdzić tę interpretację podczas odbioru.

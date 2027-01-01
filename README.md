@@ -2,6 +2,17 @@
 
 Task. Earn. Grow. – Rodzinny system zarządzania zadaniami, zarobkami i edukacją finansową dzieci.
 
+## Lokalna beta rodzica
+
+Na gałęzi `dev/functional-mvp` działa wariant debug na jednym urządzeniu z Androidem 10 lub nowszym. Używaj fikcyjnych danych. Role są symulowane, bez połączenia urządzeń i bez synchronizacji z chmurą. Instrukcja [pierwszej próby na telefonie](TESTY_TELEFON.md) prowadzi od instalacji do kontroli sald. [Macierz odbioru](BETA_PARENT.md) oddziela 20 scenariuszy właściciela od [wyników automatycznych](TEST_RESULTS.md).
+
+Pełne testy lokalne wymagają Android SDK, Gradle 8.10.2 z zależnościami w pamięci podręcznej i jednego pustego emulatora, bez innych urządzeń ADB. Po udanej regresji drugie polecenie sprawdza pakiet i zapisuje APK z sumą SHA-256 w `android/physical` poza Git.
+
+```powershell
+pwsh -NoProfile -File scripts/test-local.ps1 -Offline
+pwsh -NoProfile -File scripts/prepare-device.ps1
+```
+
 ## Status projektu
 
 **Aktualizacja 2026-12-31: GO-DEV zatwierdzony (DEC-034).** Implementacja funkcjonalna i syntetyczne testy dozwolone na gałęzi deweloperskiej. Wydanie produkcyjne nadal STOP. Poniższe wcześniejsze statusy są historyczne.
