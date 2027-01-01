@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- InboxTest 4/4 i BackupTest 3/3 PASS na API 36. Odmowa i równoległa dostawa, wyciszenie, retencja, rozpatrzone wnioski, archiwum v22.
+
 - ReportTest 4/4 i próba ekranu raportu rodzica 1/1 PASS. Android PdfRenderer otworzył dokument wielostronicowy, sprawdzono ochronę komórek CSV.
 
 - ReportTest 3/3 PASS na API 36, connectedDebugAndroidTest z filtrem klasy. Niżej poprzednia regresja.

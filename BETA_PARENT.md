@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 19 — SQLite v23 i M2-04. Osobne ustawienia, historia 90 dni z dziennika, stan przeczytania, cisza i ponowne sprawdzenie decyzji. Zachowano odczyt archiwów v22.
+
 - 18 — Raporty dziecka i rodziny z wyborem dat, porównaniem profili, wykresem i lokalnym eksportem CSV/PDF. Próbę wyboru folderu wykonać na telefonie.
 
 - 18 — R06 i BR6-66–70. Obliczenia raportów z dat efektywnych i zdarzeń wykonania, bez zmiany księgi.

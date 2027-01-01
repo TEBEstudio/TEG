@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- SQLite v23 i M2-04. Osobne ustawienia, historia 90 dni z dziennika, stan przeczytania, cisza i ponowne sprawdzenie decyzji. Zachowano odczyt archiwów v22.
+
 - Raporty dziecka i rodziny z wyborem dat, porównaniem profili, wykresem i lokalnym eksportem CSV/PDF. Próbę wyboru folderu wykonać na telefonie.
 
 - R06 i BR6-66–70. Obliczenia raportów z dat efektywnych i zdarzeń wykonania, bez zmiany księgi.

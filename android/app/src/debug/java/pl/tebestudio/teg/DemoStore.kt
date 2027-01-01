@@ -12,7 +12,7 @@ class DemoStore(
     database: String? = "synthetic-family.db",
     private val demo: Boolean = true,
     internal val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 22), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 23), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -35,6 +35,7 @@ class DemoStore(
         db.addProposals()
         db.addPhotos()
         db.addArchivePolicy()
+        db.addInbox()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -63,6 +64,7 @@ class DemoStore(
         if (oldVersion < 20) db.addProposals()
         if (oldVersion < 21) db.addPhotos()
         if (oldVersion < 22) db.addArchivePolicy()
+        if (oldVersion < 23) db.addInbox()
         if (oldVersion < 19) {
             val maximum = MAX_WORK_MINUTES * 60000L
             db.execSQL("""UPDATE work_runs SET maxMillis=? WHERE state IN ('ACTIVE','SUBMITTED','RETURNED')

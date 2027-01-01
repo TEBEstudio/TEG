@@ -42,12 +42,16 @@ private class BoundedBytes : ByteArrayOutputStream() {
 }
 
 // Columns and table names come only from the installed schema. Image bytes and drafts stay on the device.
-private fun SQLiteDatabase.snapshot(): ByteArray {
+private fun SQLiteDatabase.archiveTables(schema: Int) = tables().filterNot {
+    schema == 22 && it in setOf("notice_marks","notice_settings")
+}
+
+internal fun SQLiteDatabase.snapshot(schema: Int = version): ByteArray {
     val bytes = BoundedBytes()
     JsonWriter(bytes.writer(Charsets.UTF_8)).use { json ->
-        json.beginObject().name("format").value(FORMAT.toLong()).name("schema").value(version.toLong())
+        json.beginObject().name("format").value(FORMAT.toLong()).name("schema").value(schema.toLong())
             .name("photosIncluded").value(false).name("tables").beginObject()
-        for (table in tables()) {
+        for (table in archiveTables(schema)) {
             val projection = columns(table).joinToString { if (it == "jpeg") "NULL" else it }
             val filter = if (table == "work_photos") "WHERE submission IS NOT NULL" else ""
             json.name(table).beginArray()
@@ -82,14 +86,16 @@ internal fun DemoStore.restoreData(actor: DemoProfile, data: ByteArray, family: 
     require(actor == DemoProfile.PARENT && data.size <= MAX_BYTES)
     transaction { db ->
         require(db.settings() == null && children().isEmpty())
-        JsonReader(data.inputStream().reader(Charsets.UTF_8)).use { json ->
+        val sourceSchema = JsonReader(data.inputStream().reader(Charsets.UTF_8)).use { json ->
             json.beginObject()
             require(json.nextName() == "format" && json.nextInt() == FORMAT)
-            require(json.nextName() == "schema" && json.nextInt() == db.version)
+            require(json.nextName() == "schema")
+            val schema = json.nextInt()
+            require(schema == db.version || schema == 22)
             require(json.nextName() == "photosIncluded" && !json.nextBoolean())
             require(json.nextName() == "tables")
             json.beginObject()
-            for (table in db.tables()) {
+            for (table in db.archiveTables(schema)) {
                 require(json.nextName() == table)
                 val columns = db.columns(table)
                 db.delete(table, null, null)
@@ -113,9 +119,10 @@ internal fun DemoStore.restoreData(actor: DemoProfile, data: ByteArray, family: 
             json.endObject()
             json.endObject()
             require(json.peek() == JsonToken.END_DOCUMENT)
+            schema
         }
         require(db.archivePolicy().family == family && db.settings()?.valid == true)
-        require(db.isDatabaseIntegrityOk && db.snapshot().contentEquals(data))
+        require(db.isDatabaseIntegrityOk && db.snapshot(sourceSchema).contentEquals(data))
     }
 }
 
