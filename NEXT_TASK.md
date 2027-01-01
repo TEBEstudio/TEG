@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- Nawigacja według roli, Start z kolejką i raportem, wybór motywu oraz wyszukiwanie w zadaniach i historii banku. Kopie i strefa w Więcej.
+
 - FR-UI-20/21. Model wspólnej kolejki z filtrami, oddzielnym statusem wydania i weryfikacją roli właściciela.
 
 - DEC-036. Komentarze i uzasadnienia są zachowane bez automatycznego usuwania. Historia rozróżnia autora.

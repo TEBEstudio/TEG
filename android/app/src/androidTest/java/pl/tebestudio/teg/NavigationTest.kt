@@ -14,7 +14,8 @@ class NavigationTest {
     private val context = instrumentation.targetContext
 
     private fun AccessibilityNodeInfo.match(label: String): AccessibilityNodeInfo? {
-        if (viewIdResourceName == label || text?.toString()?.trim() == label || hintText?.toString() == label) return this
+        if (viewIdResourceName == label || contentDescription?.toString() == label ||
+            text?.toString()?.lineSequence()?.any { it.trim() == label } == true || hintText?.toString() == label) return this
         for (index in 0 until childCount) {
             getChild(index)?.match(label)?.let { return it }
         }
@@ -98,6 +99,7 @@ class NavigationTest {
     private fun openProfile(asParent: Boolean, id: Int) {
         if (asParent) {
             click(context.getString(R.string.parent))
+            tap(R.string.nav_family)
             find(context.getString(R.string.manage_children))
         }
         click(profile(id), forward)
@@ -105,16 +107,75 @@ class NavigationTest {
 
     private fun finance(asParent: Boolean, id: Int) {
         openProfile(asParent, id)
-        tap(R.string.finance)
+        tap(R.string.nav_bank)
     }
 
-    private fun leave(asParent: Boolean) {
-        click(context.getString(R.string.switch_profile), backward)
-        if (asParent) {
-            find(context.getString(R.string.manage_children))
-            click(context.getString(R.string.switch_profile), backward)
-        }
+    private fun leave() {
+        tap(R.string.switch_profile)
         find(context.getString(R.string.parent))
+    }
+
+    @Test fun tabsHaveTouchTargetsAndAppearanceSurvivesReopening() {
+        prepareFamily()
+        fun launch() = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val minimum = 48 * context.resources.displayMetrics.density
+        fun checkTabs(fourth: Int) {
+            for (id in listOf(R.string.nav_home,R.string.tasks,R.string.nav_bank,fourth,R.string.nav_more)) {
+                var node = find(context.getString(id))
+                while (!node.isClickable && !node.isSelected && node.parent != null) node = node.parent
+                val bounds = android.graphics.Rect()
+                node.getBoundsInScreen(bounds)
+                assertTrue(context.getString(id),bounds.width() >= minimum && bounds.height() >= minimum)
+                if (id == R.string.nav_home) assertTrue(node.isSelected)
+            }
+        }
+        var activity = launch()
+        try {
+            tap(R.string.parent)
+            checkTabs(R.string.nav_family)
+            tap(R.string.nav_more)
+            tap(R.string.nav_dark)
+            tap(R.string.nav_contrast)
+            instrumentation.runOnMainSync { activity.finish() }
+            activity = launch()
+            val options = Appearance(context)
+            assertTrue(options.contrast && options.theme == 2)
+            openProfile(false,1)
+            checkTabs(R.string.growth)
+            tap(R.string.nav_more)
+            tap(R.string.nav_onboarding)
+            tap(R.string.nav_skip)
+            tap(R.string.nav_contrast)
+            tap(R.string.nav_system)
+            assertTrue(!Appearance(context).contrast && Appearance(context).theme == 0)
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
+    @Test fun queueOpensOnlySelectedDepositAndReturnsToUpdatedList() {
+        prepareFamily()
+        val before = DemoStore(context,name,false).use { db ->
+            val start = db.read(7)
+            db.cash(DemoProfile.child(7),start,Kind.DEPOSIT,123,"QueueOnly")
+            start.minor
+        }
+        val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            tap(R.string.parent)
+            tap(R.string.nav_queue)
+            tap(R.string.finance)
+            click(profile(7),forward)
+            tap(R.string.nav_go)
+            tap(R.string.confirm_deposit)
+            find(context.getString(R.string.nav_item_done),forward)
+            tap(R.string.nav_back)
+            find(context.getString(R.string.nav_filter),forward)
+            DemoStore(context,name,false).use { db ->
+                val state = db.read(7)
+                assertTrue(state.minor == before + 123 && state.history.count { it.minor == 123L } == 1)
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
     @Test fun childReadsOwnNotificationAndOpensPreferences() {
@@ -158,6 +219,7 @@ class NavigationTest {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         try {
             tap(R.string.parent)
+            tap(R.string.nav_more)
             tap(R.string.backup_panel)
             tap(R.string.backup_manual)
             find(context.getString(R.string.backup_verified), forward)
@@ -216,7 +278,7 @@ class NavigationTest {
             find(context.getString(R.string.badge_pending, 8L), forward)
             DemoStore(context, name, demo = false).use { assertTrue(it.read(6).points == 0L) }
             tap(R.string.badge_approve)
-            leave(true)
+            leave()
             openProfile(false, 6)
             tap(R.string.growth)
             find(context.getString(R.string.badge_paid_reward, 8L), forward)
@@ -240,13 +302,14 @@ class NavigationTest {
             fill("work_count", "1")
             tap(R.string.photo_optional)
             tap(R.string.save_task)
-            leave(true)
+            leave()
             openProfile(false, 5)
+            tap(R.string.tasks)
             find("WorkA", forward)
             tap(R.string.start_task)
             fill("work_comment", "CommentA")
             tap(R.string.submit_task)
-            leave(false)
+            leave()
             openProfile(true, 5)
             click(context.getString(R.string.work_queue, 1), forward)
             find("CommentA", forward)
@@ -254,6 +317,9 @@ class NavigationTest {
             tap(R.string.approve)
             click(context.getString(R.string.work_history), backward)
             find("WorkA", forward)
+            fill("work_search","MissingA")
+            find(context.getString(R.string.nav_unavailable),forward)
+            fill("work_search","commenta")
             find(context.getString(R.string.child_comment,"CommentA"), forward)
             DemoStore(context, name, demo = false).use { db ->
                 val s = db.read(5)
@@ -296,16 +362,16 @@ class NavigationTest {
         try {
             finance(true, 2)
             tap(R.string.allow_transfers)
-            leave(true)
+            leave()
             finance(false, 2)
             tap(R.string.transfer)
             click(profile(3), forward)
             fill("transfer_amount", "50")
             tap(R.string.request_transfer)
-            leave(false)
+            leave()
             finance(true, 2)
             tap(R.string.approve_transfer)
-            leave(true)
+            leave()
             val id = DemoStore(context, name, demo = false).use { db ->
                 assertTrue(db.read(2).minor == 1000L && db.read(3).minor == 5000L)
                 requireNotNull(db.read(3).history.single().requestId)
@@ -328,22 +394,22 @@ class NavigationTest {
             tap(R.string.limit_title)
             fill("loan_limit", "600")
             tap(R.string.save)
-            leave(true)
+            leave()
             enter(false)
             fill("loan_amount", "600")
             fill("loan_purpose", "Test")
             tap(R.string.loan_apply)
             find(context.getString(R.string.no_terms), forward)
-            leave(false)
+            leave()
             enter(true)
             tap(R.string.set_terms)
             fill("loan_months", "6")
             fill("loan_rate", "10")
             tap(R.string.send_terms)
-            leave(true)
+            leave()
             enter(false)
             tap(R.string.accept_terms)
-            leave(false)
+            leave()
             enter(true)
             tap(R.string.launch_loan)
             tap(R.string.schedule)
@@ -357,11 +423,11 @@ class NavigationTest {
                 maximumFractionDigits = 2
             }.format(java.math.BigDecimal.valueOf(first.principal + first.interest, 2))
             find(context.getString(R.string.month_item, first.date.displayDate(), amount), forward)
-            leave(true)
+            leave()
             enter(false)
             fill("loan_repay", "100")
             tap(R.string.payoff)
-            leave(false)
+            leave()
             enter(true)
             tap(R.string.approve_payment)
             find(context.getString(R.string.payment_history), forward)
@@ -381,12 +447,12 @@ class NavigationTest {
             find(context.getString(R.string.demo_family))
             click(context.getString(R.string.confirm_zone))
             val child = context.getString(R.string.child_name, "", context.getString(R.string.child), 1L).trim()
-            click(child)
-            click(context.getString(R.string.goals))
-            click(context.getString(R.string.add_goal))
-            find(context.getString(R.string.set_aside))
-            click(context.getString(R.string.finance))
-            click(context.getString(R.string.interest_details))
+            click(child,forward)
+            tap(R.string.goals)
+            tap(R.string.add_goal)
+            find(context.getString(R.string.set_aside),forward)
+            click(context.getString(R.string.nav_bank))
+            tap(R.string.interest_details)
             find(context.getString(R.string.rate_history), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
             val root = instrumentation.uiAutomation.rootInActiveWindow
             assertTrue(root.match("savings_rate") == null)
@@ -396,10 +462,11 @@ class NavigationTest {
             find(context.getString(R.string.request_withdrawal), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
             click(context.getString(R.string.switch_profile), AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
             click(context.getString(R.string.parent))
+            tap(R.string.nav_family)
             find(context.getString(R.string.manage_children))
-            click(child)
-            click(context.getString(R.string.finance))
-            click(context.getString(R.string.interest_details))
+            click(child,forward)
+            click(context.getString(R.string.nav_bank))
+            tap(R.string.interest_details)
             find(context.getString(R.string.family_help), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
             val field = find("savings_rate", AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
             val edit = if (field.isEditable) field else requireNotNull(field.parent)

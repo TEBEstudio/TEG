@@ -16,14 +16,14 @@ import kotlinx.coroutines.*
 import java.time.LocalDate
 
 @Composable
-internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore, month: String? = null) {
+internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore, month: String? = null, initialFamily: Boolean = false) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val today = remember(store) { requireNotNull(store.calendar()).day }
     var kind by rememberSaveable { mutableStateOf(RangeKind.MONTH) }
     var first by rememberSaveable { mutableStateOf(month?.let { "$it-01" } ?: today.toString()) }
     var last by rememberSaveable { mutableStateOf(today.toString()) }
-    var group by rememberSaveable { mutableIntStateOf(0) }
+    var group by rememberSaveable { mutableIntStateOf(if (initialFamily) 1 else 0) }
     var busy by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     var reports by remember { mutableStateOf(emptyList<Report>()) }
@@ -50,6 +50,7 @@ internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore, mont
             } finally { busy = false }
         }
     }
+    if (group == 0) Heading(remember(child) { store.children().single { it.id == child } }.displayName())
     LaunchedEffect(Unit) { generate() }
     if (actor == DemoProfile.PARENT) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(R.string.rep_select,R.string.rep_family,R.string.rep_compare).forEachIndexed { index, label ->

@@ -47,7 +47,7 @@ private fun Notice.message(): Int = when {
 
 @Composable
 internal fun InboxPanel(actor: DemoProfile, store: DemoStore, demo: Boolean, zone: String,
-                        openMonth: (Long,String) -> Unit) {
+                        onUnread: (Int) -> Unit, openMonth: (Long,String) -> Unit) {
     var inbox by remember(actor) { mutableStateOf(store.inbox(actor)) }
     var unread by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf(false) }
@@ -60,6 +60,7 @@ internal fun InboxPanel(actor: DemoProfile, store: DemoStore, demo: Boolean, zon
         } catch (_: android.database.sqlite.SQLiteException) { failed = true }
     }
     val pending = inbox.items.filterNot { it.read }
+    LaunchedEffect(pending.size) { onUnread(pending.size) }
     Text(stringResource(R.string.notice_count,pending.size), style = MaterialTheme.typography.titleMedium)
     OutlinedButton(onClick = { editing = !editing }) { Text(stringResource(R.string.notice_settings)) }
     if (editing) NoticeEditor(actor,store,demo,inbox.prefs) { inbox = store.inbox(actor) }

@@ -31,16 +31,16 @@ private fun Criterion.label() = when (this) {
 private val measured = setOf(Criterion.WORK_TIME, Criterion.BALANCE, Criterion.COUNT, Criterion.EARNED_POINTS)
 
 @Composable
-fun BadgePanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
+fun BadgePanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount, target: Long? = null) {
     val owner = actor == DemoProfile.PARENT && s.child.active
     val enabled = s.badges.enabled
-    if (owner) FilterChip(enabled, { update { store.enableBadges(actor, s, !enabled) } },
+    if (owner && target == null) FilterChip(enabled, { update { store.enableBadges(actor, s, !enabled) } },
         label = { Text(stringResource(R.string.enable_badges)) })
-    if (enabled) {
+    if (enabled && target == null) {
         Text(stringResource(R.string.badge_hint))
         if (owner) BadgeEditor(null) { rule -> update { store.defineBadge(actor, s, null, rule) } }
     }
-    for (badge in s.badges.list.asReversed()) key(badge.id) {
+    for (badge in s.badges.list.asReversed().filter { target == null || it.id == target }) key(badge.id) {
         if (enabled || owner && (badge.decision == RewardState.WAITING || badge.flagged)) {
             val rule = badge.rule
             Card(Modifier.fillMaxWidth()) {

@@ -13,10 +13,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 
 @Composable
-fun LoanPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
+fun LoanPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount, target: Long? = null) {
     val today = s.savings?.today ?: return
     Text(stringResource(R.string.loans), style = MaterialTheme.typography.headlineSmall)
-    Card(Modifier.fillMaxWidth()) {
+    if (target == null) Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.loan_summary, money(s.loanLimit), money(s.creditLeft)),
                 style = MaterialTheme.typography.titleMedium)
@@ -32,7 +32,7 @@ fun LoanPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
         }
     }
 
-    val pending = s.pending.filter { it.isLoan }
+    val pending = s.pending.filter { it.isLoan && (target == null || it.id == target) }
     if (pending.isNotEmpty()) Text(stringResource(R.string.requests), style = MaterialTheme.typography.titleLarge)
     for (request in pending.asReversed()) key(request.id) {
         Card(Modifier.fillMaxWidth()) {
@@ -82,6 +82,7 @@ fun LoanPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
             }
         }
     }
+    if (target != null) return
     for (loan in s.loans.asReversed()) key(loan.id) {
         val signed = s.requests.single { it.id == loan.id }
         val debt = loan.debt(today)

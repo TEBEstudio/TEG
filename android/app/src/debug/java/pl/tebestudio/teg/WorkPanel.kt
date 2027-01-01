@@ -53,9 +53,21 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
             Text(stringResource(R.string.proposals, s.work.proposals.count { it.pending }))
         })
     }
+    var query by rememberSaveable(section) { mutableStateOf("") }
+    if (section != 3 || !s.child.active) OutlinedTextField(query,{ query = it },singleLine = true,
+        label = { Text(stringResource(R.string.nav_find_task)) }, modifier = Modifier.fillMaxWidth().semantics { testTagsAsResourceId = true }.testTag("work_search"))
+    val term = query.trim()
+    var found = false
     if (section == 2 || !s.child.active) {
         if (s.work.runs.isEmpty()) Text(stringResource(R.string.work_empty))
-        for (run in s.work.runs.asReversed()) key(run.id) { WorkHistory(run, zone, actor, s, store, update) }
+        for (run in s.work.runs.asReversed()) {
+            if (run.task.title(run.title).contains(term,true) || run.description.contains(term,true) ||
+                run.steps.any { it.note.contains(term,true) }) {
+                found = true
+                key(run.id) { WorkHistory(run, zone, actor, s, store, update) }
+            }
+        }
+        if (!found && s.work.runs.isNotEmpty()) Text(stringResource(R.string.nav_unavailable))
         return
     }
     if (section == 3) {
@@ -66,52 +78,59 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
     if (owner && section == 0) RuleEditor(null) { rule -> update { store.defineTask(actor, s, null, rule) } }
     val tasks = (s.work.rules.keys.reversed() + DemoTask.values()).distinct()
         .sortedByDescending { s.family.state(it).open }
-    for (task in tasks) key(task.name) {
+    for (task in tasks) {
         val run = s.work.open(task)
         if (section == 0 || run?.state == TaskState.SUBMITTED) {
             val rule = s.work.rules[task] ?: WorkRule(task.title(s.catalog[task]?.title.orEmpty()), s.rateFor(task))
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(task.title(run?.title ?: rule.title), style = MaterialTheme.typography.titleLarge)
-                    val description = run?.description ?: rule.description
-                    if (description.isNotBlank()) Text(description)
-                    Text(stringResource(R.string.reward, run?.rate ?: s.rateFor(task)))
-                    val mode = run?.mode ?: rule.photos
-                    if (mode != PhotoMode.OFF) Text(stringResource(mode.label()))
-                    if (run == null) {
-                        rule.limit?.let { Text(stringResource(R.string.quota_summary, it, stringResource(rule.window.label()),
-                            stringResource(if (rule.shared) R.string.work_shared else R.string.work_personal))) }
-                        if (rule.exclusive) Text(stringResource(R.string.work_exclusive))
-                        Text(stringResource(R.string.work_duration, rule.minutes ?: MAX_WORK_MINUTES))
-                        if (task in s.work.blocked) Text(stringResource(R.string.work_busy))
-                        if (task in s.work.full) Text(stringResource(R.string.work_full))
-                    } else {
-                        Text(stringResource(run.state.label()), style = MaterialTheme.typography.titleMedium)
-                        run.maxMillis?.let { Text(stringResource(R.string.work_duration, it / 60000)) }
-                        if (run.free) Text(stringResource(R.string.work_unpaid))
-                        run.steps.lastOrNull()?.note?.takeIf { it.isNotBlank() }?.let { Text(it) }
-                    }
-                    if (owner && section == 0 && s.work.proposals.none { it.task == task }) {
-                        RuleEditor(rule) { edited -> update { store.defineTask(actor, s, task, edited) } }
-                        if (task in s.work.rules) IndividualRate(s, task, store, update)
-                    }
-                    key(run?.id, run?.state, s.revision) {
-                        if (run?.state == TaskState.SUBMITTED) {
-                            run.photos.filter { it.submission == run.steps.last().event }.forEachIndexed { i, photo ->
-                                PhotoPreview(actor, s, store, photo, i)
-                            }
+            val title = task.title(run?.title ?: rule.title)
+            val description = run?.description ?: rule.description
+            if (!title.contains(term,true) && !description.contains(term,true)) continue
+            found = true
+            key(task.name) {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(title, style = MaterialTheme.typography.titleLarge)
+                        if (description.isNotBlank()) Text(description)
+                        Text(stringResource(R.string.reward, run?.rate ?: s.rateFor(task)))
+                        val mode = run?.mode ?: rule.photos
+                        if (mode != PhotoMode.OFF) Text(stringResource(mode.label()))
+                        if (run == null) {
+                            rule.limit?.let { Text(stringResource(R.string.quota_summary, it, stringResource(rule.window.label()),
+                                stringResource(if (rule.shared) R.string.work_shared else R.string.work_personal))) }
+                            if (rule.exclusive) Text(stringResource(R.string.work_exclusive))
+                            Text(stringResource(R.string.work_duration, rule.minutes ?: MAX_WORK_MINUTES))
+                            if (task in s.work.blocked) Text(stringResource(R.string.work_busy))
+                            if (task in s.work.full) Text(stringResource(R.string.work_full))
+                        } else {
+                            Text(stringResource(run.state.label()), style = MaterialTheme.typography.titleMedium)
+                            if (run.state == TaskState.ACTIVE) ActiveTime(run)
+                            run.maxMillis?.let { Text(stringResource(R.string.work_duration, it / 60000)) }
+                            if (run.free) Text(stringResource(R.string.work_unpaid))
+                            run.steps.lastOrNull()?.note?.takeIf { it.isNotBlank() }?.let { Text(it) }
                         }
-                        WorkActions(actor, task, run, s, store, update)
+                        if (owner && section == 0 && s.work.proposals.none { it.task == task }) {
+                            RuleEditor(rule) { edited -> update { store.defineTask(actor, s, task, edited) } }
+                            if (task in s.work.rules) IndividualRate(s, task, store, update)
+                        }
+                        key(run?.id, run?.state, s.revision) {
+                            if (run?.state == TaskState.SUBMITTED) {
+                                run.photos.filter { it.submission == run.steps.last().event }.forEachIndexed { i, photo ->
+                                    PhotoPreview(actor, s, store, photo, i)
+                                }
+                            }
+                            WorkActions(actor, task, run, s, store, update)
+                        }
                     }
                 }
             }
         }
     }
+    if (!found && term.isNotEmpty() && (section == 0 || pending > 0)) Text(stringResource(R.string.nav_unavailable))
     if (owner && section == 0) PhotoSettings(s, store, update)
 }
 
 @Composable
-private fun WorkActions(actor: DemoProfile, task: DemoTask, run: WorkRun?, s: DemoAccounts,
+internal fun WorkActions(actor: DemoProfile, task: DemoTask, run: WorkRun?, s: DemoAccounts,
                         store: DemoStore, update: SaveAccount) {
     var note by rememberSaveable { mutableStateOf("") }
     if (actor == DemoProfile.PARENT) {
@@ -220,7 +239,7 @@ private fun IndividualRate(s: DemoAccounts, task: DemoTask, store: DemoStore, up
 }
 
 @Composable
-private fun WorkHistory(run: WorkRun, zone: String, actor: DemoProfile, s: DemoAccounts,
+internal fun WorkHistory(run: WorkRun, zone: String, actor: DemoProfile, s: DemoAccounts,
                         store: DemoStore, update: SaveAccount) {
     val formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withZone(ZoneId.of(zone))
     Card(Modifier.fillMaxWidth()) {

@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- NavigationTest na API 36. Pierwsza seria 10/11, w tym potwierdzenie wpłaty z kolejki PASS. Po poprawce semantyki powrotu z celów do Banku 3/3 PASS z wyszukiwaniem komentarza, rozmiarem kart obu ról i ponownym otwarciem aplikacji w wybranym motywie.
+
 - FamilyQueueTest 2/2, ApprovalTest 2/2 i CashTest 4/4 PASS na API 36. Wejście do kolejki nie zatwierdza wniosków.
 
 - WorkTest 10/10 i BackupTest 3/3 PASS na API 36. Po symulowanym roku i restarcie odtworzono wszystkie wpisy z kopii. Poniżej poprzedni pełny przebieg.

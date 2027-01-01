@@ -108,7 +108,13 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
             Text(stringResource(R.string.exchange_submit))
         }
     }
-    val bankRequests = s.requests.filterNot { it.isLoan }
+    BankRequests(actor,s,store,update)
+}
+
+@Composable
+internal fun BankRequests(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount,
+                          target: Long? = null) {
+    val bankRequests = s.requests.filter { !it.isLoan && (target == null || it.id == target) }
     if (bankRequests.isNotEmpty()) Text(stringResource(R.string.requests), style = MaterialTheme.typography.titleLarge)
     for (request in bankRequests.asReversed()) key(request.id) {
         Card(Modifier.fillMaxWidth()) {

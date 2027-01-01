@@ -9,7 +9,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ProposalPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
+fun ProposalPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount, target: Long? = null) {
     Text(stringResource(R.string.proposal_help))
     if (actor.childId != null) {
         val count = s.work.proposals.size
@@ -24,7 +24,7 @@ fun ProposalPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update:
             update { store.propose(actor, s, title, description, points) }
         }) { Text(stringResource(R.string.proposal_send)) }
     } else if (s.work.proposals.isEmpty()) Text(stringResource(R.string.work_empty))
-    for (p in s.work.proposals.asReversed()) key(p.revision) {
+    for (p in s.work.proposals.asReversed().filter { target == null || it.id == target }) key(p.revision) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(p.title, style = MaterialTheme.typography.titleMedium)

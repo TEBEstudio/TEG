@@ -5,16 +5,16 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | Etap | Zakres | Odbiór |
 |---|---|---|
 | 1 | Fundament Android | PASS: debug APK, lint i start na API 36 |
-| 2 | Motyw Material 3 | NOT RUN |
+| 2 | Motyw Material 3 | Systemowy, jasny, ciemny oraz zwiększony kontrast w debug. Odbiór wizualny NOT RUN |
 | 3 | Logo | Zintegrowano launcher; odbiór wizualny NOT RUN |
 | 4 | Zasoby EN/PL | Częściowo w debug; pełny odbiór NOT RUN |
-| 5 | Nawigacja | Częściowo w debug; pełny odbiór NOT RUN |
+| 5 | Nawigacja | Pięć kart zależnych od roli, powrót i skrzynka w debug. TalkBack i pełny odbiór NOT RUN |
 | 6 | Konfiguracja projektu rodziny | Lokalny kreator, waluta i strefa w debug. Integracja odroczona |
 | 7 | Izolacja rodzin G14 | NOT RUN |
 | 8 | Logowanie rodzica | NOT RUN |
 | 9 | Parowanie dziecka | NOT RUN |
-| 10 | Panel rodzica | Częściowo w debug; pełny odbiór NOT RUN |
-| 11 | Panel dziecka | Częściowo w debug; pełny odbiór NOT RUN |
+| 10 | Panel rodzica | Przegląd profili, wspólna kolejka z filtrami i pojedyncze decyzje w debug. Pełny odbiór NOT RUN |
+| 11 | Panel dziecka | Własne salda, aktywne zadanie, cele i raport w debug. Pełny odbiór NOT RUN |
 | 12 | Członkowie rodziny | Profile lokalne, edycja i dezaktywacja w debug. Pełny odbiór NOT RUN |
 | 13 | Katalog zadań | Zadania rodzinne, stawki indywidualne, limity, wyłączność i osobne propozycje dziecka. Pełny odbiór NOT RUN |
 | 14 | Start zadania | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |

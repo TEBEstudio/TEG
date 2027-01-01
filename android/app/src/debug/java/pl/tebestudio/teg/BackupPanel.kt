@@ -13,7 +13,7 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-internal fun BackupPanel(store: DemoStore) {
+internal fun BackupPanel(store: DemoStore, visible: Boolean = true) {
     val context = LocalContext.current.applicationContext
     val backups = remember(store) { LocalBackups(context, store) }
     val owner = DemoProfile.PARENT
@@ -53,6 +53,10 @@ internal fun BackupPanel(store: DemoStore) {
         } finally { busy = false }
     }
     LaunchedEffect(store) { operate() }
+    if (!visible) {
+        if (message == R.string.backup_failed) Text(stringResource(message),color = MaterialTheme.colorScheme.error)
+        return
+    }
     TextButton(onClick = { expanded = !expanded }) { Text(stringResource(R.string.backup_panel)) }
     if (message == R.string.backup_failed)
         Text(stringResource(message), color = MaterialTheme.colorScheme.error)
