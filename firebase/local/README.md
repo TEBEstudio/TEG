@@ -10,7 +10,7 @@ Z katalogu głównego repozytorium wykonaj w PowerShell 7
 pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'
 ```
 
-Skrypt korzysta z lokalnego Gradle 8.10.2 (można podać ścieżkę przez `-Gradle`) i pamięci podręcznej Kotlin 1.9.25. Wykonuje testy JVM, a następnie 12 grup w emulatorach. Jeśli chcesz wykonać tylko 11 grup bez Kotlin, użyj poniższego polecenia.
+Skrypt korzysta z lokalnego Gradle 8.10.2 (można podać ścieżkę przez `-Gradle`) i pamięci podręcznej Kotlin 1.9.25. Wykonuje testy JVM, a następnie 14 grup w emulatorach. Jeśli chcesz wykonać tylko 11 grup bez Kotlin, użyj poniższego polecenia.
 
 Z tego katalogu przy zainstalowanych Firebase CLI 16.0.1, JDK 25, Node 24 i emulatorze Firestore 1.23.0 uruchom w PowerShell
 
@@ -27,10 +27,12 @@ Skrypt wymaga projektu demonstracyjnego i emulatorów pod konkretnymi adresami p
 - Weryfikacja dostępu wymaga aktywnego profilu, aktywnego urządzenia i zgodnego UID w zajętym miejscu. Właściciel atomowo zwalnia miejsce i dezaktywuje powiązanie. Ponowne połączenie wymaga nowego UID i zaproszenia. Historia odłączonego urządzenia pozostaje. Odłączenie nie usuwa danych z pamięci telefonu.
 - Po utracie odpowiedzi klient testowy zgłasza PENDING. Potwierdzenie wymaga odczytu własnej aktywnej sesji z tym samym profilem, miejscem, nazwą i kodem. Nie zapisywać kodów ani tokenów w raportach.
 
+- Przed przywróceniem wyłączonego profilu właściciel odłącza urządzenia. Reaktywacja wymaga zwiększenia generacji o jeden. Zaproszenia są związane z generacją od chwili wystawienia. Niezużyte kody wcześniejszych generacji są odrzucane.
+
 ## Treść zaproszenia
 
 Wariant roboczy `TEG1.<projekt>.<profil>.<miejsce>.<kod>` służy do wpisania lub przekazania jako treść QR. Nie zawiera nazwy dziecka, adresu serwera ani tokenu Auth. Projekt musi być znany niezależnie. Kod nie ustala samodzielnie zaufanego celu połączenia. W teście Kotlin działa na JVM, a Node komunikuje się z emulatorami. Przykład nie łączy APK z siecią.
 
 ## Granice dowodu
 
-Właściciel testowy jest przygotowany z góry. Otwarte pozostają bezpieczne utworzenie projektu i właściciela, osobne sesje dorosłych, ograniczanie prób, ochrona lokalnego cache, przywracanie profilu, faktyczny skaner QR i aplikacja na dwóch urządzeniach. Emulator nie potwierdza G02 ani G14. Brak kont chmurowych, wdrożenia i zmian uprawnień sieciowych APK.
+Właściciel testowy jest przygotowany z góry. Otwarte pozostają bezpieczne utworzenie projektu i właściciela, osobne sesje dorosłych, ograniczanie prób, ochrona lokalnego cache, faktyczny skaner QR i aplikacja na dwóch urządzeniach. Emulator nie potwierdza G02 ani G14. Brak kont chmurowych, wdrożenia i zmian uprawnień sieciowych APK.

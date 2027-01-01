@@ -1,5 +1,7 @@
 # Stan MVP
 
+C5. Próba przywracania profilu w emulatorach zakończona. Właściciel odłącza wszystkie urządzenia, a podczas reaktywacji zwiększa numer generacji o jeden. Stary kod i odłączone UID pozostają bez dostępu. Rozwiązanie robocze, bez zmiany lokalnej bazy Android.
+
 DEC-037. Przyjęto lokalną betę rodzica. Etap C, C4. Kotlin i emulatory Auth/Firestore współpracują w teście lokalnym. 26/26 testów JVM i 12/12 grup w emulatorach. Wersja 0.7.0 na telefon nadal bez połączeń. Instrukcja i granice dowodu w [firebase/local](firebase/local/README.md).
 
 Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne prototypy nie stanowią odbioru aplikacji.

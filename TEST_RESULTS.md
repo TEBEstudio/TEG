@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C5 — przywracanie profilu
+
+`pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'` PASS. JVM 26/26 z pamięci Gradle, Auth i Firestore 14/14 grup w świeżych emulatorach. Odrzucono przywrócenie z zajętym miejscem, złą generację, dawne zaproszenia i dostęp odłączonych urządzeń po dwóch kolejnych aktywacjach. Nowe zaproszenie działa.
+
 ## C4 — wspólna próba Kotlin, Auth i Firestore
 
 Z katalogu głównego uruchomiono `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'`. Gradle użył aktualnych wyników 26/26 JVM. Świeże emulatory 12/12 grup PASS, w tym 11 z C2. Kod Kotlin generował i odczytywał treść zaproszenia na JVM, Node obsługiwał transport lokalny. Błędny projekt i nadmiarowe pole odrzucono przed żądaniem. Ponowna próba użycia tego samego kodu z innym UID nie przyznała dostępu.

@@ -4,9 +4,9 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
-DEC-037. Właściciel przyjął betę rodzica i uruchomił etap C od 77cea3e. C4. Kotlin i emulatory Auth/Firestore współpracują w teście lokalnym. 26/26 testów JVM i 12/12 grup w emulatorach. Wersja 0.7.0 na telefon nadal bez połączeń. Instrukcja i granice dowodu w [firebase/local](firebase/local/README.md).
+DEC-037. Właściciel przyjął betę rodzica i uruchomił etap C od 77cea3e. C5. Próba przywracania profilu w emulatorach zakończona. Właściciel odłącza wszystkie urządzenia, a podczas reaktywacji zwiększa numer generacji o jeden. Stary kod i odłączone UID pozostają bez dostępu. Rozwiązanie robocze, bez zmiany lokalnej bazy Android.
 
-Uruchom z katalogu repozytorium `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'`. Następny krok to obsługa cyklu życia sesji dziecka, w tym unieważnienie nieaktualnych zaproszeń i dostępu po przywróceniu profilu. Połączenie z aplikacją wymaga niezależnie zweryfikowanej konfiguracji projektu. Bez tworzenia zasobów w chmurze. Kontrakty mają status propozycji.
+Uruchom `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'`. Kolejny krok to osobny wariant Android dla prób dwóch klientów z lokalnymi emulatorami. Nie zmieniaj uprawnień sieciowych bety ani wydania. Bez zasobów w chmurze. Kontrakty mają status propozycji.
 
 ## Ostatni pakiet lokalny
 

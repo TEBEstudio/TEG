@@ -25,6 +25,7 @@ export async function identity(adult = false) {
 
 const fields = obj => Object.fromEntries(Object.entries(obj).map(([k,v]) => [k,
   v instanceof Date ? {timestampValue:v.toISOString()} :
+  typeof v === 'number' ? {integerValue:String(v)} :
   typeof v === 'boolean' ? {booleanValue:v} : {stringValue:v}]));
 export const create = (path, data) => ({update:{name:root+'/'+path, fields:fields(data)}});
 export const patch = (path, data) => ({...create(path,data), updateMask:{fieldPaths:Object.keys(data)}});
@@ -50,8 +51,8 @@ export async function expiredFixture(invitation) {
   assert.equal(await commit({token:'owner'}, [issue(invitation, new Date(Date.now()-60000))]),200);
 }
 export const ticket = (child, slot) => ({child, slot, code:nonce()});
-export const issue = ({child,slot,code}, expiresAt = new Date(Date.now()+15*60000)) =>
-  create('invites/'+code, {child,slot,status:'OPEN',expiresAt});
+export const issue = ({child,slot,code}, expiresAt = new Date(Date.now()+15*60000), generation = 0) =>
+  create('invites/'+code, {child,slot,status:'OPEN',expiresAt,generation});
 export const cancel = ({code}) => patch('invites/'+code,{status:'REVOKED'});
 export const claim = ({uid}, {child,slot,code}, name) => [
   patch('invites/'+code,{status:'USED',uid}),
