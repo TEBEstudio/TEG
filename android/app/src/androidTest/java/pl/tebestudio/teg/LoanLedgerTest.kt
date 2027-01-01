@@ -21,7 +21,7 @@ class LoanLedgerTest {
         override fun withZone(zone: ZoneId): Clock = Clock.fixed(time, zone)
     }
     private val terms = LoanTerms(6, 1000, ArrearsPolicy.MANUAL)
-    private fun database() = DemoStore(ctx, name, clock = clock)
+    private fun database() = fixtureStore(ctx, name, clock = clock)
     private fun ledger(test: (DemoStore) -> Unit) {
         try {
             database().use {

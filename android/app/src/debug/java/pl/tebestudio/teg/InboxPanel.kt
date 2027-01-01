@@ -46,7 +46,7 @@ private fun Notice.message(): Int = when {
 }
 
 @Composable
-internal fun InboxPanel(actor: DemoProfile, store: DemoStore, demo: Boolean, zone: String,
+internal fun InboxPanel(actor: DemoProfile, store: DemoStore, zone: String,
                         onUnread: (Int) -> Unit, openMonth: (Long,String) -> Unit) {
     var inbox by remember(actor) { mutableStateOf(store.inbox(actor)) }
     var unread by rememberSaveable { mutableStateOf(false) }
@@ -63,7 +63,7 @@ internal fun InboxPanel(actor: DemoProfile, store: DemoStore, demo: Boolean, zon
     LaunchedEffect(pending.size) { onUnread(pending.size) }
     Text(stringResource(R.string.notice_count,pending.size), style = MaterialTheme.typography.titleMedium)
     OutlinedButton(onClick = { editing = !editing }) { Text(stringResource(R.string.notice_settings)) }
-    if (editing) NoticeEditor(actor,store,demo,inbox.prefs) { inbox = store.inbox(actor) }
+    if (editing) NoticeEditor(actor,store,inbox.prefs) { inbox = store.inbox(actor) }
     if (failed) Text(stringResource(R.string.save_error), color = MaterialTheme.colorScheme.error)
     FilterChip(unread, { unread = !unread }, label = { Text(stringResource(R.string.notice_filter)) })
     if (pending.isNotEmpty()) TextButton(onClick = { mark(pending.map { it.key }.toSet(),true) }) {
@@ -95,7 +95,7 @@ internal fun InboxPanel(actor: DemoProfile, store: DemoStore, demo: Boolean, zon
 }
 
 @Composable
-private fun NoticeEditor(actor: DemoProfile, store: DemoStore, demo: Boolean, prefs: Preferences, refresh: () -> Unit) {
+private fun NoticeEditor(actor: DemoProfile, store: DemoStore, prefs: Preferences, refresh: () -> Unit) {
     val context = LocalContext.current
     var topics by remember { mutableStateOf(prefs.topics) }
     var system by remember { mutableStateOf(prefs.system) }
@@ -120,20 +120,18 @@ private fun NoticeEditor(actor: DemoProfile, store: DemoStore, demo: Boolean, pr
                     }, label = { Text(stringResource(topic.title())) })
                 }
             }
-            if (!demo) {
-                FilterChip(system, {
-                    message = 0
-                    if (!system && !context.canNotify() && Build.VERSION.SDK_INT >= 33)
-                        permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    else { system = !system; allowed = context.canNotify() }
-                }, label = { Text(stringResource(R.string.notice_system)) })
-                if (!allowed || !system) Text(stringResource(R.string.notice_off))
-            }
+            FilterChip(system, {
+                message = 0
+                if (!system && !context.canNotify() && Build.VERSION.SDK_INT >= 33)
+                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                else { system = !system; allowed = context.canNotify() }
+            }, label = { Text(stringResource(R.string.notice_system)) })
+            if (!allowed || !system) Text(stringResource(R.string.notice_off))
             OutlinedTextField(from, { from = it; message = 0 }, singleLine = true,
                 label = { Text(stringResource(R.string.notice_from)) })
             OutlinedTextField(until, { until = it; message = 0 }, singleLine = true,
                 label = { Text(stringResource(R.string.notice_to)) })
-            if (!demo && actor == DemoProfile.PARENT)
+            if (actor == DemoProfile.PARENT)
                 NumericField(interval,R.string.notice_repeat,tag = "reminder_hours") { interval = it; message = 0 }
             val value = runCatching {
                 val format = DateTimeFormatter.ofPattern("HH:mm").withResolverStyle(java.time.format.ResolverStyle.STRICT)
@@ -145,7 +143,7 @@ private fun NoticeEditor(actor: DemoProfile, store: DemoStore, demo: Boolean, pr
             Button(enabled = value != null && value != prefs, onClick = {
                 try {
                     store.updatePreferences(actor,requireNotNull(value))
-                    if (!demo) context.scheduleAlerts(store)
+                    context.scheduleAlerts(store)
                     refresh()
                     message = R.string.notice_saved
                 } catch (_: Exception) { message = R.string.save_error }

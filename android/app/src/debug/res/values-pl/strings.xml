@@ -1,5 +1,4 @@
 <resources>
-    <string name="demo_family">Rodzina testowa · tylko dane fikcyjne · lokalnie</string>
     <string name="parent">Profil rodzica</string>
     <string name="child">Profil dziecka</string>
     <string name="plants">Podlej rośliny</string>
@@ -105,7 +104,6 @@
     <string name="local_family">Rodzina lokalna</string>
     <string name="family_name">Nazwa rodziny</string>
     <string name="owner_name">Nazwa właściciela</string>
-    <string name="open_demo">Otwórz osobną rodzinę demo</string>
     <string name="zone">Strefa rodziny (IANA)</string>
     <string name="confirm_zone">Potwierdź strefę i kontynuuj</string>
     <string name="family_currency">Waluta kont</string>

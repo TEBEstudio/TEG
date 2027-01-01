@@ -51,7 +51,7 @@ internal class LocalBackups(
 
     // The test restore always uses a new, empty, in-memory database. Never replace a live ledger.
     private fun verify(actor: DemoProfile, data: ByteArray) =
-        DemoStore(context, database = null, demo = false).use { target ->
+        DemoStore(context, database = null).use { target ->
             target.restoreData(actor, data, policy.family)
             target.children().map {
                 val state = target.inspectRestored(it.id)

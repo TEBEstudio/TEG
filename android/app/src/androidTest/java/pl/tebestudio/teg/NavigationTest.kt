@@ -93,7 +93,7 @@ class NavigationTest {
     private fun prepareFamily() {
         val owner = DemoProfile.PARENT
         val settings = FamilySettings("Test", "Owner", "PLN", "Europe/Warsaw")
-        DemoStore(context, name, demo = false).use { db ->
+        DemoStore(context, name).use { db ->
             if (db.family() == null) {
                 assertTrue(db.createFamily(owner, settings))
                 for (title in titles) assertTrue(db.saveChild(owner, db.children(), Child(0, title, null, null, true)))
@@ -165,7 +165,7 @@ class NavigationTest {
             tap(R.string.deactivate)
             find(context.getString(R.string.b_disable_info),forward)
             tap(R.string.cancel)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 assertTrue(db.children().map { it.name } == titles && db.children().all { it.active })
             }
         } finally { instrumentation.runOnMainSync { activity.finish() } }
@@ -173,7 +173,7 @@ class NavigationTest {
 
     @Test fun directDepositCanBeDismissedAndNeedsReceipt() {
         prepareFamily()
-        fun snapshot() = DemoStore(context,name,false).use { it.read(7) }
+        fun snapshot() = DemoStore(context,name).use { it.read(7) }
         val before = snapshot()
         val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -192,7 +192,7 @@ class NavigationTest {
 
     @Test fun childGoalPurchaseReservesUntilParentHandsOverCash() {
         prepareFamily()
-        fun snapshot() = DemoStore(context,name,false).use { it.read(9) }
+        fun snapshot() = DemoStore(context,name).use { it.read(9) }
         val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         try {
@@ -244,7 +244,7 @@ class NavigationTest {
         prepareFamily()
         val child = DemoProfile.child(8)
         val parent = DemoProfile.PARENT
-        DemoStore(context,name,false).use { db ->
+        DemoStore(context,name).use { db ->
             val task = DemoTask.PLANTS
             val rule = db.defineTask(parent,db.read(8),task,WorkRule("ExchangeA",10))
             val started = db.act(child,task,rule)
@@ -255,7 +255,7 @@ class NavigationTest {
             fill("rate_points",points)
             fill("rate_value",money)
             tap(R.string.save)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 val policies = db.read(8).policies
                 val saved = if (label == R.string.family_rate) policies.family else policies.individual
                 org.junit.Assert.assertEquals("Saved rate", expected, saved)
@@ -271,7 +271,7 @@ class NavigationTest {
             find(context.getString(R.string.exchange_total,totalPoints,formatted),forward)
             tap(R.string.exchange_submit)
             find(context.getString(R.string.submitted),forward)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 val quote = db.read(8).pending.single().quote
                 org.junit.Assert.assertEquals("Reserved points", totalPoints, quote?.points)
                 org.junit.Assert.assertEquals("Submitted amount", totalMinor, quote?.minor)
@@ -286,7 +286,7 @@ class NavigationTest {
             leave()
             finance(false,8)
             submitTwo(6L,1000L)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 assertTrue(db.read(8).availablePoints == 4L && db.read(7).policies.effective == Rate(1,50))
             }
             leave()
@@ -296,13 +296,13 @@ class NavigationTest {
             leave()
             finance(false,8)
             submitTwo(4L,250L)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 val state = db.read(8)
                 assertTrue(state.minor == 1000L && state.points == 4L && state.availablePoints == 0L)
                 assertTrue(state.pending.single().quote?.minor == 250L)
             }
             tap(R.string.cancel_request)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 val state = db.read(8)
                 assertTrue(state.availablePoints == 4L && state.minor == 1000L && state.pending.isEmpty())
             }
@@ -359,10 +359,10 @@ class NavigationTest {
     @Test fun queueOpensOnlySelectedDepositAndReturnsToUpdatedList() {
         prepareFamily()
         val other = DemoProfile.child(2)
-        val otherId = DemoStore(context,name,false).use { db ->
+        val otherId = DemoStore(context,name).use { db ->
             db.cash(other,db.read(2),Kind.DEPOSIT,456,"QueueOther").pending.single { it.note == "QueueOther" }.id
         }
-        val before = DemoStore(context,name,false).use { db ->
+        val before = DemoStore(context,name).use { db ->
             val start = db.read(7)
             db.cash(DemoProfile.child(7),start,Kind.DEPOSIT,123,"QueueOnly")
             start.minor
@@ -385,7 +385,7 @@ class NavigationTest {
             find(context.getString(R.string.rep_scope),forward)
             tap(R.string.nav_bank)
             find(context.getString(R.string.nav_pick),forward)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 val state = db.read(7)
                 assertTrue(state.minor == before + 123 && state.history.count { it.minor == 123L } == 1)
                 val untouched = db.read(2)
@@ -397,7 +397,7 @@ class NavigationTest {
 
     @Test fun childReadsOwnNotificationAndOpensPreferences() {
         prepareFamily()
-        DemoStore(context,name,false).use { db ->
+        DemoStore(context,name).use { db ->
             db.cash(DemoProfile.PARENT,db.read(7),Kind.DEPOSIT,100,"Test")
         }
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
@@ -408,7 +408,7 @@ class NavigationTest {
             tap(R.string.notice_all)
             tap(R.string.notice_settings)
             find(context.getString(R.string.notice_hint),forward)
-            DemoStore(context,name,false).use { db ->
+            DemoStore(context,name).use { db ->
                 assertTrue(db.inbox(DemoProfile.child(7)).items.all { it.read })
                 assertTrue(db.inbox(DemoProfile.PARENT).items.any { !it.read })
             }
@@ -417,7 +417,7 @@ class NavigationTest {
 
     @Test fun parentCanPreviewFamilyReportAndExportOptions() {
         prepareFamily()
-        DemoStore(context,name,false).use { db ->
+        DemoStore(context,name).use { db ->
             db.cash(DemoProfile.PARENT,db.read(7),Kind.DEPOSIT,325,"Chart")
         }
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
@@ -448,7 +448,7 @@ class NavigationTest {
             find(context.getString(R.string.backup_verified), forward)
             tap(R.string.backup_try)
             find(context.getString(R.string.backup_ok), backward)
-            DemoStore(context, name, demo = false).use { db ->
+            DemoStore(context, name).use { db ->
                 assertTrue(db.children().map { it.name } == titles)
                 assertTrue(LocalBackups(context, db).list(DemoProfile.PARENT).size >= 2)
             }
@@ -459,7 +459,7 @@ class NavigationTest {
         prepareFamily()
         val actor = DemoProfile.child(7)
         val task = DemoTask.TABLE
-        DemoStore(context, name, demo = false).use { db ->
+        DemoStore(context, name).use { db ->
             val rule = WorkRule("PhotoTestA", 9, photos = PhotoMode.REQUIRED)
             val active = db.act(actor, task, db.defineTask(DemoProfile.PARENT, db.read(7), task, rule))
             val data = java.io.ByteArrayOutputStream()
@@ -480,7 +480,7 @@ class NavigationTest {
             tap(R.string.photo_retention)
             fill("photo_days", "30")
             tap(R.string.save)
-            DemoStore(context, name, demo = false).use { assertTrue(it.read(7).work.retentionDays == 30) }
+            DemoStore(context, name).use { assertTrue(it.read(7).work.retentionDays == 30) }
         } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
@@ -494,7 +494,7 @@ class NavigationTest {
             tap(R.string.enable_xp)
             find(context.getString(R.string.configure_levels), forward)
             tap(R.string.enable_badges)
-            DemoStore(context, name, demo = false).use {
+            DemoStore(context, name).use {
                 val state = it.read(6)
                 assertTrue("Growth and badges must be enabled", state.growth.enabled && state.badges.enabled)
             }
@@ -504,13 +504,13 @@ class NavigationTest {
             tap(R.string.save)
             tap(R.string.badge_award)
             find(context.getString(R.string.badge_pending, 8L), forward)
-            DemoStore(context, name, demo = false).use { assertTrue(it.read(6).points == 0L) }
+            DemoStore(context, name).use { assertTrue(it.read(6).points == 0L) }
             tap(R.string.badge_approve)
             leave()
             openProfile(false, 6)
             tap(R.string.growth)
             find(context.getString(R.string.badge_paid_reward, 8L), forward)
-            DemoStore(context, name, demo = false).use { db ->
+            DemoStore(context, name).use { db ->
                 val s = db.read(6)
                 assertTrue(s.points == 8L && s.growth.enabled && s.growth.xp == 0)
                 assertTrue(s.history.single().reason == "BadgeA")
@@ -549,7 +549,7 @@ class NavigationTest {
             find(context.getString(R.string.nav_unavailable),forward)
             fill("work_search","commenta")
             find(context.getString(R.string.child_comment,"CommentA"), forward)
-            DemoStore(context, name, demo = false).use { db ->
+            DemoStore(context, name).use { db ->
                 val s = db.read(5)
                 assertTrue(s.points == 17L && s.work.runs.single().title == "WorkA")
                 assertTrue(s.history.single().runId == s.work.runs.single().id)
@@ -559,7 +559,7 @@ class NavigationTest {
 
     @Test fun correctionFromHistoryRequiresSeparateReview() {
         prepareFamily()
-        val source = DemoStore(context, name, demo = false).use { db ->
+        val source = DemoStore(context, name).use { db ->
             db.cash(DemoProfile.PARENT, db.read(4), Kind.DEPOSIT, 6000, "Test").requests.single().id
         }
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
@@ -572,7 +572,7 @@ class NavigationTest {
             tap(R.string.submit_correction)
             approve(R.string.approve_correction)
             find(context.getString(R.string.correction_ref, source), forward)
-            DemoStore(context, name, demo = false).use { db ->
+            DemoStore(context, name).use { db ->
                 val s = db.read(4)
                 assertTrue(s.minor == 4000L && s.history.last().original == source)
                 assertTrue(s.history.map { it.minor } == listOf(6000L, -2000L))
@@ -582,7 +582,7 @@ class NavigationTest {
 
     @Test fun transferFromParentPermissionToReceiverHistory() {
         prepareFamily()
-        DemoStore(context, name, demo = false).use { db ->
+        DemoStore(context, name).use { db ->
             db.cash(DemoProfile.PARENT, db.read(2), Kind.DEPOSIT, 6000, "Test")
         }
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
@@ -600,7 +600,7 @@ class NavigationTest {
             finance(true, 2)
             approve(R.string.approve_transfer)
             leave()
-            val id = DemoStore(context, name, demo = false).use { db ->
+            val id = DemoStore(context, name).use { db ->
                 assertTrue(db.read(2).minor == 1000L && db.read(3).minor == 5000L)
                 requireNotNull(db.read(3).history.single().requestId)
             }
@@ -641,7 +641,7 @@ class NavigationTest {
             enter(true)
             approve(R.string.launch_loan)
             tap(R.string.schedule)
-            val first = DemoStore(context, name, demo = false).use { db ->
+            val first = DemoStore(context, name).use { db ->
                 val s = db.read()
                 s.debt(s.loans.single().id)!!.rows.first()
             }
@@ -659,7 +659,7 @@ class NavigationTest {
             enter(true)
             approve(R.string.approve_payment)
             find(context.getString(R.string.payment_history), forward)
-            DemoStore(context, name, demo = false).use { db ->
+            DemoStore(context, name).use { db ->
                 val s = db.read()
                 assertTrue(s.outstanding == 50000L && s.minor == 50000L)
                 assertTrue(s.history.map { it.minor } == listOf(60000L, -10000L))
@@ -668,13 +668,11 @@ class NavigationTest {
     }
 
     @Test fun childCanReachGoalAndBankForms() {
+        prepareFamily()
         val intent = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val activity = instrumentation.startActivitySync(intent)
         try {
-            click(context.getString(R.string.open_demo))
-            find(context.getString(R.string.demo_family))
-            click(context.getString(R.string.confirm_zone))
-            val child = context.getString(R.string.child_name, "", context.getString(R.string.child), 1L).trim()
+            val child = profile(1)
             click(child,forward)
             tap(R.string.goals)
             tap(R.string.add_goal)

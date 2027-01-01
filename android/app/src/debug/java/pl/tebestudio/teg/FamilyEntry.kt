@@ -21,27 +21,22 @@ import androidx.compose.ui.semantics.*
 @Composable
 fun FamilyEntry() = PracticeTheme {
     val context = LocalContext.current
-    var demo by rememberSaveable { mutableStateOf(false) }
-    key(demo) {
-        val store = remember(context) {
-            if (demo) DemoStore(context) else DemoStore(context, "local-family.db", demo = false)
-        }
-        DisposableEffect(store) { onDispose { store.close() } }
-        var family by remember(store) { mutableStateOf(store.family()) }
-        val settings = family
-        if (settings == null) {
-            FamilySetup(store, demo, { demo = !demo }) { family = it }
-        } else CompositionLocalProvider(LocalCurrency provides settings.currency) {
-            FamilyHome(store, settings, demo) { demo = !demo }
-        }
+    val store = remember(context) { DemoStore(context) }
+    DisposableEffect(store) { onDispose { store.close() } }
+    var family by remember(store) { mutableStateOf(store.family()) }
+    val settings = family
+    if (settings == null) {
+        FamilySetup(store) { family = it }
+    } else CompositionLocalProvider(LocalCurrency provides settings.currency) {
+        FamilyHome(store, settings)
     }
 }
 
 
 @Composable
-private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean, switch: () -> Unit) {
+private fun FamilyHome(store: DemoStore, settings: FamilySettings) {
     var roster by remember(store) { mutableStateOf(store.children()) }
-    var owner by rememberSaveable { mutableStateOf(!demo && roster.isEmpty()) }
+    var owner by rememberSaveable { mutableStateOf(roster.isEmpty()) }
     var reviewer by rememberSaveable { mutableStateOf(false) }
     var login by rememberSaveable { mutableStateOf<Long?>(null) }
     val actor = when {
@@ -62,18 +57,17 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                     Text(stringResource(R.string.nav_profile_help))
                     Button(onClick = { owner = true },modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.parent)) }
                     if (store.reviewerEnabled()) OutlinedButton(onClick = { reviewer = true }) { Text(stringResource(R.string.second_adult)) }
-                    TextButton(onClick = switch) { Text(stringResource(if (demo) R.string.local_family else R.string.open_demo)) }
                     for (child in roster.filter { it.active }) OutlinedButton(onClick = { login = child.id },
                         modifier = Modifier.fillMaxWidth()) { Text(child.displayName()) }
                 }
             }
-        } else Workspace(store,settings,demo,actor,roster,{ roster = store.children() },::exit)
+        } else Workspace(store,settings,actor,roster,{ roster = store.children() },::exit)
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean, actor: DemoProfile,
+private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoProfile,
                       roster: List<Child>, refresh: () -> Unit, exit: () -> Unit) {
     val parent = actor == DemoProfile.PARENT
     val reviewer = actor == DemoProfile.SECOND
@@ -129,7 +123,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                     else -> stringResource(R.string.child)
                 }
                 Text(stringResource(R.string.nav_role,settings.name,role),style = MaterialTheme.typography.labelLarge)
-                if (parent && !demo) BackupPanel(store,page == Page.MORE)
+                if (parent) BackupPanel(store,page == Page.MORE)
                 // A review changes target. The queue must keep the same saveable state keys on return.
                 key(page,id,month) {
                     when {
@@ -148,7 +142,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                             }
                             PracticeOptions(parent)
                         }
-                        page == Page.INBOX && !reviewer -> InboxPanel(actor,store,demo,calendar.zone,
+                        page == Page.INBOX && !reviewer -> InboxPanel(actor,store,calendar.zone,
                             onUnread = { bell.intValue = it }) { who,period ->
                             open(Page.REPORT,who)
                             month = period

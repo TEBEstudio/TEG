@@ -57,7 +57,7 @@ class LocalAlertWorker(context: Context, params: WorkerParameters) : Worker(cont
     override fun doWork(): Result {
         if (!applicationContext.canNotify()) return Result.success()
         return try {
-            DemoStore(applicationContext,"local-family.db",false).use { store ->
+            DemoStore(applicationContext,"local-family.db").use { store ->
                 if (store.family() != null) {
                     store.deliver(DemoProfile.PARENT,applicationContext::sendGenericAlert)
                     for (child in store.children().filter { it.active }) {

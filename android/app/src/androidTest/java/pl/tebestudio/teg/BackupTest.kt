@@ -13,7 +13,7 @@ class BackupTest {
     private fun key() = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
 
     private fun family(block: (DemoStore, File) -> Unit) {
-        DemoStore(context, null, false).use { db ->
+        DemoStore(context, null).use { db ->
             check(db.createFamily(owner, FamilySettings("Test", "Owner", "PLN","Europe/Warsaw")))
             check(db.saveChild(owner, db.children(), Child(0,"Alpha",null,null,true)))
             val folder = File(context.noBackupFilesDir, "archives/" + db.readableDatabase.archivePolicy().family)
@@ -29,7 +29,7 @@ class BackupTest {
         val family = db.readableDatabase.archivePolicy().family
         assertThrows(IllegalArgumentException::class.java) { db.archiveData(child) }
         assertThrows(IllegalArgumentException::class.java) { db.restoreData(owner, data, family) }
-        DemoStore(context, null, false).use { other ->
+        DemoStore(context, null).use { other ->
             assertThrows(IllegalArgumentException::class.java) { other.restoreData(owner, data, "wrong") }
             assertNull(other.family())
             other.restoreData(owner, data, family)

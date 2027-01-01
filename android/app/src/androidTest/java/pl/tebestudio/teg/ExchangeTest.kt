@@ -65,7 +65,7 @@ class ExchangeTest {
                 db.execSQL("INSERT INTO events VALUES(1,'PLANTS/APPROVED#0',10,0,''),(2,'exchange/request#1',0,0,'')")
                 db.version = 2
             }
-            DemoStore(context, name).use { store ->
+            fixtureStore(context, name).use { store ->
                 val state = store.read()
                 assertEquals(17L, state.catalog[DemoTask.TABLE]?.reward)
                 assertEquals(0L, state.availablePoints)

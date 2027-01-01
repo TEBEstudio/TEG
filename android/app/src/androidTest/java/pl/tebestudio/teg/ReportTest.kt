@@ -17,7 +17,7 @@ class ReportTest {
         override fun withZone(zone: ZoneId): Clock = fixed(time, zone)
     }
     private fun ledger(test: (DemoStore) -> Unit) {
-        DemoStore(InstrumentationRegistry.getInstrumentation().targetContext, null, false, clock).use { db ->
+        DemoStore(InstrumentationRegistry.getInstrumentation().targetContext, null, clock).use { db ->
             check(db.createFamily(parent, FamilySettings("Test","Owner","PLN","Europe/Warsaw")))
             for (name in listOf("Alpha","Beta"))
                 check(db.saveChild(parent, db.children(), Child(0,name,null,null,true)))

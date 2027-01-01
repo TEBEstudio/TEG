@@ -1,5 +1,4 @@
 <resources>
-    <string name="demo_family">Practice family · synthetic data only · local</string>
     <string name="parent">Parent profile</string>
     <string name="child">Child profile</string>
     <string name="plants">Water the plants</string>
@@ -105,7 +104,6 @@
     <string name="local_family">Local family</string>
     <string name="family_name">Family name</string>
     <string name="owner_name">Owner name</string>
-    <string name="open_demo">Open separate demo</string>
     <string name="zone">Family time zone (IANA)</string>
     <string name="confirm_zone">Confirm time zone and continue</string>
     <string name="family_currency">Account currency</string>
@@ -441,7 +439,7 @@
     <string name="nav_bank">Bank</string>
     <string name="nav_more">More</string>
     <string name="nav_back">Back</string>
-    <string name="nav_local">Local demo · no sync</string>
+    <string name="nav_local">Local mode · no sync</string>
     <string name="nav_inbox">Notifications · unread %1$d</string>
     <string name="nav_pick">Choose a child</string>
     <string name="nav_open">Open profile</string>

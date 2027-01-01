@@ -11,7 +11,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import android.database.sqlite.SQLiteException
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -61,37 +60,32 @@ fun TestVersion() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun FamilySetup(repository: FamilyRepository, demo: Boolean, switch: () -> Unit, onReady: (FamilySettings) -> Unit) {
-    BackHandler(demo, switch)
+fun FamilySetup(repository: FamilyRepository, onReady: (FamilySettings) -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
     var owner by rememberSaveable { mutableStateOf("") }
     var code by rememberSaveable { mutableStateOf("PLN") }
     var zone by rememberSaveable { mutableStateOf(ZoneId.systemDefault().id) }
     var failed by remember { mutableStateOf(false) }
-    val settings = if (demo) FamilySettings(stringResource(R.string.demo_family), stringResource(R.string.parent), "PLN", zone)
-        else FamilySettings(name, owner, code, zone)
+    val settings = FamilySettings(name, owner, code, zone)
     Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(),contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 540.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp).align(Alignment.CenterHorizontally))
-            Text(stringResource(if (demo) R.string.demo_family else R.string.local_family), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.local_family), style = MaterialTheme.typography.headlineSmall)
             TestVersion()
             Text(stringResource(R.string.local_notice))
-            TextButton(onClick = switch) { Text(stringResource(if (demo) R.string.local_family else R.string.open_demo)) }
-            if (!demo) {
-                for (family in listOf(true,false)) {
-                    val value = if (family) name else owner
-                    val invalid = value.isNotEmpty() && !validText(value,100)
-                    OutlinedTextField(value,{ if (family) name = it else owner = it },Modifier.fillMaxWidth(),
-                        singleLine = true,isError = invalid,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                        label = { Text(stringResource(if (family) R.string.family_name else R.string.owner_name)) })
-                    if (invalid) Text(stringResource(R.string.b_name_error),color = MaterialTheme.colorScheme.error)
-                }
-                Text(stringResource(R.string.family_currency), style = MaterialTheme.typography.titleMedium)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    for (value in supportedCurrencies) FilterChip(code == value, { code = value }, label = { Text(value) })
-                }
+            for (family in listOf(true,false)) {
+                val value = if (family) name else owner
+                val invalid = value.isNotEmpty() && !validText(value,100)
+                OutlinedTextField(value,{ if (family) name = it else owner = it },Modifier.fillMaxWidth(),
+                    singleLine = true,isError = invalid,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    label = { Text(stringResource(if (family) R.string.family_name else R.string.owner_name)) })
+                if (invalid) Text(stringResource(R.string.b_name_error),color = MaterialTheme.colorScheme.error)
+            }
+            Text(stringResource(R.string.family_currency), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (value in supportedCurrencies) FilterChip(code == value, { code = value }, label = { Text(value) })
             }
             val zones = remember { ZoneId.getAvailableZoneIds() }
             OutlinedTextField(zone, { zone = it }, Modifier.fillMaxWidth(),singleLine = true,

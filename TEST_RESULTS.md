@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## B-01 — bez demonstracji
+
+Po zmianie źródła danych poprawiono parametr testu oprocentowania. Gradle offline `assembleDebug assembleDebugAndroidTest testDebugUnitTest assemblePairing testPairingUnitTest` PASS, JVM 26/26 + 3/3 QR. Na izolowanym AVD API 36 FamilySetupTest, ProfileTest i NavigationTest#childCanReachGoalAndBankForms 4/4 PASS. Kreator i wybór profili korzystają wyłącznie z local-family.db. Przykładowy profil bazowy w androidTest.
+
 ## C7b — wstrzymany prototyp deweloperski
 
 `assemblePairing testPairingUnitTest lintPairing` PASS przed ustaleniem stałych 5 minut, 0 błędów lint, 2 ostrzeżenia. Podgląd i skaner bez próby na telefonie. Brak trwałej sesji i parowania internetowego. Nie przekazywać jako wydania użytkowego.

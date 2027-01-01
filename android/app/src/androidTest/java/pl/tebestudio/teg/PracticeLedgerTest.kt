@@ -13,7 +13,7 @@ class PracticeLedgerTest {
         val parent = DemoProfile.PARENT
         val task = DemoTask.PLANTS
         try {
-            DemoStore(ctx, db).use { store ->
+            fixtureStore(ctx, db).use { store ->
                 val item = CatalogItem("Test", 37)
                 assertTrue(store.edit(child, task, item).catalog.isEmpty())
                 var s = store.edit(parent, task, item)
@@ -44,7 +44,7 @@ class PracticeLedgerTest {
         val parent = DemoProfile.PARENT
         val task = DemoTask.PLANTS
         try {
-            DemoStore(context, database).use { store ->
+            fixtureStore(context, database).use { store ->
                 val empty = store.read()
                 val active = store.act(child, task, empty)
                 assertEquals(active, store.act(child, task, empty))
@@ -61,7 +61,7 @@ class PracticeLedgerTest {
                 assertEquals(100L, posted.minor)
                 assertEquals(posted, store.decide(parent, requested, requested.pending.single().id, Decision.APPROVE))
             }
-            DemoStore(context, database).use { store ->
+            fixtureStore(context, database).use { store ->
                 val restored = store.read()
                 assertEquals(listOf(10L, -10L), restored.history.map { it.points })
                 assertEquals(listOf(0L, 100L), restored.history.map { it.minor })

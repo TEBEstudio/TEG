@@ -8,7 +8,7 @@ import java.util.UUID
 fun withStore(block: (DemoStore) -> Unit) {
     val context = InstrumentationRegistry.getInstrumentation().targetContext
     val db = "test-${UUID.randomUUID()}.db"
-    try { DemoStore(context, db).use(block) } finally { context.deleteDatabase(db) }
+    try { fixtureStore(context, db).use(block) } finally { context.deleteDatabase(db) }
 }
 
 class ProfileTest {

@@ -19,7 +19,7 @@ class WorkTest {
     private val owner = DemoProfile.PARENT
     private val child = DemoProfile.CHILD
     private val other = DemoProfile.child(2)
-    private fun database() = DemoStore(context, name, clock = clock)
+    private fun database() = fixtureStore(context, name, clock = clock)
     private fun image(): java.io.InputStream {
         val bitmap = android.graphics.Bitmap.createBitmap(20, 20, android.graphics.Bitmap.Config.ARGB_8888)
         val out = java.io.ByteArrayOutputStream()
@@ -111,7 +111,7 @@ class WorkTest {
             database().use { reopened ->
                 assertEquals(expected,notes(reopened.read()))
                 val data = reopened.archiveData(owner)
-                DemoStore(context,null,false,clock).use { copy ->
+                DemoStore(context,null,clock).use { copy ->
                     copy.restoreData(owner,data,reopened.readableDatabase.archivePolicy().family)
                     assertEquals(expected,notes(copy.read()))
                     assertEquals(0L,copy.read().points)

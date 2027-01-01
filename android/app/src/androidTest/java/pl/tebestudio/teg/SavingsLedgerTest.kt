@@ -20,7 +20,7 @@ class SavingsLedgerTest {
         override fun withZone(zone: ZoneId): Clock = fixed(time, zone)
     }
 
-    private fun database() = DemoStore(ctx, name, clock = clock)
+    private fun database() = fixtureStore(ctx, name, clock = clock)
     private fun runLedger(test: (DemoStore) -> Unit) {
         try {
             database().use {

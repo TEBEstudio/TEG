@@ -8,7 +8,7 @@ class FamilyQueueTest {
     private val owner = DemoProfile.PARENT
     private val child = DemoProfile.CHILD
     private fun fixture(block: (DemoStore) -> Unit) {
-        DemoStore(InstrumentationRegistry.getInstrumentation().targetContext, null, false).use { db ->
+        DemoStore(InstrumentationRegistry.getInstrumentation().targetContext, null).use { db ->
             check(db.createFamily(owner,FamilySettings("Test","Owner","PLN","Europe/Warsaw")))
             for (name in listOf("Alpha","Beta"))
                 check(db.saveChild(owner,db.children(),Child(0,name,null,null,true)))

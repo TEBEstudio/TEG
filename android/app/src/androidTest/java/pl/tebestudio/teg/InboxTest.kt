@@ -17,7 +17,7 @@ class InboxTest {
         override fun withZone(zone: ZoneId): Clock = fixed(now, zone)
     }
     private fun fixture(block: (DemoStore) -> Unit) {
-        DemoStore(context,null,false,clock).use { db ->
+        DemoStore(context,null,clock).use { db ->
             check(db.createFamily(owner,FamilySettings("Test","Owner","PLN","Europe/Warsaw")))
             for (name in listOf("Alpha","Beta")) check(db.saveChild(owner,db.children(),Child(0,name,null,null,true)))
             block(db)
@@ -78,7 +78,7 @@ class InboxTest {
     @Test fun priorArchiveWithoutSettingsRestores() = fixture { db ->
         db.cash(owner,db.read(),Kind.DEPOSIT,3000,"Test")
         val bytes = db.readableDatabase.snapshot(22)
-        DemoStore(context,null,false,clock).use { restored ->
+        DemoStore(context,null,clock).use { restored ->
             restored.restoreData(owner,bytes,db.readableDatabase.archivePolicy().family)
             assertEquals(3000L,restored.read().minor)
             assertFalse(restored.inbox(child).prefs.system)

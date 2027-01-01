@@ -9,8 +9,7 @@ import java.time.LocalDate
 
 class DemoStore(
     context: Context,
-    database: String? = "synthetic-family.db",
-    private val demo: Boolean = true,
+    database: String? = "local-family.db",
     internal val clock: java.time.Clock = java.time.Clock.systemUTC()
 ) : SQLiteOpenHelper(context, database, null, 23), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
@@ -77,7 +76,6 @@ class DemoStore(
         db.execSQL("ALTER TABLE events ADD COLUMN child INTEGER NOT NULL DEFAULT 1")
         db.execSQL("CREATE INDEX child_events ON events(child,id)")
         db.execSQL("CREATE TABLE children(id INTEGER PRIMARY KEY, name TEXT NOT NULL, year INTEGER, avatar TEXT, active INTEGER NOT NULL, version INTEGER NOT NULL DEFAULT 0)")
-        if (demo) db.execSQL("INSERT INTO children(id,name,active) VALUES(1,'',1)")
         db.execSQL("ALTER TABLE catalog RENAME TO old_catalog")
         db.execSQL("CREATE TABLE catalog(child INTEGER NOT NULL, task TEXT NOT NULL, title TEXT NOT NULL, reward INTEGER NOT NULL, PRIMARY KEY(child,task))")
         db.execSQL("INSERT INTO catalog SELECT 1,task,title,reward FROM old_catalog")
@@ -114,8 +112,7 @@ class DemoStore(
     }
 
     override fun createFamily(actor: DemoProfile, settings: FamilySettings): Boolean = transaction { db ->
-        if (actor != DemoProfile.PARENT || db.settings() != null || !settings.valid ||
-            (demo && settings.currency != "PLN")) return@transaction false
+        if (actor != DemoProfile.PARENT || db.settings() != null || !settings.valid) return@transaction false
         db.execSQL("INSERT INTO family(id,name,owner,currency,zone,created) VALUES(1,?,?,?,?,?)", arrayOf(
             normalized(settings.name), normalized(settings.owner), settings.currency, settings.zone, clock.millis()))
         val opened = requireNotNull(db.businessDay(clock.instant())).toString()
@@ -139,8 +136,8 @@ class DemoStore(
     }
 
     fun saveChild(actor: DemoProfile, expected: List<Child>, child: Child): Boolean = transaction { db ->
-        if (!demo && db.settings() == null) return@transaction false
         val current = children(db)
+        if (current.isEmpty() && db.settings() == null) return@transaction false
         if (actor != DemoProfile.PARENT || expected != current) return@transaction false
         val old = current.find { it.id == child.id }
         if (old == null && (child.id != 0L || current.size >= 10)) return@transaction false
