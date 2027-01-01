@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- FR-UI-25. Podsumowania decyzji i potwierdzanie przekazania gotówki. Początkowo 5/6 UI, następnie 2/2 PASS na API 36 z kontrolą alokacji, postępu 50%, wycofania przed wydaniem i bezpośredniej wpłaty. Pełna regresja przed spakowaniem.
+
 - 0.7.0-dev. Start rodzica i dziecka, salda oraz wskaźnik celu. 19/19 JVM i 6/6 testów Android (GoalsTest i trzy scenariusze NavigationTest) na API 36 PASS. Poniżej poprzedni pełny przebieg.
 
 2027-01-01 13:16 +01:00

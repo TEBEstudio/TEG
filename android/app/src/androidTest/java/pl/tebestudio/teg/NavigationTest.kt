@@ -85,6 +85,18 @@ class NavigationTest {
     }
 
     private fun tap(id: Int) = click(context.getString(id), forward)
+    private fun approve(action: Int, receipt: Int? = null) {
+        tap(action)
+        find(context.getString(R.string.b_check))
+        if (receipt != null) {
+            var button = find(context.getString(R.string.b_apply))
+            while (!button.isClickable && button.parent != null) button = button.parent
+            assertTrue(!button.isEnabled)
+            tap(receipt)
+        }
+        tap(R.string.b_apply)
+    }
+
     private fun fill(tag: String, text: String) {
         val field = find(tag, forward)
         assertTrue(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
@@ -115,6 +127,25 @@ class NavigationTest {
         find(context.getString(R.string.parent))
     }
 
+    @Test fun directDepositCanBeDismissedAndNeedsReceipt() {
+        prepareFamily()
+        fun snapshot() = DemoStore(context,name,false).use { it.read(7) }
+        val before = snapshot()
+        val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            finance(true,7)
+            fill("cash_input","4,35")
+            fill("cash_note","DirectA")
+            tap(R.string.direct_deposit)
+            tap(R.string.b_back)
+            assertTrue(snapshot().minor == before.minor && snapshot().history == before.history)
+            approve(R.string.direct_deposit,R.string.b_ack_in)
+            val result = snapshot()
+            assertTrue(result.minor == before.minor + 435 && result.history.size == before.history.size + 1)
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
     @Test fun childGoalPurchaseReservesUntilParentHandsOverCash() {
         prepareFamily()
         fun snapshot() = DemoStore(context,name,false).use { it.read(9) }
@@ -128,7 +159,8 @@ class NavigationTest {
             assertTrue(snapshot().minor == 0L)
             leave()
             finance(true,9)
-            tap(R.string.confirm_deposit)
+            approve(R.string.confirm_deposit,R.string.b_ack_in)
+            assertTrue("Deposit not posted",snapshot().minor == 3000L)
             leave()
             openProfile(false,9)
             tap(R.string.goals)
@@ -139,16 +171,22 @@ class NavigationTest {
             tap(R.string.save)
             fill("goal_input","10")
             tap(R.string.allocate)
+            val allocated = snapshot()
+            assertTrue("Allocation not posted",allocated.allocated == 1000L && allocated.available == 2000L)
+            find(context.getString(R.string.b_goal,50),backward)
             fill("goal_input","6")
             tap(R.string.buy)
             val reserved = snapshot()
             assertTrue(reserved.available == 2000L && reserved.goals.single().free(reserved) == 400L)
             leave()
             finance(true,9)
-            tap(R.string.approve_withdrawal)
+            approve(R.string.approve_withdrawal)
             val approved = snapshot()
             assertTrue(approved.minor == 3000L && approved.pending.single().stage == Stage.AWAITING_HANDOVER)
             tap(R.string.confirm_handover)
+            tap(R.string.b_back)
+            assertTrue(snapshot().minor == 3000L && snapshot().pending.single().stage == Stage.AWAITING_HANDOVER)
+            approve(R.string.confirm_handover,R.string.b_ack_out)
             val result = snapshot()
             assertTrue(result.minor == 2400L && result.allocated == 400L && result.available == 2000L)
             assertTrue(result.pending.isEmpty() && result.history.map { it.minor } == listOf(3000L,-600L))
@@ -187,7 +225,7 @@ class NavigationTest {
             leave()
             finance(true,8)
             rate(R.string.child_rate,"2","1.25")
-            tap(R.string.accept_exchange)
+            approve(R.string.accept_exchange)
             leave()
             finance(false,8)
             fill("rate_packages","2")
@@ -261,7 +299,7 @@ class NavigationTest {
             tap(R.string.finance)
             click(profile(7),forward)
             tap(R.string.nav_go)
-            tap(R.string.confirm_deposit)
+            approve(R.string.confirm_deposit,R.string.b_ack_in)
             find(context.getString(R.string.nav_item_done),forward)
             tap(R.string.nav_back)
             find(context.getString(R.string.nav_filter),forward)
@@ -445,7 +483,7 @@ class NavigationTest {
             fill("correct_amount", "20")
             fill("correct_reason", "Test")
             tap(R.string.submit_correction)
-            click(context.getString(R.string.approve_correction), backward)
+            approve(R.string.approve_correction)
             find(context.getString(R.string.correction_ref, source), forward)
             DemoStore(context, name, demo = false).use { db ->
                 val s = db.read(4)
@@ -473,7 +511,7 @@ class NavigationTest {
             tap(R.string.request_transfer)
             leave()
             finance(true, 2)
-            tap(R.string.approve_transfer)
+            approve(R.string.approve_transfer)
             leave()
             val id = DemoStore(context, name, demo = false).use { db ->
                 assertTrue(db.read(2).minor == 1000L && db.read(3).minor == 5000L)
@@ -514,7 +552,7 @@ class NavigationTest {
             tap(R.string.accept_terms)
             leave()
             enter(true)
-            tap(R.string.launch_loan)
+            approve(R.string.launch_loan)
             tap(R.string.schedule)
             val first = DemoStore(context, name, demo = false).use { db ->
                 val s = db.read()
@@ -532,7 +570,7 @@ class NavigationTest {
             tap(R.string.payoff)
             leave()
             enter(true)
-            tap(R.string.approve_payment)
+            approve(R.string.approve_payment)
             find(context.getString(R.string.payment_history), forward)
             DemoStore(context, name, demo = false).use { db ->
                 val s = db.read()

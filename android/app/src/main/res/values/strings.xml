@@ -518,4 +518,23 @@
     <string name="b_empty_goals">Add a goal to track your savings.</string>
     <string name="b_reset">Clear filters</string>
     <string name="b_withheld">Reserved · %1$s</string>
+    <string name="b_check">Review transaction</string>
+    <string name="b_apply">Confirm</string>
+    <string name="b_back">Go back</string>
+    <string name="b_ack_in">I received this amount in cash</string>
+    <string name="b_ack_out">I handed over this amount in cash</string>
+    <string name="b_wait">Another adult must approve. The balance will not change yet.</string>
+    <string name="b_hold">Approval keeps the money reserved until cash is handed over.</string>
+    <string name="b_after">Balance after posting · %1$s → %2$s</string>
+    <string name="b_after_points">Points · %1$d → %2$d</string>
+    <string name="b_move">Money will return to the available balance. Total balance stays the same.</string>
+    <string name="b_balance_chart">Balance over time</string>
+    <string name="b_chart_details">Show dates and balances</string>
+    <string name="b_less">Show less</string>
+    <string name="b_more">Show next entries</string>
+    <string name="b_chart_desc">From %1$s to %2$s. Lowest balance %3$s. Highest balance %4$s.</string>
+    <string name="b_table_note">Closing balance on days with transactions</string>
+    <string name="b_payee">Recipient · %1$s</string>
+    <string name="b_shortfall">Check the package size and value. Both must be positive.</string>
+    <string name="b_rate_hint">Enter whole points and an amount with up to two decimal places.</string>
 </resources>

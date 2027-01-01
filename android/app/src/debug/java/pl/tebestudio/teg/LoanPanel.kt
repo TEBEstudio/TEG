@@ -75,8 +75,8 @@ fun LoanPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
                         next == Stage.POSTED -> R.string.launch_loan
                         else -> R.string.approve_loan
                     }
-                    OutlinedButton(onClick = { update { store.decide(actor, s, request.id, decision) } }) {
-                        Text(stringResource(label))
+                    DecisionButton(actor,s,request,decision,label) {
+                        update { store.decide(actor,s,request.id,decision) }
                     }
                 }
             }

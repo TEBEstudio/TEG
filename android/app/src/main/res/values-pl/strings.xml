@@ -518,4 +518,23 @@
     <string name="b_empty_goals">Dodaj cel, aby śledzić oszczędności.</string>
     <string name="b_reset">Wyczyść filtry</string>
     <string name="b_withheld">Zarezerwowane · %1$s</string>
+    <string name="b_check">Sprawdź operację</string>
+    <string name="b_apply">Potwierdzam</string>
+    <string name="b_back">Wróć</string>
+    <string name="b_ack_in">Potwierdzam przyjęcie tej kwoty w gotówce</string>
+    <string name="b_ack_out">Potwierdzam wydanie tej kwoty w gotówce</string>
+    <string name="b_wait">Potrzebna jest zgoda drugiego opiekuna. Saldo jeszcze się nie zmieni.</string>
+    <string name="b_hold">Po zatwierdzeniu środki pozostaną zarezerwowane do wydania gotówki.</string>
+    <string name="b_after">Saldo po zaksięgowaniu · %1$s → %2$s</string>
+    <string name="b_after_points">Punkty · %1$d → %2$d</string>
+    <string name="b_move">Pieniądze wrócą do dostępnych środków. Łączne saldo się nie zmieni.</string>
+    <string name="b_balance_chart">Saldo w czasie</string>
+    <string name="b_chart_details">Pokaż daty i salda</string>
+    <string name="b_less">Pokaż mniej</string>
+    <string name="b_more">Pokaż kolejne wpisy</string>
+    <string name="b_chart_desc">Od %1$s do %2$s. Najniższe saldo %3$s. Najwyższe saldo %4$s.</string>
+    <string name="b_table_note">Saldo na koniec dni z operacjami</string>
+    <string name="b_payee">Odbiorca · %1$s</string>
+    <string name="b_shortfall">Sprawdź wielkość i wartość pakietu. Obie liczby muszą być dodatnie.</string>
+    <string name="b_rate_hint">Podaj całe punkty i kwotę z maksymalnie dwoma miejscami po przecinku.</string>
 </resources>

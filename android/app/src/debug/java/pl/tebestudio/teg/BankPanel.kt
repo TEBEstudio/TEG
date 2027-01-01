@@ -56,9 +56,11 @@ private fun RateEditor(rate: Rate?, individual: Boolean, save: (Rate?) -> Unit) 
     Text(title, style = MaterialTheme.typography.titleMedium)
     var points by rememberSaveable { mutableStateOf(rate?.points?.toString().orEmpty()) }
     var amount by rememberSaveable { mutableStateOf(rate?.let { BigDecimal.valueOf(it.minor, 2).toPlainString() }.orEmpty()) }
+    Text(stringResource(R.string.b_rate_hint),style = MaterialTheme.typography.bodyMedium)
     NumericField(points, R.string.packet_points, tag = "rate_points") { points = it }
     NumericField(amount, R.string.packet_money, true, "rate_value") { amount = it }
     val proposal = Rate(points.toLongOrNull() ?: 0, parseMoney(amount) ?: 0)
+    if (!proposal.valid && points.isNotBlank() && amount.isNotBlank()) Text(stringResource(R.string.b_shortfall),color = MaterialTheme.colorScheme.error)
     Row {
         Button(onClick = { save(proposal); edit = false }, enabled = proposal.valid && proposal != rate) {
             Text(stringResource(R.string.save))
@@ -139,23 +141,23 @@ internal fun BankRequests(actor: DemoProfile, s: DemoAccounts, store: DemoStore,
                 request.quote?.Summary() ?: Text(money(request.amount))
                 if (request.note.isNotEmpty() && (request.original == null || actor.childId == null)) Text(request.note)
                 for (decision in Decision.values()) {
-                    if (s.decide(actor, request, decision) == null) continue
-                    OutlinedButton(onClick = { update { store.decide(actor, s, request.id, decision) } }) {
-                        Text(stringResource(when (decision) {
-                            Decision.APPROVE -> if (request.kind == Kind.DEPOSIT && request.approvals != 0) R.string.second_confirm else when (request.kind) {
-                                Kind.RELEASE -> R.string.release_approve
-                                Kind.DEPOSIT -> R.string.confirm_deposit
-                                Kind.WITHDRAWAL -> R.string.approve_withdrawal
-                                Kind.EXCHANGE -> R.string.accept_exchange
-                                Kind.LOAN -> R.string.approve_loan
-                                Kind.REPAYMENT -> R.string.approve_payment
-                                Kind.TRANSFER -> R.string.approve_transfer
-                                Kind.CORRECTION -> R.string.approve_correction
-                            }
-                            Decision.HAND_OVER -> R.string.confirm_handover
-                            Decision.CANCEL -> R.string.cancel_request
-                            Decision.REJECT -> R.string.reject_request
-                        }))
+                    val action = when (decision) {
+                        Decision.APPROVE -> if (request.kind == Kind.DEPOSIT && request.approvals != 0) R.string.second_confirm else when (request.kind) {
+                            Kind.RELEASE -> R.string.release_approve
+                            Kind.DEPOSIT -> R.string.confirm_deposit
+                            Kind.WITHDRAWAL -> R.string.approve_withdrawal
+                            Kind.EXCHANGE -> R.string.accept_exchange
+                            Kind.LOAN -> R.string.approve_loan
+                            Kind.REPAYMENT -> R.string.approve_payment
+                            Kind.TRANSFER -> R.string.approve_transfer
+                            Kind.CORRECTION -> R.string.approve_correction
+                        }
+                        Decision.HAND_OVER -> R.string.confirm_handover
+                        Decision.CANCEL -> R.string.cancel_request
+                        Decision.REJECT -> R.string.reject_request
+                    }
+                    DecisionButton(actor,s,request,decision,action) {
+                        update { store.decide(actor,s,request.id,decision) }
                     }
                 }
             }
@@ -243,9 +245,16 @@ private fun CashPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, upd
             Text(stringResource(if (withdraw) R.string.purpose else R.string.source))
         })
         val value = parseMoney(amount) ?: 0L
-        val valid = s.cashRequest(actor, kind, value, note) != null
+        val preview = s.cashRequest(actor,kind,value,note)
+        val valid = preview != null
+        var reviewing by remember(amount,note) { mutableStateOf(false) }
+        fun submit() { update { store.cash(actor,s,kind,value,note) } }
+        if (reviewing && preview != null) ReviewPayment(s,preview,preview.stage,{ reviewing = false }) {
+            reviewing = false
+            submit()
+        }
         if (!valid && amount.isNotEmpty()) Text(stringResource(R.string.cash_error))
-        Button(enabled = valid, onClick = { update { store.cash(actor, s, kind, value, note) } }) {
+        Button(enabled = valid, onClick = { if (parent) reviewing = true else submit() }) {
             Text(stringResource(when {
                 parent -> R.string.direct_deposit
                 withdraw -> R.string.request_withdrawal
