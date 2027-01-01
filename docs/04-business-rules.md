@@ -4,7 +4,7 @@ Status: konsolidacja poaudytowa; U = zatwierdzone, P = proponowane. Nie ustanawi
 |---|---|---|---|---|
 | BR-FAM-01 | U | Jedna niezależna baza na koncie głównego rodzica per rodzina, jeden APK; bez centralnego rejestru. | AR-08/09, DEC-027 | G14, AC-FAM-26 |
 | BR-FAM-02 | U | Delegacje opiekunów, domyślna prywatność finansów rodzeństwa, indywidualne flagi funkcji. | FR-FAM-01–09 | AC-FAM-05/10/11/26 |
-| BR-FAM-03 | U | Jednorazowy kod/QR, domyślnie 15 min, wiele urządzeń, niezależne odłączenie; jedno aktywne konto na urządzeniu. | FR-FAM-13–19, AR-14–18 | AC-FAM-03/04/12–16, G02/G04 |
+| BR-FAM-03 | U | Jednorazowy i odwoływalny QR, 5 min (DEC-038), wiele urządzeń, niezależne odłączenie; jedno aktywne konto na urządzeniu. | FR-FAM-13–19, AR-14–18 | AC-FAM-03/04/12–16, G02/G04 |
 | BR-FAM-04 | U | Odzyskanie przez Google lub delegowanego zastępcę, transfer po autoryzacji i akceptacji, dezaktywacja zachowuje historię; trwałe usunięcie osobno. | FR-FAM-20–22, AR-19 | AC-FAM-17–20, G05 |
 | BR-FAM-05 | U | Konfigurowalna podwójna zgoda ponad próg; pojedyncze rozpatrywanie zgłoszeń. | FR-FAM-06, FR-UI-25/26 | AC-FAM-06–09, AC-UI-13/14 |
 | BR-FAM-06 | P | Dwie różne osoby, nie urządzenia; zmiana treści zeruje zgody, aktualna autoryzacja przed zapisem. Szczegóły progu, zmian polityki i rozbijania wniosków otwarte. | UC-FAMILY-005, AUD-11 | AC-FAM-07/08, G06 |

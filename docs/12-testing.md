@@ -1,11 +1,19 @@
 # Strategia testów
 Status: plan, testy jeszcze niewykonane. U = oczekiwane wymaganie, P = proponowana kontrola do zatwierdzenia.
+## DEC-038 — dodatkowe próby, wszystkie NOT RUN do odbioru
+
+- B-01. Czysta instalacja i aktualizacja z wcześniejszą bazą demo. Brak wejścia do demo także po restarcie. Lokalna rodzina, jej salda i przełączanie profili działają.
+- B-02. AC-FAM-20 z dwojgiem dzieci. Sprawdź saldo, otwarte operacje, dane drugiego dziecka, historię transferów, kopie, zdjęcia, restart i brak ponownego użycia ID.
+- QR-01. Dwa telefony z jednym wydaniem TEG w różnych sieciach. Użytkownik bez przygotowania technicznego łączy je od wybrania zaproszenia do widocznego panelu dziecka. Zmierz czas, cel <60 s. Bez ręcznej konfiguracji i narzędzi deweloperskich.
+- QR-02. Po restarcie obu telefonów zweryfikuj sesję, automatyczną synchronizację w obie strony i wznowienie po utracie sieci bez duplikatów. Odłączenie odbiera dostęp tylko wskazanemu urządzeniu.
+- QR-03. Dziecko nie otworzy panelu rodzica ani danych innego dziecka przez UI, powiadomienia, nawigację wstecz, restart, zapisany stan ani bezpośrednie żądanie. Odmowa również po odłączeniu. AC-FAM-03/04 sprawdzać w tej samej wersji.
+
 ## FAMILY — testy akceptacyjne
 | ID | Wejście/scenariusz | Oczekiwany wynik |
 |---|---|---|
 | AC-FAM-01 | Instalacja tego samego APK na trzech telefonach; wybór ról | właściwy panel po autoryzacji, deklaracja roli nie daje dostępu |
 | AC-FAM-02 | Google i nazwa/hasło; błędne hasło | poprawne logowanie osobno, odmowa błędnego |
-| AC-FAM-03 | Kod i QR; domyślne 15 min, zmieniony czas, wygasły i odwołany kod | właściwy profil tylko dla ważnego zaproszenia |
+| AC-FAM-03 | QR przed i od 300 s według czasu usługi, po anulowaniu i po użyciu | właściwy profil tylko dla ważnego zaproszenia |
 | AC-FAM-04 | Dwa urządzenia zużywają ten sam kod równocześnie | najwyżej jedno powodzenie, brak częściowego członkostwa |
 | AC-FAM-05 | Delegowany opiekun zatwierdza zadanie w swoim zakresie i poza nim | sukces tylko w zakresie |
 | AC-FAM-06 | Próg 100 PLN, wniosek 100 i 100,01 (P: >) | odpowiednio jedna i dwie akceptacje |
@@ -22,7 +30,7 @@ Status: plan, testy jeszcze niewykonane. U = oczekiwane wymaganie, P = proponowa
 | AC-FAM-17 | Transfer właściciela: akceptacja, odmowa i równoległa próba | dokładnie jeden właściciel, historia zachowana |
 | AC-FAM-18 | Odzyskanie Google i delegowany zastępca; nieuprawniona próba | odzyskanie wyłącznie zgodnie z bezpieczną procedurą |
 | AC-FAM-19 | Dezaktywacja z historią i otwartymi wnioskami | brak nowych działań, jawne rozliczenie wniosków, historia zachowana |
-| AC-FAM-20 | Trwałe usunięcie po ponownej autoryzacji | zgodnie z polityką usunięte dane/zdjęcia/kopie, brak ukrytej utraty salda |
+| AC-FAM-20 | Tylko założyciel po rozliczeniu, podglądzie, ponownej autoryzacji i potwierdzeniu. Anulowanie, inna rola, wyścig lub błąd bez utraty danych | zgodnie z polityką usunięte dane/zdjęcia/kopie, brak ukrytej utraty salda |
 | AC-FAM-21 | Offline szkic, operacja krytyczna, konflikt po synchronizacji | szkic zachowany, brak pozornego sukcesu, ponowna walidacja |
 | AC-FAM-22 | Start rodzica i kopia ręczna, awaria Drive | status zgodny z wynikiem, brak fałszywej kopii |
 | AC-FAM-23 | Odtworzenie prawidłowej i uszkodzonej kopii | integralna kopia przywracalna, uszkodzona odrzucona |

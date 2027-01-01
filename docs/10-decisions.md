@@ -1,4 +1,12 @@
 # Rejestr decyzji
+
+## DEC-038 — beta założyciela i parowanie QR (U, 2027-01-01)
+
+Właściciel ustala kolejną bramkę po DEC-037. Najpierw odbiór uzupełnionej stabilnej bety rodzica założyciela, następnie integracja urządzeń. Bez demonstracji w aplikacji użytkowej. Dane demonstracyjne wyłącznie w testach. Zachować lokalne przełączanie profili. Założyciel może trwale usunąć rozliczone konto dziecka po ponownej autoryzacji, podglądzie skutków i odrębnym potwierdzeniu. Zachować integralność pozostałych danych.
+
+Następny kamień milowy to jedno TEG dla wszystkich ról. Parowanie przez Internet między telefonami, bez komputera, USB, ADB, wspólnego Wi-Fi ani ręcznej konfiguracji infrastruktury. Jednorazowy QR ważny 5 minut, odwoływalny, cel poniżej 60 sekund. Trwałość po restarcie, automatyczna synchronizacja i niezależne odłączenie przez rodzica. Po dołączeniu dziecko ma tylko własne funkcje i dane, bez przełączania na rodzica. TEG Połączenia i USB są wyłącznie narzędziami deweloperskimi.
+
+DEC-038 zastępuje wcześniejszy priorytet, dostępność demo i czas ważności QR. Pozostałe ustalenia pozostają w mocy, w tym AR-09, prywatność, koszt 0 zł, GO-DEV bez GO-RELEASE, bez nowych zasobów chmurowych i bez scalenia main. Jeśli automatyczne utworzenie niezależnego projektu rodziny na koncie właściciela nie spełnia tych wymagań, zgłosić konflikt do decyzji przed zmianą architektury.
 Status: aktualizacja 2026-12-28. U = zaakceptowane; P = do przeglądu.
 | ID | Decyzja U | Źródło specyfikacji |
 |---|---|---|

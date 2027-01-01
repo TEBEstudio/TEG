@@ -7,7 +7,7 @@ Nazwa dziecka, opcjonalny awatar i rok urodzenia; bez obowiązkowych pełnych da
 ## Kontrole (P)
 - Domyślna odmowa w warstwie danych; role przypisuje uprawniony dorosły, nie klient. Sprawdzać członkostwo, familyId, zakres dziecka, status sesji i uprawnienie przy każdym krytycznym zapisie i odczycie.
 - Google lub nazwa/hasło: hasła wyłącznie w sprawdzonym mechanizmie uwierzytelnienia; nie własne skróty haseł w Firestore. Bezpieczny reset i brak enumeracji kont do prototypu.
-- Jednorazowe losowe zaproszenie, atomowe zużycie, ważność domyślnie 15 min, cofnięcie, ochrona przed próbami; QR traktować jak sekret. Nie logować kodów.
+- Jednorazowe losowe zaproszenie, atomowe zużycie, ważność QR 5 min (DEC-038), cofnięcie, ochrona przed próbami; QR traktować jak sekret. Nie logować kodów.
 - PIN/biometria lokalnie, Android Keystore, ograniczanie prób. Blokada UI nie zastępuje autoryzacji usługi. Odłączenie urządzenia nie gwarantuje usunięcia cache offline; ograniczać przechowywanie i czyścić po wylogowaniu.
 - Odrębne dokumenty/projekcje dla widoczności rodzeństwa; nie polegać na ukrywaniu pól UI. Nie ujawniać sald, zdjęć ani opisów w powiadomieniach na ekranie blokady.
 - Zdjęcia Drive: kontrola OAuth i ACL, brak publicznych linków i współdzielenia sekretów rodzica; weryfikacja dostępu po zmianie roli. Firebase tylko identyfikator/metadane. U: własne konto Google użytkownika plików (AR-21). Współdzielone konto to negatywny scenariusz bezpieczeństwa, nie obsługiwana ścieżka dostępu.

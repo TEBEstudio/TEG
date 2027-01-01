@@ -4,9 +4,7 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
-DEC-037. Przyjęto betę rodzica, etap C od 77cea3e. C5 zabezpiecza reaktywację profilu przed starymi kodami i odłączonymi UID w emulatorach. C6 przygotowany do testów fizycznych. Osobna aplikacja TEG Połączenia, tymczasowy rodzic i profil Alfa, ręczny kod oraz lokalne usługi przez USB. 26/26 JVM, 15/15 grup emulatorów usług i 4/4 prób UI dwóch AVD API 36 PASS.
-
-Kolejny krok to próba na dwóch telefonach według [TESTY_USB.md](TESTY_USB.md). Do opracowania pozostają sesje po restarcie, niezależna weryfikacja projektu i skaner QR. Kontrakty mają status propozycji. Bez zasobów w chmurze i bez zmiany uprawnień sieciowych bety ani wydania.
+DEC-038 ma pierwszeństwo. Wracamy do bety rodzica po prototypie C7 (1e640b5). B-01 bez demonstracji, B-02 usuwanie kont dzieci, B-03 regresja i odbiór. Wstrzymane połączenia. Po odbiorze następny kamień milowy QR-01–03 według docs/25-codex-backlog.md. Bez publikowania prototypu.
 
 ## Ostatni pakiet lokalny
 
@@ -96,4 +94,4 @@ Równolegle możliwa jest aktualizacja z 0.6.0 do 0.7.0 i próba podstawowa wed�
 
 Od wersji v9 SQLite zawiera harmonogram stref. Na karcie Więcej właściciel może zmienić lub anulować plan.
 
-W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Właściciel zezwolił na start integracji w DEC-037. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.
+W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Integracja wstrzymana według DEC-038. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.

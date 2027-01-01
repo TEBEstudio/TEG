@@ -17,15 +17,15 @@ Status: 26 decyzji ankiety zatwierdzonych 2026-12-28 (U). Szczegóły projektowe
 | FR-FAM-10 | Android w MVP. |
 | FR-FAM-11 | Dystrybucja deweloperska przez APK. |
 | FR-FAM-12 | Logowanie rodzica kontem Google lub nazwą i hasłem. |
-| FR-FAM-13 | Parowanie nazwą i kodem albo QR. |
-| FR-FAM-14 | Konfigurowalna ważność zaproszenia, domyślnie 15 minut. |
+| FR-FAM-13 | Jedno TEG. Parowanie QR między telefonami przez Internet bez wspólnej sieci, komputera, USB, ADB i konfiguracji technicznej. Cel poniżej 60 s. |
+| FR-FAM-14 | Jednorazowy QR, ważność 5 minut, możliwość anulowania (DEC-038). |
 | FR-FAM-15 | Automatyczne logowanie dziecka, opcjonalny PIN lub biometria. |
 | FR-FAM-16 | PIN lub biometria przy otwieraniu aplikacji rodzica, opcjonalnie przy operacjach finansowych. |
 | FR-FAM-17 | Wiele urządzeń użytkownika. |
 | FR-FAM-18 | Jedno aktywne konto TEG na urządzeniu w MVP. |
 | FR-FAM-19 | Ponowne parowanie i indywidualne odłączanie urządzeń. |
 | FR-FAM-20 | Odzyskanie przez Google lub wcześniej uprawnionego drugiego rodzica. |
-| FR-FAM-21 | Dezaktywacja z historią, oddzielna procedura trwałego usunięcia. |
+| FR-FAM-21 | Dezaktywacja z historią oraz osobna procedura trwałego usunięcia wyłącznie przez założyciela po rozliczeniu, ponownej autoryzacji i potwierdzeniu. |
 | FR-FAM-22 | Przekazanie administracji po autoryzacji i akceptacji następcy. |
 | FR-FAM-23 | Odczyt i szkice offline; operacje krytyczne online. |
 | FR-FAM-24 | Automatyczna kopia na Drive przy uruchomieniu aplikacji rodzica oraz ręczna. |
@@ -51,7 +51,7 @@ P: nie można nadać uprawnień wykraczających poza delegującego; przywileje w
 Aktor: pierwszy rodzic. Warunek: podpisany APK, dostęp do internetu. Instalacja ze świadomie wybranego zaufanego źródła; aktualizacja tym samym identyfikatorem i kluczem podpisu (P). Pierwszy ekran: rodzic / dziecko. Rodzic wybiera utwórz rodzinę albo dołącz. Loguje się Google lub nazwą i hasłem. P: nazwa logowania odrębna od nazwy ekranowej; bezpieczne mapowanie nazwy na tożsamość techniczną oraz reset hasła wymagają prototypu; nie przechowywać haseł w Firestore. System tworzy rodzinę, właściciela i ustawienia atomowo. Rodzic ustawia PIN lub biometrię. Nieudana inicjalizacja pozostawia możliwość bezpiecznego ponowienia.
 
 ## UC-FAMILY-002 — zaproszenie i parowanie
-Aktor: uprawniony dorosły, dziecko lub zaproszony dorosły. Rodzic tworzy profil (nazwa, opcjonalny awatar i rok urodzenia), określa rolę, uprawnienia i ważność kodu (15 min domyślnie). System generuje losowy jednorazowy sekret, ręczny kod i równoważny QR (P: wystarczająca entropia, nie krótki przewidywalny PIN). Zaproszenie wskazuje rodzinę, profil i rolę. Dziecko wybiera ścieżkę dziecka, wpisuje nazwę i kod albo skanuje QR; dorosły dodatkowo uwierzytelnia własne konto. System sprawdza ważność, zgodność, odwołanie, status profilu oraz atomowo zużywa zaproszenie i wiąże urządzenie. Wyświetla właściwy panel. Kod nie jest stałym hasłem. Błąd bez ujawniania istnienia profilu, bez częściowego członkostwa. P: unikalny identyfikator zaproszenia i chroniony sekret; prototyp ochrony przed zgadywaniem bez płatnej funkcji obowiązkowy.
+Aktor: uprawniony dorosły, dziecko lub zaproszony dorosły. Rodzic tworzy profil (nazwa, opcjonalny awatar i rok urodzenia), określa rolę i uprawnienia. QR jest ważny 5 minut i można go anulować. System generuje losowy jednorazowy sekret, ręczny kod i równoważny QR (P: wystarczająca entropia, nie krótki przewidywalny PIN). Zaproszenie wskazuje rodzinę, profil i rolę. Dziecko wybiera ścieżkę dziecka, wpisuje nazwę i kod albo skanuje QR; dorosły dodatkowo uwierzytelnia własne konto. System sprawdza ważność, zgodność, odwołanie, status profilu oraz atomowo zużywa zaproszenie i wiąże urządzenie. Po restarcie przywraca powiązanie i automatycznie synchronizuje zmiany. Urządzenie dziecka nie udostępnia wyboru innej roli, ekranów ani operacji rodzica, także po restarcie i wejściu przez powiadomienie. Kod nie jest stałym hasłem. Błąd bez ujawniania istnienia profilu, bez częściowego członkostwa. P: unikalny identyfikator zaproszenia i chroniony sekret; prototyp ochrony przed zgadywaniem bez płatnej funkcji obowiązkowy.
 
 ## UC-FAMILY-003 — sesje i urządzenia
 Dziecko po ponownym otwarciu zachowuje sesję; opcjonalny PIN/biometria. Rodzic odblokowuje aplikację PIN-em lub biometrią; opcjonalne ponowne potwierdzenie finansowe. P: klucze w Android Keystore, lokalny PIN chroniony i limit prób, biometria przez system, brak przechowywania hasła. Lokalna blokada nie zastępuje uwierzytelnienia i autoryzacji operacji w usłudze. Rodzic może dodać kolejne urządzenie dla istniejącego profilu, widzi listę urządzeń i odłącza wybrane. Identyfikator sesji musi być związany z rzeczywistą tożsamością techniczną; samo deviceId podane przez klienta nie wystarcza. Odłączenie blokuje przyszłe synchronizacje i zapisy, również wcześniej przygotowane offline. Nie obiecywać zdalnego skasowania danych urządzenia pozbawionego internetu. Wylogowanie usuwa lokalny cache i szkice (P: ostrzeżenie przed utratą szkiców). Drugie konto wymaga wylogowania; brak mieszania cache.

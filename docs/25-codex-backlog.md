@@ -1,5 +1,13 @@
 # Backlog dla Codexa (P)
-Status: wszystkie TODO / właściwa implementacja zablokowana do GO. P0 na osobnym branchu dopiero po odrębnym jawnym poleceniu i zatwierdzeniu środowiska; samo zatwierdzenie dokumentacji nie uruchamia prac; nie rozpoczynać zadań M bez decyzji GO. Wiersze to pakiety robocze, przed wykonaniem rozdzielać na pojedyncze małe PR według szablonu. Ścieżki planowane, nie istniejące pliki.
+## Kolejność DEC-038 w ramach GO-DEV
+
+1. B-01. Wyłączyć demonstrację poza testami, zachować istniejącą rodzinę.
+2. B-02. Usuwanie konta dziecka, AC-FAM-20 i testy integralności.
+3. B-03. Regresja i stabilizacja wszystkich 20 scenariuszy BETA_PARENT.md. Wymagany odbiór tej wersji przez właściciela.
+4. Po odbiorze zweryfikować automatyczne przygotowanie infrastruktury AR-09 bez billing, izolację i uprawnienia. Ewentualny konflikt do decyzji. Bez tworzenia zasobów chmurowych bez zgody.
+5. Kamień milowy QR-01–03 w jednej aplikacji. Prosty skan przez Internet, ważność 300 s, cel <60 s, trwałe sesje, synchronizacja, odłączanie, ograniczenie funkcji dziecka. Próby USB i oddzielny prototyp nie spełniają odbioru.
+
+## Plan bazowy i zależności
 | ID | Zadanie | Wymagania | Obszar/pliki | Odbiór | Zależności |
 |---|---|---|---|---|---|
 | P0-01 | Bramka kosztów i narzędzia | AR-01–13,53 | 22,24; później spike/ | G01; wstępny kosztorys G12, nie PASS | brak |
