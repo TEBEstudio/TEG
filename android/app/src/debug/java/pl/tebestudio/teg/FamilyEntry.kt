@@ -123,11 +123,11 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoPro
                     else -> stringResource(R.string.child)
                 }
                 Text(stringResource(R.string.nav_role,settings.name,role),style = MaterialTheme.typography.labelLarge)
-                if (parent) BackupPanel(store,page == Page.MORE)
+                if (parent) key(roster.map { it.id }) { BackupPanel(store,page == Page.MORE) }
                 // A review changes target. The queue must keep the same saveable state keys on return.
                 key(page,id,month) {
                     when {
-                        page == Page.FAMILY && parent -> FamilyProfiles(roster, { child ->
+                        page == Page.FAMILY && parent -> FamilyProfiles(store,roster,refresh, { child ->
                             try {
                                 failed = !store.saveChild(actor,roster,child)
                                 refresh()
@@ -248,8 +248,11 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoPro
 }
 
 @Composable
-private fun FamilyProfiles(roster: List<Child>, save: (Child) -> Unit, select: (Long) -> Unit) {
+private fun FamilyProfiles(store: DemoStore, roster: List<Child>, refresh: () -> Unit, save: (Child) -> Unit, select: (Long) -> Unit) {
+    var message by remember { mutableIntStateOf(0) }
     Heading(stringResource(R.string.manage_children))
+    if (message != 0) Text(stringResource(message),
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     if (roster.size < 10) ChildEditor(save = save)
     if (roster.isEmpty()) Text(stringResource(R.string.first_child))
     for (child in roster) key(child) {
@@ -268,6 +271,10 @@ private fun FamilyProfiles(roster: List<Child>, save: (Child) -> Unit, select: (
                     dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
                 TextButton(onClick = { if (child.active) confirm = true else save(child.copy(active = true)) }) {
                     Text(stringResource(if (child.active) R.string.deactivate else R.string.reactivate))
+                }
+                if (!child.active) ProfileRemoval(store,child) {
+                    message = it
+                    refresh()
                 }
             }
         }

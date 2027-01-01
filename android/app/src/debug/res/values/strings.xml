@@ -540,9 +540,21 @@
     <string name="b_profile_error">Could not save this profile. Check the fields and try again.</string>
     <string name="b_setup_error">Could not create the family. Check the details and try again.</string>
     <string name="b_disable">Deactivate %1$s?</string>
-    <string name="b_disable_info">The child will no longer be able to open this profile. Its history will remain. Pending incoming transfers will be cancelled.</string>
+    <string name="b_disable_info">The child will no longer be able to open this profile. Its history will remain. Pending incoming transfers will be cancelled. Permanent removal is a separate step after deactivation.</string>
     <string name="b_device_zone">Use device time zone</string>
     <string name="b_goal_invalid">Enter a positive amount with up to two decimal places.</string>
     <string name="b_goal_action">Enter the amount, then choose what to do with it.</string>
     <string name="b_bank_archive">Completed requests</string>
+    <string name="remove_auth">Confirm removal with this phone’s screen lock. Once authorized, this cannot be undone.</string>
+    <string name="remove_cancelled">Cancelled. The account is unchanged.</string>
+    <string name="remove_done">Account removed. New family backup verified.</string>
+    <string name="remove_cleanup">Account closed. Some old copies remain. Retry creating a backup under More.</string>
+    <string name="remove_failed">Removal could not be confirmed. Check the profile and local backups.</string>
+    <string name="remove_action">Remove account · %1$s</string>
+    <string name="remove_title">Remove account %1$s?</string>
+    <string name="remove_details">Profile #%1$d · %2$d pts\nBalance %3$s · Debt %4$s\nOpen items and settlements %5$d</string>
+    <string name="remove_effect">Profile details and photos (%1$d) will be removed. Ledger entries, task history and comments will remain under the profile number. Text may contain personal data. One verified backup will replace all previous local family backups (%2$d). External exports are unaffected.</string>
+    <string name="remove_no_lock">Set up a secure screen lock in phone settings first.</string>
+    <string name="remove_blocked">Settle money, points and debt first. Close tasks, proposals, goals, requests and outstanding months. Reactivate the profile if necessary.</string>
+    <string name="remove_confirm">Remove permanently</string>
 </resources>

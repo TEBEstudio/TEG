@@ -4,7 +4,7 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
-DEC-038 ma pierwszeństwo. Wracamy do bety rodzica po prototypie C7 (1e640b5). B-01 usunięto przełącznik i inicjalizację danych demo z aplikacji. B-02 warstwa danych i testy 17/17. Dokończyć ekran usuwania kont dzieci, B-03 regresja i odbiór. Wstrzymane połączenia. Po odbiorze następny kamień milowy QR-01–03 według docs/25-codex-backlog.md. Bez publikowania prototypu.
+DEC-038 ma pierwszeństwo. Wracamy do bety rodzica po prototypie C7 (1e640b5). B-01 usunięto przełącznik i inicjalizację danych demo z aplikacji. B-02 warstwa danych i testy 17/17. Ekran usuwania kont i próba anulowania PASS. B-03 pełna regresja i odbiór 0.8.0-dev (9). Wstrzymane połączenia. Po odbiorze następny kamień milowy QR-01–03 według docs/25-codex-backlog.md. Bez publikowania prototypu.
 
 ## Ostatni pakiet lokalny
 

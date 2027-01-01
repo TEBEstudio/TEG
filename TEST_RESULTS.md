@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## B-02b — potwierdzenie
+
+`assembleDebug assembleDebugAndroidTest testDebugUnitTest` PASS. Android API 36 NavigationTest#cancelledRemovalPreservesProfile i ProfileRemovalTest 6/6 PASS. Potwierdzenie blokadą telefonu na fizycznym urządzeniu NOT RUN.
+
 ## B-02a — magazyn i kopie
 
 Gradle offline assembleDebug assembleDebugAndroidTest testDebugUnitTest PASS. API 36 ProfileRemovalTest 5/5, BackupTest 3/3, InboxTest 4/4 i ReportTest 5/5 PASS. Sprawdzono odmowę dla innych ról i braku autoryzacji, zmianę stanu, niezerowe saldo i otwarte sprawy, rozliczony przelew, brak ponownego użycia ID, odtworzenie i rollback błędu kopii. Wynik dotyczy warstwy lokalnej, nie uwierzytelnienia zdalnego.

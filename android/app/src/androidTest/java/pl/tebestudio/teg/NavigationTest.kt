@@ -667,6 +667,31 @@ class NavigationTest {
         } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
+    @Test fun cancelledRemovalPreservesProfile() {
+        prepareFamily()
+        fun setActive(active: Boolean) = DemoStore(context,name).use { db ->
+            val rows = db.children()
+            assertTrue(db.saveChild(DemoProfile.PARENT,rows,rows.first().copy(active=active)))
+        }
+        setActive(false)
+        try {
+            val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            try {
+                tap(R.string.parent)
+                tap(R.string.nav_family)
+                val label = context.getString(R.string.remove_action,profile(1))
+                click(label,forward)
+                find(context.getString(R.string.remove_title,profile(1)))
+                tap(R.string.cancel)
+                find(label,forward)
+                DemoStore(context,name).use { db ->
+                    assertTrue(db.children().map { it.name } == titles && !db.children().first().active)
+                }
+            } finally { instrumentation.runOnMainSync { activity.finish() } }
+        } finally { setActive(true) }
+    }
+
     @Test fun childCanReachGoalAndBankForms() {
         prepareFamily()
         val intent = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

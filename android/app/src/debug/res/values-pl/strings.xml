@@ -540,9 +540,21 @@
     <string name="b_profile_error">Nie udało się zapisać profilu. Sprawdź pola i spróbuj ponownie.</string>
     <string name="b_setup_error">Nie udało się utworzyć rodziny. Sprawdź dane i spróbuj ponownie.</string>
     <string name="b_disable">Dezaktywować profil %1$s?</string>
-    <string name="b_disable_info">Dziecko straci dostęp do profilu. Historia zostanie zachowana. Oczekujące przelewy przychodzące zostaną anulowane.</string>
+    <string name="b_disable_info">Dziecko straci dostęp do profilu. Historia zostanie zachowana. Oczekujące przelewy przychodzące zostaną anulowane. Po dezaktywacji możesz osobno usunąć rozliczone konto.</string>
     <string name="b_device_zone">Użyj strefy urządzenia</string>
     <string name="b_goal_invalid">Podaj dodatnią kwotę z maksymalnie dwoma miejscami po przecinku.</string>
     <string name="b_goal_action">Wpisz kwotę, a następnie wybierz, co chcesz z nią zrobić.</string>
     <string name="b_bank_archive">Zamknięte wnioski</string>
+    <string name="remove_auth">Potwierdź usunięcie blokadą ekranu tego telefonu. Po autoryzacji operacji nie można cofnąć.</string>
+    <string name="remove_cancelled">Anulowano. Konto pozostało bez zmian.</string>
+    <string name="remove_done">Usunięto konto i zweryfikowano nową kopię rodziny.</string>
+    <string name="remove_cleanup">Konto zamknięte. Nie usunięto wszystkich starych kopii. Ponów zapis kopii w zakładce Więcej.</string>
+    <string name="remove_failed">Nie udało się potwierdzić usunięcia. Sprawdź profil i kopie lokalne.</string>
+    <string name="remove_action">Usuń konto · %1$s</string>
+    <string name="remove_title">Usunąć konto %1$s?</string>
+    <string name="remove_details">Profil #%1$d · %2$d pkt\nSaldo %3$s · Dług %4$s\nOtwarte sprawy i rozliczenia %5$d</string>
+    <string name="remove_effect">Znikną dane profilu i zdjęcia (%1$d). Historia rozliczeń, zadań i komentarze zostaną pod numerem profilu. Teksty mogą zawierać dane osobowe. Wszystkie dotychczasowe kopie lokalne rodziny (%2$d) zastąpi jedna sprawdzona kopia po usunięciu. Eksporty poza aplikacją pozostaną bez zmian.</string>
+    <string name="remove_no_lock">Najpierw ustaw bezpieczną blokadę ekranu w ustawieniach telefonu.</string>
+    <string name="remove_blocked">Przed usunięciem rozlicz saldo, punkty i dług. Zamknij zadania, propozycje, cele, wnioski i zaległe miesiące. W razie potrzeby aktywuj profil ponownie.</string>
+    <string name="remove_confirm">Usuń trwale</string>
 </resources>

@@ -10,8 +10,8 @@ android {
         applicationId 'pl.tebestudio.teg'
         minSdk 29
         targetSdk 35
-        versionCode 8
-        versionName '0.7.0-dev'
+        versionCode 9
+        versionName '0.8.0-dev'
     }
     buildTypes {
         pairing {
