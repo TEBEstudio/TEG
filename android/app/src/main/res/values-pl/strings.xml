@@ -337,4 +337,17 @@
     <string name="photo_days">Dni od ostatecznej decyzji</string>
     <string name="photo_warning">Przy następnym otwarciu konta wygasłe zdjęcia wszystkich dzieci zostaną usunięte. Otwarte zgłoszenia i szkice są chronione.</string>
     <string name="photo_busy">Zapisywanie zdjęcia…</string>
+    <string name="backup_panel">Kopie lokalne</string>
+    <string name="backup_info">Szyfrowane kopie działają tylko w tej instalacji. Nie zawierają zdjęć. Odinstalowanie usuwa kopie. Automat działa przy wejściu rodzica po zmianie danych i co najmniej 24 h od ostatniej kopii.</string>
+    <string name="backup_budget">Limit miejsca (MB)</string>
+    <string name="backup_manual">Utwórz kopię teraz</string>
+    <string name="backup_verified">Kopia zapisana i sprawdzona</string>
+    <string name="backup_failed">Operacja na kopii nie powiodła się. Sprawdź wolne miejsce i plik kopii. Bieżąca księga pozostała bez zmian.</string>
+    <string name="backup_busy">Sprawdzanie kopii…</string>
+    <string name="backup_try">Odtwórz w pustej bazie testowej</string>
+    <string name="backup_ok">Próbne odtworzenie zakończone. Bieżąca rodzina pozostała bez zmian.</string>
+    <string name="backup_balance">Profil %1$d · punkty %2$d · %3$s · oczekujące wnioski %4$d</string>
+    <string name="backup_entry">%1$s · bajty %2$d</string>
+    <string name="backup_over">Przekroczono limit miejsca. Starsze kopie można usunąć dopiero po weryfikacji nowej.</string>
+    <string name="backup_empty">Brak kopii</string>
 </resources>

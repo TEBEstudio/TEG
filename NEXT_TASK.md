@@ -4,13 +4,15 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
-- SQLite v22, lokalny ZIP/JSON bez obrazów. Zapis po weryfikacji, odtworzenie do oddzielnej pustej bazy. Klucz lokalny dla tej instalacji.
+- 0.4.0-dev (5) 94/94 PASS. Aktualizacja z 0.3.1-dev, SQLite v20 → v22 PASS. Na telefonie sprawdzić systemowy wybór zdjęcia i próbę odtworzenia według TESTY_TELEFON.md.
+
+- SQLite v22 od 99eaba6. Kopie lokalne z panelu rodzica. ZIP/JSON bez obrazów, AES-256-GCM, próbne odtworzenie do pustej bazy bez nadpisania aktywnej księgi. Klucz tylko dla tej instalacji.
 
 - Podgląd zdjęcia przy ocenie, wersje w historii, wybór trybu i limitu w katalogu, ustawienia retencji. Wybór pliku z systemowego okna pozostaje do próby ręcznej.
 
-- SQLite v21, FR-TASK-05, AR-24/25 i R04-01/02. Szkic zdjęcia, walidacja zgłoszenia i retencja po decyzji. Bez Drive.
+- SQLite v21 od a686cc4 i 6e9ff77, FR-TASK-05, AR-24/25 i R04-01/02. Szkic zdjęcia, walidacja zgłoszenia i retencja po decyzji. Bez Drive.
 
-- APK 0.3.1-dev (4) do prób lokalnych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Sprawdzono aktualizacje 0.2.0-dev → 0.3.0-dev → 0.3.1-dev na API 36. Zachować APK i podpis. Telefon fizyczny NOT RUN.
+- APK 0.4.0-dev (5) do prób lokalnych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Sprawdzono aktualizacje 0.2.0-dev → 0.3.0-dev → 0.3.1-dev na API 36. Zachować APK i podpis. Telefon fizyczny NOT RUN.
 - M2-01–03 od 0bb38d2 i 82e42eb. SQLite v16 obsługuje katalog, stawki, limity, wykonania, kolejkę, komentarz i historię. Od 08bc21d SQLite v19 stosuje BR6-55/56, maksymalnie 7 dni aktywnego czasu i limity 2000/1000 znaków po NFC.
 - M4-02 od 5568f25, d2baca1 i dc4af0c. SQLite v17–18 dodaje XP, poziomy, premie i odznaki z osobnym zatwierdzaniem punktów.
 - FR-TASK-08, BR6-18 od 9db519a. SQLite v20 zachowuje wersje propozycji i decyzji. Uzgodnione zadanie jest dostępne dla autora do pierwszego zatwierdzonego wykonania. Sprawdzić tę interpretację podczas odbioru.
@@ -40,7 +42,7 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 ## Dalsze prace
 
-Następny zakres lokalny to FR-TASK-05, zdjęcia i reguły retencji, potem kopie i odtwarzanie. Przed pełnym odbiorem uzupełnić też nawigację, dostępność, retencję komentarzy, raporty i eksport, ustawienia oraz powiadomienia. Pierwszą próbę na urządzeniu rejestrować oddzielnie od odbioru 20 scenariuszy.
+Następny zakres lokalny to R06, statystyki rodzica, raport miesięczny i eksport CSV/PDF. Uwzględnij testy z docs/38-execution-tests.md. Przed pełnym odbiorem uzupełnić też nawigację, dostępność, retencję komentarzy, raporty i eksport, ustawienia oraz powiadomienia. Pierwszą próbę na urządzeniu rejestrować oddzielnie od odbioru 20 scenariuszy.
 
 SQLite v9 zawiera harmonogram stref. W menu właściciela zmiana lub anulowanie planu jest dostępne przed wejściem na konto dziecka.
 

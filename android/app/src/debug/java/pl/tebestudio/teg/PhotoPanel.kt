@@ -91,7 +91,8 @@ fun DraftPhotos(actor: DemoProfile, s: DemoAccounts, store: DemoStore, run: Work
             Text(stringResource(R.string.photo_remove))
         }
     }
-    if (busy) Text(stringResource(R.string.photo_busy))
+    if (busy) AlertDialog(onDismissRequest = {}, confirmButton = {},
+        text = { Text(stringResource(R.string.photo_busy)) })
     if (error) Text(stringResource(R.string.photo_failed), color = MaterialTheme.colorScheme.error)
     if (run.drafts.size < run.photoLimit) OutlinedButton(enabled = !busy, onClick = {
         try { picker.launch("image/*") } catch (_: android.content.ActivityNotFoundException) { error = true }

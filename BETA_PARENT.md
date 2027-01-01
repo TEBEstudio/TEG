@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 16, 17, 20 — 0.4.0-dev (5), 94/94 testów. NavigationTest potwierdza podgląd zdjęcia, zmianę retencji, zapis i odtworzenie próbne z użyciem Android Keystore. Po migracji v20 → v22 oryginalne kolumny 25 tabel bez zmian. Telefon i pełny odbiór NOT RUN.
+
 - 17 — SQLite v22, lokalny ZIP/JSON bez obrazów. Zapis po weryfikacji, odtworzenie do oddzielnej pustej bazy. Klucz lokalny dla tej instalacji.
 
 - 16 — Podgląd zdjęcia przy ocenie, wersje w historii, wybór trybu i limitu w katalogu, ustawienia retencji. Wybór pliku z systemowego okna pozostaje do próby ręcznej.

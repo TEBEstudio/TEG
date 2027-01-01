@@ -117,6 +117,24 @@ class NavigationTest {
         find(context.getString(R.string.parent))
     }
 
+    @Test fun parentCreatesAndRestoresEncryptedCopyWithoutReplacingAccounts() {
+        prepareFamily()
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            tap(R.string.parent)
+            tap(R.string.backup_panel)
+            tap(R.string.backup_manual)
+            find(context.getString(R.string.backup_verified), forward)
+            tap(R.string.backup_try)
+            find(context.getString(R.string.backup_ok), backward)
+            DemoStore(context, name, demo = false).use { db ->
+                assertTrue(db.children().map { it.name } == titles)
+                assertTrue(LocalBackups(context, db).list(DemoProfile.PARENT).size >= 2)
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
     @Test fun parentOpensSubmittedPhotoAndChangesRetention() {
         prepareFamily()
         val actor = DemoProfile.child(7)

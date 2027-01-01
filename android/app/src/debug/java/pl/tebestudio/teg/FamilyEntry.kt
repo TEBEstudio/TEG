@@ -72,6 +72,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                 if (parent) {
                     Text(settings.owner, style = MaterialTheme.typography.titleMedium)
                     ZoneEditor(store)
+                    if (!demo) BackupPanel(store)
                     TextButton(onClick = { back() }) { Text(stringResource(R.string.switch_profile)) }
                     Text(stringResource(R.string.manage_children), style = MaterialTheme.typography.titleLarge)
                     if (roster.size < 10) ChildEditor(save = ::save)

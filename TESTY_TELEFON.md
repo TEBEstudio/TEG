@@ -1,13 +1,13 @@
-# Pierwsza próba na telefonie · TEG 0.3.1-dev (4)
+# Pierwsza próba na telefonie · TEG 0.4.0-dev (5)
 
 Lokalna wersja debug dla jednego urządzenia z Androidem 10 lub nowszym. **Używaj tylko fikcyjnych danych.** Wybór profilu symuluje role, a rozliczenia korzystają z zegara urządzenia. Nie używaj aplikacji do prowadzenia prawdziwych rozrachunków. Nie ma synchronizacji ani kopii do odtworzenia po usunięciu aplikacji.
 
 ## Instalacja
 
-1. Skopiuj na telefon plik [TEG-0.3.1-dev-4-C6EC54D2.apk](android/physical/TEG-0.3.1-dev-4-C6EC54D2.apk) z komputera. To artefakt lokalny, poza Git. Plik ma 24 004 988 bajtów. Suma SHA-256 wynosi `C6EC54D260BEF2336E8F0779ABA4FDC1E49CA8F148E8ADF6614447F21151D99F`.
+1. Skopiuj na telefon plik [TEG-0.4.0-dev-5-F5197490.apk](android/physical/TEG-0.4.0-dev-5-F5197490.apk) z komputera. To artefakt lokalny, poza Git. Plik ma 25 205 121 bajtów. Suma SHA-256 wynosi `F5197490DDBCDCE27D0403FD24ACACA425E5CC02CE428A762F245E599EE67849`.
 2. Otwórz APK w menedżerze plików. Jeśli Android poprosi o zezwolenie na instalację z tego źródła, ogranicz zgodę do tej instalacji i cofnij ją po zakończeniu. Nie wyłączaj Play Protect.
 3. Przy aktualizacji wybierz aktualizację istniejącej aplikacji. Jeśli Android zgłosi niezgodność podpisu, zatrzymaj próbę i zachowaj poprzednią instalację. **Odinstalowanie lub wyczyszczenie danych usuwa lokalną rodzinę.**
-4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.3.1-dev (4)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
+4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.4.0-dev (5)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
 
 ## Próba podstawowa na pustej instalacji
 
@@ -33,6 +33,21 @@ Wykonaj próbę na profilu Alfa przed pierwszym wykonaniem zadania. Używaj fikc
 4. Jako Alfa zaproponuj inne zadanie za 7 punktów. Jako rodzic zaproponuj 9. Sprawdź, czy dopiero zgoda Alfa udostępnia zadanie w katalogu tego dziecka. Uzgodnienie nie zmienia salda. Wykonanie wymaga osobnego startu i oceny.
 5. Jako rodzic utwórz własną odznakę za 8 punktów i przyznaj ją dziecku. Saldo powinno wzrosnąć o 8 dopiero po osobnym zatwierdzeniu nagrody. Sprawdź odznakę w profilu Alfa.
 
+## Zdjęcia i retencja
+
+1. Rodzic w katalogu dodaje zadanie TestFoto, wybiera „Zdjęcie wymagane” i ustawia limit 1. Dziecko rozpoczyna zadanie. Bez zdjęcia przekazanie do oceny powinno być nieaktywne.
+2. Przygotuj na telefonie syntetyczny obraz, np. zrzut jednolitego tła bez danych. Wybierz „Wybierz zdjęcie testowe”. Sprawdź podgląd, zamknij aplikację i wróć do zadania. Szkic powinien pozostać. Rodzic nie powinien móc go otworzyć.
+3. Dziecko przekazuje zadanie do oceny. Rodzic otwiera zdjęcie, zwraca do poprawy i podaje uzasadnienie. Dziecko wznawia pracę i dołącza nowy obraz. Rodzic sprawdza drugie zdjęcie, zatwierdza i porównuje oba zgłoszenia w historii.
+4. W profilu rodzica na dole katalogu sprawdź „Retencja zdjęć rodziny”. Domyślnie to 90 dni od decyzji. Nie przestawiaj zegara telefonu. Test granicy czasu wykonano z zegarem testowym na emulatorze.
+
+## Kopie lokalne
+
+1. Po próbie finansowej wejdź jako rodzic na ekran z listą dzieci. Otwórz „Kopie lokalne”. Sprawdź limit 250 MB i wybierz „Utwórz kopię teraz”.
+2. Po komunikacie o weryfikacji wybierz przy najnowszym wpisie „Odtwórz w pustej bazie testowej”. Porównaj punkty, pieniądze i liczbę oczekujących wniosków z danymi z chwili zapisu.
+3. Wykonaj kolejną fikcyjną wpłatę. Powtórz odtworzenie poprzedniej kopii. Wynik próby pokazuje wcześniejsze saldo, a bieżące konto musi zachować nową wpłatę.
+
+Odtwarzanie kontrolne używa osobnej bazy w pamięci. Archiwum zawiera dane strukturalne bez obrazów. Klucz i kopie są lokalne dla tej instalacji. Odinstalowanie, wyczyszczenie danych lub utrata urządzenia uniemożliwia odzyskanie danych z tych kopii.
+
 ## Zakres
 
-Do pełnego odbioru pozostają m.in. zdjęcia, retencja komentarzy, nawigacja i dostępność, kopie i odtwarzanie, raporty i powiadomienia. Zdalna autoryzacja, zaufany czas i połączenia urządzeń pozostają odroczone.
+Do pełnego odbioru pozostają m.in. odzyskanie poza instalacją, retencja komentarzy, nawigacja i dostępność, raporty i powiadomienia. Zdalna autoryzacja, zaufany czas i połączenia urządzeń pozostają odroczone.

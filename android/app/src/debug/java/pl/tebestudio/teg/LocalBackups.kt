@@ -37,6 +37,11 @@ internal class LocalBackups(
 
     private fun File.info() = BackupInfo(nameWithoutExtension.toLong(), length())
 
+    fun list(actor: DemoProfile): List<BackupInfo> = synchronized(lock) {
+        require(actor == DemoProfile.PARENT)
+        files().map { it.info() }
+    }
+
     private fun read(file: File, codec: ArchiveCodec): ByteArray {
         require(file.length() in 29L..(8L * 1024 * 1024 + 28))
         return codec.open(file.readBytes())

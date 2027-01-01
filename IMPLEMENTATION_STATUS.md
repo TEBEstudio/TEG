@@ -37,13 +37,15 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 31 | Kopie zapasowe | Zapis i odtworzenie do pustej bazy w debug, BackupTest PASS. Odzyskanie poza instalacją i odbiór NOT RUN |
 | 32 | Statystyki i raporty | NOT RUN |
 | 33 | Powiadomienia | NOT RUN |
-| 34 | Integracja i regresja | Lokalnie 86/86 testów, zdalna integracja i pełny odbiór NOT RUN |
-| 35 | APK i odbiór | Debug 0.3.1-dev (4), instalacja i aktualizacja na API 36 PASS. Telefon i pełny odbiór NOT RUN |
-Etap 2/35 pozostaje otwarty w formalnej kolejności odbioru. Równolegle wdrożono część zakresu etapów 2–28 i 30 i wykonano próby z etapów 34–35. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna i logo ekranowe pochodzą z pakietu DEC-030. Odbiór wizualny nadal otwarty.
+| 34 | Integracja i regresja | Lokalnie 94/94 testów, zdalna integracja i pełny odbiór NOT RUN |
+| 35 | APK i odbiór | Debug 0.4.0-dev (5), instalacja i aktualizacja na API 36 PASS. Telefon i pełny odbiór NOT RUN |
+Etap 2/35 pozostaje otwarty w formalnej kolejności odbioru. Równolegle wdrożono część zakresu etapów 2–31 i wykonano próby z etapów 34–35. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna i logo ekranowe pochodzą z pakietu DEC-030. Odbiór wizualny nadal otwarty.
 
 ## Pierwsze próby na telefonie
 
-Lokalny APK 0.3.1-dev (4) jest przygotowany do prób na danych syntetycznych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Przeszło 17 testów JVM i 69 Android API 36. Sprawdzono aktualizacje z 0.1-dev do 0.2.0-dev (SQLite v12 → v15), a następnie z 0.2.0-dev przez 0.3.0-dev do 0.3.1-dev (v15 → v20). Telefon fizyczny NOT RUN. Odbiór właściciela 0/20.
+Aktualizacja z 0.3.1-dev do 0.4.0-dev na API 36 przeszła z zachowaniem danych wszystkich 25 wcześniejszych tabel SQLite v20 → v22. Próba odtworzenia lokalnego w oddzielnej bazie PASS. Wybór pliku przez system Android NOT RUN.
+
+Lokalny APK 0.4.0-dev (5) jest przygotowany do prób na danych syntetycznych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Przeszło 17 testów JVM i 77 Android API 36. Sprawdzono aktualizacje z 0.1-dev do 0.2.0-dev (SQLite v12 → v15), a następnie z 0.2.0-dev przez 0.3.0-dev do 0.3.1-dev (v15 → v20). Telefon fizyczny NOT RUN. Odbiór właściciela 0/20.
 
 
 GO-DEV zatwierdzony (DEC-034). Etapy i wyniki odbiorów bez zmian; GO-RELEASE nadal otwarty. Brak zamkniętych G nie blokuje lokalnego MVP.
