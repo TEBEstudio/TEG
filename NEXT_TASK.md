@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- Raporty i historia. 22/22 JVM i 7/7 Android PASS. Wykres według dat efektywnych, tabela sald, grupowanie przelewów i korekt, test 5000 dni. Limit widocznych wierszy nie skraca eksportu.
+
 - FR-UI-25. Podsumowania decyzji i potwierdzanie przekazania gotówki. Początkowo 5/6 UI, następnie 2/2 PASS na API 36 z kontrolą alokacji, postępu 50%, wycofania przed wydaniem i bezpośredniej wpłaty. Pełna regresja przed spakowaniem.
 
 - 0.7.0-dev. Start rodzica i dziecka, salda oraz wskaźnik celu. 19/19 JVM i 6/6 testów Android (GoalsTest i trzy scenariusze NavigationTest) na API 36 PASS. Poniżej poprzedni pełny przebieg.

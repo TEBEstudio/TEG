@@ -279,9 +279,10 @@ private fun LedgerHistory(snapshot: DemoAccounts, actor: DemoProfile, roster: Li
         OutlinedTextField(query,{ query = it },singleLine = true,modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.nav_find_history)) })
         val term = query.trim()
-        var found = false
-        val runs = snapshot.work.runs.associateBy { it.id }
-        val byId = snapshot.requests.associateBy { it.id }
+        var shown = 0
+        var limit by rememberSaveable(term,snapshot.revision) { mutableIntStateOf(25) }
+        val runs = remember(snapshot.work.runs) { snapshot.work.runs.associateBy { it.id } }
+        val byId = remember(snapshot.requests) { snapshot.requests.associateBy { it.id } }
         for (event in snapshot.history.asReversed()) {
             val category = if (event.source.startsWith("growth/badge/")) "growth/badge" else event.source
             val label = when (category) {
@@ -305,7 +306,7 @@ private fun LedgerHistory(snapshot: DemoAccounts, actor: DemoProfile, roster: Li
             if (term.isNotEmpty() && listOfNotNull(event.reason,amount,date,title,peer,task,
                     event.requestId?.toString(),event.original?.toString(),event.points.toString())
                     .none { it.contains(term,true) }) continue
-            found = true
+            if (++shown > limit) break
             key(event.source, event.requestId, event.effective) {
                 HorizontalDivider()
                 date?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
@@ -323,6 +324,7 @@ private fun LedgerHistory(snapshot: DemoAccounts, actor: DemoProfile, roster: Li
                 }
             }
         }
-        if (!found) Text(stringResource(R.string.nav_unavailable))
+        if (shown == 0) Text(stringResource(R.string.nav_unavailable))
+        if (shown > limit) OutlinedButton(onClick = { limit += 25 }) { Text(stringResource(R.string.b_more)) }
     }
 }

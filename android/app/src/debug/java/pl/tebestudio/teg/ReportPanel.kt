@@ -83,13 +83,18 @@ internal fun ReportPanel(actor: DemoProfile, child: Long?, store: DemoStore, mon
         val rows = remember(report, context) { report.rows(context) }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (row in rows) {
+                var limit by rememberSaveable { mutableIntStateOf(40) }
+                for (row in rows.take(limit)) {
+                    if (row.heading && row.label == stringResource(R.string.rep_head)) BalanceChart(report)
                     if (row.heading) Text(row.label,style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary)
                     else Row(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(row.label,Modifier.weight(1f))
                         Text(row.value,Modifier.weight(1f),style = MaterialTheme.typography.titleSmall)
                     }
+                }
+                if (rows.size > limit) TextButton(onClick = { limit += 40 }) {
+                    Text(stringResource(R.string.b_more))
                 }
                 val counts = listOf(report.work.size,report.rejected,report.returns)
                 val high = counts.maxOrNull() ?: 0

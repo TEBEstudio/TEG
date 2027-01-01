@@ -341,6 +341,9 @@ class NavigationTest {
 
     @Test fun parentCanPreviewFamilyReportAndExportOptions() {
         prepareFamily()
+        DemoStore(context,name,false).use { db ->
+            db.cash(DemoProfile.PARENT,db.read(7),Kind.DEPOSIT,325,"Chart")
+        }
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         try {
@@ -349,6 +352,9 @@ class NavigationTest {
             tap(R.string.rep_family)
             tap(R.string.rep_refresh)
             find(context.getString(R.string.rep_scope),forward)
+            tap(R.string.b_chart_details)
+            find(context.getString(R.string.b_table_note),forward)
+            tap(R.string.b_less)
             find(context.getString(R.string.rep_save,"CSV"),forward)
             find(context.getString(R.string.rep_save,"PDF"),forward)
         } finally { instrumentation.runOnMainSync { activity.finish() } }
