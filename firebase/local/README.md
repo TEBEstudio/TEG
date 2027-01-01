@@ -10,7 +10,7 @@ Z katalogu głównego repozytorium wykonaj w PowerShell 7
 pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'
 ```
 
-Skrypt korzysta z lokalnego Gradle 8.10.2 (można podać ścieżkę przez `-Gradle`) i pamięci podręcznej Kotlin 1.9.25. Wykonuje testy JVM, a następnie 14 grup w emulatorach. Jeśli chcesz wykonać tylko 11 grup bez Kotlin, użyj poniższego polecenia.
+Skrypt korzysta z lokalnego Gradle 8.10.2 (można podać ścieżkę przez `-Gradle`) i pamięci podręcznej Kotlin 1.9.25. Wykonuje testy JVM, a następnie 15 grup w emulatorach. Jeśli chcesz wykonać tylko 11 grup bez Kotlin, użyj poniższego polecenia.
 
 Z tego katalogu przy zainstalowanych Firebase CLI 16.0.1, JDK 25, Node 24 i emulatorze Firestore 1.23.0 uruchom w PowerShell
 

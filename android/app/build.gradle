@@ -13,6 +13,7 @@ android {
         versionCode 8
         versionName '0.7.0-dev'
     }
+    sourceSets.debug.java.srcDir 'src/sharedPairing/java'
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C6a — środowisko prób USB
+
+Po przeniesieniu ChildInvitation pierwsza kompilacja nie widziała wspólnego katalogu. Po dodaniu go do źródeł debug test-pairing.ps1 PASS, JVM 26/26 i Auth/Firestore 15/15 grup. Weryfikacja obejmuje logowanie rodzica testowego, błędne hasło oraz odmowę dostępu przed sparowaniem.
+
 ## C5 — przywracanie profilu
 
 `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'` PASS. JVM 26/26 z pamięci Gradle, Auth i Firestore 14/14 grup w świeżych emulatorach. Odrzucono przywrócenie z zajętym miejscem, złą generację, dawne zaproszenia i dostęp odłączonych urządzeń po dwóch kolejnych aktywacjach. Nowe zaproszenie działa.
