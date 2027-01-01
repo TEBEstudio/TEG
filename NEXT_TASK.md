@@ -1,8 +1,12 @@
 # Kontynuacja GO-DEV
 
-Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
+Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
 
 ## Stan
+
+DEC-037. Akceptacja lokalnej bety rodzica udzielona. Etap C rozpoczęty od 77cea3e. Pierwszy zakres to FR-FAM-13/14/17/19/21 i AR-14/17/18 w lokalnych emulatorach Auth i Firestore. Testy na danych syntetycznych. Zasady techniczne mają status propozycji.
+
+## Ostatni pakiet lokalny
 
 Etap B, 0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest). Pakiet lokalny `android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk`. Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Właściciel zainstalował 0.6.0 i na razie nie zgłosił błędów. Próba fizyczna 0.7.0 NOT RUN. Odbiór właściciela 0/20.
 
@@ -86,8 +90,8 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 ## Dalsze prace
 
-Kolejny krok to aktualizacja z 0.6.0 do 0.7.0 i próba podstawowa według [TESTY_TELEFON.md](TESTY_TELEFON.md) na fizycznym telefonie z fikcyjną rodziną. Zarejestrować model, wersję systemu, język, wersję APK, kroki i wynik bez danych prywatnych. Sprawdzić TalkBack, duży tekst z klawiaturą ekranową, wybór zdjęć, WorkManager przy ograniczeniach baterii oraz długie raporty i systemowe okno eksportu. Pierwszą próbę rejestrować oddzielnie od odbioru 20 scenariuszy.
+Równolegle możliwa jest aktualizacja z 0.6.0 do 0.7.0 i próba podstawowa według [TESTY_TELEFON.md](TESTY_TELEFON.md) na fizycznym telefonie z fikcyjną rodziną. Zarejestrować model, wersję systemu, język, wersję APK, kroki i wynik bez danych prywatnych. Sprawdzić TalkBack, duży tekst z klawiaturą ekranową, wybór zdjęć, WorkManager przy ograniczeniach baterii oraz długie raporty i systemowe okno eksportu. Pierwszą próbę rejestrować oddzielnie od odbioru 20 scenariuszy.
 
 Od wersji v9 SQLite zawiera harmonogram stref. Na karcie Więcej właściciel może zmienić lub anulować plan.
 
-W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Nie rozpoczynać integracji wielourządzeniowej przed jawnym odbiorem bety przez właściciela. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.
+W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Właściciel zezwolił na start integracji w DEC-037. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.

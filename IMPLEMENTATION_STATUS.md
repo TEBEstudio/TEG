@@ -1,5 +1,7 @@
 # Stan MVP
 
+DEC-037. Akceptacja lokalnej bety rodzica udzielona. Etap C rozpoczęty od 77cea3e. Pierwszy zakres to FR-FAM-13/14/17/19/21 i AR-14/17/18 w lokalnych emulatorach Auth i Firestore. Testy na danych syntetycznych. Zasady techniczne mają status propozycji.
+
 Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne prototypy nie stanowią odbioru aplikacji.
 
 | Etap | Zakres | Odbiór |

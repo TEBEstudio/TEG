@@ -1,6 +1,6 @@
 # Beta rodzica na jednym urządzeniu
 
-DEC-035, GO-DEV. Zakres obejmuje testy lokalne na fikcyjnych danych. **Odbiór właściciela 0/20**. Każdy wiersz wymaga sprawdzenia całego scenariusza w jednej wersji APK. PASS oznacza potwierdzony scenariusz, FAIL oznacza próbę z błędem, NOT RUN oznacza brak pełnego przebiegu. Testy częściowe w [TEST_RESULTS.md](TEST_RESULTS.md) dostarczają oddzielnych dowodów. Ten licznik jest niezależny od 35 etapów MVP, AC i G01–14.
+DEC-035, GO-DEV. Zakres obejmuje testy lokalne na fikcyjnych danych. **Właściciel zaakceptował betę i zlecił etap C (DEC-037). Udokumentowane pełne próby ręczne 0/20**. Każdy wiersz wymaga sprawdzenia całego scenariusza w jednej wersji APK. PASS oznacza potwierdzony scenariusz, FAIL oznacza próbę z błędem, NOT RUN oznacza brak pełnego przebiegu. Testy częściowe w [TEST_RESULTS.md](TEST_RESULTS.md) dostarczają oddzielnych dowodów. Ten licznik jest niezależny od 35 etapów MVP, AC i G01–14.
 
 | ID | Scenariusz do wykonania przez właściciela | Odbiór |
 |---|---|---|
@@ -52,9 +52,9 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 | 19 | InboxTest, cisza, ponowienie, cofnięcie i przypomnienia | Odmowa Androida, praca w tle, uśpienie oraz ponowna zgoda |
 | 20 | Instalacja, start i regresja na emulatorze API 36 | Aktualizacja tej samej instalacji na urządzeniu, restart bez sieci |
 
-## Integracje odroczone
+## Integracje etapu C
 
-Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia innych urządzeń. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
+Po odbiorze bety przez właściciela rozpoczęto etap C. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
 
 ## Dowody częściowe
 

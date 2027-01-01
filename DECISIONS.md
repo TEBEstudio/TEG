@@ -1,5 +1,9 @@
 # Decyzje realizacyjne
 
+## DEC-037 — Odbiór lokalnej bety rodzica i start etapu C (U), 2027-01-01
+
+Właściciel jawnie zaakceptował lokalną betę rodzica i zlecił rozpoczęcie etapu C. Zgoda obejmuje prace nad połączeniami urządzeń w ramach GO-DEV na dev/functional-mvp. Zachowujemy niezależną bazę na rodzinę. Nie oznacza to wykonania poszczególnych prób telefonu, akceptacji G01–14, zgody na tworzenie projektów chmurowych, billing, scalenie z main ani GO-RELEASE.
+
 ## Etap B, lokalna beta 0.7.0-dev
 
 Wdrożenie DEC-034/035. Skróty na ekranie Start prowadzą do pojedynczej sprawy, a pełna kolejka pokazuje wszystkie sprawy według filtrów. Podgląd korzysta z bieżących uprawnień i zapisanego kursu wniosku. Zgoda, druga decyzja oraz wydanie gotówki pozostają osobnymi krokami. Wyjście z okna potwierdzenia nie księguje operacji. Bez zmian reguł rozrachunków i schematu SQLite v23.
