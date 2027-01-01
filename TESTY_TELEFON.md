@@ -1,19 +1,26 @@
-# Pierwsza próba na telefonie · TEG 0.7.0-dev (8)
+# Pierwsza próba na telefonie · TEG 0.8.0-dev (9)
 
 Lokalna wersja debug dla jednego urządzenia z Androidem 10 lub nowszym. **Używaj tylko fikcyjnych danych.** Wybór profilu symuluje role, a rozliczenia korzystają z zegara urządzenia. Nie używaj aplikacji do prowadzenia prawdziwych rozrachunków. Nie ma synchronizacji ani kopii do odtworzenia po usunięciu aplikacji.
 
-**Przed aktualizacją z 0.6.0** zapisz saldo, dostępne środki, punkty i otwarte wnioski. Jeśli nadal testujesz 0.6.0, dokończ wybrane próby.
+**Przed aktualizacją z 0.6.0 lub 0.7.0** zapisz saldo, dostępne środki, punkty i otwarte wnioski. Jeśli nadal testujesz 0.6.0 lub 0.7.0, dokończ wybrane próby.
 
 ## Instalacja
 
-1. Skopiuj na telefon plik [TEG-0.7.0-dev-8-4EFB4F82.apk](android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk) z komputera. To artefakt lokalny, poza Git. Plik ma 27 216 033 bajtów. Suma SHA-256 wynosi `4EFB4F82BB13FA5E6E129915E4AB488435F50C4D8D5C363CC2C6A9CF9596F42F`.
+1. Skopiuj na telefon plik [TEG-0.8.0-dev-9-A255599A.apk](android/physical/TEG-0.8.0-dev-9-A255599A.apk) z komputera. To artefakt lokalny, poza Git. Rozmiar w bajtach wynosi 25790300. Suma SHA-256 wynosi `A255599A792A73B0BACA508ECE3E6D0629C4997F9E80D1CACE421771A6FAD812`.
 2. Otwórz APK w menedżerze plików. Jeśli Android poprosi o zezwolenie na instalację z tego źródła, ogranicz zgodę do tej instalacji i cofnij ją po zakończeniu. Nie wyłączaj Play Protect.
 3. Przy aktualizacji wybierz aktualizację istniejącej aplikacji. Jeśli Android zgłosi niezgodność podpisu, zatrzymaj próbę i zachowaj poprzednią instalację. **Odinstalowanie lub wyczyszczenie danych usuwa lokalną rodzinę.**
-4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.7.0-dev (8)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
+4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.8.0-dev (9)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
 
-## Co sprawdzić w 0.7.0
+## Usunięcie tylko pustego profilu
 
-Po aktualizacji porównaj dane z 0.6.0 i sprawdź autora komentarza, jeżeli był dodany. Przy każdym wyniku zapisz wersję aplikacji.
+1. Sprawdź brak rodziny demonstracyjnej w kreatorze i przy wyborze profilu. Po aktualizacji sprawdź wcześniejszą rodzinę lokalną. Profil demonstracyjny ze starszej wersji nie podlega migracji.
+2. Jako rodzic dodaj tymczasowe dziecko bez historii. W zakładce Rodzina wybierz „Dezaktywuj profil” i potwierdź. Następnie wybierz „Usuń konto” obok imienia. Anuluj. Sprawdź, czy możesz ponownie aktywować profil.
+3. Na tym samym pustym koncie powtórz dezaktywację i przejdź do usuwania. Porównaj imię i numer profilu. Wybierz „Usuń trwale” i potwierdź blokadą telefonu. Bez ustawionej blokady ta operacja jest niedostępna. Sprawdź po restarcie i w podglądzie kopii, czy drugie dziecko i jego środki pozostały bez zmian. Nie używaj telefonu ze współdzielonym kodem blokady do testowania tożsamości rodzica.
+4. Na osobnym profilu zgłoś zadanie i odrzuć je z uzasadnieniem. Nawet przy zerowym saldzie usunięcie takiego profilu ma być zablokowane. Dezaktywacja zachowuje historię. Możesz znów aktywować profil.
+
+## Pozostałe próby w 0.8.0
+
+Po aktualizacji porównaj dane z 0.6.0 lub 0.7.0 i sprawdź autora komentarza, jeżeli był dodany. Przy każdym wyniku zapisz wersję aplikacji.
 
 1. Na ekranie Start rodzica sprawdź liczbę spraw i skróty do maksymalnie dwóch gotowych decyzji. Otwórz sprawę, wróć bez zmian. Wybierz dziecko i przejdź do Banku. Sprawdź saldo oraz dostępne środki na oddzielnych kartach pieniędzy i punktów.
 2. Przy wpłacie bezpośredniej sprawdź kwotę, źródło i profil. Przycisk potwierdzenia ma być nieaktywny przed zaznaczeniem przyjęcia gotówki. Wybierz „Wróć”. Saldo pozostaje bez zmian. Przy powtórzeniu potwierdź dopiero po symulowanym odbiorze.

@@ -1,5 +1,7 @@
 # Stan MVP
 
+TEG 0.8.0-dev (9), lokalna beta rodzica do odbioru. [Instrukcja](TESTY_TELEFON.md) i [lista 20 scenariuszy](BETA_PARENT.md). Regresja 134/134 PASS (26 JVM, 108 Android API 36, w tym 17 NavigationTest i 10 ProfileRemovalTest). SQLite v24. Aktualizacja z 0.7.0 z istniejącą rodziną lokalną i starszą bazą demo PASS. Brak wejścia do demo. Przełączanie profili w rodzinie lokalnej zachowane. Usuwanie wyłącznie nieaktywnych profili bez historii wymaga potwierdzenia blokadą telefonu. Fizyczna próba 0.8.0 i odbiór właściciela NOT RUN. Lokalny pakiet poza Git `android/physical/TEG-0.8.0-dev-9-A255599A.apk`.
+
 DEC-038. B-01 dostęp do demonstracji usunięty. B-02 według DEC-039 tylko bez historii. SQLite v24. B-03 regresja i odbiór rozszerzonej bety. C6/C7 wyłącznie deweloperskie. Kamień milowy QR-01–03 przez Internet NOT RUN.
 
 C6. [TEG Połączenia przez USB](TESTY_USB.md) archiwalna próba deweloperska. Oddzielny wariant Android z tymczasowym profilem Alfa. 15/15 grup emulatorów usług i 4/4 prób UI na dwóch AVD PASS. Brak synchronizacji zadań i sald z bety. Próba fizyczna pozostaje otwarta.
@@ -23,7 +25,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 9 | Parowanie dziecka | C1–C6, lokalna próba kodu Kotlin i emulatorów PASS. Telefony, skaner i G02 otwarte |
 | 10 | Panel rodzica | Przegląd profili, wspólna kolejka z filtrami i pojedyncze decyzje w debug. Pełny odbiór NOT RUN |
 | 11 | Panel dziecka | Własne salda, aktywne zadanie, cele i raport w debug. Pełny odbiór NOT RUN |
-| 12 | Członkowie rodziny | Profile lokalne, edycja i dezaktywacja w debug. Pełny odbiór NOT RUN |
+| 12 | Członkowie rodziny | Profile lokalne, edycja, dezaktywacja, usuwanie bez historii i aktualizacja kopii w debug. Pełny odbiór NOT RUN |
 | 13 | Katalog zadań | Zadania rodzinne, stawki indywidualne, limity, wyłączność i osobne propozycje dziecka. Pełny odbiór NOT RUN |
 | 14 | Start zadania | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |
 | 15 | Realizacja i zakończenie | Scenariusz syntetyczny PASS; pełny odbiór NOT RUN |

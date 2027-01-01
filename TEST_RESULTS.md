@@ -1,5 +1,61 @@
 # Wyniki lokalne
 
+2027-01-02 00:12 +01:00
+- Manifest zasobów marki: PASS
+- Klucze EN/PL (debug): PASS
+- Argumenty formatów EN/PL (debug): PASS
+- Klucze EN/PL (pairing): PASS
+- Argumenty formatów EN/PL (pairing): PASS
+- Budowa, lint i wykonanie pakietu testDebugUnitTest: PASS
+- JVM ChildInvitationTest 4/4
+- JVM DailyBalancesTest 3/3
+- JVM FamilySnapshotTest 2/2
+- JVM LoansTest 4/4
+- JVM PeriodMathTest 5/5
+- JVM ProgressTest 2/2
+- JVM RateTest 3/3
+- JVM SavingsTest 3/3
+- Testy Android API 36: PASS
+- Android ApprovalTest 2/2
+- Android BackupTest 3/3
+- Android BadgeTest 3/3
+- Android CashTest 4/4
+- Android CorrectionTest 4/4
+- Android ExchangeTest 3/3
+- Android FamilyQueueTest 2/2
+- Android FamilySetupTest 1/1
+- Android GoalsTest 3/3
+- Android GrowthTest 2/2
+- Android InboxTest 4/4
+- Android LoanLedgerTest 12/12
+- Android NavigationTest 17/17
+- Android PracticeLedgerTest 2/2
+- Android ProfileRemovalTest 10/10
+- Android ProfileTest 2/2
+- Android ProposalTest 2/2
+- Android ReportTest 5/5
+- Android SavingsLedgerTest 12/12
+- Android TransferTest 5/5
+- Android WorkTest 10/10
+- Instalacja i start MainActivity na emulatorze: PASS
+- APK debug 0.8.0-dev SHA-256 A255599A792A73B0BACA508ECE3E6D0629C4997F9E80D1CACE421771A6FAD812
+- G01–14: NOT RUN
+- Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN
+- Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)
+
+## B-03 — kontrola wersji 0.8.0-dev (9)
+
+TEG 0.8.0-dev (9), lokalna beta rodzica do odbioru. [Instrukcja](TESTY_TELEFON.md) i [lista 20 scenariuszy](BETA_PARENT.md). Regresja 134/134 PASS (26 JVM, 108 Android API 36, w tym 17 NavigationTest i 10 ProfileRemovalTest). SQLite v24. Aktualizacja z 0.7.0 z istniejącą rodziną lokalną i starszą bazą demo PASS. Brak wejścia do demo. Przełączanie profili w rodzinie lokalnej zachowane. Usuwanie wyłącznie nieaktywnych profili bez historii wymaga potwierdzenia blokadą telefonu. Fizyczna próba 0.8.0 i odbiór właściciela NOT RUN. Lokalny pakiet poza Git `android/physical/TEG-0.8.0-dev-9-A255599A.apk`.
+
+- DEC-039. Usunięcie chroni blokada ekranu w lokalnej symulacji ról. Brak blokady uniemożliwia usunięcie. Próba odmowy, anulowania i reaktywacji na AVD PASS. Po dopasowaniu narzędzia testowego do systemowego okna Androida 16 potwierdzenie blokadą ekranu, usunięcie pustego profilu i brak jego przywrócenia po restarcie aplikacji PASS.
+- ProfileRemovalTest obejmuje stare kopie i migrację v23, przywracanie danych drugiego dziecka, odmowę po zmianie stanu, brak autoryzacji lub inną rolę, saldo, transfer z saldem końcowym zero, odrzucony wniosek, zadanie ze zdjęciem i komentarzem, błąd kopii, kolejność i niepowtarzalność identyfikatorów. 10/10 PASS.
+- Próba B-01 na emulatorze API 36. W 0.7.0 zbudowano obie rodziny w UI. Instalacja 0.8.0 przez adb install -r, zachowanie danych rodziny, dzieci, polityki kopii, zdarzeń i wniosków oraz PRAGMA integrity_check PASS. Stary plik demonstracyjny nie jest otwierany przez nową wersję.
+- Pierwszy lintDebug wykrył brak polskiego zasobu nazwy aplikacji. Po przywróceniu etykiety z 0.7.0 pełny przebieg PASS, 0 błędów i 3 ostrzeżenia ikon. scripts/prepare-device.ps1 PASS, podpis v2, zipalign, API 29+, w manifeście bety brak CAMERA i INTERNET. Weryfikacja fizyczna, uwierzytelnienie tożsamości w usłudze i integracja QR przez Internet NOT RUN.
+
+## Poprzednie próby
+
+Próby B-02a i B-02b poniżej dotyczą starszej implementacji sprzed DEC-039. Nowe kryterium wyklucza usuwanie kont z jakąkolwiek historią.
+
 ## B-02b — potwierdzenie
 
 `assembleDebug assembleDebugAndroidTest testDebugUnitTest` PASS. Android API 36 NavigationTest#cancelledRemovalPreservesProfile i ProfileRemovalTest 6/6 PASS. Potwierdzenie blokadą telefonu na fizycznym urządzeniu NOT RUN.

@@ -4,9 +4,13 @@ Obowiązują DEC-034, DEC-038 i DEC-039. Gałąź `dev/functional-mvp`, bez scal
 
 ## Stan
 
-DEC-038 ma pierwszeństwo. Wracamy do bety rodzica po prototypie C7 (1e640b5). B-01 usunięto przełącznik i inicjalizację danych demo z aplikacji. B-02 usuwanie ograniczone do nieaktywnych kont bez historii. Ekran usuwania kont i próba anulowania PASS. B-03 pełna regresja i odbiór 0.8.0-dev (9). Wstrzymane połączenia. Po odbiorze następny kamień milowy QR-01–03 według docs/25-codex-backlog.md. Bez publikowania prototypu.
+B-01, B-02 i automatyczna regresja B-03 zakończone. Priorytetem są wyniki prób na telefonie, stabilizacja i odbiór rozszerzonej bety rodzica. Następny kamień milowy po odbiorze to QR-01–03 w jednej aplikacji TEG według docs/25-codex-backlog.md. TEG Połączenia to wyłącznie prototyp. Nie przekazywać pakietu USB jako rozwiązania dla rodziny.
 
 ## Ostatni pakiet lokalny
+
+TEG 0.8.0-dev (9), lokalna beta rodzica do odbioru. [Instrukcja](TESTY_TELEFON.md) i [lista 20 scenariuszy](BETA_PARENT.md). Regresja 134/134 PASS (26 JVM, 108 Android API 36, w tym 17 NavigationTest i 10 ProfileRemovalTest). SQLite v24. Aktualizacja z 0.7.0 z istniejącą rodziną lokalną i starszą bazą demo PASS. Brak wejścia do demo. Przełączanie profili w rodzinie lokalnej zachowane. Usuwanie wyłącznie nieaktywnych profili bez historii wymaga potwierdzenia blokadą telefonu. Fizyczna próba 0.8.0 i odbiór właściciela NOT RUN. Lokalny pakiet poza Git `android/physical/TEG-0.8.0-dev-9-A255599A.apk`.
+
+## Poprzednia beta
 
 Etap B, 0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest). Pakiet lokalny `android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk`. Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Właściciel zainstalował 0.6.0 i na razie nie zgłosił błędów. Próba fizyczna 0.7.0 NOT RUN. Przyjęcie bety potwierdza DEC-037. Udokumentowane pełne próby ręczne 0/20.
 
@@ -90,7 +94,7 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 ## Dalsze prace
 
-Równolegle możliwa jest aktualizacja z 0.6.0 do 0.7.0 i próba podstawowa według [TESTY_TELEFON.md](TESTY_TELEFON.md) na fizycznym telefonie z fikcyjną rodziną. Zarejestrować model, wersję systemu, język, wersję APK, kroki i wynik bez danych prywatnych. Sprawdzić TalkBack, duży tekst z klawiaturą ekranową, wybór zdjęć, WorkManager przy ograniczeniach baterii oraz długie raporty i systemowe okno eksportu. Pierwszą próbę rejestrować oddzielnie od odbioru 20 scenariuszy.
+Dostępna aktualizacja z 0.7.0 do 0.8.0 i próba podstawowa według [TESTY_TELEFON.md](TESTY_TELEFON.md) na fizycznym telefonie z fikcyjną rodziną. Zarejestrować model, wersję systemu, język, wersję APK, kroki i wynik bez danych prywatnych. Sprawdzić TalkBack, duży tekst z klawiaturą ekranową, wybór zdjęć, WorkManager przy ograniczeniach baterii oraz długie raporty i systemowe okno eksportu. Pierwszą próbę rejestrować oddzielnie od odbioru 20 scenariuszy.
 
 Od wersji v9 SQLite zawiera harmonogram stref. Na karcie Więcej właściciel może zmienić lub anulować plan.
 

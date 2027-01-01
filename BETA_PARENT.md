@@ -1,6 +1,6 @@
 # Beta rodzica na jednym urządzeniu
 
-DEC-038/039, GO-DEV. Odbiór rozszerzonej bety 0.8.0 pozostaje otwarty. Zakres obejmuje testy lokalne na fikcyjnych danych. **Właściciel zaakceptował betę i zlecił etap C (DEC-037). Udokumentowane pełne próby ręczne 0/20**. Każdy wiersz wymaga sprawdzenia całego scenariusza w jednej wersji APK. PASS oznacza potwierdzony scenariusz, FAIL oznacza próbę z błędem, NOT RUN oznacza brak pełnego przebiegu. Testy częściowe w [TEST_RESULTS.md](TEST_RESULTS.md) dostarczają oddzielnych dowodów. Ten licznik jest niezależny od 35 etapów MVP, AC i G01–14.
+DEC-038/039, GO-DEV. Odbiór rozszerzonej bety 0.8.0 pozostaje otwarty. Zakres obejmuje testy lokalne na fikcyjnych danych. **DEC-037 dotyczy poprzedniej bety. Udokumentowane pełne próby ręczne 0/20**. Każdy wiersz wymaga sprawdzenia całego scenariusza w jednej wersji APK. PASS oznacza potwierdzony scenariusz, FAIL oznacza próbę z błędem, NOT RUN oznacza brak pełnego przebiegu. Testy częściowe w [TEST_RESULTS.md](TEST_RESULTS.md) dostarczają oddzielnych dowodów. Ten licznik jest niezależny od 35 etapów MVP, AC i G01–14.
 
 | ID | Scenariusz do wykonania przez właściciela | Odbiór |
 |---|---|---|
@@ -25,15 +25,17 @@ DEC-038/039, GO-DEV. Odbiór rozszerzonej bety 0.8.0 pozostaje otwarty. Zakres o
 | 19 | Zmień ustawienia właściciela i powiadomień. Sprawdź zapis po restarcie, przypomnienie lokalne i odmowę uprawnień systemowych. | NOT RUN |
 | 20 | Zainstaluj wersjonowane APK według instrukcji. Sprawdź aktualizację istniejącej bazy, restart i pełną regresję krytycznych operacji. | NOT RUN |
 
-## Przegląd gotowości do prób 0.7.0-dev
+## Przegląd gotowości do prób 0.8.0-dev
+
+TEG 0.8.0-dev (9), lokalna beta rodzica do odbioru. [Instrukcja](TESTY_TELEFON.md) i [lista 20 scenariuszy](BETA_PARENT.md). Regresja 134/134 PASS (26 JVM, 108 Android API 36, w tym 17 NavigationTest i 10 ProfileRemovalTest). SQLite v24. Aktualizacja z 0.7.0 z istniejącą rodziną lokalną i starszą bazą demo PASS. Brak wejścia do demo. Przełączanie profili w rodzinie lokalnej zachowane. Usuwanie wyłącznie nieaktywnych profili bez historii wymaga potwierdzenia blokadą telefonu. Fizyczna próba 0.8.0 i odbiór właściciela NOT RUN. Lokalny pakiet poza Git `android/physical/TEG-0.8.0-dev-9-A255599A.apk`.
 
 Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szczególną uwagę przy pełnym przebiegu z pierwszej tabeli. Nazwy odnoszą się do klas w androidTest. Dodatkowe przypadki JVM są w test. Wspólne wymagania dla każdej próby to fikcyjne dane, kontrola profilu przed decyzją i porównanie wyniku po restarcie.
 
 | ID | Sprawdzany fragment | Priorytet próby ręcznej |
 |---|---|---|
-| 01 | FamilySetupTest, oddzielna baza demo i trwałość konfiguracji | Klawiatura, wybór waluty, strefa i powrót z kreatora |
+| 01 | FamilySetupTest, brak wejść do demo, migracja i trwałość konfiguracji | Klawiatura, wybór waluty, strefa i powrót z kreatora |
 | 02 | NavigationTest, dwie role, rozmiar pięciu kart i ustawienia wyglądu | TalkBack, kolejność fokusu, komunikaty błędów i tekst 200% we wszystkich formularzach |
-| 03 | ProfileTest i NavigationTest, walidacja roku, izolacja, limity i cofnięcie dostępu | Edycja, zmiana profilu i powrót do archiwalnych danych |
+| 03 | ProfileRemovalTest, ProfileTest i NavigationTest, walidacja roku, izolacja, limity i cofnięcie dostępu | Edycja, zmiana profilu i powrót do archiwalnych danych |
 | 04 | ApprovalTest, SavingsLedgerTest i FamilyQueueTest, próg dzienny oraz wydanie | Dwa profile symulowane, wycofanie zgody po zmianie uprawnień |
 | 05 | WorkTest i ProposalTest, wyścig o zadanie i wersje ofert | Zmiana reguły w trakcie pracy i opis limitów |
 | 06 | WorkTest i NavigationTest, nagroda po ocenie i historia | Zwrot, uzasadnienie, ponowna ocena z kolejki rodzinnej |
@@ -54,7 +56,7 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 
 ## Integracje etapu C
 
-Po odbiorze bety przez właściciela rozpoczęto etap C. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
+Etap C wstrzymany do odbioru rozszerzonej bety. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
 
 ## Dowody częściowe
 
