@@ -58,6 +58,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 02, 20 — 0.6.0-dev, pierwszy pełny przebieg 111/111. Nagłówek i karty Start sprawdzone w PL, szerokość 320 dp, tekst 200%, motyw ciemny.
+
 - 08 — Próba wymiany od ustawienia obu kursów po anulowanie drugiej rezerwacji oraz przegląd dowodów dla 20 scenariuszy.
 
 - 02, 06–07, 09, 17–19 — Nawigacja według roli, Start z kolejką i raportem, wybór motywu oraz wyszukiwanie w zadaniach i historii banku. Kopie i strefa w Więcej.

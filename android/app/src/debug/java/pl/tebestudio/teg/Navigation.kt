@@ -17,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -87,16 +89,21 @@ internal fun PracticeHeader(actor: DemoProfile, unread: Int, back: (() -> Unit)?
             if (back != null) IconButton(onClick = back) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack,stringResource(R.string.nav_back))
             } else Image(painterResource(R.drawable.brand),null,Modifier.size(48.dp))
-            Text(stringResource(R.string.nav_local), Modifier.weight(1f).padding(6.dp),
+            val compact = LocalConfiguration.current.screenWidthDp < 350 * LocalDensity.current.fontScale
+            Text(stringResource(if (compact) R.string.nav_offline else R.string.nav_local), Modifier.weight(1f).padding(6.dp),
                 style = MaterialTheme.typography.labelMedium)
             if (actor != DemoProfile.SECOND) {
                 val count = stringResource(R.string.nav_inbox, unread)
-                IconButton(onClick = inbox, modifier = Modifier.semantics { stateDescription = count }) {
-                    BadgedBox(badge = {
-                        if (unread > 0) Badge(Modifier.clearAndSetSemantics {}) {
-                            Text(stringResource(R.string.nav_count,unread))
-                        }
-                    }) { Icon(Icons.Filled.Notifications,stringResource(R.string.inbox)) }
+                Row(Modifier.sizeIn(minWidth = 48.dp,minHeight = 48.dp)
+                    .semantics { stateDescription = count }
+                    .clickable(role = Role.Button,onClick = inbox).padding(horizontal = 4.dp),
+                    horizontalArrangement = Arrangement.Center,verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.Notifications,stringResource(R.string.inbox))
+                    if (unread > 0) Text(
+                        if (unread > 99) stringResource(R.string.nav_many) else stringResource(R.string.nav_count,unread),
+                        Modifier.clearAndSetSemantics {}.background(MaterialTheme.colorScheme.error,CircleShape)
+                            .padding(horizontal = 6.dp,vertical = 2.dp),
+                        style = MaterialTheme.typography.labelSmall,color = MaterialTheme.colorScheme.onError)
                 }
             }
             IconButton(onClick = exit) {
@@ -117,7 +124,9 @@ internal fun PracticeTabs(parent: Boolean, current: Page, open: (Page) -> Unit) 
         else -> current
     }
     Surface(shadowElevation = 4.dp) {
-        Row(Modifier.fillMaxWidth().selectableGroup().padding(vertical = 5.dp)) {
+        val largeText = LocalConfiguration.current.screenWidthDp < 285 * LocalDensity.current.fontScale
+        FlowRow(Modifier.fillMaxWidth().selectableGroup().padding(vertical = 5.dp),
+            maxItemsInEachRow = if (largeText) 3 else 5) {
             for (tab in tabs) {
                 val selected = tab == active
                 val colors = MaterialTheme.colorScheme

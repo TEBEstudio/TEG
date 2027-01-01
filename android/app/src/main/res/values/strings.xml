@@ -496,4 +496,6 @@
     <string name="nav_finish">Finish</string>
     <string name="nav_profile_help">This beta simulates profiles on one device. Use fictional names and amounts.</string>
     <string name="nav_unavailable">No results</string>
+    <string name="nav_offline">Local</string>
+    <string name="nav_many">99+</string>
 </resources>
