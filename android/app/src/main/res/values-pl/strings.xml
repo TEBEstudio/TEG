@@ -499,4 +499,23 @@
     <string name="nav_offline">Lokalnie</string>
     <string name="nav_many">99+</string>
     <string name="direct_deposit">Zaksięguj wpłatę bezpośrednią</string>
+    <string name="b_welcome">Cześć, %1$s!</string>
+    <string name="b_greeting">Dzień dobry, %1$s!</string>
+    <string name="b_money">Środki</string>
+    <string name="b_points">%1$d pkt</string>
+    <string name="b_free">Dostępne · %1$s</string>
+    <string name="b_exchangeable">Do wymiany · %1$d</string>
+    <string name="b_ready">Do rozpatrzenia</string>
+    <string name="b_open_queue">Otwórz kolejkę</string>
+    <string name="b_end">Nie masz spraw do rozpatrzenia.</string>
+    <string name="b_goal">%1$d%% celu</string>
+    <string name="b_tasks">Zobacz zadania</string>
+    <string name="b_resume">Wróć do zadania</string>
+    <string name="b_first">Dodaj pierwsze dziecko</string>
+    <string name="b_votes">Zgody · %1$d/%2$d</string>
+    <string name="b_account">Przegląd konta</string>
+    <string name="b_progress">Postęp oszczędzania</string>
+    <string name="b_empty_goals">Dodaj cel, aby śledzić oszczędności.</string>
+    <string name="b_reset">Wyczyść filtry</string>
+    <string name="b_withheld">Zarezerwowane · %1$s</string>
 </resources>

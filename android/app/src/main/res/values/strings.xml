@@ -499,4 +499,23 @@
     <string name="nav_offline">Local</string>
     <string name="nav_many">99+</string>
     <string name="direct_deposit">Record cash received directly</string>
+    <string name="b_welcome">Hello, %1$s!</string>
+    <string name="b_greeting">Welcome, %1$s!</string>
+    <string name="b_money">Balance</string>
+    <string name="b_points">%1$d pts</string>
+    <string name="b_free">Available · %1$s</string>
+    <string name="b_exchangeable">Available to exchange · %1$d</string>
+    <string name="b_ready">Ready for review</string>
+    <string name="b_open_queue">Open queue</string>
+    <string name="b_end">No requests are waiting for you.</string>
+    <string name="b_goal">%1$d%% of target</string>
+    <string name="b_tasks">View tasks</string>
+    <string name="b_resume">Continue working</string>
+    <string name="b_first">Add the first child</string>
+    <string name="b_votes">Approvals · %1$d/%2$d</string>
+    <string name="b_account">Account overview</string>
+    <string name="b_progress">Savings progress</string>
+    <string name="b_empty_goals">Add a goal to track your savings.</string>
+    <string name="b_reset">Clear filters</string>
+    <string name="b_withheld">Reserved · %1$s</string>
 </resources>

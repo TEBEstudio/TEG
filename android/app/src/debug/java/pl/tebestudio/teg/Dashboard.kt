@@ -36,7 +36,10 @@ internal fun ProfileCards(accounts: List<DemoAccounts>, page: Page, select: (Lon
                         Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(s.child.displayName(),style = MaterialTheme.typography.titleMedium)
                             if (!s.child.active) Text(stringResource(R.string.inactive))
-                            Text(stringResource(R.string.balances,s.points,money(s.minor)),style = MaterialTheme.typography.titleLarge)
+                            Text(money(s.minor),style = MaterialTheme.typography.headlineSmall)
+                            Text(stringResource(R.string.b_points,s.points),color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.b_free,money(s.available)))
                             if (s.outstanding > 0) Text(stringResource(R.string.nav_loan_due,money(s.outstanding)))
                             Text(stringResource(R.string.nav_requests,s.pending.size))
                             Text(stringResource(R.string.work_queue,s.work.runs.count { it.state == TaskState.SUBMITTED }))
@@ -80,6 +83,10 @@ internal fun FamilyReviews(board: FamilyOverview, open: (ReviewItem) -> Unit) {
         for (p in board.profiles.filter { it.child.active })
             FilterChip(child == p.child.id,{ child = p.child.id },label = { Text(p.child.displayName()) })
     }
+    if (type != null || status != null || child != null || query.isNotEmpty())
+        TextButton(onClick = { type = null; status = null; child = null; query = "" }) {
+            Text(stringResource(R.string.b_reset))
+        }
     val matches = board.matching(child,type,status,query)
     if (matches.isEmpty()) Text(stringResource(R.string.nav_queue_empty))
     for (item in matches) key(item.child.id,item.type,item.id) {
@@ -90,6 +97,12 @@ internal fun FamilyReviews(board: FamilyOverview, open: (ReviewItem) -> Unit) {
                     ?: item.task?.title(item.name) ?: item.name.ifEmpty { stringResource(item.type.label()) }
                 Text(stringResource(R.string.nav_target,label,item.id))
                 item.amount?.let { Text(stringResource(R.string.nav_show_amount,money(it))) }
+                if (item.kind != null) {
+                    val state = board.profiles.single { it.child.id == item.child.id }
+                    val request = state.requests.single { it.id == item.id }
+                    if (request.needsBoth || state.needsBoth(request.kind,request.amount,request.id))
+                        Text(stringResource(R.string.b_votes,Integer.bitCount(request.approvals and BOTH),2))
+                }
                 Text(stringResource(item.status.label()))
                 Text(stringResource(R.string.nav_go),color = MaterialTheme.colorScheme.primary)
             }
@@ -120,32 +133,6 @@ internal fun ReviewDetails(s: DemoAccounts, type: ReviewType, id: Long, zone: St
         ReviewType.LOAN -> LoanPanel(actor,s,store,update,id)
         ReviewType.BADGE -> BadgePanel(actor,s,store,update,id)
     }
-}
-
-@Composable
-internal fun ChildOverview(s: DemoAccounts, open: (Page) -> Unit) {
-    Heading(stringResource(R.string.nav_daily))
-    Card(Modifier.fillMaxWidth(),colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-        Column(Modifier.padding(16.dp),verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.balances,s.points,money(s.minor)),style = MaterialTheme.typography.headlineSmall)
-            Text(stringResource(R.string.cash_balance,money(s.available),money(s.reserved)))
-            if (s.outstanding > 0) Text(stringResource(R.string.nav_loan_due,money(s.outstanding)))
-            Text(stringResource(R.string.nav_requests,s.pending.size))
-        }
-    }
-    val active = s.work.runs.singleOrNull { it.state == TaskState.ACTIVE }
-    if (active == null) Text(stringResource(R.string.nav_new))
-    else {
-        Text(active.task.title(active.title),style = MaterialTheme.typography.titleMedium)
-        ActiveTime(active)
-        Button(onClick = { open(Page.TASKS) }) { Text(stringResource(R.string.active)) }
-    }
-    Text(stringResource(R.string.work_queue,s.work.runs.count { it.state == TaskState.SUBMITTED }))
-    if (LocalAppearance.current.stats)
-        Text(stringResource(R.string.nav_approved,s.work.runs.count { it.state == TaskState.APPROVED }))
-    OutlinedButton(onClick = { open(Page.GOALS) }) { Text(stringResource(R.string.goals)) }
-    Text(stringResource(R.string.nav_goal_count,s.goals.count { !it.archived }))
-    OutlinedButton(onClick = { open(Page.REPORT) }) { Text(stringResource(R.string.reports)) }
 }
 
 @Composable

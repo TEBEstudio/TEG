@@ -4,6 +4,10 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- 0.7.0-dev. Start rodzica i dziecka, salda oraz wskaźnik celu. 19/19 JVM i 6/6 testów Android (GoalsTest i trzy scenariusze NavigationTest) na API 36 PASS. Poniżej poprzedni pełny przebieg.
+
+- Etap B, prace nad 0.7.0-dev (8) od c116186. Właściciel potwierdził instalację 0.6.0 na telefonie, na razie bez zgłoszonych błędów. Odbiór 20 scenariuszy pozostaje otwarty. Zakres obejmuje Start, Bank, postęp celów i raporty. Zachować schemat SQLite v23 i podpis debug.
+
 - 0.6.0-dev (7) gotowa do prób na telefonie. Kod b8726f6, regresja offline 112/112 PASS. Lokalny pakiet `android/physical/TEG-0.6.0-dev-7-3FE06DBF.apk`. Odbiór właściciela 0/20 i telefon NOT RUN.
 
 - Po próbie z wieloma sprawami usunięto identyfikator szczegółów z klucza stanu kolejki. NavigationTest z oczekującym zadaniem i wpłatami dwojga dzieci 2/2 PASS.

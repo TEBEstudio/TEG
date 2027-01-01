@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- 0.7.0-dev. Start rodzica i dziecka, salda oraz wskaźnik celu. 19/19 JVM i 6/6 testów Android (GoalsTest i trzy scenariusze NavigationTest) na API 36 PASS. Poniżej poprzedni pełny przebieg.
+
 2027-01-01 13:16 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

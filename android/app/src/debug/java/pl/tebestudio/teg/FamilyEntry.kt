@@ -163,15 +163,14 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                                 }
                             } else {
                                 if (page == Page.HOME) {
-                                    Heading(stringResource(R.string.nav_dashboard))
-                                    Card(onClick = { open(Page.QUEUE) },modifier = Modifier.fillMaxWidth(),
-                                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                                        Column(Modifier.padding(16.dp),verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            Text(stringResource(R.string.nav_queue),style = MaterialTheme.typography.titleLarge)
-                                            Text(stringResource(R.string.nav_decisions,board.items.size))
-                                            Text(stringResource(R.string.nav_role,stringResource(R.string.nav_review),
-                                                board.items.count { it.status == ReviewStatus.READY }.toString()))
-                                        }
+                                    Welcome(settings.owner,true)
+                                    QueueSummary(board,{ open(Page.QUEUE) }) {
+                                        target = it.id
+                                        reviewType = it.type
+                                        open(Page.REVIEW,it.child.id)
+                                    }
+                                    if (roster.isEmpty()) Button(onClick = { open(Page.FAMILY) }) {
+                                        Text(stringResource(R.string.b_first))
                                     }
                                     if (roster.isNotEmpty()) OutlinedButton(onClick = { open(Page.REPORT) }) {
                                         Text(stringResource(R.string.nav_report))
@@ -197,7 +196,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                                     refreshCount++
                                 } catch (_: SQLiteException) { failed = true }
                             }
-                            Heading(state.child.displayName())
+                            if (page != Page.HOME || state.savings?.blocked != null) Heading(state.child.displayName())
                             if (parent && page != Page.REVIEW) {
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     for (destination in listOf(Page.GOALS,Page.GROWTH,Page.REPORT))
@@ -206,7 +205,10 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                                     TextButton(onClick = { open(Page.FAMILY) }) { Text(stringResource(R.string.manage_children)) }
                                 }
                             }
-                            if (page != Page.HOME)
+                            if (page == Page.BANK && !reviewer) {
+                                Heading(stringResource(R.string.b_account))
+                                AccountTiles(state)
+                            } else if (page != Page.HOME)
                                 Text(stringResource(R.string.balances,state.points,money(state.minor)),style = MaterialTheme.typography.titleMedium)
                             if (!state.child.active) Text(stringResource(R.string.inactive))
                             val block = state.savings?.blocked

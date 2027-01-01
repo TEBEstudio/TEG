@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 internal enum class Page(val label: Int) {
     HOME(R.string.nav_home), TASKS(R.string.tasks), BANK(R.string.nav_bank),
@@ -52,28 +53,36 @@ internal fun PracticeTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val options = remember(context) { Appearance(context.applicationContext) }
     val dark = if (options.theme == 0) isSystemInDarkTheme() else options.theme == 2
-    val bg = if (dark) Color(0xFF101D20) else Color(0xFFF6FAF8)
-    val ink = if (dark) Color(0xFFF3FAF7) else Color(0xFF142C30)
-    val green = if (dark) Color(0xFF85E3B9) else Color(0xFF075F46)
-    val tint = if (dark) Color(0xFF194C40) else Color(0xFFD0F3E4)
-    val surface = if (dark) Color(0xFF1A2C30) else Color.White
-    val muted = if (dark) Color(0xFFCCDDD7) else Color(0xFF415952)
+    val bg = if (dark) Color(0xFF111B20) else Color(0xFFF3F6F4)
+    val ink = if (dark) Color(0xFFE8F0EC) else Color(0xFF172822)
+    val green = if (dark) Color(0xFF78D9B3) else Color(0xFF146B50)
+    val tint = if (dark) Color(0xFF20523F) else Color(0xFFD1F3E4)
+    val surface = if (dark) Color(0xFF1B282E) else Color.White
+    val muted = if (dark) Color(0xFFB9C9C0) else Color(0xFF46574E)
     val palette = if (dark) darkColorScheme() else lightColorScheme()
-    val scheme = palette.copy(primary = green, onPrimary = bg, primaryContainer = tint,
+    val scheme = palette.copy(primary = green, onPrimary = if (dark) Color(0xFF103B2C) else Color.White, primaryContainer = tint,
         onPrimaryContainer = ink, secondary = green,onSecondary = bg,
         secondaryContainer = tint,onSecondaryContainer = ink,
         surface = surface,background = bg,onBackground = ink,onSurface = ink,
-        surfaceVariant = if (dark) Color(0xFF233638) else Color(0xFFE9F2EF),
-        onSurfaceVariant = muted,outline = if (dark) Color(0xFF9AB6AD) else Color(0xFF607970),
-        surfaceContainer = surface,surfaceContainerLow = surface,surfaceContainerHigh = surface)
+        surfaceVariant = if (dark) Color(0xFF29373D) else Color(0xFFE4ECE8),
+        onSurfaceVariant = muted,outline = if (dark) Color(0xFF93A69B) else Color(0xFF63756B),
+        surfaceContainer = surface,surfaceContainerLow = surface,surfaceContainerHigh = surface,
+        error = if (dark) Color(0xFFFFB4AB) else Color(0xFFA52A29),
+        surfaceContainerHighest = surface)
     val flat = if (dark) Color.Black else Color.White
     val text = if (dark) Color.White else Color.Black
     val colors = if (!options.contrast) scheme else scheme.copy(surface = flat, background = flat,
         surfaceContainer = flat,surfaceContainerLow = flat,surfaceContainerHigh = flat,surfaceVariant = flat,
+        primaryContainer = flat,onPrimaryContainer = text,surfaceContainerHighest = flat,
         primary = text,onPrimary = flat,onSurface = text,onSurfaceVariant = text,outline = text,
         onBackground = text,secondaryContainer = text,onSecondaryContainer = flat)
     CompositionLocalProvider(LocalAppearance provides options) {
-        MaterialTheme(colorScheme = colors) { Surface(color = colors.background, content = content) }
+        val type = Typography()
+        MaterialTheme(colorScheme = colors,typography = Typography(
+            headlineSmall = type.headlineSmall.copy(fontFeatureSettings = "tnum"),
+            titleLarge = type.titleLarge.copy(fontSize = 20.sp,lineHeight = 28.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,fontFeatureSettings = "tnum"),
+            titleMedium = type.titleMedium.copy(fontFeatureSettings = "tnum"))) { Surface(color = colors.background, content = content) }
     }
 }
 

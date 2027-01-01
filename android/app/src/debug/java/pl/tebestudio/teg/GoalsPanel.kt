@@ -38,6 +38,7 @@ fun GoalsPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sa
             }
         }
     }
+    if (s.goals.isNotEmpty()) Heading(stringResource(R.string.b_progress))
     for (goal in s.goals.sortedBy { it.archived }) key(goal.id) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -46,9 +47,7 @@ fun GoalsPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sa
                     Text(stringResource(R.string.archived))
                     return@Column
                 }
-                val progress = goal.progress(s)
-                Text(stringResource(R.string.goal_progress, money(progress), money(goal.target)))
-                if (progress >= goal.target) Text(stringResource(R.string.reached), color = MaterialTheme.colorScheme.primary)
+                GoalMeter(goal,s)
                 if (!goal.separate) Text(stringResource(R.string.info_hint))
                 else {
                     Text(stringResource(R.string.goal_free, money(goal.free(s)), money(goal.allocated - goal.free(s))))
