@@ -231,7 +231,8 @@ private fun WorkHistory(run: WorkRun, zone: String, actor: DemoProfile, s: DemoA
             for (step in run.steps) {
                 val date = step.at?.let { formatter.format(Instant.ofEpochMilli(it)) }.orEmpty()
                 Text(stringResource(R.string.work_step, date, stringResource(step.state.label())))
-                if (step.note.isNotEmpty()) Text(step.note)
+                if (step.note.isNotEmpty()) Text(stringResource(
+                    if (step.byParent) R.string.parent_comment else R.string.child_comment, step.note))
                 run.photos.filter { it.submission == step.event }.forEachIndexed { i, photo ->
                     PhotoPreview(actor, s, store, photo, i)
                 }

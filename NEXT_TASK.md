@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- DEC-036. Komentarze i uzasadnienia są zachowane bez automatycznego usuwania. Historia rozróżnia autora.
+
 - 0.5.0-dev (6), 105/105 PASS. Próby aktualizacji v22 → v23, odtworzenia archiwum, zapisu raportów i dostawy alertu na emulatorze API 36 PASS. Moduły 7a5932c, 30b1465 i 707389d. Szczegóły w TEST_RESULTS.md.
 
 - SQLite v23 i M2-04. Osobne ustawienia, historia 90 dni z dziennika, stan przeczytania, cisza i ponowne sprawdzenie decyzji. Zachowano odczyt archiwów v22.

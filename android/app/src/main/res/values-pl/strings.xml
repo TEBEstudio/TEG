@@ -434,4 +434,7 @@
     <string name="notice_saved">Ustawienia zapisane</string>
     <string name="notice_empty_filter">Brak nieprzeczytanych powiadomień</string>
     <string name="notice_more">Pokaż więcej</string>
+    <string name="child_comment">Dziecko · %1$s</string>
+    <string name="parent_comment">Rodzic · %1$s</string>
+    <string name="comment_retention">Komentarze i uzasadnienia pozostają w historii zadania po wygaśnięciu zdjęć.</string>
 </resources>

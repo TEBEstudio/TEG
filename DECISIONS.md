@@ -44,6 +44,10 @@ SQLite v4 zastępuje stały scenariusz wymiany. PLN pozostaje walutą rodziny sy
 Wnioski gotówkowe mają nieedytowalną kwotę. Rozbieżność wpłaty pozostaje otwartą decyzją w 29. Rodzic potwierdza faktyczne przyjęcie, wypłata po zgodzie pozostaje zarezerwowana do wydania. SQLite v5 dodaje cele. Informacyjne śledzą saldo zaksięgowane. Dla wydzielonych dostępne = saldo − zwykłe rezerwacje − alokacje. Zakup blokuje wyłącznie część alokacji, zwolnienie wymaga zgody i ponownej kontroli wolnej kwoty. Zmiany alokacji są zdarzeniami bez obrotu pieniężnego. Jedno wydanie z celu zmniejsza jednocześnie saldo i alokację (BR6-41–44, R10-06–09).
 
 
+## DEC-036 — Komentarze w historii wykonania (U), 2027-01-01
+
+Właściciel zatwierdził zachowanie komentarzy w historii bez automatycznego usuwania. Komentarze dziecka i uzasadnienia rodzica pozostają przy właściwym zdarzeniu i w kopii strukturalnej. Upływ terminu zdjęć lub powiadomień nie usuwa tekstu z historii. Decyzja nie rozszerza uprawnień do odczytu ani zakresu danych na urządzeniach innych członków.
+
 ## Lokalne decyzje techniczne bety · SQLite v23
 
 - M4-01, FR-REP-01–09, R06. Raport jest odczytem ze spójnego stanu SQLite. Wersja metryk 1, rewizja to ostatni identyfikator wpisu objętych profili. Pokazujemy datę wygenerowania UTC i daty efektywne rodziny. Widok tygodnia zaczyna się w poniedziałek, bieżące okresy kończą się dzisiaj. Późniejsze korekty rozpoznajemy po numerze wniosku źródłowego i ujawniamy oddzielnie. Dane poprzedzające ewidencję dat oraz brak zamkniętego miesiąca oznaczamy jako niepełne. Stan celów to suma zmian alokacji, zadłużenie odtwarza harmonogram z historycznymi spłatami. Zestawienia rodzeństwa tylko dla właściciela, w kolejności profili.

@@ -434,4 +434,7 @@
     <string name="notice_saved">Preferences saved</string>
     <string name="notice_empty_filter">No unread notifications</string>
     <string name="notice_more">Show more</string>
+    <string name="child_comment">Child · %1$s</string>
+    <string name="parent_comment">Parent · %1$s</string>
+    <string name="comment_retention">Comments and reasons stay in task history after photos expire.</string>
 </resources>

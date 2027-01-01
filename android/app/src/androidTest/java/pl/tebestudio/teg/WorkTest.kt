@@ -94,6 +94,31 @@ class WorkTest {
             assertEquals(s.work.runs.single().steps, expired.work.runs.single().steps)
         }
 
+    @Test fun commentsSurviveInboxExpiryRestartAndArchiveRestore() =
+        fixture(WorkRule("Test", 7)) { db, t ->
+            var s = db.act(child,t,db.read())
+            s = db.act(child,t,s,note = "Próba 1")
+            s = db.act(owner,t,s,Review.RETURN,"Popraw")
+            s = db.act(child,t,s)
+            s = db.act(child,t,s,note = "Próba 2")
+            s = db.act(owner,t,s,Review.REJECT,"Uzasadnienie")
+            val expected = listOf("Próba 1","Popraw","Próba 2","Uzasadnienie")
+            fun notes(value: DemoAccounts) = value.work.runs.single().steps.map { it.note }.filter(String::isNotEmpty)
+            assertEquals(expected,notes(s))
+            time = time.plusSeconds(365L * 86400)
+            assertTrue(db.inbox(child).items.isEmpty())
+            db.close()
+            database().use { reopened ->
+                assertEquals(expected,notes(reopened.read()))
+                val data = reopened.archiveData(owner)
+                DemoStore(context,null,false,clock).use { copy ->
+                    copy.restoreData(owner,data,reopened.readableDatabase.archivePolicy().family)
+                    assertEquals(expected,notes(copy.read()))
+                    assertEquals(0L,copy.read().points)
+                }
+            }
+        }
+
     @Test fun optionalPhotoMayBeOmittedAndOwnerCanConfigureRetention() =
         fixture(WorkRule("Test", 7, photos = PhotoMode.OPTIONAL)) { db, t ->
             val s = db.photoRetention(owner, db.read(), 30)

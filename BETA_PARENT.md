@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 16 — DEC-036. Komentarze i uzasadnienia są zachowane bez automatycznego usuwania. Historia rozróżnia autora.
+
 - 18–20 — 0.5.0-dev (6). Raport rodziny, pliki CSV i PDF przez okno Android, skrzynka, zgoda systemowa i dostawa alertu PRIVATE sprawdzone na API 36. 105/105 testów. Migracja z 0.4.0-dev obejmuje 28 tabel i próbne odtworzenie poprzedniego archiwum. Telefon, długie uśpienie i odbiór właściciela NOT RUN.
 
 - 19 — SQLite v23 i M2-04. Osobne ustawienia, historia 90 dni z dziennika, stan przeczytania, cisza i ponowne sprawdzenie decyzji. Zachowano odczyt archiwów v22.

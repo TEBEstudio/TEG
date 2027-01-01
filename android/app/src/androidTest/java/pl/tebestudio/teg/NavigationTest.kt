@@ -254,7 +254,7 @@ class NavigationTest {
             tap(R.string.approve)
             click(context.getString(R.string.work_history), backward)
             find("WorkA", forward)
-            find("CommentA", forward)
+            find(context.getString(R.string.child_comment,"CommentA"), forward)
             DemoStore(context, name, demo = false).use { db ->
                 val s = db.read(5)
                 assertTrue(s.points == 17L && s.work.runs.single().title == "WorkA")

@@ -31,6 +31,7 @@ fun PhotoSettings(s: DemoAccounts, store: DemoStore, update: SaveAccount) {
     var input by rememberSaveable(s.work.retentionDays) { mutableStateOf(s.work.retentionDays.toString()) }
     NumericField(input, R.string.photo_days, tag = "photo_days") { input = it }
     Text(stringResource(R.string.photo_warning))
+    Text(stringResource(R.string.comment_retention))
     val value = input.toIntOrNull()
     Button(enabled = value != null && value > 0 && value != s.work.retentionDays, onClick = {
         update { store.photoRetention(DemoProfile.PARENT, s, requireNotNull(value)) }
