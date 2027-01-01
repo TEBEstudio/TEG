@@ -113,7 +113,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
     val showBack = page != Page.HOME && (!reviewer || id != null)
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
         PracticeHeader(actor,bell.intValue,if (showBack) ::back else null,{ open(Page.INBOX) },exit)
-        val scroll = key(page,id,month,target) { rememberScrollState() }
+        val scroll = key(page,id,month) { rememberScrollState() }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
             Column(Modifier.widthIn(max = if (parent && id == null) 960.dp else 600.dp).fillMaxWidth(),
@@ -129,7 +129,8 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                 }
                 Text(stringResource(R.string.nav_role,settings.name,role),style = MaterialTheme.typography.labelLarge)
                 if (parent && !demo) BackupPanel(store,page == Page.MORE)
-                key(page,id,month,target) {
+                // A review changes target. The queue must keep the same saveable state keys on return.
+                key(page,id,month) {
                     when {
                         page == Page.FAMILY && parent -> FamilyProfiles(roster, { child ->
                             try {

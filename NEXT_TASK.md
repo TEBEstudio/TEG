@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- Po próbie z wieloma sprawami usunięto identyfikator szczegółów z klucza stanu kolejki. NavigationTest z oczekującym zadaniem i wpłatami dwojga dzieci 2/2 PASS.
+
 - 0.6.0-dev (7). Rozróżniono wpłatę bezpośrednią i potwierdzanie zgłoszenia dziecka. Przy powrocie do kolejki pozostają filtry. Raport rodzinny ze Startu nie wymusza wyboru pierwszego dziecka. GoalsTest i dwie próby UI 5/5 PASS. W toku ostatnia pełna regresja i weryfikacja APK.
 
 - 0.6.0-dev, pierwszy pełny przebieg 111/111. Nagłówek i karty Start sprawdzone w PL, szerokość 320 dp, tekst 200%, motyw ciemny.
@@ -62,8 +64,8 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 ## Dalsze prace
 
-Następny zakres lokalny to nawigacja właściciela, dostępność, retencja komentarzy i przegląd scenariuszy 01–20. Sprawdzić zachowanie WorkManager przy ograniczeniach baterii, długie raporty i eksport w systemowym oknie na telefonie. Pierwszą próbę na urządzeniu rejestrować oddzielnie od odbioru 20 scenariuszy.
+Kolejny krok to próba podstawowa według [TESTY_TELEFON.md](TESTY_TELEFON.md) na fizycznym telefonie z fikcyjną rodziną. Zarejestrować model, wersję systemu, język, wersję APK, kroki i wynik bez danych prywatnych. Sprawdzić TalkBack, duży tekst z klawiaturą ekranową, wybór zdjęć, WorkManager przy ograniczeniach baterii oraz długie raporty i systemowe okno eksportu. Pierwszą próbę rejestrować oddzielnie od odbioru 20 scenariuszy.
 
-SQLite v9 zawiera harmonogram stref. W menu właściciela zmiana lub anulowanie planu jest dostępne przed wejściem na konto dziecka.
+SQLite v9 zawiera harmonogram stref. Na karcie Więcej właściciel może zmienić lub anulować plan.
 
 W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Nie rozpoczynać integracji wielourządzeniowej przed jawnym odbiorem bety przez właściciela. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.

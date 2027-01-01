@@ -244,6 +244,10 @@ class NavigationTest {
 
     @Test fun queueOpensOnlySelectedDepositAndReturnsToUpdatedList() {
         prepareFamily()
+        val other = DemoProfile.child(2)
+        val otherId = DemoStore(context,name,false).use { db ->
+            db.cash(other,db.read(2),Kind.DEPOSIT,456,"QueueOther").pending.single { it.note == "QueueOther" }.id
+        }
         val before = DemoStore(context,name,false).use { db ->
             val start = db.read(7)
             db.cash(DemoProfile.child(7),start,Kind.DEPOSIT,123,"QueueOnly")
@@ -270,6 +274,9 @@ class NavigationTest {
             DemoStore(context,name,false).use { db ->
                 val state = db.read(7)
                 assertTrue(state.minor == before + 123 && state.history.count { it.minor == 123L } == 1)
+                val untouched = db.read(2)
+                assertTrue(untouched.pending.any { it.id == otherId })
+                assertTrue(db.decide(other,untouched,otherId,Decision.CANCEL).pending.none { it.id == otherId })
             }
         } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
