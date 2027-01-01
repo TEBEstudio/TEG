@@ -37,11 +37,15 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 31 | Kopie zapasowe | Zapis i odtworzenie do pustej bazy w debug, BackupTest PASS. Odzyskanie poza instalacją i odbiór NOT RUN |
 | 32 | Statystyki i raporty | Widok osoby i rodziny, porównanie bez rankingu, wykres i podgląd eksportu. ReportTest i próba UI PASS. Odbiór NOT RUN |
 | 33 | Powiadomienia | Skrzynka, ustawienia, retencja, WorkManager w debug. InboxTest i próba UI PASS. Odbiór NOT RUN |
-| 34 | Integracja i regresja | Lokalnie 112/112 testów, zdalna integracja i pełny odbiór NOT RUN |
-| 35 | APK i odbiór | Debug 0.6.0-dev (7), instalacja i aktualizacja na API 36 PASS. Telefon i pełny odbiór NOT RUN |
+| 34 | Integracja i regresja | Lokalnie 119/119 testów, zdalna integracja i pełny odbiór NOT RUN |
+| 35 | APK i odbiór | Debug 0.7.0-dev (8), instalacja i aktualizacja na API 36 PASS. Telefon i pełny odbiór NOT RUN |
 Etap 2/35 pozostaje otwarty w formalnej kolejności odbioru. Równolegle wdrożono część zakresu etapów 2–33 i wykonano próby z etapów 34–35. Warianty systemowe jasny/ciemny uruchomione. Ikona adaptacyjna i logo ekranowe pochodzą z pakietu DEC-030. Odbiór wizualny nadal otwarty.
 
 ## Pierwsze próby na telefonie
+
+Etap B, 0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest). Pakiet lokalny `android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk`. Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Właściciel zainstalował 0.6.0 i na razie nie zgłosił błędów. Próba fizyczna 0.7.0 NOT RUN. Odbiór właściciela 0/20.
+
+Nowy Start i salda, potwierdzanie operacji, postęp celów, wykres salda dziennego z tabelą, walidacja profilu i krótsze listy historii. Reguły rozrachunków i schemat v23 bez zmian.
 
 Aktualizacja 0.5.0-dev (6) → 0.6.0-dev (7) na API 36 przez `adb install -r` PASS. SQLite v23, 32 tabele łącznie z systemowymi, `integrity_check` ok i identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Po restarcie i przełączeniu na PL otwarto z kolejki zadanie z komentarzem dziecka.
 
@@ -49,7 +53,7 @@ Aktualizacja z 0.4.0-dev do 0.5.0-dev na API 36 zachowała dane wszystkich 28 wc
 
 Aktualizacja z 0.3.1-dev do 0.4.0-dev na API 36 przeszła z zachowaniem danych wszystkich 25 wcześniejszych tabel SQLite v20 → v22. Próba odtworzenia lokalnego w oddzielnej bazie PASS. Wybór pliku przez system Android NOT RUN.
 
-Lokalny APK 0.6.0-dev (7) jest przygotowany do prób na danych syntetycznych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Przeszło 17 testów JVM i 95 Android API 36. Sprawdzono aktualizacje z 0.1-dev do 0.2.0-dev (SQLite v12 → v15), a następnie z 0.2.0-dev przez 0.3.0-dev do 0.3.1-dev (v15 → v20). Telefon fizyczny NOT RUN. Odbiór właściciela 0/20.
+Lokalny APK 0.7.0-dev (8) jest przygotowany do prób na danych syntetycznych. [Instrukcja](TESTY_TELEFON.md) i [wyniki](TEST_RESULTS.md). Przeszło 22 testy JVM i 97 Android API 36. Sprawdzono aktualizacje z 0.1-dev do 0.2.0-dev (SQLite v12 → v15), a następnie z 0.2.0-dev przez 0.3.0-dev do 0.3.1-dev (v15 → v20). Telefon fizyczny 0.7.0 NOT RUN. Odbiór właściciela 0/20.
 
 
 GO-DEV zatwierdzony (DEC-034). Etapy i wyniki odbiorów bez zmian; GO-RELEASE nadal otwarty. Brak zamkniętych G nie blokuje lokalnego MVP.

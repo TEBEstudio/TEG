@@ -4,11 +4,15 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+Etap B, 0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest). Pakiet lokalny `android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk`. Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Właściciel zainstalował 0.6.0 i na razie nie zgłosił błędów. Próba fizyczna 0.7.0 NOT RUN. Odbiór właściciela 0/20.
+
+## Historia prób
+
 - Po 74b5f6f test szybkiego przejścia do Banku zatrzymał się na wyborze profilu (Android 96/97). Karta odczytuje aktualny wybór przy kliknięciu. Testy czekają na przerysowanie i sprawdzają profil na ekranie rachunku.
 
 - Druga pełna seria 96/97 Android. Scenariusz dwóch pakietów zweryfikowany oddzielnie 1/1 po dodaniu kontroli zapisanych kursów, podglądu i zapisanych kwot.
 
-- Pierwsza pełna regresja 0.7.0-dev po 45fde94. JVM 22/22, Android 95/97. Testy odznaki i wpłaty na cel nie odnalazły przycisków po zmianie widoku. Dodano sprawdzenie widoczności, synchronizację przewijania i weryfikację stanu pośredniego w SQLite. Powtórzenie tych dwóch prób 2/2 PASS na API 36. Wymagana ponowna pełna regresja.
+- Pierwsza pełna regresja 0.7.0-dev po 45fde94. JVM 22/22, Android 95/97. Testy odznaki i wpłaty na cel nie odnalazły przycisków po zmianie widoku. Dodano sprawdzenie widoczności, synchronizację przewijania i weryfikację stanu pośredniego w SQLite. Powtórzenie tych dwóch prób 2/2 PASS na API 36. Pełny wynik po powtórzeniu podano wyżej.
 
 - Kreator, profile i walidacja. Wyszukiwanie stref, podpowiedzi, ostrzeżenie przed dezaktywacją, stronicowanie historii wykonań i zamkniętych wniosków. ProfileTest, FamilySetupTest i cztery przepływy UI 7/7 PASS.
 
@@ -82,8 +86,8 @@ Wymagane są lokalne zależności i jeden pusty emulator do instrumentacji. Uży
 
 ## Dalsze prace
 
-Kolejny krok to próba podstawowa według [TESTY_TELEFON.md](TESTY_TELEFON.md) na fizycznym telefonie z fikcyjną rodziną. Zarejestrować model, wersję systemu, język, wersję APK, kroki i wynik bez danych prywatnych. Sprawdzić TalkBack, duży tekst z klawiaturą ekranową, wybór zdjęć, WorkManager przy ograniczeniach baterii oraz długie raporty i systemowe okno eksportu. Pierwszą próbę rejestrować oddzielnie od odbioru 20 scenariuszy.
+Kolejny krok to aktualizacja z 0.6.0 do 0.7.0 i próba podstawowa według [TESTY_TELEFON.md](TESTY_TELEFON.md) na fizycznym telefonie z fikcyjną rodziną. Zarejestrować model, wersję systemu, język, wersję APK, kroki i wynik bez danych prywatnych. Sprawdzić TalkBack, duży tekst z klawiaturą ekranową, wybór zdjęć, WorkManager przy ograniczeniach baterii oraz długie raporty i systemowe okno eksportu. Pierwszą próbę rejestrować oddzielnie od odbioru 20 scenariuszy.
 
-SQLite v9 zawiera harmonogram stref. Na karcie Więcej właściciel może zmienić lub anulować plan.
+Od wersji v9 SQLite zawiera harmonogram stref. Na karcie Więcej właściciel może zmienić lub anulować plan.
 
 W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Nie rozpoczynać integracji wielourządzeniowej przed jawnym odbiorem bety przez właściciela. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.

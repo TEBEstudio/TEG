@@ -25,7 +25,7 @@ DEC-035, GO-DEV. Zakres obejmuje testy lokalne na fikcyjnych danych. **Odbiór w
 | 19 | Zmień ustawienia właściciela i powiadomień. Sprawdź zapis po restarcie, przypomnienie lokalne i odmowę uprawnień systemowych. | NOT RUN |
 | 20 | Zainstaluj wersjonowane APK według instrukcji. Sprawdź aktualizację istniejącej bazy, restart i pełną regresję krytycznych operacji. | NOT RUN |
 
-## Przegląd gotowości do prób 0.6.0-dev
+## Przegląd gotowości do prób 0.7.0-dev
 
 Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szczególną uwagę przy pełnym przebiegu z pierwszej tabeli. Nazwy odnoszą się do klas w androidTest. Dodatkowe przypadki JVM są w test. Wspólne wymagania dla każdej próby to fikcyjne dane, kontrola profilu przed decyzją i porównanie wyniku po restarcie.
 
@@ -33,14 +33,14 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 |---|---|---|
 | 01 | FamilySetupTest, oddzielna baza demo i trwałość konfiguracji | Klawiatura, wybór waluty, strefa i powrót z kreatora |
 | 02 | NavigationTest, dwie role, rozmiar pięciu kart i ustawienia wyglądu | TalkBack, kolejność fokusu, komunikaty błędów i tekst 200% we wszystkich formularzach |
-| 03 | ProfileTest, izolacja, limity i cofnięcie dostępu | Edycja, zmiana profilu i powrót do archiwalnych danych |
+| 03 | ProfileTest i NavigationTest, walidacja roku, izolacja, limity i cofnięcie dostępu | Edycja, zmiana profilu i powrót do archiwalnych danych |
 | 04 | ApprovalTest, SavingsLedgerTest i FamilyQueueTest, próg dzienny oraz wydanie | Dwa profile symulowane, wycofanie zgody po zmianie uprawnień |
 | 05 | WorkTest i ProposalTest, wyścig o zadanie i wersje ofert | Zmiana reguły w trakcie pracy i opis limitów |
 | 06 | WorkTest i NavigationTest, nagroda po ocenie i historia | Zwrot, uzasadnienie, ponowna ocena z kolejki rodzinnej |
 | 07 | PracticeLedgerTest, ponowienie i restart | Widok dostępnych środków i wyszukanie wpisu po dacie |
 | 08 | ExchangeTest, RateTest i NavigationTest, dwa pakiety, migawka i konkurencyjne wnioski | Porównanie podsumowania starego i nowego kursu |
 | 09 | CashTest i NavigationTest, potwierdzenie wpłaty z kolejki i osobne wydanie | Sprawdzenie salda pomiędzy zgodą a wydaniem |
-| 10 | GoalsTest i NavigationTest, oba typy celów, zakup i blokady | Anulowanie po częściowym odłożeniu i dostępność pieniędzy |
+| 10 | GoalsTest, ProgressTest i NavigationTest, oba typy celów, zakup i blokady | Anulowanie po częściowym odłożeniu i dostępność pieniędzy |
 | 11 | TransferTest i NavigationTest, odbiorca i wycofanie blokady | Widoczność tego samego numeru u obu dzieci |
 | 12 | CorrectionTest i NavigationTest, odniesienie do oryginału, pozostała kwota | Kolejne korekty do pełnej wartości, odmowa nadwyżki |
 | 13 | SavingsLedgerTest, strefy, zmiany stóp i powtórzenie zamknięcia | Sprawdzenie miesięcy bez zmiany zegara telefonu |
@@ -48,7 +48,7 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 | 15 | GrowthTest i BadgeTest, XP, nagroda, odmowa i historia | Sprawdzenie obu widoków po wyłączeniu funkcji |
 | 16 | WorkTest i BackupTest, zdjęcia oraz komentarze po roku i po odtworzeniu | Wybór obrazu z systemu, widoczność szkicu i autorzy wpisów |
 | 17 | BackupTest i NavigationTest, weryfikacja integralności i próba odtworzenia | Zgodność sald i blokad z chwilą utworzenia kopii |
-| 18 | ReportTest i NavigationTest, daty, korekty, przelewy i eksport | Czytelność długiego PDF i zgodność CSV na telefonie |
+| 18 | ReportTest, DailyBalancesTest i NavigationTest, daty, korekty, przelewy i eksport | Czytelność długiego PDF i zgodność CSV na telefonie |
 | 19 | InboxTest, cisza, ponowienie, cofnięcie i przypomnienia | Odmowa Androida, praca w tle, uśpienie oraz ponowna zgoda |
 | 20 | Instalacja, start i regresja na emulatorze API 36 | Aktualizacja tej samej instalacji na urządzeniu, restart bez sieci |
 
@@ -57,6 +57,8 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia innych urządzeń. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
 
 ## Dowody częściowe
+
+- 01–20 — Etap B, 0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest). Pakiet lokalny `android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk`. Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Właściciel zainstalował 0.6.0 i na razie nie zgłosił błędów. Próba fizyczna 0.7.0 NOT RUN. Odbiór właściciela 0/20.
 
 - 01–20 — 0.6.0-dev (7), kod b8726f6. 112/112 testów automatycznych PASS. Aktualizacja 0.5.0-dev (6) → 0.6.0-dev (7) na API 36 przez `adb install -r` PASS. SQLite v23, 32 tabele łącznie z systemowymi, `integrity_check` ok i identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Po restarcie i przełączeniu na PL otwarto z kolejki zadanie z komentarzem dziecka. Odbiór właściciela nadal 0/20.
 

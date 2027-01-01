@@ -37,4 +37,18 @@
 - APK debug 0.7.0-dev SHA-256 4EFB4F82BB13FA5E6E129915E4AB488435F50C4D8D5C363CC2C6A9CF9596F42F
 - G01–14: NOT RUN
 - Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN
-- Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)
+- Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline -Jdk 'C:\Program Files\Android\Android Studio\jbr' (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)
+
+## Etap B, 2027-01-01
+
+0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest).
+
+- Start, kolejka, salda oraz postęp celu. Dwa testy JVM obejmują obliczenia postępu. Oddzielny test UI obejmuje rezerwację 6 zł po odłożeniu 10 zł na cel 20 zł, powrót z potwierdzenia, wydanie i sprawdzenie historii.
+- Podsumowania operacji, wymagane zaznaczenie przekazania gotówki i powrót bez księgowania. Sprawdzone również odrzucenie przyszłego roku urodzenia i wyjście z okna dezaktywacji.
+- DailyBalancesTest sprawdza m.in. 5000 dni i kompensowanie przelewów. Wyświetlanie partii historii nie zawęża danych przekazywanych do eksportu. Duży eksport na telefonie pozostaje do sprawdzenia.
+- Lint 0 błędów i 3 ostrzeżenia dotyczące zasobów ikony (ObsoleteSdkInt, UnusedResources, MonochromeLauncherIcon).
+- Próby częściowe obejmowały początkowo nieudany zakup na cel. Pierwsza pełna seria dała 95/97 Android (brak przycisków odznaki i potwierdzenia wpłaty w teście), druga 96/97 (wspólne sprawdzenie dostępnych punktów i kursu rodziny). Wzmocniono synchronizację przewijania i sprawdzenia pośrednie. Osobne powtórki dały 2/2 i 1/1 PASS. Test wymiany sprawdza teraz również zapis obu kursów, podgląd i kwoty obu wniosków. Testy nie wyjaśniły jednoznacznie przyczyny wcześniejszych niepowodzeń. W trzeciej serii 96/97 Android przy szybkim przejściu do Banku pojawił się wybór dziecka. Nawigacja pobiera aktualny wybór przy kliknięciu karty. Testy czekają na przerysowanie ekranu i weryfikują nazwę profilu na rachunku. Po korekcie nawigacji 119/119 PASS. Po poprawie kontrastu ikon systemowych ponownie 119/119 PASS.
+- prepare-device.ps1 PASS. Zweryfikowany podpis v2, zipalign, minSdk 29, brak INTERNET. Lokalny pakiet TEG-0.7.0-dev-8-4EFB4F82.apk.
+- Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu.
+- Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Dla ośmiu wybranych par kolorów jasnego i ciemnego motywu obliczono kontrast sRGB 5,38–12,95 do 1. Pełny audyt dostępności pozostaje otwarty.
+- Telefon 0.7.0, TalkBack, pseudolokalizacja, API 29 i pełny odbiór właściciela NOT RUN. GO-RELEASE nieudzielony. Wyniki 0.6.0 w c116186.

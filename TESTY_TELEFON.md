@@ -1,13 +1,25 @@
-# Pierwsza próba na telefonie · TEG 0.6.0-dev (7)
+# Pierwsza próba na telefonie · TEG 0.7.0-dev (8)
 
 Lokalna wersja debug dla jednego urządzenia z Androidem 10 lub nowszym. **Używaj tylko fikcyjnych danych.** Wybór profilu symuluje role, a rozliczenia korzystają z zegara urządzenia. Nie używaj aplikacji do prowadzenia prawdziwych rozrachunków. Nie ma synchronizacji ani kopii do odtworzenia po usunięciu aplikacji.
 
+**Przed aktualizacją z 0.6.0** zapisz saldo, dostępne środki, punkty i otwarte wnioski. Jeśli nadal testujesz 0.6.0, dokończ wybrane próby.
+
 ## Instalacja
 
-1. Skopiuj na telefon plik [TEG-0.6.0-dev-7-3FE06DBF.apk](android/physical/TEG-0.6.0-dev-7-3FE06DBF.apk) z komputera. To artefakt lokalny, poza Git. Plik ma 27 035 137 bajtów. Suma SHA-256 wynosi `3FE06DBFBAD9B1BB60BF350B80FC38036677DECF49B04BB336E8E68970489ECA`.
+1. Skopiuj na telefon plik [TEG-0.7.0-dev-8-4EFB4F82.apk](android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk) z komputera. To artefakt lokalny, poza Git. Plik ma 27 216 033 bajtów. Suma SHA-256 wynosi `4EFB4F82BB13FA5E6E129915E4AB488435F50C4D8D5C363CC2C6A9CF9596F42F`.
 2. Otwórz APK w menedżerze plików. Jeśli Android poprosi o zezwolenie na instalację z tego źródła, ogranicz zgodę do tej instalacji i cofnij ją po zakończeniu. Nie wyłączaj Play Protect.
 3. Przy aktualizacji wybierz aktualizację istniejącej aplikacji. Jeśli Android zgłosi niezgodność podpisu, zatrzymaj próbę i zachowaj poprzednią instalację. **Odinstalowanie lub wyczyszczenie danych usuwa lokalną rodzinę.**
-4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.6.0-dev (7)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
+4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.7.0-dev (8)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
+
+## Co sprawdzić w 0.7.0
+
+Po aktualizacji porównaj dane z 0.6.0 i sprawdź autora komentarza, jeżeli był dodany. Przy każdym wyniku zapisz wersję aplikacji.
+
+1. Na ekranie Start rodzica sprawdź liczbę spraw i skróty do maksymalnie dwóch gotowych decyzji. Otwórz sprawę, wróć bez zmian. Wybierz dziecko i przejdź do Banku. Sprawdź saldo oraz dostępne środki na oddzielnych kartach pieniędzy i punktów.
+2. Przy wpłacie bezpośredniej sprawdź kwotę, źródło i profil. Przycisk potwierdzenia ma być nieaktywny przed zaznaczeniem przyjęcia gotówki. Wybierz „Wróć”. Saldo pozostaje bez zmian. Przy powtórzeniu potwierdź dopiero po symulowanym odbiorze.
+3. Na profilu dziecka przy saldzie co najmniej 10 zł utwórz pierwszy cel z odkładaniem pieniędzy na 20 zł i odłóż 10 zł. Sprawdź 50% na ekranie celu i na ekranie Start. Przy zakupie za 6 zł odróżnij zatwierdzenie od wydania. Wyjdź z potwierdzenia wydania, sprawdź rezerwację i dopiero potem dokończ wydanie.
+4. W raporcie wybierz okres obejmujący wpłatę. Rozwiń „Pokaż daty i salda”. Porównaj ostatni wpis tabeli z saldem zamknięcia. W długim raporcie sprawdź „Pokaż kolejne wpisy”. CSV i PDF obejmują cały wybrany okres.
+5. W edycji dziecka wpisz przyszły rok urodzenia i sprawdź komunikat. Anuluj edycję, rozpocznij dezaktywację i zrezygnuj w oknie ostrzeżenia. Sprawdź, że profil jest nadal aktywny.
 
 ## Nawigacja i dostępność
 
@@ -18,6 +30,8 @@ Po utworzeniu rodziny aplikacja otwiera kartę Rodzina. Przy kolejnych uruchomie
 3. Po zgłoszeniu zadania przez dziecko wybierz Start → Kolejka rodziny. Przefiltruj po rodzaju, statusie i dziecku. Otwórz szczegóły jednej sprawy. Po decyzji wróć do kolejki i sprawdź, czy zniknęła tylko zakończona sprawa.
 
 ## Próba podstawowa na pustej instalacji
+
+Jeśli masz już rodzinę testową, nie kasuj jej na potrzeby tej próby. Użyj nowych profili z zerowym saldem. Gdy pojawi się „Sprawdź operację”, porównaj profil, kwotę i skutek. Przy symulowanym przyjęciu lub wydaniu gotówki zaznacz odpowiednie pole. Wybierz „Potwierdzam” tylko przy zgodnych danych.
 
 | Krok | Czynność | Oczekiwany wynik |
 |---|---|---|
