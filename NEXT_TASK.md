@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- Pierwsza pełna regresja 0.7.0-dev po 45fde94. JVM 22/22, Android 95/97. Testy odznaki i wpłaty na cel nie odnalazły przycisków po zmianie widoku. Dodano sprawdzenie widoczności, synchronizację przewijania i weryfikację stanu pośredniego w SQLite. Powtórzenie tych dwóch prób 2/2 PASS na API 36. Wymagana ponowna pełna regresja.
+
 - Kreator, profile i walidacja. Wyszukiwanie stref, podpowiedzi, ostrzeżenie przed dezaktywacją, stronicowanie historii wykonań i zamkniętych wniosków. ProfileTest, FamilySetupTest i cztery przepływy UI 7/7 PASS.
 
 - Raporty i historia. 22/22 JVM i 7/7 Android PASS. Wykres według dat efektywnych, tabela sald, grupowanie przelewów i korekt, test 5000 dni. Limit widocznych wierszy nie skraca eksportu.

@@ -36,11 +36,12 @@ class NavigationTest {
             val root = instrumentation.uiAutomation.rootInActiveWindow
             if (root?.packageName == context.packageName) {
                 val match = root.match(label)
-                if (match != null) return match
+                if (match != null && match.isVisibleToUser) return match
                 // A card can shrink after approval and move the target above the viewport.
                 if (direction != null) {
                     if (root.scroll(direction)) {
-                        instrumentation.uiAutomation.waitForIdle(300, 3000)
+                        instrumentation.waitForIdleSync()
+                        instrumentation.uiAutomation.waitForIdle(400, 3000)
                     } else {
                         direction = if (direction == AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
                             AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
@@ -49,7 +50,13 @@ class NavigationTest {
             }
             SystemClock.sleep(100)
         } while (SystemClock.elapsedRealtime() < deadline)
-        error("Missing control: $label")
+        // Instrumentation runs on a dedicated emulator with synthetic profiles.
+        fun visible(node: AccessibilityNodeInfo): List<String> = buildList {
+            if (node.isVisibleToUser) node.text?.let { add(it.toString().take(50)) }
+            for (i in 0 until node.childCount) node.getChild(i)?.let { addAll(visible(it)) }
+        }
+        val screen = instrumentation.uiAutomation.rootInActiveWindow?.takeIf { it.packageName == context.packageName }
+        error("Missing control: $label, screen: ${screen?.let(::visible)}")
     }
 
     private fun click(label: String, scroll: Int? = null) {
@@ -177,9 +184,12 @@ class NavigationTest {
             fill("cash_input","30")
             fill("cash_note","Test")
             tap(R.string.request_deposit)
-            assertTrue(snapshot().minor == 0L)
+            val submitted = snapshot()
+            assertTrue("Expected one pending deposit", submitted.minor == 0L &&
+                submitted.pending.singleOrNull()?.let { it.kind == Kind.DEPOSIT && it.amount == 3000L } == true)
             leave()
             finance(true,9)
+            find(context.getString(R.string.submitted),forward)
             approve(R.string.confirm_deposit,R.string.b_ack_in)
             assertTrue("Deposit not posted",snapshot().minor == 3000L)
             leave()
@@ -437,7 +447,12 @@ class NavigationTest {
             openProfile(true, 6)
             tap(R.string.growth)
             tap(R.string.enable_xp)
+            find(context.getString(R.string.configure_levels), forward)
             tap(R.string.enable_badges)
+            DemoStore(context, name, demo = false).use {
+                val state = it.read(6)
+                assertTrue("Growth and badges must be enabled", state.growth.enabled && state.badges.enabled)
+            }
             tap(R.string.badge_create)
             fill("badge_name", "BadgeA")
             fill("badge_amount", "8")
