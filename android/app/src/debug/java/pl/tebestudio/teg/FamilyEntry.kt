@@ -93,7 +93,8 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
     val calendar = remember(store,page,refreshCount) { requireNotNull(store.calendar()) }
     val bell = remember(store,page,refreshCount,roster) { mutableIntStateOf(
         if (reviewer) 0 else store.inbox(actor).items.count { !it.read }) }
-    fun open(value: Page, who: Long? = id) {
+    // A tab can be tapped before the profile selection has recomposed the screen.
+    fun open(value: Page, who: Long? = actor.childId ?: selected) {
         if (reviewer && value != Page.BANK && value != Page.LOANS) return
         selected = actor.childId ?: if (value in listOf(Page.HOME,Page.FAMILY,Page.QUEUE)) null else who
         month = null

@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- Po 74b5f6f test szybkiego przejścia do Banku zatrzymał się na wyborze profilu (Android 96/97). Karta odczytuje aktualny wybór przy kliknięciu. Testy czekają na przerysowanie i sprawdzają profil na ekranie rachunku.
+
 - Druga pełna seria 96/97 Android. Scenariusz dwóch pakietów zweryfikowany oddzielnie 1/1 po dodaniu kontroli zapisanych kursów, podglądu i zapisanych kwot.
 
 - Pierwsza pełna regresja 0.7.0-dev po 45fde94. JVM 22/22, Android 95/97. Testy odznaki i wpłaty na cel nie odnalazły przycisków po zmianie widoku. Dodano sprawdzenie widoczności, synchronizację przewijania i weryfikację stanu pośredniego w SQLite. Powtórzenie tych dwóch prób 2/2 PASS na API 36. Wymagana ponowna pełna regresja.

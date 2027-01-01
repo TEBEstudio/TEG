@@ -59,13 +59,24 @@ class NavigationTest {
         error("Missing control: $label, screen: ${screen?.let(::visible)}")
     }
 
+    // A quiet accessibility event stream can precede the next Compose layout.
+    private fun awaitLayout() {
+        val frame = java.util.concurrent.CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            val clock = android.view.Choreographer.getInstance()
+            clock.postFrameCallback { clock.postFrameCallback { frame.countDown() } }
+        }
+        assertTrue("No UI frame", frame.await(5, java.util.concurrent.TimeUnit.SECONDS))
+        instrumentation.waitForIdleSync()
+    }
+
     private fun click(label: String, scroll: Int? = null) {
         val deadline = SystemClock.elapsedRealtime() + 10000
         do {
             var node: AccessibilityNodeInfo? = find(label, scroll)
             while (node != null && !node.isClickable) node = node.parent
             if (node != null && node.isEnabled && node.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
-                instrumentation.waitForIdleSync()
+                awaitLayout()
                 instrumentation.uiAutomation.waitForIdle(250, 4000)
                 return
             }
@@ -109,7 +120,7 @@ class NavigationTest {
         assertTrue(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
             putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
         }))
-        instrumentation.waitForIdleSync()
+        awaitLayout()
         instrumentation.uiAutomation.waitForIdle(150, 4000)
     }
 
@@ -122,11 +133,16 @@ class NavigationTest {
             find(context.getString(R.string.manage_children))
         }
         click(profile(id), forward)
+        if (asParent) find(context.getString(R.string.work_catalog), forward)
     }
 
     private fun finance(asParent: Boolean, id: Int) {
         openProfile(asParent, id)
         tap(R.string.nav_bank)
+        if (asParent) {
+            find(context.getString(R.string.b_account), forward)
+            find(profile(id), backward)
+        }
     }
 
     private fun leave() {
@@ -667,7 +683,10 @@ class NavigationTest {
             tap(R.string.nav_family)
             find(context.getString(R.string.manage_children))
             click(child,forward)
+            find(context.getString(R.string.work_catalog), forward)
             click(context.getString(R.string.nav_bank))
+            find(context.getString(R.string.b_account), forward)
+            find(child, backward)
             tap(R.string.interest_details)
             find(context.getString(R.string.family_help), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
             val field = find("savings_rate", AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
