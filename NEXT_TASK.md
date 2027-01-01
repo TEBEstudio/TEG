@@ -1,10 +1,10 @@
 # Kontynuacja GO-DEV
 
-Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
+Obowiązują DEC-034, DEC-038 i DEC-039. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
 
 ## Stan
 
-DEC-038 ma pierwszeństwo. Wracamy do bety rodzica po prototypie C7 (1e640b5). B-01 usunięto przełącznik i inicjalizację danych demo z aplikacji. B-02 warstwa danych i testy 17/17. Ekran usuwania kont i próba anulowania PASS. B-03 pełna regresja i odbiór 0.8.0-dev (9). Wstrzymane połączenia. Po odbiorze następny kamień milowy QR-01–03 według docs/25-codex-backlog.md. Bez publikowania prototypu.
+DEC-038 ma pierwszeństwo. Wracamy do bety rodzica po prototypie C7 (1e640b5). B-01 usunięto przełącznik i inicjalizację danych demo z aplikacji. B-02 usuwanie ograniczone do nieaktywnych kont bez historii. Ekran usuwania kont i próba anulowania PASS. B-03 pełna regresja i odbiór 0.8.0-dev (9). Wstrzymane połączenia. Po odbiorze następny kamień milowy QR-01–03 według docs/25-codex-backlog.md. Bez publikowania prototypu.
 
 ## Ostatni pakiet lokalny
 

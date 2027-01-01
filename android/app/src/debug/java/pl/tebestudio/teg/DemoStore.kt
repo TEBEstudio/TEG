@@ -84,9 +84,8 @@ class DemoStore(
         db.execSQL("DROP TABLE old_catalog")
     }
 
-    private fun children(db: SQLiteDatabase, includeRemoved: Boolean = false) = buildList {
-        val filter = if (includeRemoved) "" else "WHERE id NOT IN (SELECT child FROM removed_profiles)"
-        db.rawQuery("SELECT id,name,year,avatar,active FROM children $filter ORDER BY id", null).use { rows ->
+    private fun children(db: SQLiteDatabase) = buildList {
+        db.rawQuery("SELECT id,name,year,avatar,active FROM children ORDER BY id", null).use { rows ->
             while (rows.moveToNext()) add(Child(rows.getLong(0), rows.getString(1),
                 if (rows.isNull(2)) null else rows.getInt(2), rows.getString(3), rows.getInt(4) == 1))
         }
@@ -128,7 +127,6 @@ class DemoStore(
 
     fun children() = children(readableDatabase)
 
-    internal fun ledgerProfiles() = children(readableDatabase, includeRemoved = true)
 
     internal inline fun <T> transaction(block: (SQLiteDatabase) -> T): T {
         val db = writableDatabase
@@ -150,7 +148,14 @@ class DemoStore(
         if (child.year != null && child.year !in 1000..java.time.Year.now().value) return@transaction false
         if (child.avatar != null && child.avatar !in avatars) return@transaction false
         val values = ContentValues().apply {
-            if (old == null) put("opened", db.businessDay(clock.instant())?.toString())
+            if (old == null) {
+                val last = db.rawQuery("SELECT max(child) FROM removed_profiles", null).use {
+                    it.moveToFirst()
+                    it.getLong(0)
+                }
+                put("id", Math.addExact(maxOf(last, current.maxOfOrNull { it.id } ?: 0L), 1L))
+                put("opened", db.businessDay(clock.instant())?.toString())
+            }
             put("name", normalized(child.name))
             put("year", child.year)
             put("avatar", child.avatar)
@@ -184,7 +189,7 @@ class DemoStore(
             if (blocked == null) plan else plan.copy(blocked = blocked)
         }
         val args = arrayOf(childId.toString())
-        val child = children(db, includeRemoved = true).single { it.id == childId }
+        val child = children(db).single { it.id == childId }
         val (version, limit, canSend) = db.rawQuery("SELECT version,loanLimit,canSend FROM children WHERE id=?", args).use {
             it.moveToFirst()
             Triple(it.getLong(0), it.getLong(1), it.getInt(2) == 1)

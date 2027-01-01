@@ -1,8 +1,8 @@
 # Stan MVP
 
-DEC-038. B-01 dostęp do demonstracji usunięty. Priorytet B-02–03 i ponowny odbiór rozszerzonej bety. C6/C7 wyłącznie deweloperskie. Kamień milowy QR-01–03 przez Internet NOT RUN.
+DEC-038. B-01 dostęp do demonstracji usunięty. B-02 według DEC-039 tylko bez historii. SQLite v24. B-03 regresja i odbiór rozszerzonej bety. C6/C7 wyłącznie deweloperskie. Kamień milowy QR-01–03 przez Internet NOT RUN.
 
-C6. [TEG Połączenia przez USB](TESTY_USB.md) gotowe do próby na dwóch telefonach. Oddzielny wariant Android z tymczasowym profilem Alfa. 15/15 grup emulatorów usług i 4/4 prób UI na dwóch AVD PASS. Brak synchronizacji zadań i sald z bety. Próba fizyczna pozostaje otwarta.
+C6. [TEG Połączenia przez USB](TESTY_USB.md) archiwalna próba deweloperska. Oddzielny wariant Android z tymczasowym profilem Alfa. 15/15 grup emulatorów usług i 4/4 prób UI na dwóch AVD PASS. Brak synchronizacji zadań i sald z bety. Próba fizyczna pozostaje otwarta.
 
 C5. Próba przywracania profilu w emulatorach zakończona. Właściciel odłącza wszystkie urządzenia, a podczas reaktywacji zwiększa numer generacji o jeden. Stary kod i odłączone UID pozostają bez dostępu. Rozwiązanie robocze, bez zmiany lokalnej bazy Android.
 

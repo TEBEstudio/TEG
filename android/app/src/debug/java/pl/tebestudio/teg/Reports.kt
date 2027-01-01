@@ -59,9 +59,7 @@ internal fun DemoStore.report(actor: DemoProfile, childId: Long?, range: ReportR
     val now = clock.instant()
     val today = requireNotNull(db.businessDay(now))
     require(range.through <= today)
-    val live = children()
-    val roster = if (actor == DemoProfile.PARENT && childId == null) ledgerProfiles()
-        else live.filter { childId == null || it.id == childId }
+    val roster = children().filter { childId == null || it.id == childId }
     require(roster.isNotEmpty() && (actor == DemoProfile.PARENT ||
         (actor.childId != null && actor.childId == childId && roster.single().active)))
     val scope = roster.map { it.id }.toSet()
@@ -97,8 +95,8 @@ internal fun DemoStore.report(actor: DemoProfile, childId: Long?, range: ReportR
         val opened = db.rawQuery("SELECT opened FROM children WHERE id=?",arrayOf(child.toString())).use {
             it.moveToFirst(); it.getString(0)?.let(LocalDate::parse)
         }
-        if (live.any { it.id == child } && (plan.blocked != null || opened == null || (YearMonth.from(opened) <= lastMonth &&
-                plan.periods.none { it.month == lastMonth }))) partial = true
+        if (plan.blocked != null || opened == null || (YearMonth.from(opened) <= lastMonth &&
+                plan.periods.none { it.month == lastMonth })) partial = true
         for (loan in db.loans(db.requests(child)).filter { it.start <= range.through }) {
             val payments = loan.payments.filter { it.date <= range.through }
             val debt = loan.copy(payments = payments).debt(range.through)

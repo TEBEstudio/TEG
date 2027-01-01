@@ -64,18 +64,29 @@ class ProfileRemovalTest {
         db.cash(DemoProfile.CHILD,active,Kind.DEPOSIT,500,"Test")
         deactivate(db)
         val plan = backup.preview(owner,1)
-        assertEquals(2,plan.pending)
+        assertTrue(plan.hasHistory)
         assertFalse(plan.ready)
     }
 
-    @Test fun transferSurvivesRemovalRestartAndArchiveRotation() = family { db, backup ->
+    @Test fun postedTransferBlocksRemovalEvenAfterSettlement() = family { db, backup ->
         val funded = db.cash(owner, db.read(), Kind.DEPOSIT, 500, "Test")
         val enabled = db.enableTransfers(owner,funded,true)
         val pending = db.transfer(DemoProfile.CHILD,enabled,enabled.recipients.single(),500,"Test")
         db.decide(owner,pending,pending.pending.single().id,Decision.APPROVE)
         assertEquals(500L,db.read(2).minor)
         val before = db.read(2).history
+        deactivate(db)
+        assertEquals(0L,db.read(1).minor)
+        val plan = backup.preview(owner,1)
+        assertTrue(plan.hasHistory)
+        assertThrows(IllegalArgumentException::class.java) { backup.remove(owner,plan,true) }
+        assertEquals(before,db.read(2).history)
+    }
+
+    @Test fun emptyProfileRemovedFromDatabaseAndAllCopiesWithoutChangingSibling() = family { db, backup ->
         val old = backup.save(owner,true).copies.single()
+        db.cash(owner, db.read(2), Kind.DEPOSIT, 500, "Test")
+        val before = db.read(2).history
         deactivate(db)
         val plan = backup.preview(owner,1)
         assertTrue(backup.remove(owner,plan,true))
@@ -84,20 +95,23 @@ class ProfileRemovalTest {
         assertFalse(db.saveChild(owner, db.children(),first.copy(id=1)))
         assertTrue(db.saveChild(owner,db.children(),first.copy(name="Gamma")))
         assertEquals(3L,db.children().last().id)
-        assertEquals(before,db.read(2).history)
-        val day = requireNotNull(db.calendar()).day
-        val report = db.report(owner,null,ReportRange(day,day))
-        assertEquals(500L, report.closing)
-        assertEquals(report.transfersIn,report.transfersOut)
-        val retired = db.ledgerProfiles().first()
-        assertTrue(retired.name.isBlank() && retired.year == null && retired.avatar == null && !retired.active)
-        assertThrows(NoSuchElementException::class.java) { backup.restore(owner,old) }
-        assertEquals(2L,backup.restore(owner,backup.list(owner).single()).single().id)
+        val copies = backup.list(owner)
+        assertEquals(2,copies.size)
+        assertEquals(old.time,copies.last().time)
+        assertEquals(listOf(500L,0L),copies.map { backup.restore(owner,it).single().minor })
         DemoStore(context,db.databaseName).use { reopened ->
             assertEquals(listOf(2L,3L),reopened.children().map { it.id })
             assertEquals(before,reopened.read(2).history)
             assertTrue(reopened.readableDatabase.isDatabaseIntegrityOk)
         }
+    }
+
+    @Test fun rejectedDepositStillBlocksRemoval() = family { db, backup ->
+        val pending = db.cash(DemoProfile.CHILD,db.read(),Kind.DEPOSIT,500,"Test")
+        db.decide(owner,pending,pending.pending.single().id,Decision.REJECT)
+        deactivate(db)
+        assertEquals(0L,db.read().minor)
+        assertTrue(backup.preview(owner,1).hasHistory)
     }
 
     @Test fun archiveFailureRollsBackAndKeepsOriginalCopy() = family { db, backup ->
@@ -108,5 +122,59 @@ class ProfileRemovalTest {
         assertThrows(IllegalStateException::class.java) { failure.remove(owner,plan,true) }
         assertEquals(plan,backup.preview(owner,1))
         assertEquals(2,backup.restore(owner,old).size)
+    }
+
+    @Test fun v23DatabaseAndCopyRemainReadable() = family { db, backup ->
+        val bytes = db.readableDatabase.snapshot(23)
+        val policy = db.readableDatabase.archivePolicy()
+        DemoStore(context,null).use { copy ->
+            copy.restoreData(owner,bytes,policy.family)
+            assertEquals(db.children(),copy.children())
+        }
+        // Recreate the prior schema only in this test's newly created, private database.
+        db.writableDatabase.execSQL("DROP TABLE removed_profiles")
+        db.writableDatabase.version = 23
+        db.close()
+        assertEquals(24, db.readableDatabase.version)
+        assertArrayEquals(bytes,db.readableDatabase.snapshot(23))
+        assertFalse(backup.preview(owner,1).ready)
+    }
+
+    @Test fun rejectedTaskWithCommentAndPhotoIsHistory() = family { db, backup ->
+        val task = DemoTask.TABLE
+        db.defineTask(owner,db.read(),task,WorkRule("Test",9,photos=PhotoMode.REQUIRED))
+        val data = java.io.ByteArrayOutputStream()
+        val bitmap = android.graphics.Bitmap.createBitmap(24,24,android.graphics.Bitmap.Config.ARGB_8888)
+        bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,data)
+        bitmap.recycle()
+        for (id in 1L..2L) {
+            val child = DemoProfile.child(id)
+            var s = db.act(child,task,db.read(id))
+            s = db.attachPhoto(child,s,task,data.toByteArray().inputStream())
+            s = db.act(child,task,s,note="Comment")
+            s = db.act(owner,task,s,Review.REJECT,"Reason")
+            assertEquals(TaskState.REJECTED,s.family.state(task))
+        }
+        deactivate(db)
+        val preview = backup.preview(owner,1)
+        assertTrue(preview.hasHistory)
+        assertThrows(IllegalArgumentException::class.java) { backup.remove(owner,preview,true) }
+        val history = db.inspectRestored(1).work.runs.single()
+        assertEquals(1,history.photos.size)
+        assertTrue(history.steps.any { it.note == "Comment" })
+        assertEquals(1,db.read(2).work.runs.single().photos.size)
+    }
+
+    @Test fun newRetirementCannotReopenAPreviouslyClosedProfile() = family { db, backup ->
+        // Remove in reverse ID order to check backup generation ordering.
+        val rows = db.children()
+        check(db.saveChild(owner,rows,rows.last().copy(active=false)))
+        assertTrue(backup.remove(owner,backup.preview(owner,2),true))
+        deactivate(db)
+        assertTrue(backup.remove(owner,backup.preview(owner,1),true))
+        assertTrue(db.children().isEmpty())
+        for (copy in backup.list(owner)) assertTrue(backup.restore(owner,copy).isEmpty())
+        assertTrue(db.saveChild(owner,db.children(),first))
+        assertEquals(3L,db.children().single().id)
     }
 }

@@ -2,7 +2,7 @@
 ## Kolejność DEC-038 w ramach GO-DEV
 
 1. B-01. Wyłączyć demonstrację poza testami, zachować istniejącą rodzinę.
-2. B-02. Usuwanie konta dziecka, AC-FAM-20 i testy integralności.
+2. B-02. Usuwanie wyłącznie konta dziecka bez historii według DEC-039, AC-FAM-20 i testy integralności.
 3. B-03. Regresja i stabilizacja wszystkich 20 scenariuszy BETA_PARENT.md. Wymagany odbiór tej wersji przez właściciela.
 4. Po odbiorze zweryfikować automatyczne przygotowanie infrastruktury AR-09 bez billing, izolację i uprawnienia. Ewentualny konflikt do decyzji. Bez tworzenia zasobów chmurowych bez zgody.
 5. Kamień milowy QR-01–03 w jednej aplikacji. Prosty skan przez Internet, ważność 300 s, cel <60 s, trwałe sesje, synchronizacja, odłączanie, ograniczenie funkcji dziecka. Próby USB i oddzielny prototyp nie spełniają odbioru.

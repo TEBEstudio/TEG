@@ -310,8 +310,7 @@ private fun LedgerHistory(snapshot: DemoAccounts, actor: DemoProfile, roster: Li
             }
             val task = if (event.source.endsWith("/APPROVED"))
                 DemoTask.valueOf(event.source.substringBefore('/')).title(runs[event.runId]?.title.orEmpty()) else null
-            val peer = event.peer?.let { who -> roster.singleOrNull { it.id == who }?.displayName()?.trim()
-                ?: stringResource(R.string.child_name, "", stringResource(R.string.child), who).trim() }
+            val peer = event.peer?.let { who -> roster.single { it.id == who }.displayName().trim() }
             val amount = money(event.minor)
             val date = event.effective?.displayDate()
             val title = label?.let { stringResource(it) }

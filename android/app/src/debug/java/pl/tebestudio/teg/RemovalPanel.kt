@@ -76,10 +76,9 @@ internal fun ProfileRemoval(store: DemoStore, child: Child, refresh: (Int) -> Un
         title = { Text(title, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.remove_details,selected.child.id,selected.points,
-                    money(selected.minor),money(selected.debt),selected.pending))
+                Text(stringResource(R.string.remove_details,selected.child.id))
                 if (selected.ready) {
-                    Text(stringResource(R.string.remove_effect,selected.photos,selected.copies.size))
+                    Text(stringResource(R.string.remove_effect,selected.copies.size))
                     Text(stringResource(if (secure) R.string.remove_auth else R.string.remove_no_lock))
                 } else Text(stringResource(R.string.remove_blocked))
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())

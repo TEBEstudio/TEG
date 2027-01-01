@@ -61,13 +61,41 @@ internal class LocalBackups(
     // Only the owner screen calls this after a fresh successful system credential challenge.
     fun remove(actor: DemoProfile, plan: RemovalPreview, authorized: Boolean): Boolean = synchronized(lock) {
         require(actor == DemoProfile.PARENT && authorized && plan.ready)
-        store.transaction { db ->
-            require(store.removalPreview(actor, plan.child.id, list(actor)) == plan)
-            db.closeProfile(plan)
-            // Do not rotate or unlink any old files until the database transaction commits.
-            check(saveLocked(actor, true).created)
+        val batch = java.util.UUID.randomUUID().toString()
+        val destination = directory(batch)
+        check(!destination.exists())
+        try {
+            store.transaction { db ->
+                require(store.removalPreview(actor, plan.child.id, list(actor)) == plan)
+                val previous = files()
+                db.removeEmptyProfile(plan.child.id, batch)
+                // Rebuild snapshots separately so an old restore cannot resurrect the profile.
+                // Keep the other family members and their historical states, including old balances.
+                if (previous.isNotEmpty()) {
+                    val cipher = codec(false)
+                    check(destination.mkdirs())
+                    for (file in previous) {
+                        val bytes = DemoStore(context, database = null).use { copy ->
+                            copy.restoreData(actor, read(file, cipher), plan.family)
+                            copy.transaction { it.removeEmptyProfile(plan.child.id, batch, historicalCopy = true) }
+                            copy.archiveData(actor)
+                        }
+                        val output = File(destination, file.name)
+                        output.outputStream().use { out -> out.write(cipher.seal(bytes)); out.fd.sync() }
+                        check(read(output, cipher).contentEquals(bytes))
+                        verify(actor, bytes)
+                    }
+                }
+                check(saveLocked(actor, true).created)
+            }
+        } catch (error: Exception) {
+            if (batch !in store.readableDatabase.removalBatches()) {
+                destination.listFiles()?.forEach { if (it.isFile) it.delete() }
+                destination.delete()
+            }
+            throw error
         }
-        retireCopies()
+        runCatching { retireCopies() }.getOrDefault(false)
     }
     private fun files() = folder.listFiles().orEmpty().filter {
         it.isFile && it.extension == "teg" && it.nameWithoutExtension.toLongOrNull() != null

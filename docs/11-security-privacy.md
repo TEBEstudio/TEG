@@ -13,7 +13,7 @@ Nazwa dziecka, opcjonalny awatar i rok urodzenia; bez obowiązkowych pełnych da
 - Zdjęcia Drive: kontrola OAuth i ACL, brak publicznych linków i współdzielenia sekretów rodzica; weryfikacja dostępu po zmianie roli. Firebase tylko identyfikator/metadane. U: własne konto Google użytkownika plików (AR-21). Współdzielone konto to negatywny scenariusz bezpieczeństwa, nie obsługiwana ścieżka dostępu.
 - Księga niezmienna, operacje atomowe i idempotentne, audyt aktora, wersji i czasu; podwójna zgoda od dwóch różnych osób, bez obejścia przez inne urządzenie lub zmianę wniosku.
 - Kopie prywatne, szyfrowane (U, AR-27), integralność, wersjonowanie, kontrola dostępu i test odtworzenia. Nie przechowywać klucza obok kopii. Procedura odzyskiwania kluczy otwarta.
-- Dezaktywacja nie usuwa historii; trwałe usunięcie osobno z uwzględnieniem sald, długów, plików i kopii. Ustalić zakres pseudonimizacji, retencję, informację dla rodziny i możliwość wycofania zgody tam, gdzie ma zastosowanie.
+- DEC-039. Profil z historią można dezaktywować. Przed trwałym usunięciem pustego profilu wymagane są sprawdzenie uprawnień, ponowna autoryzacja, potwierdzenie i powtórzenie kontroli w transakcji. W becie lokalnej blokada telefonu chroni operację, ale nie potwierdza tożsamości założyciela w usłudze. Kopie lokalne po usunięciu nie mogą odtworzyć konta.
 - Podpisany APK i aktualizacje tym samym kluczem; brak kluczy podpisu, tokenów i kont administracyjnych w repozytorium.
 - Zero kosztów: nie aktywować billing; niedostępność limitów obsłużyć jawnie i bez pozornego zatwierdzenia.
 

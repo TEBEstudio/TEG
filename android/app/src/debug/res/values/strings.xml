@@ -552,9 +552,9 @@
     <string name="remove_failed">Removal could not be confirmed. Check the profile and local backups.</string>
     <string name="remove_action">Remove account · %1$s</string>
     <string name="remove_title">Remove account %1$s?</string>
-    <string name="remove_details">Profile #%1$d · %2$d pts\nBalance %3$s · Debt %4$s\nOpen items and settlements %5$d</string>
-    <string name="remove_effect">Profile details and photos (%1$d) will be removed. Ledger entries, task history and comments will remain under the profile number. Text may contain personal data. One verified backup will replace all previous local family backups (%2$d). External exports are unaffected.</string>
+    <string name="remove_details">Profile #%1$d</string>
+    <string name="remove_effect">This profile has no history. Its details and settings will be removed from this device and its local backups (%1$d). Other accounts will remain. External exports are unaffected.</string>
     <string name="remove_no_lock">Set up a secure screen lock in phone settings first.</string>
-    <string name="remove_blocked">Settle money, points and debt first. Close tasks, proposals, goals, requests and outstanding months. Reactivate the profile if necessary.</string>
+    <string name="remove_blocked">This profile has history. Only empty profiles can be removed, even if the balance is zero. Leave this profile inactive to keep its records.</string>
     <string name="remove_confirm">Remove permanently</string>
 </resources>

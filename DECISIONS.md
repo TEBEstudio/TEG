@@ -1,5 +1,9 @@
 # Decyzje realizacyjne
 
+## DEC-039 — usuwanie tylko profili bez historii (U, 2027-01-02)
+
+Właściciel ograniczył usuwanie do profili bez historii. DEC-039 uściśla DEC-038 i AC-FAM-20. Zerowy stan rachunków nie wystarcza. Nawet zamknięta lub odrzucona sprawa, rozliczony przelew, wykonanie bez nagrody czy komentarz chronią profil przed usunięciem. Dla profili z historią pozostają dezaktywacja i reaktywacja. DEC-036 bez zmian.
+
 ## DEC-038 — beta założyciela i parowanie QR (U, 2027-01-01)
 
 Właściciel ustala kolejną bramkę po DEC-037. Najpierw odbiór uzupełnionej stabilnej bety rodzica założyciela, następnie integracja urządzeń. Bez demonstracji w aplikacji użytkowej. Dane demonstracyjne wyłącznie w testach. Zachować lokalne przełączanie profili. Założyciel może trwale usunąć rozliczone konto dziecka po ponownej autoryzacji, podglądzie skutków i odrębnym potwierdzeniu. Zachować integralność pozostałych danych.
