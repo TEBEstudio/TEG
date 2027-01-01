@@ -11,7 +11,7 @@ class DemoStore(
     context: Context,
     database: String? = "synthetic-family.db",
     private val demo: Boolean = true,
-    private val clock: java.time.Clock = java.time.Clock.systemUTC()
+    internal val clock: java.time.Clock = java.time.Clock.systemUTC()
 ) : SQLiteOpenHelper(context, database, null, 22), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")

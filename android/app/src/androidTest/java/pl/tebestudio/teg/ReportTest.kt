@@ -1,0 +1,94 @@
+package pl.tebestudio.teg
+
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.*
+import org.junit.Test
+import java.time.*
+
+class ReportTest {
+    private val parent = DemoProfile.PARENT
+    private val child = DemoProfile.CHILD
+    private val start = Instant.parse("2026-03-31T12:00:00Z")
+    private val day = LocalDate.parse("2026-03-31")
+    private var time = start
+    private val clock = object : Clock() {
+        override fun instant() = time
+        override fun getZone(): ZoneId = ZoneOffset.UTC
+        override fun withZone(zone: ZoneId): Clock = fixed(time, zone)
+    }
+    private fun ledger(test: (DemoStore) -> Unit) {
+        DemoStore(InstrumentationRegistry.getInstrumentation().targetContext, null, false, clock).use { db ->
+            check(db.createFamily(parent, FamilySettings("Test","Owner","PLN","Europe/Warsaw")))
+            for (name in listOf("Alpha","Beta"))
+                check(db.saveChild(parent, db.children(), Child(0,name,null,null,true)))
+            test(db)
+        }
+    }
+
+    @Test fun familyNetAndAccess() = ledger { db ->
+        val range = ReportRange(day,day)
+        var s = db.cash(parent, db.read(), Kind.DEPOSIT, 6000, "Test")
+        s = db.enableTransfers(parent,s,true)
+        s = db.transfer(child,s,s.recipients.single(),1000,"")
+        db.decide(parent,s,s.pending.single().id,Decision.APPROVE)
+        assertThrows(IllegalArgumentException::class.java) { db.report(child,null,range) }
+        assertThrows(IllegalArgumentException::class.java) { db.report(child,2,range) }
+        assertThrows(IllegalArgumentException::class.java) { db.report(DemoProfile.SECOND,1,range) }
+        assertEquals(5000L,db.report(child,1,range).closing)
+        val all = db.report(parent,null,range)
+        assertEquals(6000L,all.amount("DEPOSIT/POSTED"))
+        assertEquals(6000L,all.closing)
+        assertEquals(1000L,all.transfersIn)
+        assertEquals(all.transfersIn,all.transfersOut)
+        assertNull(all.average)
+    }
+
+    @Test fun twoReturnsOneRunAndNoReviewTime() = ledger { db ->
+        var s = db.read()
+        repeat(3) { n ->
+            s = db.act(child,DemoTask.TABLE,s)
+            time = time.plusSeconds(5)
+            s = db.act(child,DemoTask.TABLE,s)
+            time = time.plusSeconds(60)
+            s = if (n < 2) db.act(parent,DemoTask.TABLE,s,Review.RETURN,"Test")
+                else db.act(parent,DemoTask.TABLE,s)
+        }
+        val report = db.report(parent,1,ReportRange(day,day))
+        assertEquals(2,report.returns)
+        assertEquals(1,report.revised)
+        assertEquals(1,report.work.size)
+        assertEquals(15000L,report.average)
+        assertEquals(5L,report.earned)
+    }
+
+    @Test fun historicalAllocationDebtAndCorrection() = ledger { db ->
+        var s = db.cash(parent, db.read(), Kind.DEPOSIT, 6000, "Test")
+        val deposit = s.requests.single().id
+        s = db.createGoal(child,s,"Test",5000,true)
+        s = db.allocate(child,s,s.goals.single().id,1000)
+        s = db.borrow(child,db.loanLimit(parent,s,60000),60000,"Test")
+        val id = s.pending.single().id
+        s = db.offer(parent,s,id,LoanTerms(6,1000,ArrearsPolicy.MANUAL))
+        db.decide(parent,db.acceptTerms(child,s,id),id,Decision.APPROVE)
+        val range = ReportRange(day,day)
+        val march = db.report(parent,1,range)
+        assertEquals(60000L,march.principal)
+        time = start.plusSeconds(86400)
+        s = db.repay(child,db.read(),id,10000)
+        s = db.decide(parent,s,s.pending.single().id,Decision.APPROVE)
+        s = db.allocate(child,s,s.goals.single().id,1000)
+        s = db.correct(parent,s,deposit,2000,"Test")
+        db.decide(parent,s,s.pending.single().id,Decision.APPROVE)
+        val again = db.report(parent,1,range)
+        assertEquals(1000L,again.goals)
+        assertEquals(march.principal,again.principal)
+        assertEquals(march.closing,again.closing)
+        assertTrue(again.revision > march.revision)
+        assertEquals(deposit,again.laterCorrections.single().original)
+        val april = db.report(parent,1,ReportRange(day.plusDays(1),day.plusDays(1)))
+        assertEquals(march.closing,april.opening)
+        assertEquals(10000L,april.principalPaid + april.interestPaid)
+        assertEquals(2000L,april.goals)
+        assertEquals(-2000L,april.corrections.single().minor)
+    }
+}

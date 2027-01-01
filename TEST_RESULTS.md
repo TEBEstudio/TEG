@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- ReportTest 3/3 PASS na API 36, connectedDebugAndroidTest z filtrem klasy. Niżej poprzednia regresja.
+
 2026-12-31 23:43 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS

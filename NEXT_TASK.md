@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- R06 i BR6-66–70. Obliczenia raportów z dat efektywnych i zdarzeń wykonania, bez zmiany księgi.
+
 - 0.4.0-dev (5) 94/94 PASS. Aktualizacja z 0.3.1-dev, SQLite v20 → v22 PASS. Na telefonie sprawdzić systemowy wybór zdjęcia i próbę odtworzenia według TESTY_TELEFON.md.
 
 - SQLite v22 od 99eaba6. Kopie lokalne z panelu rodzica. ZIP/JSON bez obrazów, AES-256-GCM, próbne odtworzenie do pustej bazy bez nadpisania aktywnej księgi. Klucz tylko dla tej instalacji.
