@@ -1,5 +1,11 @@
 # Decyzje realizacyjne
 
+## Etap B, lokalna beta 0.7.0-dev
+
+Wdrożenie DEC-034/035. Skróty na ekranie Start prowadzą do pojedynczej sprawy, a pełna kolejka pokazuje wszystkie sprawy według filtrów. Podgląd korzysta z bieżących uprawnień i zapisanego kursu wniosku. Zgoda, druga decyzja oraz wydanie gotówki pozostają osobnymi krokami. Wyjście z okna potwierdzenia nie księguje operacji. Bez zmian reguł rozrachunków i schematu SQLite v23.
+
+Postęp celu pokazuje pełne procenty do 100%. Wykres salda grupuje wpisy według daty efektywnej. W raporcie rodzinnym obie strony przelewu wewnętrznego równoważą się w tym samym dniu. Ekrany pokazują historię partiami, a wyszukiwanie i eksport obejmują cały wybrany zakres. Zachowanie komentarzy zgodnie z DEC-036.
+
 ## Nawigacja lokalnej bety 0.6.0-dev
 
 Wygląd i widoczność statystyk są preferencjami urządzenia. Po zmianie profilu aplikacja zamyka jego widok i filtry. Kolejka właściciela odczytuje zapisane stany bez księgowania. Każda decyzja dotyczy jednej sprawy i podlega ponownej weryfikacji w warstwie danych. Wejście do raportu rodziny nie wybiera automatycznie rachunku pierwszego dziecka. Zaksięgowanie wpłaty bezpośredniej i potwierdzenie wcześniejszego zgłoszenia dziecka mają osobne etykiety. Brak zmian schematu SQLite v23.

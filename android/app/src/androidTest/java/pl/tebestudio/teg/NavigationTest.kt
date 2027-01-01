@@ -234,33 +234,52 @@ class NavigationTest {
             val started = db.act(child,task,rule)
             assertTrue(db.act(parent,task,db.act(child,task,started)).points == 10L)
         }
-        fun rate(label: Int, points: String, money: String) {
+        fun setRate(label: Int, points: String, money: String, expected: Rate) {
             tap(label)
             fill("rate_points",points)
             fill("rate_value",money)
             tap(R.string.save)
+            DemoStore(context,name,false).use { db ->
+                val policies = db.read(8).policies
+                val saved = if (label == R.string.family_rate) policies.family else policies.individual
+                org.junit.Assert.assertEquals("Saved rate", expected, saved)
+            }
+        }
+        fun submitTwo(totalPoints: Long, totalMinor: Long) {
+            val formatted = java.text.NumberFormat.getCurrencyInstance().apply {
+                currency = java.util.Currency.getInstance("PLN")
+                minimumFractionDigits = 2
+                maximumFractionDigits = 2
+            }.format(java.math.BigDecimal.valueOf(totalMinor, 2))
+            fill("rate_packages","2")
+            find(context.getString(R.string.exchange_total,totalPoints,formatted),forward)
+            tap(R.string.exchange_submit)
+            find(context.getString(R.string.submitted),forward)
+            DemoStore(context,name,false).use { db ->
+                val quote = db.read(8).pending.single().quote
+                org.junit.Assert.assertEquals("Reserved points", totalPoints, quote?.points)
+                org.junit.Assert.assertEquals("Submitted amount", totalMinor, quote?.minor)
+            }
         }
         val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         try {
             finance(true,8)
-            rate(R.string.family_rate,"1","0.50")
-            rate(R.string.child_rate,"3","5,00")
+            setRate(R.string.family_rate,"1","0.50",Rate(1,50))
+            setRate(R.string.child_rate,"3","5,00",Rate(3,500))
             leave()
             finance(false,8)
-            fill("rate_packages","2")
-            tap(R.string.exchange_submit)
+            submitTwo(6L,1000L)
             DemoStore(context,name,false).use { db ->
                 assertTrue(db.read(8).availablePoints == 4L && db.read(7).policies.effective == Rate(1,50))
             }
             leave()
             finance(true,8)
-            rate(R.string.child_rate,"2","1.25")
+            setRate(R.string.child_rate,"2","1.25",Rate(2,125))
             approve(R.string.accept_exchange)
             leave()
             finance(false,8)
-            fill("rate_packages","2")
-            tap(R.string.exchange_submit)
+            submitTwo(4L,250L)
             DemoStore(context,name,false).use { db ->
                 val state = db.read(8)
                 assertTrue(state.minor == 1000L && state.points == 4L && state.availablePoints == 0L)
