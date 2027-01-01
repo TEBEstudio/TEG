@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- ExchangeTest i NavigationTest#twoPackagesKeepSubmittedRateAndCancellationReleasesPoints 4/4 PASS. Dwa pakiety po 3 pkt za 5 PLN rozliczone po 10 PLN mimo zmiany na 2 pkt za 1,25 PLN. Wycofanie kolejnych dwóch zwalnia 4 pkt.
+
 - NavigationTest na API 36. Pierwsza seria 10/11, w tym potwierdzenie wpłaty z kolejki PASS. Po poprawce semantyki powrotu z celów do Banku 3/3 PASS z wyszukiwaniem komentarza, rozmiarem kart obu ról i ponownym otwarciem aplikacji w wybranym motywie.
 
 - FamilyQueueTest 2/2, ApprovalTest 2/2 i CashTest 4/4 PASS na API 36. Wejście do kolejki nie zatwierdza wniosków.

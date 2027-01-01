@@ -56,8 +56,8 @@ private fun RateEditor(rate: Rate?, individual: Boolean, save: (Rate?) -> Unit) 
     Text(title, style = MaterialTheme.typography.titleMedium)
     var points by rememberSaveable { mutableStateOf(rate?.points?.toString().orEmpty()) }
     var amount by rememberSaveable { mutableStateOf(rate?.let { BigDecimal.valueOf(it.minor, 2).toPlainString() }.orEmpty()) }
-    NumericField(points, R.string.packet_points) { points = it }
-    NumericField(amount, R.string.packet_money, true) { amount = it }
+    NumericField(points, R.string.packet_points, tag = "rate_points") { points = it }
+    NumericField(amount, R.string.packet_money, true, "rate_value") { amount = it }
     val proposal = Rate(points.toLongOrNull() ?: 0, parseMoney(amount) ?: 0)
     Row {
         Button(onClick = { save(proposal); edit = false }, enabled = proposal.valid && proposal != rate) {
@@ -101,7 +101,7 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
         RateEditor(policy.individual, true) { update { store.configure(actor, s, true, it) } }
     } else if (actor.childId != null && s.child.active && rate != null) {
         var count by rememberSaveable(s.revision) { mutableStateOf("1") }
-        NumericField(count, R.string.packet_count) { count = it }
+        NumericField(count, R.string.packet_count, tag = "rate_packages") { count = it }
         val quote = s.quote(count.toLongOrNull() ?: 0)
         if (quote != null) quote.Summary() else Text(stringResource(R.string.invalid_quote))
         Button(enabled = quote != null, onClick = { update { store.exchange(actor, s, requireNotNull(quote).count) } }) {

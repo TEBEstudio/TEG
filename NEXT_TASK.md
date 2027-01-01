@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- Próba wymiany od ustawienia obu kursów po anulowanie drugiej rezerwacji oraz przegląd dowodów dla 20 scenariuszy.
+
 - Nawigacja według roli, Start z kolejką i raportem, wybór motywu oraz wyszukiwanie w zadaniach i historii banku. Kopie i strefa w Więcej.
 
 - FR-UI-20/21. Model wspólnej kolejki z filtrami, oddzielnym statusem wydania i weryfikacją roli właściciela.

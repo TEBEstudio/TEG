@@ -70,7 +70,7 @@ class NavigationTest {
     private val name = "local-family.db"
     private val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
     private val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
-    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest", "GrowthTest", "PhotoTest")
+    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest", "GrowthTest", "PhotoTest", "ExchangeTest")
 
     private fun prepareFamily() {
         val owner = DemoProfile.PARENT
@@ -113,6 +113,56 @@ class NavigationTest {
     private fun leave() {
         tap(R.string.switch_profile)
         find(context.getString(R.string.parent))
+    }
+
+    @Test fun twoPackagesKeepSubmittedRateAndCancellationReleasesPoints() {
+        prepareFamily()
+        val child = DemoProfile.child(8)
+        val parent = DemoProfile.PARENT
+        DemoStore(context,name,false).use { db ->
+            val task = DemoTask.PLANTS
+            val rule = db.defineTask(parent,db.read(8),task,WorkRule("ExchangeA",10))
+            val started = db.act(child,task,rule)
+            assertTrue(db.act(parent,task,db.act(child,task,started)).points == 10L)
+        }
+        fun rate(label: Int, points: String, money: String) {
+            tap(label)
+            fill("rate_points",points)
+            fill("rate_value",money)
+            tap(R.string.save)
+        }
+        val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            finance(true,8)
+            rate(R.string.family_rate,"1","0.50")
+            rate(R.string.child_rate,"3","5,00")
+            leave()
+            finance(false,8)
+            fill("rate_packages","2")
+            tap(R.string.exchange_submit)
+            DemoStore(context,name,false).use { db ->
+                assertTrue(db.read(8).availablePoints == 4L && db.read(7).policies.effective == Rate(1,50))
+            }
+            leave()
+            finance(true,8)
+            rate(R.string.child_rate,"2","1.25")
+            tap(R.string.accept_exchange)
+            leave()
+            finance(false,8)
+            fill("rate_packages","2")
+            tap(R.string.exchange_submit)
+            DemoStore(context,name,false).use { db ->
+                val state = db.read(8)
+                assertTrue(state.minor == 1000L && state.points == 4L && state.availablePoints == 0L)
+                assertTrue(state.pending.single().quote?.minor == 250L)
+            }
+            tap(R.string.cancel_request)
+            DemoStore(context,name,false).use { db ->
+                val state = db.read(8)
+                assertTrue(state.availablePoints == 4L && state.minor == 1000L && state.pending.isEmpty())
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
     @Test fun tabsHaveTouchTargetsAndAppearanceSurvivesReopening() {
