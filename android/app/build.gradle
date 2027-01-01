@@ -17,7 +17,7 @@ android {
         pairing {
             initWith debug
             applicationIdSuffix '.pairing'
-            versionNameSuffix '-C6'
+            versionNameSuffix '-C7'
             matchingFallbacks = ['debug']
         }
     }
@@ -37,6 +37,10 @@ android {
     composeOptions { kotlinCompilerExtensionVersion '1.5.15' }
 }
 dependencies {
+    pairingImplementation 'com.google.zxing:core:3.5.3'
+    pairingImplementation 'androidx.camera:camera-camera2:1.4.2'
+    pairingImplementation 'androidx.camera:camera-lifecycle:1.4.2'
+    pairingImplementation 'androidx.camera:camera-view:1.4.2'
     debugImplementation 'androidx.work:work-runtime:2.9.1'
     androidTestImplementation 'androidx.test:runner:1.6.2'
     testImplementation 'junit:junit:4.13.2'

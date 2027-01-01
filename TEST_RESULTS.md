@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C7a — QR
+
+`gradle --offline testPairingUnitTest` 3/3 PASS. Kodowanie i odczyt 5 miejsc × 4 obroty z różnym odstępem wierszy obrazu, odrzucenie obcych kodów i obsługa niepełnych klatek. Bez próby aparatu na telefonie.
+
 ## C6 — pakiet USB
 
 - Gradle offline `assemblePairing lintPairing assembleDebug testDebugUnitTest compileReleaseKotlin` PASS. 26/26 JVM. Po rozdzieleniu zasobów lintPairing zgłasza 0 błędów i 2 ostrzeżenia ikon.

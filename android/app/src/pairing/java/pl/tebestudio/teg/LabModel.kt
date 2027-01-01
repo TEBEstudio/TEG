@@ -104,8 +104,8 @@ internal class LabModel : ViewModel() {
     }
 
     fun join(input: String, childName: String) = perform {
-        val code = ChildInvitation.parse(input.trim(),PairingLab.PROJECT)
-        if (code == null || code.child != PairingLab.CHILD) {
+        val code = InvitationQr.parse(input.trim())
+        if (code == null) {
             message = R.string.lab_invalid
             return@perform
         }
