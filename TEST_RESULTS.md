@@ -1,8 +1,6 @@
 # Wyniki lokalne
 
-Pierwsza pełna regresja 0.7.0-dev po 45fde94. JVM 22/22, Android 95/97. Testy odznaki i wpłaty na cel nie odnalazły przycisków po zmianie widoku. Dodano sprawdzenie widoczności, synchronizację przewijania i weryfikację stanu pośredniego w SQLite. Powtórzenie tych dwóch prób 2/2 PASS na API 36. Wymagana ponowna pełna regresja.
-
-2027-01-01 14:17 +01:00
+2027-01-01 14:35 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
 - Argumenty formatów EN/PL: PASS
@@ -14,7 +12,29 @@ Pierwsza pełna regresja 0.7.0-dev po 45fde94. JVM 22/22, Android 95/97. Testy o
 - JVM ProgressTest 2/2
 - JVM RateTest 3/3
 - JVM SavingsTest 3/3
-- FAIL: connectedDebugAndroidTest
+- Testy Android API 36: PASS
+- Android ApprovalTest 2/2
+- Android BackupTest 3/3
+- Android BadgeTest 3/3
+- Android CashTest 4/4
+- Android CorrectionTest 4/4
+- Android ExchangeTest 3/3
+- Android FamilyQueueTest 2/2
+- Android FamilySetupTest 1/1
+- Android GoalsTest 3/3
+- Android GrowthTest 2/2
+- Android InboxTest 4/4
+- Android LoanLedgerTest 12/12
+- Android NavigationTest 16/16
+- Android PracticeLedgerTest 2/2
+- Android ProfileTest 2/2
+- Android ProposalTest 2/2
+- Android ReportTest 5/5
+- Android SavingsLedgerTest 12/12
+- Android TransferTest 5/5
+- Android WorkTest 10/10
+- Instalacja i start MainActivity na emulatorze: PASS
+- APK debug 0.7.0-dev SHA-256 4EFB4F82BB13FA5E6E129915E4AB488435F50C4D8D5C363CC2C6A9CF9596F42F
 - G01–14: NOT RUN
 - Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN
 - Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)

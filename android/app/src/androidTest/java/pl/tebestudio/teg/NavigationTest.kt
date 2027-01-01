@@ -325,11 +325,20 @@ class NavigationTest {
             }
         }
         var activity = launch()
+        fun checkBars(light: Boolean) = instrumentation.runOnMainSync {
+            val window = activity.window
+            val bars = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+            assertTrue("Status bar contrast", bars.isAppearanceLightStatusBars == light)
+            assertTrue("Navigation bar contrast", bars.isAppearanceLightNavigationBars == light)
+        }
         try {
             tap(R.string.parent)
             checkTabs(R.string.nav_family)
             tap(R.string.nav_more)
+            tap(R.string.nav_light)
+            checkBars(true)
             tap(R.string.nav_dark)
+            checkBars(false)
             tap(R.string.nav_contrast)
             instrumentation.runOnMainSync { activity.finish() }
             activity = launch()
@@ -337,6 +346,7 @@ class NavigationTest {
             assertTrue(options.contrast && options.theme == 2)
             openProfile(false,1)
             checkTabs(R.string.growth)
+            checkBars(false)
             tap(R.string.nav_more)
             tap(R.string.nav_onboarding)
             tap(R.string.nav_skip)

@@ -16,6 +16,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
@@ -76,6 +78,20 @@ internal fun PracticeTheme(content: @Composable () -> Unit) {
         primaryContainer = flat,onPrimaryContainer = text,surfaceContainerHighest = flat,
         primary = text,onPrimary = flat,onSurface = text,onSurfaceVariant = text,outline = text,
         onBackground = text,secondaryContainer = text,onSecondaryContainer = flat)
+    // Android 15+ draws the status bar over the app background.
+    val window = (context as? android.app.Activity)?.window
+    if (window != null) LaunchedEffect(window, dark, colors.background) {
+        if (android.os.Build.VERSION.SDK_INT < 35) {
+            @Suppress("DEPRECATION")
+            window.statusBarColor = colors.background.toArgb()
+            @Suppress("DEPRECATION")
+            window.navigationBarColor = colors.background.toArgb()
+        }
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
+    }
     CompositionLocalProvider(LocalAppearance provides options) {
         val type = Typography()
         MaterialTheme(colorScheme = colors,typography = Typography(
