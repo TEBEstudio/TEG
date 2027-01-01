@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- FamilyQueueTest 2/2, ApprovalTest 2/2 i CashTest 4/4 PASS na API 36. Wejście do kolejki nie zatwierdza wniosków.
+
 - WorkTest 10/10 i BackupTest 3/3 PASS na API 36. Po symulowanym roku i restarcie odtworzono wszystkie wpisy z kopii. Poniżej poprzedni pełny przebieg.
 
 2027-01-01 03:49 +01:00
