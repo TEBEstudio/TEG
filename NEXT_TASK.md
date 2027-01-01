@@ -4,6 +4,8 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
+Etap C, C2. Pełny przebieg lokalny 11/11 grup PASS. Wyścig o kod lub miejsce kończy się jednym powiązaniem. Limit 5 urządzeń, utracona odpowiedź i późniejsze odłączenie sprawdzone. Następny krok to wspólny format ręcznego kodu i danych QR z kontrolą właściwego projektu.
+
 Etap C, C1. Lokalne reguły i testy w firebase/local. Zaproszenie dziecka, powiązanie UID i miejsca urządzenia w jednym zapisie, dostęp tylko do własnego profilu, odłączanie i dezaktywacja. 6/6 grup PASS w emulatorach. Następne próby obejmują równoczesne żądania, limit pięciu urządzeń i utraconą odpowiedź. APK 0.7.0 pozostaje lokalne.
 
 DEC-037. Akceptacja lokalnej bety rodzica udzielona. Etap C rozpoczęty od 77cea3e. Pierwszy zakres to FR-FAM-13/14/17/19/21 i AR-14/17/18 w lokalnych emulatorach Auth i Firestore. Testy na danych syntetycznych. Zasady techniczne mają status propozycji.

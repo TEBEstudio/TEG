@@ -15,7 +15,7 @@ const json = {'Content-Type': 'application/json'};
 export const nonce = () => randomBytes(16).toString('hex');
 export async function identity(adult = false) {
   const account = adult ? {email: nonce() + '@example.invalid', password: nonce()} : {};
-  const r = await fetch(auth, {method:'POST', redirect:'error', headers:json,
+  const r = await fetch(auth, {method:'POST', redirect:'error', signal:AbortSignal.timeout(15000), headers:json,
     body:JSON.stringify({...account, returnSecureToken:true})});
   assert.equal(r.status, 200);
   const {localId:uid, idToken:token} = await r.json();
@@ -31,7 +31,7 @@ export const patch = (path, data) => ({...create(path,data), updateMask:{fieldPa
 export const remove = path => ({delete:root+'/'+path});
 
 async function request(actor, path, body) {
-  const r = await fetch(base + path, {redirect:'error', method:body ? 'POST' : 'GET',
+  const r = await fetch(base + path, {redirect:'error', signal:AbortSignal.timeout(15000), method:body ? 'POST' : 'GET',
     headers: actor ? {...json, Authorization:'Bearer '+actor.token} : json,
     body:body ? JSON.stringify(body) : undefined});
   // Do not copy tokens, codes or raw server diagnostics to test reports.
