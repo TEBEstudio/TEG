@@ -5,10 +5,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 fun GoalsPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
     Text(stringResource(R.string.cash_balance, money(s.available), money(s.reserved)))
     Text(stringResource(R.string.allocated, money(s.allocated)))
@@ -19,8 +23,9 @@ fun GoalsPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sa
             var name by rememberSaveable { mutableStateOf("") }
             var target by rememberSaveable { mutableStateOf("") }
             var separate by rememberSaveable { mutableStateOf(false) }
-            OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(stringResource(R.string.name)) })
-            NumericField(target, R.string.target, true) { target = it }
+            OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(stringResource(R.string.name)) },
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("goal_title"))
+            NumericField(target, R.string.target, true, "goal_target") { target = it }
             FilterChip(separate, { separate = !separate }, label = { Text(stringResource(R.string.set_aside)) })
             Text(stringResource(if (separate) R.string.separate_hint else R.string.info_hint))
             val amount = parseMoney(target, MAX_BALANCE)
@@ -49,7 +54,7 @@ fun GoalsPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sa
                     Text(stringResource(R.string.goal_free, money(goal.free(s)), money(goal.allocated - goal.free(s))))
                     if (s.child.active && actor.childId != null) {
                         var input by rememberSaveable(s.revision) { mutableStateOf("") }
-                        NumericField(input, R.string.cash_amount, true) { input = it }
+                        NumericField(input, R.string.cash_amount, true, "goal_input") { input = it }
                         val amount = parseMoney(input) ?: 0L
                         Button(enabled = amount in 1..s.available, onClick = {
                             update { store.allocate(actor, s, goal.id, amount) }

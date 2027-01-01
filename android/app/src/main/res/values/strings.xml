@@ -91,7 +91,7 @@
     <string name="goal_free">Free in goal: %1$s · Blocked: %2$s</string>
     <string name="allocate">Set aside</string>
     <string name="buy">Request a purchase</string>
-    <string name="goal_pending">See pending requests in Finances.</string>
+    <string name="goal_pending">See pending requests in Bank.</string>
     <string name="archive">Archive goal</string>
     <string name="archived">Archived</string>
     <string name="second_adult">Second parent · finances</string>
@@ -498,4 +498,5 @@
     <string name="nav_unavailable">No results</string>
     <string name="nav_offline">Local</string>
     <string name="nav_many">99+</string>
+    <string name="direct_deposit">Record cash received directly</string>
 </resources>

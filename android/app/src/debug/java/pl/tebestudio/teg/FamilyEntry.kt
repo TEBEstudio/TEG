@@ -9,6 +9,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -84,7 +85,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
     var selected by rememberSaveable { mutableStateOf(actor.childId) }
     var reviewType by rememberSaveable { mutableStateOf(ReviewType.TASK) }
     var target by rememberSaveable { mutableLongStateOf(0) }
-    var whole by rememberSaveable { mutableStateOf(false) }
+    val filters = rememberSaveableStateHolder()
     var month by rememberSaveable { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf(false) }
     var refreshCount by remember { mutableIntStateOf(0) }
@@ -95,7 +96,6 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
     fun open(value: Page, who: Long? = id) {
         if (reviewer && value != Page.BANK && value != Page.LOANS) return
         selected = actor.childId ?: if (value in listOf(Page.HOME,Page.FAMILY,Page.QUEUE)) null else who
-        whole = parent && value == Page.REPORT && id == null
         month = null
         failed = false
         page = value
@@ -141,7 +141,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                             TestVersion()
                             Text(stringResource(R.string.family_summary,settings.currency,calendar.zone))
                             if (parent) ZoneEditor(store)
-                            if (roster.isNotEmpty()) OutlinedButton(onClick = { open(Page.REPORT,id ?: roster.first().id) }) {
+                            if (roster.isNotEmpty()) OutlinedButton(onClick = { open(Page.REPORT) }) {
                                 Text(stringResource(R.string.reports))
                             }
                             PracticeOptions(parent)
@@ -150,14 +150,16 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                             onUnread = { bell.intValue = it }) { who,period ->
                             open(Page.REPORT,who)
                             month = period
-                            whole = false
                         }
+                        page == Page.REPORT && !reviewer -> ReportPanel(actor,id,store,month)
                         parent && (page == Page.HOME || page == Page.QUEUE || id == null) -> {
                             val board = remember(roster,refreshCount) { store.overview(actor) }
-                            if (page == Page.QUEUE) FamilyReviews(board) {
-                                target = it.id
-                                reviewType = it.type
-                                open(Page.REVIEW,it.child.id)
+                            if (page == Page.QUEUE) filters.SaveableStateProvider("queue") {
+                                FamilyReviews(board) {
+                                    target = it.id
+                                    reviewType = it.type
+                                    open(Page.REVIEW,it.child.id)
+                                }
                             } else {
                                 if (page == Page.HOME) {
                                     Heading(stringResource(R.string.nav_dashboard))
@@ -170,7 +172,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                                                 board.items.count { it.status == ReviewStatus.READY }.toString()))
                                         }
                                     }
-                                    if (roster.isNotEmpty()) OutlinedButton(onClick = { open(Page.REPORT,roster.first().id) }) {
+                                    if (roster.isNotEmpty()) OutlinedButton(onClick = { open(Page.REPORT) }) {
                                         Text(stringResource(R.string.nav_report))
                                     }
                                     Heading(stringResource(R.string.nav_accounts))
@@ -194,8 +196,8 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                                     refreshCount++
                                 } catch (_: SQLiteException) { failed = true }
                             }
-                            if (page != Page.REPORT) Heading(state.child.displayName())
-                            if (parent && page != Page.REVIEW && page != Page.REPORT) {
+                            Heading(state.child.displayName())
+                            if (parent && page != Page.REVIEW) {
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     for (destination in listOf(Page.GOALS,Page.GROWTH,Page.REPORT))
                                         FilterChip(page == destination,{ open(destination) },
@@ -203,22 +205,21 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                                     TextButton(onClick = { open(Page.FAMILY) }) { Text(stringResource(R.string.manage_children)) }
                                 }
                             }
-                            if (page != Page.HOME && page != Page.REPORT)
+                            if (page != Page.HOME)
                                 Text(stringResource(R.string.balances,state.points,money(state.minor)),style = MaterialTheme.typography.titleMedium)
-                            if (page != Page.REPORT && !state.child.active) Text(stringResource(R.string.inactive))
+                            if (!state.child.active) Text(stringResource(R.string.inactive))
                             val block = state.savings?.blocked
-                            if (page != Page.REPORT && block != null) {
+                            if (block != null) {
                                 Text(stringResource(if (block == InterestBlock.CLOCK) R.string.clock_block else R.string.limit_block),
                                     color = MaterialTheme.colorScheme.error)
                             }
-                            if (block == null || page == Page.BANK || page == Page.REPORT) when (page) {
+                            if (block == null || page == Page.BANK) when (page) {
                                 Page.HOME -> ChildOverview(state) { open(it) }
                                 Page.REVIEW -> if (parent) ReviewDetails(state,reviewType,target,calendar.zone,store,::update)
                                 Page.TASKS -> WorkPanel(actor,state,store,calendar.zone,::update)
                                 Page.GOALS -> GoalsPanel(actor,state,store,::update)
                                 Page.GROWTH -> if (parent || state.growth.enabled || state.badges.enabled)
                                     GrowthPanel(actor,state,store,::update) else Text(stringResource(R.string.nav_grow_off))
-                                Page.REPORT -> ReportPanel(actor,id,store,month,whole)
                                 Page.LOANS -> {
                                     OutlinedButton(onClick = { open(Page.BANK) }) { Text(stringResource(R.string.back_finance)) }
                                     LoanPanel(actor,state,store,::update)

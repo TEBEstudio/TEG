@@ -16,14 +16,14 @@ import kotlinx.coroutines.*
 import java.time.LocalDate
 
 @Composable
-internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore, month: String? = null, initialFamily: Boolean = false) {
+internal fun ReportPanel(actor: DemoProfile, child: Long?, store: DemoStore, month: String? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val today = remember(store) { requireNotNull(store.calendar()).day }
     var kind by rememberSaveable { mutableStateOf(RangeKind.MONTH) }
     var first by rememberSaveable { mutableStateOf(month?.let { "$it-01" } ?: today.toString()) }
     var last by rememberSaveable { mutableStateOf(today.toString()) }
-    var group by rememberSaveable { mutableIntStateOf(if (initialFamily) 1 else 0) }
+    var group by rememberSaveable { mutableIntStateOf(if (child == null) 1 else 0) }
     var busy by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     var reports by remember { mutableStateOf(emptyList<Report>()) }
@@ -41,7 +41,7 @@ internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore, mont
                     when (choice) {
                         1 -> listOf(store.report(actor,null,period))
                         2 -> store.transaction { store.children().map { store.report(actor,it.id,period) } }
-                        else -> listOf(store.report(actor,child,period))
+                        else -> listOf(store.report(actor,requireNotNull(child),period))
                     }
                 }
             } catch (e: Exception) {
@@ -50,10 +50,11 @@ internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore, mont
             } finally { busy = false }
         }
     }
-    if (group == 0) Heading(remember(child) { store.children().single { it.id == child } }.displayName())
+    if (group == 0 && child != null) Heading(remember(child) { store.children().single { it.id == child } }.displayName())
     LaunchedEffect(Unit) { generate() }
     if (actor == DemoProfile.PARENT) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(R.string.rep_select,R.string.rep_family,R.string.rep_compare).forEachIndexed { index, label ->
+            if (index == 0 && child == null) return@forEachIndexed
             FilterChip(group == index, { group = index; reports = emptyList() }, enabled = !busy,
                 label = { Text(stringResource(label)) })
         }

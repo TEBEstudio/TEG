@@ -70,7 +70,7 @@ class NavigationTest {
     private val name = "local-family.db"
     private val forward = AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
     private val backward = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
-    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest", "GrowthTest", "PhotoTest", "ExchangeTest")
+    private val titles = listOf("LoanTest", "Sender", "Receiver", "CorrectionTest", "WorkTest", "GrowthTest", "PhotoTest", "ExchangeTest", "GoalTest")
 
     private fun prepareFamily() {
         val owner = DemoProfile.PARENT
@@ -113,6 +113,46 @@ class NavigationTest {
     private fun leave() {
         tap(R.string.switch_profile)
         find(context.getString(R.string.parent))
+    }
+
+    @Test fun childGoalPurchaseReservesUntilParentHandsOverCash() {
+        prepareFamily()
+        fun snapshot() = DemoStore(context,name,false).use { it.read(9) }
+        val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            finance(false,9)
+            fill("cash_input","30")
+            fill("cash_note","Test")
+            tap(R.string.request_deposit)
+            assertTrue(snapshot().minor == 0L)
+            leave()
+            finance(true,9)
+            tap(R.string.confirm_deposit)
+            leave()
+            openProfile(false,9)
+            tap(R.string.goals)
+            tap(R.string.add_goal)
+            fill("goal_title","ExampleA")
+            fill("goal_target","20")
+            tap(R.string.set_aside)
+            tap(R.string.save)
+            fill("goal_input","10")
+            tap(R.string.allocate)
+            fill("goal_input","6")
+            tap(R.string.buy)
+            val reserved = snapshot()
+            assertTrue(reserved.available == 2000L && reserved.goals.single().free(reserved) == 400L)
+            leave()
+            finance(true,9)
+            tap(R.string.approve_withdrawal)
+            val approved = snapshot()
+            assertTrue(approved.minor == 3000L && approved.pending.single().stage == Stage.AWAITING_HANDOVER)
+            tap(R.string.confirm_handover)
+            val result = snapshot()
+            assertTrue(result.minor == 2400L && result.allocated == 400L && result.available == 2000L)
+            assertTrue(result.pending.isEmpty() && result.history.map { it.minor } == listOf(3000L,-600L))
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
     }
 
     @Test fun twoPackagesKeepSubmittedRateAndCancellationReleasesPoints() {
@@ -221,6 +261,12 @@ class NavigationTest {
             find(context.getString(R.string.nav_item_done),forward)
             tap(R.string.nav_back)
             find(context.getString(R.string.nav_filter),forward)
+            find(context.getString(R.string.nav_queue_empty),forward)
+            tap(R.string.nav_back)
+            tap(R.string.nav_report)
+            find(context.getString(R.string.rep_scope),forward)
+            tap(R.string.nav_bank)
+            find(context.getString(R.string.nav_pick),forward)
             DemoStore(context,name,false).use { db ->
                 val state = db.read(7)
                 assertTrue(state.minor == before + 123 && state.history.count { it.minor == 123L } == 1)

@@ -91,7 +91,7 @@
     <string name="goal_free">Wolne na celu: %1$s · Zablokowane: %2$s</string>
     <string name="allocate">Odłóż na cel</string>
     <string name="buy">Złóż wniosek o zakup</string>
-    <string name="goal_pending">Oczekujące wnioski znajdziesz w sekcji Finanse.</string>
+    <string name="goal_pending">Oczekujące wnioski znajdziesz w Banku.</string>
     <string name="archive">Archiwizuj cel</string>
     <string name="archived">Zarchiwizowano</string>
     <string name="second_adult">Drugi rodzic · finanse</string>
@@ -498,4 +498,5 @@
     <string name="nav_unavailable">Brak wyników</string>
     <string name="nav_offline">Lokalnie</string>
     <string name="nav_many">99+</string>
+    <string name="direct_deposit">Zaksięguj wpłatę bezpośrednią</string>
 </resources>

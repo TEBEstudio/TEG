@@ -4,6 +4,8 @@ Obowiązuje DEC-035. Priorytetem jest lokalna beta rodzica na jednym urządzeniu
 
 ## Stan
 
+- 0.6.0-dev (7). Rozróżniono wpłatę bezpośrednią i potwierdzanie zgłoszenia dziecka. Przy powrocie do kolejki pozostają filtry. Raport rodzinny ze Startu nie wymusza wyboru pierwszego dziecka. GoalsTest i dwie próby UI 5/5 PASS. W toku ostatnia pełna regresja i weryfikacja APK.
+
 - 0.6.0-dev, pierwszy pełny przebieg 111/111. Nagłówek i karty Start sprawdzone w PL, szerokość 320 dp, tekst 200%, motyw ciemny.
 
 - Próba wymiany od ustawienia obu kursów po anulowanie drugiej rezerwacji oraz przegląd dowodów dla 20 scenariuszy.

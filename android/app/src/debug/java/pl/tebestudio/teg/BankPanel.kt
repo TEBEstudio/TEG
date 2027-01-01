@@ -222,6 +222,7 @@ fun Kind.label() = when (this) {
 }
 
 @Composable
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 private fun CashPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount) {
     val parent = actor == DemoProfile.PARENT
     var withdraw by rememberSaveable { mutableStateOf(false) }
@@ -236,8 +237,9 @@ private fun CashPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, upd
     key(kind, s.revision) {
         var amount by rememberSaveable { mutableStateOf("") }
         var note by rememberSaveable { mutableStateOf("") }
-        NumericField(amount, R.string.cash_amount, true) { amount = it }
-        OutlinedTextField(note, { note = it }, label = {
+        NumericField(amount, R.string.cash_amount, true, "cash_input") { amount = it }
+        OutlinedTextField(note, { note = it }, modifier = Modifier.semantics { testTagsAsResourceId = true }
+            .testTag("cash_note"), label = {
             Text(stringResource(if (withdraw) R.string.purpose else R.string.source))
         })
         val value = parseMoney(amount) ?: 0L
@@ -245,7 +247,7 @@ private fun CashPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, upd
         if (!valid && amount.isNotEmpty()) Text(stringResource(R.string.cash_error))
         Button(enabled = valid, onClick = { update { store.cash(actor, s, kind, value, note) } }) {
             Text(stringResource(when {
-                parent -> R.string.confirm_deposit
+                parent -> R.string.direct_deposit
                 withdraw -> R.string.request_withdrawal
                 else -> R.string.request_deposit
             }))

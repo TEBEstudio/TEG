@@ -58,6 +58,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 09–10, 18 — Wpłata zgłoszona przez dziecko i zakup z wydzielonego celu aż do wydania gotówki w NavigationTest. Przejście z kolejki do raportu rodziny pozostawia Bank bez wybranego dziecka. W serii z GoalsTest 5/5 PASS na API 36.
+
 - 02, 20 — 0.6.0-dev, pierwszy pełny przebieg 111/111. Nagłówek i karty Start sprawdzone w PL, szerokość 320 dp, tekst 200%, motyw ciemny.
 
 - 08 — Próba wymiany od ustawienia obu kursów po anulowanie drugiej rezerwacji oraz przegląd dowodów dla 20 scenariuszy.
