@@ -1,0 +1,101 @@
+rules_version = '2';
+// Stage C proposal. Emulator only. One independent database per family.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function profile(id) { return /databases/$(database)/documents/children/$(id); }
+    function invite(code) { return /databases/$(database)/documents/invites/$(code); }
+    function device(uid) { return /databases/$(database)/documents/devices/$(uid); }
+    function slot(id, n) { return /databases/$(database)/documents/children/$(id)/slots/$(n); }
+    function owner() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password'
+        && exists(/databases/$(database)/documents/owners/$(request.auth.uid));
+    }
+    function anonymous() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    function idOk(id) { return id is string && id.matches('^[a-zA-Z0-9_-]{1,64}$'); }
+    function slotOk(n) { return n is string && n.matches('^[1-5]$'); }
+    function codeOk(code) { return code is string && code.matches('^[a-f0-9]{32}$'); }
+    function activeChild(id) {
+      return idOk(id) && get(profile(id)).data.active == true;
+    }
+    function bound(uid, id, n) {
+      return get(slot(id,n)).data.uid == uid;
+    }
+    function canRead(id, d) {
+      return d.active == true && d.child == id && activeChild(id)
+        && bound(request.auth.uid, id, d.slot);
+    }
+    match /children/{id} {
+      allow get: if owner() || (anonymous() && canRead(id, get(device(request.auth.uid)).data));
+      allow create: if owner() && idOk(id)
+        && request.resource.data.keys().hasOnly(['name','active'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100 && request.resource.data.active == true;
+      // Disable only. Re-enrollment after a profile change needs a separate contract.
+      allow update: if owner() && resource.data.active == true && request.resource.data.active == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
+    }
+
+    // One claim creates a device, occupies a free slot and consumes one invitation.
+    // Each document independently requires both other writes in the same commit.
+    function linked(uid, code, id, n) {
+      let d = getAfter(device(uid)).data;
+      return !exists(device(uid)) && d.active == true && d.code == code
+        && d.child == id && d.slot == n;
+    }
+    function consumed(code, uid, id, n) {
+      let before = get(invite(code)).data;
+      let after = getAfter(invite(code)).data;
+      return before.status == 'OPEN' && before.expiresAt > request.time
+        && before.child == id && before.slot == n && after.status == 'USED' && after.uid == uid;
+    }
+    function occupied(id, n, uid) {
+      return !exists(slot(id,n)) && getAfter(slot(id,n)).data.uid == uid;
+    }
+    match /invites/{code} {
+      allow create: if owner() && codeOk(code)
+        && request.resource.data.keys().hasOnly(['child','slot','status','expiresAt'])
+        && request.resource.data.status == 'OPEN' && activeChild(request.resource.data.child)
+        && slotOk(request.resource.data.slot)
+        && !exists(slot(request.resource.data.child,request.resource.data.slot))
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time;
+      allow update: if resource.data.status == 'OPEN' && (
+        (owner() && request.resource.data.status == 'REVOKED'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))
+        || (anonymous() && resource.data.expiresAt > request.time
+          && request.resource.data.status == 'USED' && request.resource.data.uid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','uid'])
+          && linked(request.auth.uid, code, resource.data.child, resource.data.slot)
+          && occupied(resource.data.child, resource.data.slot, request.auth.uid))
+      );
+    }
+    function newDevice(d, uid) {
+      return d.keys().hasOnly(['child','slot','code','name','active']) && d.active == true
+        && codeOk(d.code) && slotOk(d.slot) && activeChild(d.child)
+        && d.name == get(profile(d.child)).data.name
+        && consumed(d.code,uid,d.child,d.slot) && occupied(d.child,d.slot,uid);
+    }
+    match /devices/{uid} {
+      allow create: if anonymous() && request.auth.uid == uid && newDevice(request.resource.data,uid);
+      allow get: if owner() || (anonymous() && request.auth.uid == uid
+        && canRead(resource.data.child, resource.data));
+      allow update: if owner() && resource.data.active == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])
+        && request.resource.data.active == false && bound(uid,resource.data.child,resource.data.slot)
+        && !existsAfter(slot(resource.data.child,resource.data.slot));
+    }
+    match /children/{id}/slots/{n} {
+      allow read: if owner();
+      allow create: if anonymous() && slotOk(n) && idOk(id)
+        && request.resource.data.keys().hasOnly(['uid','code'])
+        && request.resource.data.uid == request.auth.uid && codeOk(request.resource.data.code)
+        && linked(request.auth.uid,request.resource.data.code,id,n)
+        && consumed(request.resource.data.code,request.auth.uid,id,n);
+      allow delete: if owner() && get(device(resource.data.uid)).data.active == true
+        && getAfter(device(resource.data.uid)).data.active == false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

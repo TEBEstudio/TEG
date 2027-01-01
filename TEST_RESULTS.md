@@ -1,5 +1,11 @@
 # Wyniki lokalne
 
+## C1 — testy reguł parowania
+
+W `firebase/local` wykonano `firebase.cmd emulators:exec --project demo-teg-stage-c --only auth,firestore "node pairing.mjs"` lokalnie (Node 24.16.0, Firebase CLI 16.0.1). 6/6 grup PASS. Walidacja i brak listy zaproszeń, sześć niepełnych wariantów zapisu, obcy UID i błędne dane, użycie jednorazowe i prywatność, wygaśnięcie i anulowanie, odłączenie jednej sesji, dezaktywacja profilu. Dane syntetyczne. Rola właściciela przygotowana w emulatorze. Brak wdrożenia i prób na fizycznych urządzeniach. G02/G14 otwarte.
+
+## Lokalna beta Android 0.7.0
+
 2027-01-01 14:35 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
