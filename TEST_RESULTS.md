@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C3 — treść zaproszenia w Kotlinie
+
+`gradle --console=plain --offline testDebugUnitTest lintDebug` PASS. JVM 26/26, w tym 4/4 ChildInvitationTest. Sprawdzono postać kanoniczną, pola graniczne, pięć miejsc, inny projekt i błędne dane. Jest to format tekstu, bez kamery i transportu w APK.
+
 ## C2 — współbieżność i wznowienie
 
 W `firebase/local` uruchomiono `firebase.cmd emulators:exec --project demo-teg-stage-c --only auth,firestore "node suite.mjs"`. 11/11 grup PASS, w tym 6 z C1. Dwie równoległe próby na ten sam kod i dwa kody na jedno miejsce dały po jednym zwycięzcy. Potwierdzono limit pięciu urządzeń i utratę dostępu po odłączeniu. Brak sieci i zgubioną odpowiedź zasymulowano w transporcie testowym, ze sprawdzeniem stanu w emulatorze Firestore.

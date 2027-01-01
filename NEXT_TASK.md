@@ -4,6 +4,8 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
+Etap C, C3. Wariant debug zawiera kodowanie i odczyt danych zaproszenia TEG1 w Kotlinie. Warunkiem odczytu jest wcześniej ustalony identyfikator projektu. 26/26 JVM PASS. Kolejny krok to wspólna próba Kotlin i emulatorów.
+
 Etap C, C2. Pełny przebieg lokalny 11/11 grup PASS. Wyścig o kod lub miejsce kończy się jednym powiązaniem. Limit 5 urządzeń, utracona odpowiedź i późniejsze odłączenie sprawdzone. Następny krok to wspólny format ręcznego kodu i danych QR z kontrolą właściwego projektu.
 
 Etap C, C1. Lokalne reguły i testy w firebase/local. Zaproszenie dziecka, powiązanie UID i miejsca urządzenia w jednym zapisie, dostęp tylko do własnego profilu, odłączanie i dezaktywacja. 6/6 grup PASS w emulatorach. Następne próby obejmują równoczesne żądania, limit pięciu urządzeń i utraconą odpowiedź. APK 0.7.0 pozostaje lokalne.
