@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C6c — dwa urządzenia wirtualne
+
+`firebase.cmd emulators:exec --project demo-teg-stage-c --only auth,firestore "node android-pair.mjs"` z katalogu firebase/local, po instalacji wariantu pairing oraz przekierowaniu portów 18080 i 19099 na dwóch AVD API 36. 4/4 PASS. Rodzic zalogował się i wygenerował kod. Dziecko połączyło się, rodzic odczytał listę. Anulowanie odłączenia pozostawiło dostęp. Po potwierdzeniu odłączenia emulator dziecka otrzymał odmowę.
+
 ## C6b — testowy wariant Android
 
 `gradle --offline assemblePairing lintPairing --max-workers=2` PASS. Pierwszy lint 0 błędów, 551 ostrzeżeń głównie o niewykorzystanych zasobach wspólnych. Instalacja na dwóch AVD API 36 PASS. W teście UI poprawiono obsługę końców linii ADB, a kolejna próba po zalogowaniu i wydaniu kodu zatrzymana przez brak odpowiedzi Android System UI na emulatorze dziecka.

@@ -4,6 +4,8 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
+C6c. Dwa izolowane AVD Android 16 połączyły się przez interfejs. Odłączenie i odmowa dostępu PASS. Przed przekazaniem sprawdzić zestaw uruchomieniowy USB.
+
 C6b. Zbudowano oddzielny wariant pairing (pl.tebestudio.teg.pairing), połączenia po 127.0.0.1 przez adb reverse. Logowanie testowego rodzica i utworzenie kodu przeszły. Pełny przebieg na dwóch emulatorach w toku.
 
 C6a. Konto tymczasowe i profil Alfa w emulatorze na komputerze. Po podłączeniu wspólnego katalogu Kotlin 26/26 JVM i 15/15 grup emulatorów PASS. Następny krok to klient eksperymentalny Android.
