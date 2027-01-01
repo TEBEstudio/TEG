@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C7b — wstrzymany prototyp deweloperski
+
+`assemblePairing testPairingUnitTest lintPairing` PASS przed ustaleniem stałych 5 minut, 0 błędów lint, 2 ostrzeżenia. Podgląd i skaner bez próby na telefonie. Brak trwałej sesji i parowania internetowego. Nie przekazywać jako wydania użytkowego.
+
 ## C7a — QR
 
 `gradle --offline testPairingUnitTest` 3/3 PASS. Kodowanie i odczyt 5 miejsc × 4 obroty z różnym odstępem wierszy obrazu, odrzucenie obcych kodów i obsługa niepełnych klatek. Bez próby aparatu na telefonie.

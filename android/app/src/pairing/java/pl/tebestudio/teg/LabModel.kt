@@ -16,6 +16,8 @@ internal class LabModel : ViewModel() {
         private set
     var invitation by mutableStateOf<ChildInvitation?>(null)
         private set
+    var validUntil: java.time.Instant = java.time.Instant.EPOCH
+        private set
     var name by mutableStateOf("")
         private set
     var busy by mutableStateOf(false)
@@ -84,7 +86,9 @@ internal class LabModel : ViewModel() {
         val slot = (1..5).firstOrNull { n -> state.slots.none { it.number == n } } ?: return@perform
         val code = ChildInvitation.issue(PairingLab.PROJECT,PairingLab.CHILD,slot)
         val user = requireNotNull(session)
-        withContext(Dispatchers.IO) { PairingLab.invite(user,state,code) }
+        val until = java.time.Instant.now().plusSeconds(5 * 60L)
+        withContext(Dispatchers.IO) { PairingLab.invite(user,state,code,until) }
+        validUntil = until
         invitation = code
     }
 

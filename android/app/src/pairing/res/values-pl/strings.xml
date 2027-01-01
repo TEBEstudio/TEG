@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">TEG Połączenia</string>
-    <string name="lab_info">USB  •  Próba lokalna  •  C6</string>
+    <string name="lab_info">USB  •  Próba lokalna  •  C7</string>
     <string name="lab_title">Połącz urządzenia</string>
     <string name="lab_tip">Podłącz oba urządzenia do tego samego komputera. Dostępny jest tylko profil testowy Alfa. Sesja kończy się po zamknięciu procesu aplikacji.</string>
     <string name="lab_owner">Rodzic</string>
@@ -17,7 +17,7 @@
     <string name="lab_remove">Odłącz</string>
     <string name="lab_confirm">Odłączyć urządzenie %1$d? Ponowne połączenie wymaga nowego zaproszenia.</string>
     <string name="lab_code">Kod zaproszenia</string>
-    <string name="lab_copy">Wpisz cały kod na drugim urządzeniu. Jest jednorazowy i ważny przez 15 minut.</string>
+    <string name="lab_copy">Zeskanuj kod na urządzeniu dziecka. Zaproszenie jest jednorazowe i ważne 5 minut.</string>
     <string name="lab_count">Połączone urządzenia • %1$d z 5</string>
     <string name="lab_name">Imię dziecka</string>
     <string name="lab_join">Połącz</string>
@@ -33,6 +33,15 @@
     <string name="lab_err_owner">Logowanie lub operacja nie powiodły się. Sprawdź hasło lub odśwież listę urządzeń.</string>
     <string name="lab_retry">Sprawdź wysłany wniosek</string>
     <string name="lab_use">Użyj hasła testowego ustalonego na komputerze. Nie wpisuj prywatnego hasła.</string>
-    <string name="lab_code_to_child">Wpisz Alfa i kod z ekranu rodzica.</string>
+    <string name="lab_code_to_child">Wpisz Alfa i zeskanuj zaproszenie rodzica lub wpisz kod ręcznie.</string>
     <string name="lab_paired">Wykorzystano zaproszenie</string>
+    <string name="qr_image">Jednorazowy kod QR dla profilu Alfa</string>
+    <string name="qr_scan">Zeskanuj kod QR</string>
+    <string name="qr_permission">Brak zgody na aparat. Wpisz kod ręcznie lub zezwól na dostęp w ustawieniach aplikacji.</string>
+    <string name="qr_unavailable">Aparat niedostępny. Wpisz kod ręcznie.</string>
+    <string name="qr_invalid">To nie jest zaproszenie do tej próby. Zeskanuj kod z ekranu rodzica.</string>
+    <string name="qr_aim">Skieruj aparat na cały kod QR rodzica</string>
+    <string name="qr_scanned">Odczytano kod. Wybierz „Połącz”, aby sprawdzić zaproszenie.</string>
+    <string name="qr_until">Ważne do %1$s</string>
+    <string name="qr_expired">Upłynął czas zaproszenia. Odśwież listę lub unieważnij kod.</string>
 </resources>

@@ -108,8 +108,23 @@ private fun ParentScreen(lab: LabModel) {
     } else {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp),verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.lab_copy))
-                SelectionContainer { Text(code.payload(),fontFamily = FontFamily.Monospace,style = MaterialTheme.typography.titleMedium) }
+                val until = lab.validUntil
+                var expired by remember(code) { mutableStateOf(!java.time.Instant.now().isBefore(until)) }
+                LaunchedEffect(code) {
+                    while (!expired) {
+                        kotlinx.coroutines.delay(1000)
+                        expired = !java.time.Instant.now().isBefore(until)
+                    }
+                }
+                if (expired) Text(stringResource(R.string.qr_expired))
+                else {
+                    val time = java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")
+                        .withZone(java.time.ZoneId.systemDefault()).format(until)
+                    Text(stringResource(R.string.qr_until, time), style = MaterialTheme.typography.titleMedium)
+                    InvitationImage(code)
+                    Text(stringResource(R.string.lab_copy))
+                    SelectionContainer { Text(code.payload(),fontFamily = FontFamily.Monospace,style = MaterialTheme.typography.titleMedium) }
+                }
                 TextButton(enabled = !lab.busy,onClick = lab::cancel) { Text(stringResource(R.string.lab_cancel)) }
             }
         }
@@ -142,12 +157,16 @@ private fun ChildScreen(lab: LabModel) {
     } else {
         var child by remember { mutableStateOf("") }
         var input by remember { mutableStateOf("") }
+        var scanned by remember { mutableStateOf(false) }
         Text(stringResource(R.string.lab_code_to_child))
         OutlinedTextField(child,{ child = it.take(100) },Modifier.fillMaxWidth(),singleLine = true,
             label = { Text(stringResource(R.string.lab_name)) },enabled = !lab.busy)
-        OutlinedTextField(input,{ if (it.length <= 150) input = it },Modifier.fillMaxWidth(),minLines = 2,
+        ScanInvitation(!lab.busy) { input = it; scanned = true }
+        if (scanned) Text(stringResource(R.string.qr_scanned),
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = MaterialTheme.colorScheme.primary)
+        OutlinedTextField(input,{ if (it.length <= 150) { input = it; scanned = false } },Modifier.fillMaxWidth(),minLines = 2,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii,autoCorrectEnabled = false),
             label = { Text(stringResource(R.string.lab_code)) },enabled = !lab.busy)
-        Action(R.string.lab_join,!lab.busy && input.isNotBlank() && child.isNotBlank()) { lab.join(input,child) }
+        Action(R.string.lab_join,!lab.busy && input.isNotBlank() && child.isNotBlank()) { scanned = false; lab.join(input,child) }
     }
 }

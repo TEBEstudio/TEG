@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">TEG Pairing</string>
-    <string name="lab_info">USB  •  Local test  •  C6</string>
+    <string name="lab_info">USB  •  Local test  •  C7</string>
     <string name="lab_title">Connect two devices</string>
     <string name="lab_tip">Use the same computer for both devices. Only the test profile Alfa is available. The session ends when the app process closes.</string>
     <string name="lab_owner">Parent</string>
@@ -17,7 +17,7 @@
     <string name="lab_remove">Disconnect</string>
     <string name="lab_confirm">Disconnect device %1$d? It will need a new invitation.</string>
     <string name="lab_code">Invitation code</string>
-    <string name="lab_copy">Enter the entire code on the second device. Valid for 15 minutes, once only.</string>
+    <string name="lab_copy">Scan on the child device. This invitation works once within 5 minutes.</string>
     <string name="lab_count">Connected devices • %1$d of 5</string>
     <string name="lab_name">Child name</string>
     <string name="lab_join">Connect</string>
@@ -33,6 +33,15 @@
     <string name="lab_err_owner">Sign-in failed or action unavailable. Check the password or refresh the device list.</string>
     <string name="lab_retry">Check submitted request</string>
     <string name="lab_use">Use the test password set on the computer. Do not enter your personal password.</string>
-    <string name="lab_code_to_child">Enter Alfa and the invitation from the parent screen.</string>
+    <string name="lab_code_to_child">Enter Alfa and scan the parent invitation or type its code.</string>
     <string name="lab_paired">Invitation used</string>
+    <string name="qr_image">Single-use QR code for Alfa</string>
+    <string name="qr_scan">Scan QR code</string>
+    <string name="qr_permission">Camera permission denied. Enter the code manually or allow access in app settings.</string>
+    <string name="qr_unavailable">Camera unavailable. Enter the code manually.</string>
+    <string name="qr_invalid">Wrong QR code for this test. Scan the code on the parent screen.</string>
+    <string name="qr_aim">Fit the entire parent QR code in the frame</string>
+    <string name="qr_scanned">Code scanned. Tap Connect to verify the invitation.</string>
+    <string name="qr_until">Valid until %1$s</string>
+    <string name="qr_expired">Invitation timed out. Refresh the list or revoke this code.</string>
 </resources>
