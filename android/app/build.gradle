@@ -13,7 +13,18 @@ android {
         versionCode 8
         versionName '0.7.0-dev'
     }
-    sourceSets.debug.java.srcDir 'src/sharedPairing/java'
+    buildTypes {
+        pairing {
+            initWith debug
+            applicationIdSuffix '.pairing'
+            versionNameSuffix '-C6'
+            matchingFallbacks = ['debug']
+        }
+    }
+    sourceSets {
+        debug.java.srcDir 'src/sharedPairing/java'
+        pairing.java.srcDir 'src/sharedPairing/java'
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

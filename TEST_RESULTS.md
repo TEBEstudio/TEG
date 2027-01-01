@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C6b — testowy wariant Android
+
+`gradle --offline assemblePairing lintPairing --max-workers=2` PASS. Pierwszy lint 0 błędów, 551 ostrzeżeń głównie o niewykorzystanych zasobach wspólnych. Instalacja na dwóch AVD API 36 PASS. W teście UI poprawiono obsługę końców linii ADB, a kolejna próba po zalogowaniu i wydaniu kodu zatrzymana przez brak odpowiedzi Android System UI na emulatorze dziecka.
+
 ## C6a — środowisko prób USB
 
 Po przeniesieniu ChildInvitation pierwsza kompilacja nie widziała wspólnego katalogu. Po dodaniu go do źródeł debug test-pairing.ps1 PASS, JVM 26/26 i Auth/Firestore 15/15 grup. Weryfikacja obejmuje logowanie rodzica testowego, błędne hasło oraz odmowę dostępu przed sparowaniem.
