@@ -1,5 +1,11 @@
 # Wyniki lokalne
 
+## C4 — wspólna próba Kotlin, Auth i Firestore
+
+Z katalogu głównego uruchomiono `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'`. Gradle użył aktualnych wyników 26/26 JVM. Świeże emulatory 12/12 grup PASS, w tym 11 z C2. Kod Kotlin generował i odczytywał treść zaproszenia na JVM, Node obsługiwał transport lokalny. Błędny projekt i nadmiarowe pole odrzucono przed żądaniem. Ponowna próba użycia tego samego kodu z innym UID nie przyznała dostępu.
+
+Brak nowego APK, skanowania QR, testów dwóch telefonów i wdrożenia. Sprawdzenie znanego ID projektu nie zastępuje niezależnego potwierdzenia konfiguracji rodziny. Nie oceniano G02/G14 jako PASS.
+
 ## C3 — treść zaproszenia w Kotlinie
 
 `gradle --console=plain --offline testDebugUnitTest lintDebug` PASS. JVM 26/26, w tym 4/4 ChildInvitationTest. Sprawdzono postać kanoniczną, pola graniczne, pięć miejsc, inny projekt i błędne dane. Jest to format tekstu, bez kamery i transportu w APK.

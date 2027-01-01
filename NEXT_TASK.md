@@ -4,17 +4,13 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
-Etap C, C3. Wariant debug zawiera kodowanie i odczyt danych zaproszenia TEG1 w Kotlinie. Warunkiem odczytu jest wcześniej ustalony identyfikator projektu. 26/26 JVM PASS. Kolejny krok to wspólna próba Kotlin i emulatorów.
+DEC-037. Właściciel przyjął betę rodzica i uruchomił etap C od 77cea3e. C4. Kotlin i emulatory Auth/Firestore współpracują w teście lokalnym. 26/26 testów JVM i 12/12 grup w emulatorach. Wersja 0.7.0 na telefon nadal bez połączeń. Instrukcja i granice dowodu w [firebase/local](firebase/local/README.md).
 
-Etap C, C2. Pełny przebieg lokalny 11/11 grup PASS. Wyścig o kod lub miejsce kończy się jednym powiązaniem. Limit 5 urządzeń, utracona odpowiedź i późniejsze odłączenie sprawdzone. Następny krok to wspólny format ręcznego kodu i danych QR z kontrolą właściwego projektu.
-
-Etap C, C1. Lokalne reguły i testy w firebase/local. Zaproszenie dziecka, powiązanie UID i miejsca urządzenia w jednym zapisie, dostęp tylko do własnego profilu, odłączanie i dezaktywacja. 6/6 grup PASS w emulatorach. Następne próby obejmują równoczesne żądania, limit pięciu urządzeń i utraconą odpowiedź. APK 0.7.0 pozostaje lokalne.
-
-DEC-037. Akceptacja lokalnej bety rodzica udzielona. Etap C rozpoczęty od 77cea3e. Pierwszy zakres to FR-FAM-13/14/17/19/21 i AR-14/17/18 w lokalnych emulatorach Auth i Firestore. Testy na danych syntetycznych. Zasady techniczne mają status propozycji.
+Uruchom z katalogu repozytorium `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'`. Następny krok to obsługa cyklu życia sesji dziecka, w tym unieważnienie nieaktualnych zaproszeń i dostępu po przywróceniu profilu. Połączenie z aplikacją wymaga niezależnie zweryfikowanej konfiguracji projektu. Bez tworzenia zasobów w chmurze. Kontrakty mają status propozycji.
 
 ## Ostatni pakiet lokalny
 
-Etap B, 0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest). Pakiet lokalny `android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk`. Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Właściciel zainstalował 0.6.0 i na razie nie zgłosił błędów. Próba fizyczna 0.7.0 NOT RUN. Odbiór właściciela 0/20.
+Etap B, 0.7.0-dev (8), kod 25e520d. Regresja 119/119 PASS (22 JVM i 97 Android API 36, w tym 16 prób NavigationTest). Pakiet lokalny `android/physical/TEG-0.7.0-dev-8-4EFB4F82.apk`. Aktualizacja z 0.6.0-dev (7) na API 36 przez adb install -r PASS. Profil Alfa, źródło wpłaty, saldo 60 zł, zgłoszone zadanie i komentarz pozostały w bazie. SQLite v23, 32 tabele łącznie z systemowymi, integrity_check ok, identyczny SHA-256 zrzutu SQL przed i po uruchomieniu. Podgląd PL na API 36 obejmował Start rodzica w jasnym motywie i Start dziecka przy szerokości 320 dp, tekście 200% i ciemnym motywie. Test automatyczny potwierdził zmianę kolorów ikon pasków systemu i ustawienia po restarcie. Właściciel zainstalował 0.6.0 i na razie nie zgłosił błędów. Próba fizyczna 0.7.0 NOT RUN. Przyjęcie bety potwierdza DEC-037. Udokumentowane pełne próby ręczne 0/20.
 
 ## Historia prób
 

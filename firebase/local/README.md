@@ -4,6 +4,14 @@ Propozycja techniczna dla FR-FAM-13/14/17/19/21 i AR-14/17/18. Wykorzystuje wcze
 
 ## Uruchomienie
 
+Z katalogu głównego repozytorium wykonaj w PowerShell 7
+
+```powershell
+pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'
+```
+
+Skrypt korzysta z lokalnego Gradle 8.10.2 (można podać ścieżkę przez `-Gradle`) i pamięci podręcznej Kotlin 1.9.25. Wykonuje testy JVM, a następnie 12 grup w emulatorach. Jeśli chcesz wykonać tylko 11 grup bez Kotlin, użyj poniższego polecenia.
+
 Z tego katalogu przy zainstalowanych Firebase CLI 16.0.1, JDK 25, Node 24 i emulatorze Firestore 1.23.0 uruchom w PowerShell
 
 ```powershell
@@ -18,6 +26,10 @@ Skrypt wymaga projektu demonstracyjnego i emulatorów pod konkretnymi adresami p
 - Anonimowy UID z Auth zgłasza nazwę dziecka. Jeden zapis atomowy zmienia zaproszenie z OPEN na USED, tworzy powiązanie UID i zajmuje miejsce. Rola dziecka wynika ze ścieżki. Żadna z trzech zmian nie może dojść do skutku samodzielnie.
 - Weryfikacja dostępu wymaga aktywnego profilu, aktywnego urządzenia i zgodnego UID w zajętym miejscu. Właściciel atomowo zwalnia miejsce i dezaktywuje powiązanie. Ponowne połączenie wymaga nowego UID i zaproszenia. Historia odłączonego urządzenia pozostaje. Odłączenie nie usuwa danych z pamięci telefonu.
 - Po utracie odpowiedzi klient testowy zgłasza PENDING. Potwierdzenie wymaga odczytu własnej aktywnej sesji z tym samym profilem, miejscem, nazwą i kodem. Nie zapisywać kodów ani tokenów w raportach.
+
+## Treść zaproszenia
+
+Wariant roboczy `TEG1.<projekt>.<profil>.<miejsce>.<kod>` służy do wpisania lub przekazania jako treść QR. Nie zawiera nazwy dziecka, adresu serwera ani tokenu Auth. Projekt musi być znany niezależnie. Kod nie ustala samodzielnie zaufanego celu połączenia. W teście Kotlin działa na JVM, a Node komunikuje się z emulatorami. Przykład nie łączy APK z siecią.
 
 ## Granice dowodu
 

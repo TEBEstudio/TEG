@@ -1,12 +1,6 @@
 # Stan MVP
 
-Etap C, C3. Wariant debug zawiera kodowanie i odczyt danych zaproszenia TEG1 w Kotlinie. Warunkiem odczytu jest wcześniej ustalony identyfikator projektu. 26/26 JVM PASS. Kolejny krok to wspólna próba Kotlin i emulatorów.
-
-Etap C, C2. Pełny przebieg lokalny 11/11 grup PASS. Wyścig o kod lub miejsce kończy się jednym powiązaniem. Limit 5 urządzeń, utracona odpowiedź i późniejsze odłączenie sprawdzone. Następny krok to wspólny format ręcznego kodu i danych QR z kontrolą właściwego projektu.
-
-Etap C, C1. Lokalne reguły i testy w firebase/local. Zaproszenie dziecka, powiązanie UID i miejsca urządzenia w jednym zapisie, dostęp tylko do własnego profilu, odłączanie i dezaktywacja. 6/6 grup PASS w emulatorach. Następne próby obejmują równoczesne żądania, limit pięciu urządzeń i utraconą odpowiedź. APK 0.7.0 pozostaje lokalne.
-
-DEC-037. Akceptacja lokalnej bety rodzica udzielona. Etap C rozpoczęty od 77cea3e. Pierwszy zakres to FR-FAM-13/14/17/19/21 i AR-14/17/18 w lokalnych emulatorach Auth i Firestore. Testy na danych syntetycznych. Zasady techniczne mają status propozycji.
+DEC-037. Przyjęto lokalną betę rodzica. Etap C, C4. Kotlin i emulatory Auth/Firestore współpracują w teście lokalnym. 26/26 testów JVM i 12/12 grup w emulatorach. Wersja 0.7.0 na telefon nadal bez połączeń. Instrukcja i granice dowodu w [firebase/local](firebase/local/README.md).
 
 Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne prototypy nie stanowią odbioru aplikacji.
 
@@ -20,7 +14,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 6 | Konfiguracja projektu rodziny | Lokalny kreator, waluta i strefa w debug. Integracja odroczona |
 | 7 | Izolacja rodzin G14 | NOT RUN |
 | 8 | Logowanie rodzica | NOT RUN |
-| 9 | Parowanie dziecka | NOT RUN |
+| 9 | Parowanie dziecka | C1–C4, lokalna próba kodu Kotlin i emulatorów PASS. Telefony, skaner i G02 otwarte |
 | 10 | Panel rodzica | Przegląd profili, wspólna kolejka z filtrami i pojedyncze decyzje w debug. Pełny odbiór NOT RUN |
 | 11 | Panel dziecka | Własne salda, aktywne zadanie, cele i raport w debug. Pełny odbiór NOT RUN |
 | 12 | Członkowie rodziny | Profile lokalne, edycja i dezaktywacja w debug. Pełny odbiór NOT RUN |
