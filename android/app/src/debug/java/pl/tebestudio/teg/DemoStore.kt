@@ -11,7 +11,7 @@ class DemoStore(
     context: Context,
     database: String? = "local-family.db",
     internal val clock: java.time.Clock = java.time.Clock.systemUTC()
-) : SQLiteOpenHelper(context, database, null, 23), FamilyRepository {
+) : SQLiteOpenHelper(context, database, null, 24), FamilyRepository {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE events (id INTEGER PRIMARY KEY, source TEXT UNIQUE NOT NULL, points INTEGER NOT NULL, minor INTEGER NOT NULL)")
         extendSchema(db)
@@ -35,6 +35,7 @@ class DemoStore(
         db.addPhotos()
         db.addArchivePolicy()
         db.addInbox()
+        db.addRemovals()
     }
 
     private fun extendSchema(db: SQLiteDatabase) {
@@ -64,6 +65,7 @@ class DemoStore(
         if (oldVersion < 21) db.addPhotos()
         if (oldVersion < 22) db.addArchivePolicy()
         if (oldVersion < 23) db.addInbox()
+        if (oldVersion < 24) db.addRemovals()
         if (oldVersion < 19) {
             val maximum = MAX_WORK_MINUTES * 60000L
             db.execSQL("""UPDATE work_runs SET maxMillis=? WHERE state IN ('ACTIVE','SUBMITTED','RETURNED')
@@ -82,8 +84,9 @@ class DemoStore(
         db.execSQL("DROP TABLE old_catalog")
     }
 
-    private fun children(db: SQLiteDatabase) = buildList {
-        db.rawQuery("SELECT id,name,year,avatar,active FROM children ORDER BY id", null).use { rows ->
+    private fun children(db: SQLiteDatabase, includeRemoved: Boolean = false) = buildList {
+        val filter = if (includeRemoved) "" else "WHERE id NOT IN (SELECT child FROM removed_profiles)"
+        db.rawQuery("SELECT id,name,year,avatar,active FROM children $filter ORDER BY id", null).use { rows ->
             while (rows.moveToNext()) add(Child(rows.getLong(0), rows.getString(1),
                 if (rows.isNull(2)) null else rows.getInt(2), rows.getString(3), rows.getInt(4) == 1))
         }
@@ -125,6 +128,8 @@ class DemoStore(
 
     fun children() = children(readableDatabase)
 
+    internal fun ledgerProfiles() = children(readableDatabase, includeRemoved = true)
+
     internal inline fun <T> transaction(block: (SQLiteDatabase) -> T): T {
         val db = writableDatabase
         db.beginTransaction()
@@ -161,6 +166,7 @@ class DemoStore(
     }
 
     fun read(childId: Long = 1): DemoAccounts = transaction { db ->
+        require(children(db).any { it.id == childId })
         val now = clock.instant()
         db.expireWork(now)
         db.purgeClosedPhotos(now)
@@ -178,7 +184,7 @@ class DemoStore(
             if (blocked == null) plan else plan.copy(blocked = blocked)
         }
         val args = arrayOf(childId.toString())
-        val child = children(db).single { it.id == childId }
+        val child = children(db, includeRemoved = true).single { it.id == childId }
         val (version, limit, canSend) = db.rawQuery("SELECT version,loanLimit,canSend FROM children WHERE id=?", args).use {
             it.moveToFirst()
             Triple(it.getLong(0), it.getLong(1), it.getInt(2) == 1)

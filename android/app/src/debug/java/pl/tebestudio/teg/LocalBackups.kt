@@ -30,7 +30,45 @@ internal class LocalBackups(
     private val key: (String, Boolean) -> SecretKey = ::deviceKey
 ) {
     private val policy get() = store.readableDatabase.archivePolicy()
-    private val folder get() = File(context.noBackupFilesDir, "archives/" + policy.family)
+    // Each removal switches to a new archive directory in the same SQLite transaction.
+    // If verification or commit fails, readers still see all original copies.
+    private val base get() = File(context.noBackupFilesDir, "archives/" + policy.family)
+    private fun directory(batch: String?) = if (batch == null) base else File(base, batch)
+    private val folder get() = directory(store.readableDatabase.removalBatches().lastOrNull())
+
+    private fun retireCopies(): Boolean {
+        val batches = store.readableDatabase.removalBatches()
+        if (batches.isEmpty()) return true
+        var ok = true
+        for (dir in listOf(base) + batches.dropLast(1).map { directory(it) }) {
+            if (!dir.exists()) continue
+            val entries = dir.listFiles() ?: return false
+            for (file in entries) {
+                if (file.isFile && (file.name == "pending.tmp" ||
+                        (file.extension == "teg" && file.nameWithoutExtension.toLongOrNull() != null))) {
+                    if (!file.delete()) ok = false
+                }
+            }
+        }
+        return ok
+    }
+
+    fun preview(actor: DemoProfile, child: Long): RemovalPreview = synchronized(lock) {
+        require(actor == DemoProfile.PARENT)
+        store.transaction { store.removalPreview(actor, child, list(actor)) }
+    }
+
+    // Only the owner screen calls this after a fresh successful system credential challenge.
+    fun remove(actor: DemoProfile, plan: RemovalPreview, authorized: Boolean): Boolean = synchronized(lock) {
+        require(actor == DemoProfile.PARENT && authorized && plan.ready)
+        store.transaction { db ->
+            require(store.removalPreview(actor, plan.child.id, list(actor)) == plan)
+            db.closeProfile(plan)
+            // Do not rotate or unlink any old files until the database transaction commits.
+            check(saveLocked(actor, true).created)
+        }
+        retireCopies()
+    }
     private fun files() = folder.listFiles().orEmpty().filter {
         it.isFile && it.extension == "teg" && it.nameWithoutExtension.toLongOrNull() != null
     }.sortedByDescending { it.nameWithoutExtension.toLong() }
@@ -67,6 +105,11 @@ internal class LocalBackups(
 
     fun save(actor: DemoProfile, manual: Boolean): BackupStatus = synchronized(lock) {
         require(actor == DemoProfile.PARENT)
+        check(retireCopies())
+        saveLocked(actor, manual)
+    }
+
+    private fun saveLocked(actor: DemoProfile, manual: Boolean): BackupStatus {
         val prior = files()
         val previous = prior.firstOrNull()?.info()
         val time = now()
@@ -77,9 +120,9 @@ internal class LocalBackups(
         }
         val codec = codec(previous == null)
         val latest = if (manual) null else prior.firstOrNull()?.let { read(it, codec) }
-        if (!manual && previous != null && time - previous.time < 86_400_000L) return@synchronized status(false)
+        if (!manual && previous != null && time - previous.time < 86_400_000L) return status(false)
         val data = store.archiveData(actor)
-        if (!manual && latest != null && latest.contentEquals(data)) return@synchronized status(false)
+        if (!manual && latest != null && latest.contentEquals(data)) return status(false)
         val encrypted = codec.seal(data)
         require(encrypted.size <= budget)
         val dir = folder
@@ -101,7 +144,7 @@ internal class LocalBackups(
             val size = old.length()
             if (old.delete()) { used -= size; count-- }
         }
-        status(true)
+        return status(true)
     }
 
     private companion object { val lock = Any() }

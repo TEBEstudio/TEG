@@ -43,7 +43,7 @@ private class BoundedBytes : ByteArrayOutputStream() {
 
 // Columns and table names come only from the installed schema. Image bytes and drafts stay on the device.
 private fun SQLiteDatabase.archiveTables(schema: Int) = tables().filterNot {
-    schema == 22 && it in setOf("notice_marks","notice_settings")
+    (schema == 22 && it in setOf("notice_marks","notice_settings")) || (schema < 24 && it == "removed_profiles")
 }
 
 internal fun SQLiteDatabase.snapshot(schema: Int = version): ByteArray {
@@ -91,7 +91,7 @@ internal fun DemoStore.restoreData(actor: DemoProfile, data: ByteArray, family: 
             require(json.nextName() == "format" && json.nextInt() == FORMAT)
             require(json.nextName() == "schema")
             val schema = json.nextInt()
-            require(schema == db.version || schema == 22)
+            require(schema in 22..db.version)
             require(json.nextName() == "photosIncluded" && !json.nextBoolean())
             require(json.nextName() == "tables")
             json.beginObject()

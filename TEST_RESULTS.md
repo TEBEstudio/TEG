@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## B-02a — magazyn i kopie
+
+Gradle offline assembleDebug assembleDebugAndroidTest testDebugUnitTest PASS. API 36 ProfileRemovalTest 5/5, BackupTest 3/3, InboxTest 4/4 i ReportTest 5/5 PASS. Sprawdzono odmowę dla innych ról i braku autoryzacji, zmianę stanu, niezerowe saldo i otwarte sprawy, rozliczony przelew, brak ponownego użycia ID, odtworzenie i rollback błędu kopii. Wynik dotyczy warstwy lokalnej, nie uwierzytelnienia zdalnego.
+
 ## B-01 — bez demonstracji
 
 Po zmianie źródła danych poprawiono parametr testu oprocentowania. Gradle offline `assembleDebug assembleDebugAndroidTest testDebugUnitTest assemblePairing testPairingUnitTest` PASS, JVM 26/26 + 3/3 QR. Na izolowanym AVD API 36 FamilySetupTest, ProfileTest i NavigationTest#childCanReachGoalAndBankForms 4/4 PASS. Kreator i wybór profili korzystają wyłącznie z local-family.db. Przykładowy profil bazowy w androidTest.
