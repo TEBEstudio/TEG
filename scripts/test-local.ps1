@@ -35,20 +35,22 @@ try {
         if ($actual -ne $digest) { throw "Brand: $name" }
     }
     $results += '- Manifest zasobów marki: PASS'
-    $english = [xml](Get-Content app/src/main/res/values/strings.xml -Raw)
-    $polish = [xml](Get-Content app/src/main/res/values-pl/strings.xml -Raw)
-    $en = $english.resources.string.name
-    $pl = $polish.resources.string.name
-    if (Compare-Object @($en) @($pl)) { throw 'EN/PL' }
-    $results += '- Klucze EN/PL: PASS'
-    foreach ($name in $en) {
-        $signatures = foreach ($xml in $english,$polish) {
-            $value = $xml.SelectSingleNode("/resources/string[@name='$name']").InnerText
-            ([regex]::Matches($value, '%\d+\$[ds]') | ForEach-Object Value | Sort-Object) -join ','
+    foreach ($variant in 'debug','pairing') {
+        $english = [xml](Get-Content "app/src/$variant/res/values/strings.xml" -Raw)
+        $polish = [xml](Get-Content "app/src/$variant/res/values-pl/strings.xml" -Raw)
+        $en = $english.resources.string.name
+        $pl = $polish.resources.string.name
+        if (Compare-Object @($en) @($pl)) { throw 'EN/PL' }
+        $results += "- Klucze EN/PL ($variant): PASS"
+        foreach ($name in $en) {
+            $signatures = foreach ($xml in $english,$polish) {
+                $value = $xml.SelectSingleNode("/resources/string[@name='$name']").InnerText
+                ([regex]::Matches($value, '%\d+\$[ds]') | ForEach-Object Value | Sort-Object) -join ','
+            }
+            if ($signatures[0] -ne $signatures[1]) { throw "EN/PL $name" }
         }
-        if ($signatures[0] -ne $signatures[1]) { throw "EN/PL $name" }
+        $results += "- Argumenty formatów EN/PL ($variant): PASS"
     }
-    $results += '- Argumenty formatów EN/PL: PASS'
     if (!$Jdk) { $Jdk = (Get-ChildItem "$env:ProgramFiles/Eclipse Adoptium/jdk-17*" -Directory -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
     if ($Jdk) { $env:JAVA_HOME = $Jdk }
     if (!$Gradle) { $Gradle = (Get-Command gradle -ErrorAction SilentlyContinue).Source }

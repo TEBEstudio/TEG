@@ -2,6 +2,8 @@
 
 Propozycja techniczna dla FR-FAM-13/14/17/19/21 i AR-14/17/18. Wykorzystuje wcześniejsze próby P0-02 i P0-03. Katalog służy wyłącznie do testów lokalnych. Nie wdrażać tych reguł do działającej rodziny.
 
+Osobny wariant Android C6 korzysta z tych usług przez adb reverse. Zobacz [próbę na dwóch telefonach](../../TESTY_USB.md). Wariant pairing ma uprawnienie INTERNET i łączy się z usługami lokalnymi. Do powtórzenia testu UI służy `scripts/start-pairing.ps1 -EmulatorTest` na uruchomionych AVD TEGC6Owner i TEGC6Child.
+
 ## Uruchomienie
 
 Z katalogu głównego repozytorium wykonaj w PowerShell 7
@@ -35,4 +37,4 @@ Wariant roboczy `TEG1.<projekt>.<profil>.<miejsce>.<kod>` służy do wpisania lu
 
 ## Granice dowodu
 
-Właściciel testowy jest przygotowany z góry. Otwarte pozostają bezpieczne utworzenie projektu i właściciela, osobne sesje dorosłych, ograniczanie prób, ochrona lokalnego cache, faktyczny skaner QR i aplikacja na dwóch urządzeniach. Emulator nie potwierdza G02 ani G14. Brak kont chmurowych, wdrożenia i zmian uprawnień sieciowych APK.
+Właściciel testowy jest przygotowany z góry. Otwarte pozostają bezpieczne utworzenie projektu i właściciela, osobne sesje dorosłych, ograniczanie prób, ochrona lokalnego cache, faktyczny skaner QR i próba na dwóch fizycznych telefonach. Emulator nie potwierdza G02 ani G14. Brak kont chmurowych, wdrożenia i zmian uprawnień sieciowych lokalnej bety.

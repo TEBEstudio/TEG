@@ -41,13 +41,20 @@ fun FamilyEntry() {
                 Column(Modifier.safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
                     horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
                     Column(Modifier.widthIn(max = 520.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Text(stringResource(R.string.lab_info),color = colors.primary,style = MaterialTheme.typography.labelLarge)
+                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Image(androidx.compose.ui.res.painterResource(R.drawable.brand),null,Modifier.width(64.dp))
+                            Text(stringResource(R.string.lab_info),color = colors.primary,style = MaterialTheme.typography.labelLarge)
+                        }
                         Text(stringResource(when (lab.role) {
                             LabRole.OWNER -> R.string.lab_owner
                             LabRole.CHILD -> R.string.lab_child
                             null -> R.string.lab_title
                         }),Modifier.semantics { heading() },style = MaterialTheme.typography.headlineMedium)
-                        if (lab.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                        if (lab.busy) {
+                            val pending = stringResource(R.string.lab_pending)
+                            LinearProgressIndicator(Modifier.fillMaxWidth().semantics { contentDescription = pending })
+                        }
                         val m = lab.message
                         if (m != 0) Text(stringResource(m),Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                             style = MaterialTheme.typography.titleMedium,
@@ -139,7 +146,7 @@ private fun ChildScreen(lab: LabModel) {
         OutlinedTextField(child,{ child = it.take(100) },Modifier.fillMaxWidth(),singleLine = true,
             label = { Text(stringResource(R.string.lab_name)) },enabled = !lab.busy)
         OutlinedTextField(input,{ if (it.length <= 150) input = it },Modifier.fillMaxWidth(),minLines = 2,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii,autoCorrect = false),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii,autoCorrectEnabled = false),
             label = { Text(stringResource(R.string.lab_code)) },enabled = !lab.busy)
         Action(R.string.lab_join,!lab.busy && input.isNotBlank() && child.isNotBlank()) { lab.join(input,child) }
     }

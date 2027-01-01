@@ -1,5 +1,7 @@
 # Stan MVP
 
+C6. [TEG Połączenia przez USB](TESTY_USB.md) gotowe do próby na dwóch telefonach. Oddzielny wariant Android z tymczasowym profilem Alfa. 15/15 grup emulatorów usług i 4/4 prób UI na dwóch AVD PASS. Brak synchronizacji zadań i sald z bety. Próba fizyczna pozostaje otwarta.
+
 C5. Próba przywracania profilu w emulatorach zakończona. Właściciel odłącza wszystkie urządzenia, a podczas reaktywacji zwiększa numer generacji o jeden. Stary kod i odłączone UID pozostają bez dostępu. Rozwiązanie robocze, bez zmiany lokalnej bazy Android.
 
 DEC-037. Przyjęto lokalną betę rodzica. Etap C, C4. Kotlin i emulatory Auth/Firestore współpracują w teście lokalnym. 26/26 testów JVM i 12/12 grup w emulatorach. Wersja 0.7.0 na telefon nadal bez połączeń. Instrukcja i granice dowodu w [firebase/local](firebase/local/README.md).
@@ -16,7 +18,7 @@ Postęp = odebrane etapy / 35. Odebrano lokalny fundament 1/35 (2,9%). Oddzielne
 | 6 | Konfiguracja projektu rodziny | Lokalny kreator, waluta i strefa w debug. Integracja odroczona |
 | 7 | Izolacja rodzin G14 | NOT RUN |
 | 8 | Logowanie rodzica | NOT RUN |
-| 9 | Parowanie dziecka | C1–C4, lokalna próba kodu Kotlin i emulatorów PASS. Telefony, skaner i G02 otwarte |
+| 9 | Parowanie dziecka | C1–C6, lokalna próba kodu Kotlin i emulatorów PASS. Telefony, skaner i G02 otwarte |
 | 10 | Panel rodzica | Przegląd profili, wspólna kolejka z filtrami i pojedyncze decyzje w debug. Pełny odbiór NOT RUN |
 | 11 | Panel dziecka | Własne salda, aktywne zadanie, cele i raport w debug. Pełny odbiór NOT RUN |
 | 12 | Członkowie rodziny | Profile lokalne, edycja i dezaktywacja w debug. Pełny odbiór NOT RUN |

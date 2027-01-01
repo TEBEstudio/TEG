@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Task. Earn. Grow.</string>
     <string name="demo_family">Practice family · synthetic data only · local</string>
     <string name="parent">Parent profile</string>
     <string name="child">Child profile</string>

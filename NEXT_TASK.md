@@ -4,15 +4,9 @@ Obowiązują DEC-034 i DEC-037. Gałąź `dev/functional-mvp`, bez scalania z ma
 
 ## Stan
 
-C6c. Dwa izolowane AVD Android 16 połączyły się przez interfejs. Odłączenie i odmowa dostępu PASS. Przed przekazaniem sprawdzić zestaw uruchomieniowy USB.
+DEC-037. Przyjęto betę rodzica, etap C od 77cea3e. C5 zabezpiecza reaktywację profilu przed starymi kodami i odłączonymi UID w emulatorach. C6 przygotowany do testów fizycznych. Osobna aplikacja TEG Połączenia, tymczasowy rodzic i profil Alfa, ręczny kod oraz lokalne usługi przez USB. 26/26 JVM, 15/15 grup emulatorów usług i 4/4 prób UI dwóch AVD API 36 PASS.
 
-C6b. Zbudowano oddzielny wariant pairing (pl.tebestudio.teg.pairing), połączenia po 127.0.0.1 przez adb reverse. Logowanie testowego rodzica i utworzenie kodu przeszły. Pełny przebieg na dwóch emulatorach w toku.
-
-C6a. Konto tymczasowe i profil Alfa w emulatorze na komputerze. Po podłączeniu wspólnego katalogu Kotlin 26/26 JVM i 15/15 grup emulatorów PASS. Następny krok to klient eksperymentalny Android.
-
-DEC-037. Właściciel przyjął betę rodzica i uruchomił etap C od 77cea3e. C5. Próba przywracania profilu w emulatorach zakończona. Właściciel odłącza wszystkie urządzenia, a podczas reaktywacji zwiększa numer generacji o jeden. Stary kod i odłączone UID pozostają bez dostępu. Rozwiązanie robocze, bez zmiany lokalnej bazy Android.
-
-Uruchom `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk 'C:\Program Files\Android\Android Studio\jbr'`. Kolejny krok to osobny wariant Android dla prób dwóch klientów z lokalnymi emulatorami. Nie zmieniaj uprawnień sieciowych bety ani wydania. Bez zasobów w chmurze. Kontrakty mają status propozycji.
+Kolejny krok to próba na dwóch telefonach według [TESTY_USB.md](TESTY_USB.md). Do opracowania pozostają sesje po restarcie, niezależna weryfikacja projektu i skaner QR. Kontrakty mają status propozycji. Bez zasobów w chmurze i bez zmiany uprawnień sieciowych bety ani wydania.
 
 ## Ostatni pakiet lokalny
 

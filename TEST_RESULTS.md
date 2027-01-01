@@ -1,5 +1,11 @@
 # Wyniki lokalne
 
+## C6 — pakiet USB
+
+- Gradle offline `assemblePairing lintPairing assembleDebug testDebugUnitTest compileReleaseKotlin` PASS. 26/26 JVM. Po rozdzieleniu zasobów lintPairing zgłasza 0 błędów i 2 ostrzeżenia ikon.
+- `pl.tebestudio.teg.pairing` ma INTERNET, debug `pl.tebestudio.teg` bez INTERNET. Weryfikacja podpisu APK v2 dla API 29 i zipalign PASS. SHA-256 `D1F5E9E9283211BE21E0CED567ABE1A511C99726366B23863763EE62EE2EDE70`.
+- `scripts/start-pairing.ps1 -EmulatorTest` powtórzył pełny przebieg C6c na dwóch AVD API 36 z gotowym APK, 4/4 PASS. Pakiet na pulpicie `-VerifyOnly` PASS. Dwa telefony fizyczne NOT RUN. Instrukcja w [TESTY_USB.md](TESTY_USB.md).
+
 ## C6c — dwa urządzenia wirtualne
 
 `firebase.cmd emulators:exec --project demo-teg-stage-c --only auth,firestore "node android-pair.mjs"` z katalogu firebase/local, po instalacji wariantu pairing oraz przekierowaniu portów 18080 i 19099 na dwóch AVD API 36. 4/4 PASS. Rodzic zalogował się i wygenerował kod. Dziecko połączyło się, rodzic odczytał listę. Anulowanie odłączenia pozostawiło dostęp. Po potwierdzeniu odłączenia emulator dziecka otrzymał odmowę.

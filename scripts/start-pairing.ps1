@@ -4,11 +4,14 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $lab = Join-Path $root 'firebase/local'
 $app = Join-Path $root 'android/app/build/outputs/apk/pairing/app-pairing.apk'
+$portable = Join-Path $root 'TEG-Polaczenia-C6.apk'
+if (Test-Path -LiteralPath $portable) { $app = $portable }
 $checksum = "$app.sha256"
 foreach ($command in 'java','node','firebase.cmd','adb') {
     if (!(Get-Command $command -ErrorAction SilentlyContinue)) { throw "Brak $command" }
 }
 if (!(Test-Path -LiteralPath $app)) { throw 'Brak pliku app-pairing.apk. Zbuduj wariant assemblePairing.' }
+if ($app -eq $portable -and !(Test-Path -LiteralPath $checksum)) { throw 'Brak sumy kontrolnej APK.' }
 if ((Test-Path -LiteralPath $checksum) -and (Get-Content $checksum -First 1).Trim() -ne (Get-FileHash -LiteralPath $app).Hash) {
     throw 'Niezgodny APK. Przerwano.'
 }
@@ -24,7 +27,7 @@ if ($EmulatorTest) {
     if ((adb -s $devices[0] emu avd name) -notcontains 'TEGC6Owner' -or
         (adb -s $devices[1] emu avd name) -notcontains 'TEGC6Child') { throw 'Expected TEGC6Owner and TEGC6Child' }
 } else {
-    if ($devices.Count -ne 2) { throw 'Podłącz dokładnie dwa autoryzowane urządzenia USB i zamknij pozostałe emulatory.' }
+    if ($devices.Count -ne 2 -or ($devices -match '^emulator-')) { throw 'Podłącz dokładnie dwa autoryzowane urządzenia USB i zamknij pozostałe emulatory.' }
     Write-Host 'TEG Połączenia zostanie zainstalowane na obu urządzeniach. Tylko fikcyjne dane.'
     foreach ($id in $devices) { Write-Host "$id  $(adb -s $id shell getprop ro.product.model)" }
     if ((Read-Host 'Wpisz TAK, aby rozpocząć') -cne 'TAK') { return }
@@ -32,6 +35,7 @@ if ($EmulatorTest) {
     if ($pw -cnotmatch '^[A-Za-z0-9]{8,40}$') { throw 'Nieprawidłowy format hasła.' }
 }
 $opened = @()
+$oldPassword = $env:TEG_PAIRING_LAB_PASSWORD
 $oldCI = $env:CI
 $oldNotifier = $env:NO_UPDATE_NOTIFIER
 Push-Location $lab
@@ -58,7 +62,7 @@ try {
     if ($LASTEXITCODE) { throw 'Sesja emulatorów zakończona.' }
 } finally {
     $pw = $null
-    $env:TEG_PAIRING_LAB_PASSWORD = $null
+    $env:TEG_PAIRING_LAB_PASSWORD = $oldPassword
     $env:CI = $oldCI
     $env:NO_UPDATE_NOTIFIER = $oldNotifier
     foreach ($map in $opened) { adb -s $map.serial reverse --remove $map.port }
