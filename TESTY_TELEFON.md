@@ -1,13 +1,13 @@
-# Pierwsza próba na telefonie · TEG 0.4.0-dev (5)
+# Pierwsza próba na telefonie · TEG 0.5.0-dev (6)
 
 Lokalna wersja debug dla jednego urządzenia z Androidem 10 lub nowszym. **Używaj tylko fikcyjnych danych.** Wybór profilu symuluje role, a rozliczenia korzystają z zegara urządzenia. Nie używaj aplikacji do prowadzenia prawdziwych rozrachunków. Nie ma synchronizacji ani kopii do odtworzenia po usunięciu aplikacji.
 
 ## Instalacja
 
-1. Skopiuj na telefon plik [TEG-0.4.0-dev-5-F5197490.apk](android/physical/TEG-0.4.0-dev-5-F5197490.apk) z komputera. To artefakt lokalny, poza Git. Plik ma 25 205 121 bajtów. Suma SHA-256 wynosi `F5197490DDBCDCE27D0403FD24ACACA425E5CC02CE428A762F245E599EE67849`.
+1. Skopiuj na telefon plik [TEG-0.5.0-dev-6-B1A76596.apk](android/physical/TEG-0.5.0-dev-6-B1A76596.apk) z komputera. To artefakt lokalny, poza Git. Plik ma 25 370 339 bajtów. Suma SHA-256 wynosi `B1A765966CBBC83B0295663F31315318DF5632A64DC7498F1B1E72B2A15149EE`.
 2. Otwórz APK w menedżerze plików. Jeśli Android poprosi o zezwolenie na instalację z tego źródła, ogranicz zgodę do tej instalacji i cofnij ją po zakończeniu. Nie wyłączaj Play Protect.
 3. Przy aktualizacji wybierz aktualizację istniejącej aplikacji. Jeśli Android zgłosi niezgodność podpisu, zatrzymaj próbę i zachowaj poprzednią instalację. **Odinstalowanie lub wyczyszczenie danych usuwa lokalną rodzinę.**
-4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.4.0-dev (5)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
+4. Uruchom „Task. Earn. Grow.”. Sprawdź oznaczenie `0.5.0-dev (6)` w kreatorze albo przy wyborze profilu. Na starszej instalacji porównaj salda i otwarte wnioski z zapisanymi przed aktualizacją.
 
 ## Próba podstawowa na pustej instalacji
 
@@ -48,6 +48,20 @@ Wykonaj próbę na profilu Alfa przed pierwszym wykonaniem zadania. Używaj fikc
 
 Odtwarzanie kontrolne używa osobnej bazy w pamięci. Archiwum zawiera dane strukturalne bez obrazów. Klucz i kopie są lokalne dla tej instalacji. Odinstalowanie, wyczyszczenie danych lub utrata urządzenia uniemożliwia odzyskanie danych z tych kopii.
 
+## Raporty i eksport
+
+1. Po próbie podstawowej jako rodzic wybierz Alfa → Raporty. Sprawdź saldo otwarcia, wpłatę 60 zł, korektę −20 zł z numerem wniosku, wysłany przelew 10 zł i saldo końcowe 30 zł. Te wartości dotyczą miesiąca, w którym wykonano całą próbę bez dodatkowych operacji.
+2. Wybierz „Cała rodzina” i „Generuj raport”. Saldo końcowe to 40 zł, a przelew pomiędzy dziećmi nie zwiększa wpłat ani wypłat. „Porównaj profile” pokazuje dzieci w kolejności profili. Dziecko ma dostęp wyłącznie do własnego raportu.
+3. Sprawdź dzień, tydzień, miesiąc, rok i własne daty. Dla „Poprzedni miesiąc” wybierz potem „Generuj raport”. Daty zapisuj jako RRRR-MM-DD. Po zamknięciu miesiąca można otworzyć raport z powiadomienia.
+4. Wybierz „Zapisz CSV” i „Zapisz PDF”. W systemowym oknie wskaż prywatny folder na urządzeniu. Porównaj zakres, rewizję danych, salda, punkty i czasy z podglądem. Anulowanie zapisu nie powinno wyświetlić sukcesu. Nie udostępniaj raportów publicznie.
+
+## Powiadomienia
+
+1. Na profilu dziecka zgłoś zadanie. Jako rodzic wybierz dziecko → Powiadomienia. Zaznacz „Tylko nieprzeczytane”, oznacz zgłoszenie jako przeczytane i wyłącz filtr. Sprawdź zapis po restarcie i niezależną historię dziecka.
+2. W „Ustawieniach powiadomień” wybierz kategorie, ustaw godziny ciszy od 22:00 do 07:00 i zapisz. Sprawdź odrzucenie niepełnego zakresu. Puste pola wyłączają ciszę.
+3. W lokalnej rodzinie przełącz „Alerty Androida na tym urządzeniu”. Po odmowie zgody systemowej historia w aplikacji ma działać. Po udzieleniu zgody zapisz ustawienia i sprawdź ogólny komunikat bez danych dziecka i kwot.
+4. Przypomnienia rodzica wymagają włączonych alertów. Zapisz interwał 1 h i utwórz oczekujący wniosek. Po jego rozpatrzeniu kolejne przypomnienia o nim powinny ustać. Android sam wybiera chwilę wykonania pracy w tle, zwłaszcza w trybie oszczędzania baterii.
+
 ## Zakres
 
-Do pełnego odbioru pozostają m.in. odzyskanie poza instalacją, retencja komentarzy, nawigacja i dostępność, raporty i powiadomienia. Zdalna autoryzacja, zaufany czas i połączenia urządzeń pozostają odroczone.
+Pełny odbiór obejmuje nadal dostępność, retencję komentarzy, odzyskanie poza instalacją i testy na fizycznym telefonie. Zdalna autoryzacja, zaufany czas i połączenia urządzeń pozostają odroczone.

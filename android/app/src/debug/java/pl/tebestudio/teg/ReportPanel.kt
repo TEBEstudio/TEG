@@ -16,12 +16,12 @@ import kotlinx.coroutines.*
 import java.time.LocalDate
 
 @Composable
-internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore) {
+internal fun ReportPanel(actor: DemoProfile, child: Long, store: DemoStore, month: String? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val today = remember(store) { requireNotNull(store.calendar()).day }
     var kind by rememberSaveable { mutableStateOf(RangeKind.MONTH) }
-    var first by rememberSaveable { mutableStateOf(today.toString()) }
+    var first by rememberSaveable { mutableStateOf(month?.let { "$it-01" } ?: today.toString()) }
     var last by rememberSaveable { mutableStateOf(today.toString()) }
     var group by rememberSaveable { mutableIntStateOf(0) }
     var busy by remember { mutableStateOf(false) }

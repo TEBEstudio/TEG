@@ -117,6 +117,26 @@ class NavigationTest {
         find(context.getString(R.string.parent))
     }
 
+    @Test fun childReadsOwnNotificationAndOpensPreferences() {
+        prepareFamily()
+        DemoStore(context,name,false).use { db ->
+            db.cash(DemoProfile.PARENT,db.read(7),Kind.DEPOSIT,100,"Test")
+        }
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            openProfile(false,7)
+            tap(R.string.inbox)
+            tap(R.string.notice_all)
+            tap(R.string.notice_settings)
+            find(context.getString(R.string.notice_hint),forward)
+            DemoStore(context,name,false).use { db ->
+                assertTrue(db.inbox(DemoProfile.child(7)).items.all { it.read })
+                assertTrue(db.inbox(DemoProfile.PARENT).items.any { !it.read })
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
     @Test fun parentCanPreviewFamilyReportAndExportOptions() {
         prepareFamily()
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)

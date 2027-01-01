@@ -44,6 +44,12 @@ SQLite v4 zastępuje stały scenariusz wymiany. PLN pozostaje walutą rodziny sy
 Wnioski gotówkowe mają nieedytowalną kwotę. Rozbieżność wpłaty pozostaje otwartą decyzją w 29. Rodzic potwierdza faktyczne przyjęcie, wypłata po zgodzie pozostaje zarezerwowana do wydania. SQLite v5 dodaje cele. Informacyjne śledzą saldo zaksięgowane. Dla wydzielonych dostępne = saldo − zwykłe rezerwacje − alokacje. Zakup blokuje wyłącznie część alokacji, zwolnienie wymaga zgody i ponownej kontroli wolnej kwoty. Zmiany alokacji są zdarzeniami bez obrotu pieniężnego. Jedno wydanie z celu zmniejsza jednocześnie saldo i alokację (BR6-41–44, R10-06–09).
 
 
+## Lokalne decyzje techniczne bety · SQLite v23
+
+- M4-01, FR-REP-01–09, R06. Raport jest odczytem ze spójnego stanu SQLite. Wersja metryk 1, rewizja to ostatni identyfikator wpisu objętych profili. Pokazujemy datę wygenerowania UTC i daty efektywne rodziny. Widok tygodnia zaczyna się w poniedziałek, bieżące okresy kończą się dzisiaj. Późniejsze korekty rozpoznajemy po numerze wniosku źródłowego i ujawniamy oddzielnie. Dane poprzedzające ewidencję dat oraz brak zamkniętego miesiąca oznaczamy jako niepełne. Stan celów to suma zmian alokacji, zadłużenie odtwarza harmonogram z historycznymi spłatami. Zestawienia rodzeństwa tylko dla właściciela, w kolejności profili.
+- Zamknięcie miesiąca tworzy pozycję w skrzynce. Pełny raport wyliczamy przy otwarciu z aktualnej księgi. Podgląd, CSV UTF-8 i PDF używają tych samych wierszy. Miejsce zapisu wybiera użytkownik w systemowym oknie Androida. Aplikacja nie wysyła raportu do serwera.
+- M2-04, FR-NOT-01–07. Historia z zapisanych zdarzeń i miesięcy, znaczniki odczytu i dostawy oddzielnie dla właściciela oraz każdego dziecka. Widoczność 90 dni nie skraca historii księgi. Powiadomienia systemowe wymagają włączenia dla profilu. WorkManager 2.9.1 tylko w debug, bez sieci, próba dostawy co 15 minut z uwzględnieniem ograniczeń Androida. Przypomnienia domyślnie wyłączone, lokalny wybór 1–720 godzin. Strefa rodziny dla ciszy. Brak synchronizacji i gwarancji konkretnej godziny. Archiwa v22 odtwarzają się z domyślnymi ustawieniami.
+
 ## Lokalne decyzje techniczne bety · SQLite v21–22
 
 - Zdjęcia testowe są częścią prywatnej bazy Android. Tryb wyłączony zachowuje zgodność poprzednich zadań. Domyślny limit wynosi 3 na zgłoszenie. Przy imporcie ograniczamy wejście do 12 MiB i 64 mln pikseli, kodujemy do JPEG o dłuższym boku do 1280 px. Retencja usuwa dostęp do treści po otwarciu konta. Nie gwarantuje fizycznego wymazania nośnika.

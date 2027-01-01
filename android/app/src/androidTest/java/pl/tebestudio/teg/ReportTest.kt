@@ -86,6 +86,35 @@ class ReportTest {
         assertEquals(5L,report.earned)
     }
 
+    @Test fun acR15OpeningPlusDepositExchangeWithdrawalAndPostedInterest() = ledger { db ->
+        var s = db.setInterest(parent,db.read(),false,2000)
+        db.cash(parent,s,Kind.DEPOSIT,25000,"Test")
+        time = Instant.parse("2026-04-30T22:00:00Z")
+        s = db.cash(parent,db.read(),Kind.DEPOSIT,15000,"Test")
+        s = db.bonus(parent,s,10,"Test")
+        s = db.configure(parent,s,false,Rate(5,10000))
+        s = db.exchange(child,s,2)
+        s = db.decide(parent,s,s.pending.single().id,Decision.APPROVE)
+        s = db.cash(child,s,Kind.WITHDRAWAL,8000,"")
+        val withdrawal = s.pending.single().id
+        s = db.decide(parent,s,withdrawal,Decision.APPROVE)
+        val may = LocalDate.parse("2026-05-01")
+        val range = ReportRange(may,may)
+        assertEquals(0L,db.report(parent,1,range).amount("WITHDRAWAL/POSTED"))
+        db.decide(parent,s,withdrawal,Decision.HAND_OVER)
+        val report = db.report(parent,1,range)
+        assertFalse(report.partial)
+        assertEquals(25000L,report.opening)
+        assertEquals(15000L,report.amount("DEPOSIT/POSTED"))
+        assertEquals(20000L,report.amount("EXCHANGE/POSTED"))
+        assertEquals(-8000L,report.amount("WITHDRAWAL/POSTED"))
+        assertEquals(411L,report.amount("interest/post"))
+        assertEquals(52411L,report.closing)
+        assertEquals(10L,report.earned)
+        assertEquals(0L,report.points)
+        assertEquals(1,db.inbox(child).items.count { it.topic == Topic.REPORT && it.reference == "2026-04" })
+    }
+
     @Test fun historicalAllocationDebtAndCorrection() = ledger { db ->
         var s = db.cash(parent, db.read(), Kind.DEPOSIT, 6000, "Test")
         val deposit = s.requests.single().id

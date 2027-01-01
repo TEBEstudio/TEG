@@ -1,12 +1,6 @@
 # Wyniki lokalne
 
-- InboxTest 4/4 i BackupTest 3/3 PASS na API 36. Odmowa i równoległa dostawa, wyciszenie, retencja, rozpatrzone wnioski, archiwum v22.
-
-- ReportTest 4/4 i próba ekranu raportu rodzica 1/1 PASS. Android PdfRenderer otworzył dokument wielostronicowy, sprawdzono ochronę komórek CSV.
-
-- ReportTest 3/3 PASS na API 36, connectedDebugAndroidTest z filtrem klasy. Niżej poprzednia regresja.
-
-2026-12-31 23:43 +01:00
+2027-01-01 03:49 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL: PASS
 - Argumenty formatów EN/PL: PASS
@@ -26,25 +20,27 @@
 - Android FamilySetupTest 1/1
 - Android GoalsTest 3/3
 - Android GrowthTest 2/2
+- Android InboxTest 4/4
 - Android LoanLedgerTest 12/12
-- Android NavigationTest 8/8
+- Android NavigationTest 10/10
 - Android PracticeLedgerTest 2/2
 - Android ProfileTest 2/2
 - Android ProposalTest 2/2
+- Android ReportTest 5/5
 - Android SavingsLedgerTest 12/12
 - Android TransferTest 5/5
 - Android WorkTest 9/9
 - Instalacja i start MainActivity na emulatorze: PASS
-- APK debug 0.4.0-dev SHA-256 F5197490DDBCDCE27D0403FD24ACACA425E5CC02CE428A762F245E599EE67849
-- Łącznie 94/94 PASS, w tym 17 JVM, 77 na emulatorze API 36 i w ramach tych 77 osiem scenariuszy UI. Lint 0 błędów i 7 ostrzeżeń.
-- `pwsh -NoProfile -File scripts/prepare-device.ps1` po pełnej regresji PASS. Zweryfikowano podpis APK v2, zipalign, wersję, minSdk 29 i brak uprawnienia INTERNET.
-- Telefon fizyczny, API 29 i wybór pliku w systemowym oknie Androida NOT RUN. Zdjęcie w scenariuszu UI wprowadzono przez adapter testowy.
+- APK debug 0.5.0-dev SHA-256 B1A765966CBBC83B0295663F31315318DF5632A64DC7498F1B1E72B2A15149EE
 - G01–14: NOT RUN
 - Pełny odbiór AC, integracja zdalna i CI aplikacji: NOT RUN
 - Polecenie: pwsh -NoProfile -File scripts/test-local.ps1 -Offline (Gradle lintDebug testDebugUnitTest assembleDebug oraz connectedDebugAndroidTest z jednym emulatorem)
 
-## Migracja 0.3.1-dev → 0.4.0-dev na API 36
+## Pakiet 0.5.0-dev (6) · API 36
 
-Na APK z ebc972e użyto danych syntetycznych z NavigationTest dla zadania i korekty. Po `adb install -r android/physical/TEG-0.4.0-dev-5-F5197490.apk` wykonano dwa zimne starty. SQLite v20 → v22, PRAGMA integrity_check przed i po zwróciło ok. Porównano wszystkie wiersze pierwotnych kolumn 25 tabel po pierwszym starcie. Bez różnic. Pozostało sześć profili, 40 PLN po korekcie i 17 punktów za zadanie. Stare wykonanie ma tryb OFF i limit 3.
-
-Wyniki poprzedniej migracji v15 → v20 pozostają w TEST_RESULTS.md z ebc972e.
+- Regresja 105/105 PASS. JVM 17/17 oraz Android 88/88, w tym 10 scenariuszy UI, 5 ReportTest i 4 InboxTest. Lint offline 0 błędów i 3 ostrzeżenia dotyczące zasobów ikony. G01–14, CI aplikacji, telefon i API 29 NOT RUN.
+- AC-R-15 PASS. Otwarcie 250,00 + wpłata 150,00 + wymiana 200,00 − wypłata 80,00 + odsetki 4,11 = 524,11 PLN. Zgoda bez wydania gotówki nie zmniejszyła salda. Osobno sprawdzono eliminację transferu rodzinnego, dwa zwroty, czas aktywny, późniejszą korektę, historię alokacji i zadłużenia.
+- `pwsh -NoProfile -File scripts/prepare-device.ps1` PASS. Podpis APK v2, zipalign, wersja, minSdk 29, brak INTERNET, suma zgodna z raportem.
+- APK z af5500e, trzy poprzednie testy UI PASS. Na danych syntetycznych `adb install -r android/physical/TEG-0.5.0-dev-6-B1A76596.apk` i dwa zimne starty PASS. SQLite v22 → v23, integrity_check ok, pierwotne kolumny 28 tabel identyczne po pierwszym uruchomieniu, 7 profili, 40 PLN i 17 pkt. W panelu rodzica odtworzono kopię z v22 do pustej bazy w pamięci. Wyniki wcześniejszej migracji w TEST_RESULTS.md z af5500e.
+- Próba systemowa na emulatorze TEGReport. Rodzic udzielił zgody Android w symulacji i zapisał ustawienia. `adb shell dumpsys notification` potwierdził lokalne powiadomienie 701 na kanale teg.activity z widocznością PRIVATE. Odmowa i ponowienie sprawdzone w logice dostawy z testowym odbiornikiem. Pełny cykl Doze, rzeczywiste wielogodzinne przypomnienia i blokada fizycznego urządzenia NOT RUN.
+- Eksport rodzinny z jednego podglądu przez systemowe okno Android do Downloads na emulatorze PASS. CSV UTF-8 1073 bajty, saldo 40,00 PLN, korekta −20,00 powiązana z wnioskiem 1 i 17 pkt. PDF 56145 bajtów, nagłówek PDF-1.4 i znacznik końca. Osobny test Android PdfRenderer odczytał wielostronicowy dokument testowy. Pełny odbiór wizualny PDF NOT RUN.
