@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- ReportTest 4/4 i próba ekranu raportu rodzica 1/1 PASS. Android PdfRenderer otworzył dokument wielostronicowy, sprawdzono ochronę komórek CSV.
+
 - ReportTest 3/3 PASS na API 36, connectedDebugAndroidTest z filtrem klasy. Niżej poprzednia regresja.
 
 2026-12-31 23:43 +01:00

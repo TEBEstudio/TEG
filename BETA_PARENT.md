@@ -31,6 +31,8 @@ Po jawnym odbiorze bety przez właściciela można rozpocząć połączenia inny
 
 ## Dowody częściowe
 
+- 18 — Raporty dziecka i rodziny z wyborem dat, porównaniem profili, wykresem i lokalnym eksportem CSV/PDF. Próbę wyboru folderu wykonać na telefonie.
+
 - 18 — R06 i BR6-66–70. Obliczenia raportów z dat efektywnych i zdarzeń wykonania, bez zmiany księgi.
 
 - 16, 17, 20 — 0.4.0-dev (5), 94/94 testów. NavigationTest potwierdza podgląd zdjęcia, zmianę retencji, zapis i odtworzenie próbne z użyciem Android Keystore. Po migracji v20 → v22 oryginalne kolumny 25 tabel bez zmian. Telefon i pełny odbiór NOT RUN.

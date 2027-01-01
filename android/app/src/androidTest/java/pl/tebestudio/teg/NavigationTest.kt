@@ -117,6 +117,21 @@ class NavigationTest {
         find(context.getString(R.string.parent))
     }
 
+    @Test fun parentCanPreviewFamilyReportAndExportOptions() {
+        prepareFamily()
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            openProfile(true, 1)
+            tap(R.string.reports)
+            tap(R.string.rep_family)
+            tap(R.string.rep_refresh)
+            find(context.getString(R.string.rep_scope),forward)
+            find(context.getString(R.string.rep_save,"CSV"),forward)
+            find(context.getString(R.string.rep_save,"PDF"),forward)
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
     @Test fun parentCreatesAndRestoresEncryptedCopyWithoutReplacingAccounts() {
         prepareFamily()
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)

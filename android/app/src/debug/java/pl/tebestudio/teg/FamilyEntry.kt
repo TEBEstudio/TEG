@@ -128,10 +128,12 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings, demo: Boolean
                 FilterChip(panel == 1, { panel = 1 }, label = { Text(stringResource(R.string.finance)) })
                 if (parent || snapshot.growth.enabled || snapshot.badges.enabled) FilterChip(panel == 3, { panel = 3 },
                     label = { Text(stringResource(R.string.growth)) })
+                FilterChip(panel == 4, { panel = 4 }, label = { Text(stringResource(R.string.reports)) })
             }
             Text(stringResource(R.string.balances, snapshot.points, money(snapshot.minor)))
             if (panel == 2 && block == null) GoalsPanel(actor, snapshot, store, ::update)
             if (panel == 3 && block == null) GrowthPanel(actor, snapshot, store, ::update)
+            if (panel == 4 && block == null && !reviewer) ReportPanel(actor, id, store)
             if (panel == 0 && block == null) WorkPanel(actor, snapshot, store, settings.zone, ::update)
             if (panel != 1 && block == null) return@Column
             var showLoans by rememberSaveable { mutableStateOf(false) }

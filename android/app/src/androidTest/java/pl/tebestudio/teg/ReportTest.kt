@@ -43,6 +43,31 @@ class ReportTest {
         assertNull(all.average)
     }
 
+    @Test fun datesAndSafeMultiPageExport() = ledger { db ->
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val today = day.plusDays(2)
+        assertEquals(day,RangeKind.MONTH.range(day,today,today)!!.through)
+        assertEquals(day.minusDays(1),RangeKind.WEEK.range(day,today,today)!!.from)
+        assertEquals(day.withDayOfYear(1),RangeKind.YEAR.range(day,today,today)!!.from)
+        assertNull(RangeKind.CUSTOM.range(today,day,today))
+        db.cash(parent,db.read(),Kind.DEPOSIT,6000,"Test")
+        val rows = db.report(parent,null,ReportRange(day,day)).rows(context) +
+            List(70) { ReportRow(" =1+1","a,\"b\"") }
+        val stream = java.io.ByteArrayOutputStream()
+        rows.writeCsv(context,stream)
+        val csv = stream.toString("UTF-8")
+        assertTrue(csv.contains("60.00 PLN") && csv.contains("' =1+1") && csv.contains("a,\"\"b\"\""))
+        val file = java.io.File.createTempFile("report",".pdf",context.cacheDir)
+        try {
+            file.outputStream().use { rows.writePdf(context,it) }
+            val descriptor = android.os.ParcelFileDescriptor.open(file,android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+            android.graphics.pdf.PdfRenderer(descriptor).use { pdf ->
+                assertTrue(pdf.pageCount >= 3)
+                pdf.openPage(0).use { assertEquals(595,it.width) }
+            }
+        } finally { file.delete() }
+    }
+
     @Test fun twoReturnsOneRunAndNoReviewTime() = ledger { db ->
         var s = db.read()
         repeat(3) { n ->
