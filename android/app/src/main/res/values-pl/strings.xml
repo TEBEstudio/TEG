@@ -505,7 +505,7 @@
     <string name="b_points">%1$d pkt</string>
     <string name="b_free">Dostępne · %1$s</string>
     <string name="b_exchangeable">Do wymiany · %1$d</string>
-    <string name="b_ready">Do rozpatrzenia</string>
+
     <string name="b_open_queue">Otwórz kolejkę</string>
     <string name="b_end">Nie masz spraw do rozpatrzenia.</string>
     <string name="b_goal">%1$d%% celu</string>
@@ -537,4 +537,15 @@
     <string name="b_payee">Odbiorca · %1$s</string>
     <string name="b_shortfall">Sprawdź wielkość i wartość pakietu. Obie liczby muszą być dodatnie.</string>
     <string name="b_rate_hint">Podaj całe punkty i kwotę z maksymalnie dwoma miejscami po przecinku.</string>
+    <string name="b_person">Imię dziecka</string>
+    <string name="b_name_error">Wpisz nazwę o długości od 1 do 100 znaków.</string>
+    <string name="b_year_error">Podaj rok od 1000 do %1$d lub pozostaw puste pole.</string>
+    <string name="b_profile_error">Nie udało się zapisać profilu. Sprawdź pola i spróbuj ponownie.</string>
+    <string name="b_setup_error">Nie udało się utworzyć rodziny. Sprawdź dane i spróbuj ponownie.</string>
+    <string name="b_disable">Dezaktywować profil %1$s?</string>
+    <string name="b_disable_info">Dziecko straci dostęp do profilu. Historia zostanie zachowana. Oczekujące przelewy przychodzące zostaną anulowane.</string>
+    <string name="b_device_zone">Użyj strefy urządzenia</string>
+    <string name="b_goal_invalid">Podaj dodatnią kwotę z maksymalnie dwoma miejscami po przecinku.</string>
+    <string name="b_goal_action">Wpisz kwotę, a następnie wybierz, co chcesz z nią zrobić.</string>
+    <string name="b_bank_archive">Zamknięte wnioski</string>
 </resources>

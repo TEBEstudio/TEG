@@ -116,9 +116,16 @@ fun BankPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sav
 @Composable
 internal fun BankRequests(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: SaveAccount,
                           target: Long? = null) {
-    val bankRequests = s.requests.filter { !it.isLoan && (target == null || it.id == target) }
+    val bankRequests = remember(s.requests,target) {
+        s.requests.asReversed().filter { !it.isLoan && (target == null || it.id == target) }
+    }
+    val open = bankRequests.filter { it.open }
+    val closed = bankRequests.filterNot { it.open }
+    var limit by rememberSaveable { mutableIntStateOf(8) }
     if (bankRequests.isNotEmpty()) Text(stringResource(R.string.requests), style = MaterialTheme.typography.titleLarge)
-    for (request in bankRequests.asReversed()) key(request.id) {
+    for (request in open + closed.take(limit)) key(request.id) {
+        if (request.id == closed.firstOrNull()?.id)
+            Text(stringResource(R.string.b_bank_archive),style = MaterialTheme.typography.titleMedium)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(request.kind.label()), style = MaterialTheme.typography.titleMedium)
@@ -163,6 +170,7 @@ internal fun BankRequests(actor: DemoProfile, s: DemoAccounts, store: DemoStore,
             }
         }
     }
+    if (limit < closed.size) OutlinedButton(onClick = { limit += 16 }) { Text(stringResource(R.string.b_more)) }
 }
 
 @Composable

@@ -29,6 +29,10 @@ fun GoalsPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sa
             FilterChip(separate, { separate = !separate }, label = { Text(stringResource(R.string.set_aside)) })
             Text(stringResource(if (separate) R.string.separate_hint else R.string.info_hint))
             val amount = parseMoney(target, MAX_BALANCE)
+            if (name.isNotEmpty() && !validText(name,100))
+                Text(stringResource(R.string.b_name_error),color = MaterialTheme.colorScheme.error)
+            if (target.isNotEmpty() && amount == null)
+                Text(stringResource(R.string.b_goal_invalid),color = MaterialTheme.colorScheme.error)
             Row {
                 Button(enabled = validText(name, 100) && amount != null, onClick = {
                     update { store.createGoal(actor, s, name, requireNotNull(amount), separate) }
@@ -53,8 +57,11 @@ fun GoalsPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, update: Sa
                     Text(stringResource(R.string.goal_free, money(goal.free(s)), money(goal.allocated - goal.free(s))))
                     if (s.child.active && actor.childId != null) {
                         var input by rememberSaveable(s.revision) { mutableStateOf("") }
+                        Text(stringResource(R.string.b_goal_action),style = MaterialTheme.typography.bodyMedium)
                         NumericField(input, R.string.cash_amount, true, "goal_input") { input = it }
                         val amount = parseMoney(input) ?: 0L
+                        if (input.isNotEmpty() && amount <= 0)
+                            Text(stringResource(R.string.b_goal_invalid),color = MaterialTheme.colorScheme.error)
                         Button(enabled = amount in 1..s.available, onClick = {
                             update { store.allocate(actor, s, goal.id, amount) }
                         }) { Text(stringResource(R.string.allocate)) }

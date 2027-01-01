@@ -120,7 +120,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, demo: Boolean,
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (failed) AlertDialog(
                     onDismissRequest = { failed = false },
-                    text = { Text(stringResource(R.string.save_error)) },
+                    text = { Text(stringResource(if (page == Page.FAMILY) R.string.b_profile_error else R.string.save_error)) },
                     confirmButton = { TextButton(onClick = { failed = false }) { Text(stringResource(R.string.close)) } })
                 val role = when (actor) {
                     DemoProfile.PARENT -> settings.owner
@@ -262,7 +262,16 @@ private fun FamilyProfiles(roster: List<Child>, save: (Child) -> Unit, select: (
             Column(Modifier.padding(12.dp)) {
                 Button(onClick = { select(child.id) }) { Text(child.displayName()) }
                 ChildEditor(child,save)
-                TextButton(onClick = { save(child.copy(active = !child.active)) }) {
+                var confirm by remember { mutableStateOf(false) }
+                if (confirm) AlertDialog(
+                    onDismissRequest = { confirm = false },
+                    title = { Text(stringResource(R.string.b_disable,child.displayName().trim())) },
+                    text = { Text(stringResource(R.string.b_disable_info)) },
+                    confirmButton = { Button(onClick = { confirm = false; save(child.copy(active = false)) }) {
+                        Text(stringResource(R.string.deactivate))
+                    } },
+                    dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
+                TextButton(onClick = { if (child.active) confirm = true else save(child.copy(active = true)) }) {
                     Text(stringResource(if (child.active) R.string.deactivate else R.string.reactivate))
                 }
             }

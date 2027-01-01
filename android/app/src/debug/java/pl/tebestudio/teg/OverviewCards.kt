@@ -11,14 +11,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun Welcome(name: String, parent: Boolean) {
+    val pane = stringResource(if (parent) R.string.nav_dashboard else R.string.nav_daily)
     Text(stringResource(if (parent) R.string.b_greeting else R.string.b_welcome,name),
-        Modifier.semantics { heading() },style = MaterialTheme.typography.headlineSmall,fontWeight = FontWeight.Bold)
+        Modifier.semantics { heading(); paneTitle = pane },style = MaterialTheme.typography.headlineSmall,fontWeight = FontWeight.Bold)
 }
 
 @Composable
@@ -58,12 +60,12 @@ internal fun QueueSummary(board: FamilyOverview, queue: () -> Unit, review: (Rev
     }
     if (ready.isEmpty()) Text(stringResource(R.string.b_end))
     else {
-        Text(stringResource(R.string.nav_role,stringResource(R.string.b_ready),ready.size.toString()),
+        Text(stringResource(R.string.nav_role,stringResource(R.string.nav_review),ready.size.toString()),
             Modifier.semantics { heading() },style = MaterialTheme.typography.titleMedium)
         for (item in ready.take(2)) {
             val label = item.kind?.let { stringResource(it.label()) }
                 ?: item.task?.title(item.name) ?: item.name.ifEmpty { stringResource(item.type.label()) }
-            Entry(item.child.displayName(),item.amount?.let {
+            Entry(item.child.displayName().trim(),item.amount?.let {
                 stringResource(R.string.nav_role,label,money(it))
             } ?: stringResource(R.string.nav_role,stringResource(item.type.label()),label)) { review(item) }
         }
@@ -85,7 +87,8 @@ internal fun AccountTiles(s: DemoAccounts) {
                     color = bg,contentColor = ink,shape = MaterialTheme.shapes.large) {
                     Column(Modifier.padding(14.dp),verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically,horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(if (cash) Icons.Filled.ShoppingCart else Icons.Filled.Star,null,Modifier.size(20.dp))
+                            if (cash) Icon(painterResource(R.drawable.nav_wallet),null,Modifier.size(20.dp))
+                            else Icon(Icons.Filled.Star,null,Modifier.size(20.dp))
                             Text(stringResource(if (cash) R.string.b_money else R.string.rep_unit),
                                 style = MaterialTheme.typography.labelLarge)
                         }

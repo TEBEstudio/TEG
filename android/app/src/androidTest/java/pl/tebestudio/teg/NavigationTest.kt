@@ -127,6 +127,27 @@ class NavigationTest {
         find(context.getString(R.string.parent))
     }
 
+    @Test fun invalidYearAndDismissedDeactivationDoNotChangeProfiles() {
+        prepareFamily()
+        val activity = instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            tap(R.string.parent)
+            tap(R.string.nav_family)
+            tap(R.string.add_child)
+            fill("child_name_field","Sample")
+            fill("child_year_field","9999")
+            find(context.getString(R.string.b_year_error,java.time.Year.now().value),forward)
+            tap(R.string.cancel)
+            tap(R.string.deactivate)
+            find(context.getString(R.string.b_disable_info),forward)
+            tap(R.string.cancel)
+            DemoStore(context,name,false).use { db ->
+                assertTrue(db.children().map { it.name } == titles && db.children().all { it.active })
+            }
+        } finally { instrumentation.runOnMainSync { activity.finish() } }
+    }
+
     @Test fun directDepositCanBeDismissedAndNeedsReceipt() {
         prepareFamily()
         fun snapshot() = DemoStore(context,name,false).use { it.read(7) }

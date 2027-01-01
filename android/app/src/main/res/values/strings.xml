@@ -505,7 +505,7 @@
     <string name="b_points">%1$d pts</string>
     <string name="b_free">Available · %1$s</string>
     <string name="b_exchangeable">Available to exchange · %1$d</string>
-    <string name="b_ready">Ready for review</string>
+
     <string name="b_open_queue">Open queue</string>
     <string name="b_end">No requests are waiting for you.</string>
     <string name="b_goal">%1$d%% of target</string>
@@ -537,4 +537,15 @@
     <string name="b_payee">Recipient · %1$s</string>
     <string name="b_shortfall">Check the package size and value. Both must be positive.</string>
     <string name="b_rate_hint">Enter whole points and an amount with up to two decimal places.</string>
+    <string name="b_person">Child name</string>
+    <string name="b_name_error">Enter a name of 1–100 characters.</string>
+    <string name="b_year_error">Enter a year from 1000 to %1$d or leave this field empty.</string>
+    <string name="b_profile_error">Could not save this profile. Check the fields and try again.</string>
+    <string name="b_setup_error">Could not create the family. Check the details and try again.</string>
+    <string name="b_disable">Deactivate %1$s?</string>
+    <string name="b_disable_info">The child will no longer be able to open this profile. Its history will remain. Pending incoming transfers will be cancelled.</string>
+    <string name="b_device_zone">Use device time zone</string>
+    <string name="b_goal_invalid">Enter a positive amount with up to two decimal places.</string>
+    <string name="b_goal_action">Enter the amount, then choose what to do with it.</string>
+    <string name="b_bank_archive">Completed requests</string>
 </resources>

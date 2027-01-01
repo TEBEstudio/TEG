@@ -60,13 +60,17 @@ fun WorkPanel(actor: DemoProfile, s: DemoAccounts, store: DemoStore, zone: Strin
     var found = false
     if (section == 2 || !s.child.active) {
         if (s.work.runs.isEmpty()) Text(stringResource(R.string.work_empty))
+        var limit by rememberSaveable(term,s.revision) { mutableIntStateOf(20) }
+        var shown = 0
         for (run in s.work.runs.asReversed()) {
             if (run.task.title(run.title).contains(term,true) || run.description.contains(term,true) ||
                 run.steps.any { it.note.contains(term,true) }) {
                 found = true
+                if (++shown > limit) break
                 key(run.id) { WorkHistory(run, zone, actor, s, store, update) }
             }
         }
+        if (shown > limit) OutlinedButton(onClick = { limit += 20 }) { Text(stringResource(R.string.b_more)) }
         if (!found && s.work.runs.isNotEmpty()) Text(stringResource(R.string.nav_unavailable))
         return
     }

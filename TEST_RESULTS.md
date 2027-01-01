@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+- Kreator, profile i walidacja. Wyszukiwanie stref, podpowiedzi, ostrzeżenie przed dezaktywacją, stronicowanie historii wykonań i zamkniętych wniosków. ProfileTest, FamilySetupTest i cztery przepływy UI 7/7 PASS.
+
 - Raporty i historia. 22/22 JVM i 7/7 Android PASS. Wykres według dat efektywnych, tabela sald, grupowanie przelewów i korekt, test 5000 dni. Limit widocznych wierszy nie skraca eksportu.
 
 - FR-UI-25. Podsumowania decyzji i potwierdzanie przekazania gotówki. Początkowo 5/6 UI, następnie 2/2 PASS na API 36 z kontrolą alokacji, postępu 50%, wycofania przed wydaniem i bezpośredniej wpłaty. Pełna regresja przed spakowaniem.
