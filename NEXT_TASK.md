@@ -2,19 +2,15 @@
 
 C14. Wersja rodzic i dziecko z finansami. Wymiana, wpłata, wypłata i historia ostatnich 30 wniosków tych typów w projekcji. Rozliczenia i kursy sprawdza istniejąca domena. Kolejne próby trwałości i izolacji ekranu.
 
-C13. Jedna testowa APK family dla rodzica i dziecka. Działa warstwa Android z projektem testowym. Weryfikować trwałość po restarcie i działanie ekranów, rozszerzać dostęp do finansów bez przenoszenia decyzji na dziecko. Zachować izolację od 0.8.0.
+## C15 • checkpoint testów fizycznych
 
-C12. Projekcja danych wyłącznie jednego dziecka i kolejka działań zadaniowych w wariancie family. Potwierdzenie SQLite poza kopią zapasową. Do weryfikacji pełny przepływ na Androidzie.
+DEC-034, 038–041. Wykonaj git fetch i sprawdź HEAD gałęzi dev/functional-mvp, bez scalania z main. [Stan](IMPLEMENTATION_STATUS.md), [próby](TESTY_QR.md), [wyniki](TEST_RESULTS.md). TEG-0.9.0-dev-10-8C800873.apk poza Git na pulpicie. Osobna instalacja. Hasło zaszyfrowane w Windows. Jeden projekt Spark zatwierdzony tylko dla fikcyjnych danych, żadnych nowych zasobów ani billing.
 
-C11. Projekt testowy z Authentication, Firestore i regułami. Tylko jeden. Parametr tegSparkClient przyjmuje ścieżkę do lokalnego pliku z publicznym kluczem klienta, bez niego wyłącznie emulatory. Sesje urządzeń poza archiwum rodziny.
+1. Zmierzyć rzeczywisty czas parowania na telefonach i sprawdzić różne sieci, odłączenie, ponowienie po przerwaniu i dostęp rodzeństwa. Sprawdzić przebieg w aplikacji rodzica od formularza hasła po zakończenie udostępniania.
+2. Przed kolejnym wydaniem zmierzyć zużycie odczytów, ograniczyć odpytywanie i sprawdzić przerwanie synchronizacji przy niepewnym wyniku. Nie polegać na zegarze telefonu przy przyznawaniu dostępu.
+3. Dokończyć zakres ról, pozostałe działania dziecka, załączniki oraz pracę poza pierwszym planem. AR-09 wymaga rozwiązania automatycznej konfiguracji Authentication na bezpłatnym planie. Zgoda Google wyłącznie w kreatorze rodziny. Zmiany nawigacji po testach rodziny.
 
-C10. DEC-041. Jeden projekt Spark utworzony, rozliczenia wyłączone. Zintegrować wspólną aplikację, sesje i kolejkę z lokalną bazą. Nie traktować środowiska próbnego jako automatycznego zakładania niezależnych rodzin.
-
-Obowiązują DEC-034, DEC-038, DEC-039 i DEC-040. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
-
-## Stan
-
-DEC-040. Po 8fe0474 wznowiono QR-01–03 i MVP wielu użytkowników. Zachować bieżącą nawigację. Przed przekazaniem wymagane próby izolacji kont, trwałości połączeń, synchronizacji i dostępu na wszystkich urządzeniach. 0.8.0 pozostaje lokalnym punktem odniesienia.
+Do odtworzenia kompilacji internetowej w Gradle 8.10.2 przekaż właściwość tegSparkClient ze ścieżką do pliku android-client.txt poza Git. Bez niej family używa emulatorów. Testy Android family wymagają -PtegDeviceTests, testy Spark wymagają osobnego odizolowanego AVD z fikcyjną tożsamością. Nie przekazuj hasła w argumentach ani logach.
 
 ## Ostatni pakiet lokalny
 

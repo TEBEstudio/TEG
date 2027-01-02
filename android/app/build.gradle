@@ -35,6 +35,7 @@ android {
         }
     }
     sourceSets {
+        debug.res.srcDirs 'src/offline/res'
         debug.java.srcDirs 'src/sharedPairing/java', 'src/offline/java'
         family.java.srcDirs 'src/debug/java', 'src/sharedPairing/java', 'src/deviceShared/java', 'src/family/java'
         family.res.srcDirs 'src/debug/res', 'src/family/res'

@@ -107,8 +107,6 @@
     <string name="zone">Strefa rodziny (IANA)</string>
     <string name="confirm_zone">Potwierdź strefę i kontynuuj</string>
     <string name="family_currency">Waluta kont</string>
-    <string name="family_summary">%1$s · %2$s · symulacja lokalna</string>
-    <string name="local_notice">Używaj tylko fikcyjnych danych. Profile i czas są symulowane lokalnie. Brak parowania i synchronizacji.</string>
     <string name="first_child">Dodaj dziecko, aby otworzyć jego konta.</string>
     <string name="interest">Odsetki od oszczędności</string>
     <string name="current_apr">Oprocentowanie roczne: %1$s · %2$s</string>
@@ -439,7 +437,6 @@
     <string name="nav_bank">Bank</string>
     <string name="nav_more">Więcej</string>
     <string name="nav_back">Wstecz</string>
-    <string name="nav_local">Tryb lokalny · bez synchronizacji</string>
     <string name="nav_inbox">Powiadomienia · nieprzeczytane %1$d</string>
     <string name="nav_pick">Wybierz dziecko</string>
     <string name="nav_open">Otwórz profil</string>
@@ -467,7 +464,6 @@
     <string name="nav_help_bank">Dlaczego dostępne środki są niższe?</string>
     <string name="nav_help_hold">Oczekujące operacje i cele rezerwują część salda. Wypłata obciąża konto dopiero po wydaniu gotówki.</string>
     <string name="nav_help_sync">Gdzie są zapisane dane?</string>
-    <string name="nav_help_device">Ta instalacja testowa przechowuje dane lokalnie. Brak synchronizacji z innymi urządzeniami. Odinstalowanie usuwa rodzinę i kopie.</string>
     <string name="nav_appearance">Wygląd</string>
     <string name="nav_system">Systemowy</string>
     <string name="nav_light">Jasny</string>
@@ -493,7 +489,6 @@
     <string name="nav_finish">Zakończ</string>
     <string name="nav_profile_help">Ta beta symuluje profile na jednym urządzeniu. Używaj fikcyjnych nazw i kwot.</string>
     <string name="nav_unavailable">Brak wyników</string>
-    <string name="nav_offline">Lokalnie</string>
     <string name="nav_many">99+</string>
     <string name="direct_deposit">Zaksięguj wpłatę bezpośrednią</string>
     <string name="b_welcome">Cześć, %1$s!</string>

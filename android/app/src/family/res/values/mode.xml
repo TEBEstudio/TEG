@@ -1,0 +1,7 @@
+<resources>
+    <string name="family_summary">%1$s · %2$s · family test</string>
+    <string name="local_notice">Use fictional data only. Go to Family and Child devices to share a selected profile in the online test project.</string>
+    <string name="nav_local">Family test · QR</string>
+    <string name="nav_offline">QR test</string>
+    <string name="nav_help_device">The parent keeps family records locally and shares selected profiles online. Open the parent app to process requests. Stop sharing before uninstalling. Uninstalling removes the family and local backups.</string>
+</resources>

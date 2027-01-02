@@ -1,5 +1,12 @@
 # Wyniki lokalne
 
+## C15 • Android 36 i Spark
+
+1. Czysty start APK na AVD TEGQR9 pokazuje wybór założenia rodziny oraz skanera.
+2. DeviceRestartTest.connect i disconnect PASS. Między nimi restart całego AVD i weryfikacja drzewa dostępności w działającej aplikacji. Po starcie tylko profil RestartTest z zadaniami i środkami. Pierwsza asercja tekstowa mylnie dopasowała słowo parent w opisie synchronizacji. Sprawdzenie etykiet na tym samym zrzucie PASS. Po cofnięciu połączenia odmowa, skaner i ponowienie, bez sald, zadań i widoków rodzica.
+3. Podpis APK v2 PASS. Identyczne kopie w android/physical i folderze TEG - testy 0.9.0 QR na pulpicie. SHA-256 8C8008735A994227554601BF22EA92FE67132191A40D34050AE123D942542602. 26 JVM debug i 3 JVM pairing PASS.
+4. Próby fizyczne oraz pełna ścieżka z aparatem i panelem zaproszeń rodzica NOT RUN. Żadne dane rodzin z 0.8.0 nie trafiły do Spark.
+
 C14. Pakiet test-pairing.ps1 PASS z dodatkową grupą ograniczeń finansowych. Android API 36 DeviceFlowTest 2/2 PASS na Spark. Odtworzenie zaszyfrowanej sesji w nowym obiekcie, przyznanie 10 pkt przez rodzica, wymiana 3 pakietów po 2 pkt na 300 gr po zmianie kursu, odmowa zbyt wysokiej wypłaty, wpłata oczekująca, rezerwacja wypłaty i odłączenie. Niezależny odczyt potwierdził 3 wnioski w wyłączonym profilu testowym oraz brak rozliczeń.
 
 C13. Android API 36, TEGQR9, app-family 0.9.0-dev (10). DeviceFlowTest 2/2 PASS w tym Spark przez Internet, 9,388 s dla zestawu. Izolacja projekcji, QR w pamięci ZXing, anulowanie, zużycie, odmowa drugiemu UID, odnowienie tokenu, zadanie START i SUBMIT, brak wypłaty przed decyzją, ponowna synchronizacja i odłączenie. Nie jest to pomiar czasu parowania telefonów.

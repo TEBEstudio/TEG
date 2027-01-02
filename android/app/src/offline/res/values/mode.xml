@@ -1,0 +1,7 @@
+<resources>
+    <string name="family_summary">%1$s · %2$s · local simulation</string>
+    <string name="local_notice">Use fictional data only. Profiles and time are simulated locally. No device pairing or cloud sync.</string>
+    <string name="nav_local">Local mode · no sync</string>
+    <string name="nav_help_device">This test installation stores data locally. It does not synchronise with other devices. Uninstalling removes this family and its backups.</string>
+    <string name="nav_offline">Local</string>
+</resources>

@@ -1,5 +1,15 @@
 # Stan MVP
 
+## 0.9.0-dev (10) • próba Android i Spark
+
+[Instrukcja rodzinna](TESTY_QR.md). Oddzielna instalacja `pl.tebestudio.teg.familydev`, bez importowania rodziny z 0.8.0. Wyłącznie dane syntetyczne. Uwierzytelnienie testowego rodzica hasłem przed pierwszym zaproszeniem. Dziecko dołącza przez QR, bez wpisywania danych. Zaproszenie wygasa po 300 sekundach według usługi. Kod nie niesie uprawnień rodzica. Do 5 urządzeń na profil. Po odłączeniu odczyt i zapis są zabronione.
+
+Rodzic jest źródłem danych i wykonuje operacje domenowe w SQLite. Na pierwszym planie publikuje stan dziecka i obsługuje kolejkę. Dziecko widzi własne zadania, saldo, środki dostępne, cele i ostatnie 30 wniosków wymiany, wpłaty i wypłaty. Może rozpocząć, zgłosić z komentarzem i anulować zadanie oraz wysłać te trzy rodzaje wniosków. Jeden oczekujący komunikat na urządzenie. Nie ma możliwości zatwierdzenia ani bezpośredniej zmiany salda. Potwierdzenia urządzeń oraz sesje nie trafiają do kopii rodziny.
+
+Pozostają fizyczne próby aparatu i czasu, dostęp drugiego rodzica, pozostałe funkcje dziecka, załączniki, synchronizacja poza pierwszym planem i pomiar wykorzystania limitów. AR-09 otwarte. Włączenie logowania w projekcie próbnym wymagało autoryzowanego kroku w konsoli. Brak automatycznej obsługi osobnych projektów nowych rodzin. Bez GO-RELEASE.
+
+## Historia do 0.8.0
+
 DEC-040. Testowane funkcje 0.8.0 działają według właściciela. Wznowiono etap wielu użytkowników. Brak pełnego protokołu 20 prób.
 
 TEG 0.8.0-dev (9), lokalna beta rodzica do odbioru. [Instrukcja](TESTY_TELEFON.md) i [lista 20 scenariuszy](BETA_PARENT.md). Regresja 134/134 PASS (26 JVM, 108 Android API 36, w tym 17 NavigationTest i 10 ProfileRemovalTest). SQLite v24. Aktualizacja z 0.7.0 z istniejącą rodziną lokalną i starszą bazą demo PASS. Brak wejścia do demo. Przełączanie profili w rodzinie lokalnej zachowane. Usuwanie wyłącznie nieaktywnych profili bez historii wymaga potwierdzenia blokadą telefonu. Fizyczna próba 0.8.0 i odbiór właściciela NOT RUN. Lokalny pakiet poza Git `android/physical/TEG-0.8.0-dev-9-A255599A.apk`.

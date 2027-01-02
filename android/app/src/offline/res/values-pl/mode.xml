@@ -1,0 +1,7 @@
+<resources>
+    <string name="family_summary">%1$s · %2$s · symulacja lokalna</string>
+    <string name="local_notice">Używaj tylko fikcyjnych danych. Profile i czas są symulowane lokalnie. Brak parowania i synchronizacji.</string>
+    <string name="nav_local">Tryb lokalny · bez synchronizacji</string>
+    <string name="nav_help_device">Ta instalacja testowa przechowuje dane lokalnie. Brak synchronizacji z innymi urządzeniami. Odinstalowanie usuwa rodzinę i kopie.</string>
+    <string name="nav_offline">Lokalnie</string>
+</resources>

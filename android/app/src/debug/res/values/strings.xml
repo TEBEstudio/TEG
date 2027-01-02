@@ -107,8 +107,6 @@
     <string name="zone">Family time zone (IANA)</string>
     <string name="confirm_zone">Confirm time zone and continue</string>
     <string name="family_currency">Account currency</string>
-    <string name="family_summary">%1$s · %2$s · local simulation</string>
-    <string name="local_notice">Use fictional data only. Profiles and time are simulated locally. No device pairing or cloud sync.</string>
     <string name="first_child">Add a child to open their accounts.</string>
     <string name="interest">Savings interest</string>
     <string name="current_apr">Annual rate: %1$s · %2$s</string>
@@ -439,7 +437,6 @@
     <string name="nav_bank">Bank</string>
     <string name="nav_more">More</string>
     <string name="nav_back">Back</string>
-    <string name="nav_local">Local mode · no sync</string>
     <string name="nav_inbox">Notifications · unread %1$d</string>
     <string name="nav_pick">Choose a child</string>
     <string name="nav_open">Open profile</string>
@@ -467,7 +464,6 @@
     <string name="nav_help_bank">Why are available funds lower?</string>
     <string name="nav_help_hold">Pending operations and goal allocations reserve part of the balance. A cash withdrawal is posted only after handover.</string>
     <string name="nav_help_sync">Where are the data stored?</string>
-    <string name="nav_help_device">This test installation stores data locally. It does not synchronise with other devices. Uninstalling removes this family and its backups.</string>
     <string name="nav_appearance">Appearance</string>
     <string name="nav_system">System</string>
     <string name="nav_light">Light</string>
@@ -493,7 +489,6 @@
     <string name="nav_finish">Finish</string>
     <string name="nav_profile_help">This beta simulates profiles on one device. Use fictional names and amounts.</string>
     <string name="nav_unavailable">No results</string>
-    <string name="nav_offline">Local</string>
     <string name="nav_many">99+</string>
     <string name="direct_deposit">Record cash received directly</string>
     <string name="b_welcome">Hello, %1$s!</string>

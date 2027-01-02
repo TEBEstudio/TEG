@@ -22,6 +22,12 @@ import kotlinx.coroutines.isActive
 fun FamilyEntry() = PracticeTheme {
     val activity = LocalContext.current as ComponentActivity
     val model = remember(activity) { ViewModelProvider(activity)[DeviceModel::class.java] }
+    // Do not leave an invitation or a child's balances visible in recent apps.
+    DisposableEffect(activity) {
+        val secure = android.view.WindowManager.LayoutParams.FLAG_SECURE
+        activity.window.addFlags(secure)
+        onDispose { activity.window.clearFlags(secure) }
+    }
     LaunchedEffect(model) {
         activity.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (isActive) {
@@ -54,7 +60,7 @@ private fun DeviceHome(model: DeviceModel) {
             }
         }
         val view = model.view
-        if (view == null) {
+        if (view == null && (!model.childMode || model.error == R.string.device_denied)) {
             Text(stringResource(R.string.device_join), style = MaterialTheme.typography.titleLarge)
             ScanInvitation(!model.busy, { ChildInvitation.parse(it,PairingLab.PROJECT) != null }, model::join)
         }
