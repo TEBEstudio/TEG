@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C8 — czas usługi
+
+`pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk <JBR>` PASS po pozostawieniu Java 25 dla CLI Firebase. 26 JVM, 15 dotychczasowych grup i nowa kontrola czasu. Wymagany znacznik REQUEST_TIME, odrzucenie daty z klienta i zmiany czasu po zapisie. Po 300 sekundach od wystawienia reguła odmawia, anulowanie, zużycie, dwie równoczesne próby i wyłączenie konta objęte zestawem.
+
 2027-01-02 00:12 +01:00
 - Manifest zasobów marki: PASS
 - Klucze EN/PL (debug): PASS

@@ -21,7 +21,10 @@ await denied(owner,[issue(ticket(child,'6'))]);
 await denied(owner,[issue(ticket('absent','2'))]);
 await denied(owner,[issue(ticket(child,'1'),new Date(Date.now()-1000))]);
 await denied(owner,[issue({...invite,code:'1234'})]);
+await denied(owner,[issue(ticket(child,'1'),new Date(Date.now()+3600000))]);
 await ok(owner,[issue(invite)]);
+await denied(owner,[patch('invites/'+invite.code,{issuedAt:new Date(Date.now()+10000)})]);
+console.log('PASS only server-issued 300-second invites, no client extension');
 for (const path of ['invites', 'invites/'+invite.code, 'devices', profile, 'children', profile+'/slots']) {
   await status(a,path,403);
 }

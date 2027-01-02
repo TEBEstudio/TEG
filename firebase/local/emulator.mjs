@@ -48,11 +48,14 @@ export async function fixture() {
   return owner;
 }
 export async function expiredFixture(invitation) {
-  assert.equal(await commit({token:'owner'}, [issue(invitation, new Date(Date.now()-60000))]),200);
+  assert.equal(await commit({token:'owner'}, [issue(invitation, new Date(Date.now()-301000))]),200);
 }
 export const ticket = (child, slot) => ({child, slot, code:nonce()});
-export const issue = ({child,slot,code}, expiresAt = new Date(Date.now()+15*60000), generation = 0) =>
-  create('invites/'+code, {child,slot,status:'OPEN',expiresAt,generation});
+export const issue = ({child,slot,code}, issuedAt, generation = 0) => {
+  const write = create('invites/'+code, {child,slot,status:'OPEN',generation,...(issuedAt ? {issuedAt} : {})});
+  if (!issuedAt) write.updateTransforms = [{fieldPath:'issuedAt',setToServerValue:'REQUEST_TIME'}];
+  return write;
+};
 export const cancel = ({code}) => patch('invites/'+code,{status:'REVOKED'});
 export const claim = ({uid}, {child,slot,code}, name) => [
   patch('invites/'+code,{status:'USED',uid}),

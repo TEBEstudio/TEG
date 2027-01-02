@@ -96,10 +96,11 @@ internal object PairingLab {
         return Account(generation,slots)
     }
 
-    fun invite(session: Session, account: Account, invitation: ChildInvitation, until: Instant) {
+    fun invite(session: Session, account: Account, invitation: ChildInvitation) {
         commit(session,write("invites/${invitation.code}", fields(
             "status" to "OPEN", "child" to CHILD, "slot" to invitation.slot.toString(),
-            "generation" to account.generation, "expiresAt" to until)))
+            "generation" to account.generation)).put("updateTransforms", JSONArray().put(
+                JSONObject().put("fieldPath","issuedAt").put("setToServerValue","REQUEST_TIME"))))
     }
 
     fun cancel(session: Session, invitation: ChildInvitation) {

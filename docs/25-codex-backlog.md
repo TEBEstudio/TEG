@@ -9,6 +9,10 @@
 
 6. Po pełnych testach rodzinnych wrócić do sugestii nawigacji i czytelności.
 
+## Przygotowanie bazy rodziny — otwarte
+
+[Firebase Management API](https://firebase.google.com/docs/projects/api/workflow_set-up-and-manage-project) i [Cloud Resource Manager](https://docs.cloud.google.com/resource-manager/reference/rest/v3/projects/create) obsługują tworzenie projektu z uprawnieniami właściciela. [Zgoda Firebase](https://firebase.google.com/docs/projects/use-firebase-with-existing-cloud-project) jest jednorazowa dla konta Google. Rodzic wyraża ją osobiście. Zgoda na konto, automatyzacja OAuth, zatwierdzenie zakresów, przygotowanie reguł i [weryfikacja Spark](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) wymagają odrębnej próby. Bez połączenia z kontem rozliczeniowym. Brak uprawnień lub niepotwierdzony plan zatrzymuje uruchomienie usług. Bez wspólnej bazy zastępczej.
+
 ## Plan bazowy i zależności
 | ID | Zadanie | Wymagania | Obszar/pliki | Odbiór | Zależności |
 |---|---|---|---|---|---|

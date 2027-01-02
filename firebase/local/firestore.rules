@@ -54,10 +54,14 @@ service cloud.firestore {
       return !exists(device(uid)) && d.active == true && d.code == code
         && d.child == id && d.slot == n;
     }
+    function validInvite(data) {
+      return data.status == 'OPEN' && data.issuedAt is timestamp
+        && data.issuedAt <= request.time && request.time < data.issuedAt + duration.value(300,'s');
+    }
     function consumed(code, uid, id, n) {
       let before = get(invite(code)).data;
       let after = getAfter(invite(code)).data;
-      return before.status == 'OPEN' && before.expiresAt > request.time
+      return validInvite(before)
         && before.generation == get(profile(id)).data.get('generation',0)
         && before.child == id && before.slot == n && after.status == 'USED' && after.uid == uid;
     }
@@ -66,18 +70,17 @@ service cloud.firestore {
     }
     match /invites/{code} {
       allow create: if owner() && codeOk(code)
-        && request.resource.data.keys().hasOnly(['child','slot','status','expiresAt','generation'])
+        && request.resource.data.keys().hasOnly(['child','slot','status','issuedAt','generation'])
         && request.resource.data.status == 'OPEN' && activeChild(request.resource.data.child)
         && request.resource.data.generation is int
         && request.resource.data.generation == get(profile(request.resource.data.child)).data.get('generation',0)
         && slotOk(request.resource.data.slot)
         && !exists(slot(request.resource.data.child,request.resource.data.slot))
-        && request.resource.data.expiresAt is timestamp
-        && request.resource.data.expiresAt > request.time;
+        && request.resource.data.issuedAt == request.time;
       allow update: if resource.data.status == 'OPEN' && (
         (owner() && request.resource.data.status == 'REVOKED'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))
-        || (anonymous() && resource.data.expiresAt > request.time
+        || (anonymous() && validInvite(resource.data)
           && request.resource.data.status == 'USED' && request.resource.data.uid == request.auth.uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','uid'])
           && linked(request.auth.uid, code, resource.data.child, resource.data.slot)

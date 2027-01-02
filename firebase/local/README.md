@@ -24,7 +24,7 @@ Skrypt wymaga projektu demonstracyjnego i emulatorów pod konkretnymi adresami p
 
 ## Model próbny
 
-- Jedna baza dla jednej rodziny. Właściciel testowy zapisuje profil dziecka i jednorazowe zaproszenie z losowym kodem 128-bitowym, identyfikatorem profilu, miejscem 1–5 i terminem ważności (domyślnie 15 minut).
+- Jedna baza dla jednej rodziny. Właściciel testowy zapisuje profil dziecka i jednorazowe zaproszenie z losowym kodem 128-bitowym, identyfikatorem profilu, miejscem 1–5 i terminem ważności (300 sekund od czasu nadanego przez usługę, DEC-038).
 - Anonimowy UID z Auth zgłasza nazwę dziecka. Jeden zapis atomowy zmienia zaproszenie z OPEN na USED, tworzy powiązanie UID i zajmuje miejsce. Rola dziecka wynika ze ścieżki. Żadna z trzech zmian nie może dojść do skutku samodzielnie.
 - Weryfikacja dostępu wymaga aktywnego profilu, aktywnego urządzenia i zgodnego UID w zajętym miejscu. Właściciel atomowo zwalnia miejsce i dezaktywuje powiązanie. Ponowne połączenie wymaga nowego UID i zaproszenia. Historia odłączonego urządzenia pozostaje. Odłączenie nie usuwa danych z pamięci telefonu.
 - Po utracie odpowiedzi klient testowy zgłasza PENDING. Potwierdzenie wymaga odczytu własnej aktywnej sesji z tym samym profilem, miejscem, nazwą i kodem. Nie zapisywać kodów ani tokenów w raportach.

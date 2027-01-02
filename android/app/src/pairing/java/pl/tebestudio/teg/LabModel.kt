@@ -87,7 +87,7 @@ internal class LabModel : ViewModel() {
         val code = ChildInvitation.issue(PairingLab.PROJECT,PairingLab.CHILD,slot)
         val user = requireNotNull(session)
         val until = java.time.Instant.now().plusSeconds(5 * 60L)
-        withContext(Dispatchers.IO) { PairingLab.invite(user,state,code,until) }
+        withContext(Dispatchers.IO) { PairingLab.invite(user,state,code) }
         validUntil = until
         invitation = code
     }
