@@ -1,5 +1,7 @@
 # Stan MVP
 
+Pakiet do prób fizycznych 0.9.0-dev (10) gotowy na pulpicie. Checkpoint aplikacji f618391. 29 JVM, 108 Android lokalnie i 4 Android family PASS. Odbiór fizyczny i GO-RELEASE pozostają otwarte.
+
 ## 0.9.0-dev (10) • próba Android i Spark
 
 [Instrukcja rodzinna](TESTY_QR.md). Oddzielna instalacja `pl.tebestudio.teg.familydev`, bez importowania rodziny z 0.8.0. Wyłącznie dane syntetyczne. Uwierzytelnienie testowego rodzica hasłem przed pierwszym zaproszeniem. Dziecko dołącza przez QR, bez wpisywania danych. Zaproszenie wygasa po 300 sekundach według usługi. Kod nie niesie uprawnień rodzica. Do 5 urządzeń na profil. Po odłączeniu odczyt i zapis są zabronione.
