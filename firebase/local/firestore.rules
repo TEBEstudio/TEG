@@ -36,6 +36,27 @@ service cloud.firestore {
         && !existsAfter(slot(id,'1')) && !existsAfter(slot(id,'2'))
         && !existsAfter(slot(id,'3')) && !existsAfter(slot(id,'4')) && !existsAfter(slot(id,'5'));
     }
+    // One family in this project. A child only gets its own projection below.
+    match /family/current {
+      function valid(d) {
+        return d.keys().hasOnly(['uid','id','schema','revision','digest','links','tables','updated'])
+          && d.uid == request.auth.uid && codeOk(d.id) && d.schema == 24
+          && d.revision is int && d.digest is string && d.digest.matches('^[a-f0-9]{64}$')
+          && d.links is list && d.links.size() <= 10
+          && d.tables is map && d.tables.family is list && d.tables.family.size() == 1
+          && d.tables.children is list && d.tables.children.size() <= 10
+          && d.tables.events is list && d.updated == request.time;
+      }
+      function advances(d, old) {
+        return d.uid == old.uid && d.id == old.id && d.schema == old.schema
+          && d.revision == old.revision + 1 && d.digest != old.digest
+          && d.tables.events.size() >= old.tables.events.size()
+          && (old.tables.events.size() == 0 || d.tables.events[0:old.tables.events.size()] == old.tables.events);
+      }
+      allow get: if owner() && (resource == null || resource.data.uid == request.auth.uid);
+      allow create: if owner() && valid(request.resource.data) && request.resource.data.revision == 1;
+      allow update: if owner() && valid(request.resource.data) && advances(request.resource.data,resource.data);
+    }
     match /children/{id} {
       allow get: if owner() || (anonymous() && canRead(id, get(device(request.auth.uid)).data));
       allow create: if owner() && idOk(id)

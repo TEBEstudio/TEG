@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+C16. test-pairing.ps1 PASS po poprawieniu błędu składni w pierwszej wersji reguł. Rodzina wyłącznie w family/current. Zakaz odczytu przez dziecko i innego właściciela, zmiany UUID, cofnięcia lub przeskoku wersji, usunięcia i zmiany istniejących wpisów księgi.
+
 ## C15 • koniec regresji
 
 Debug Android 36 na izolowanym TEGQR9 108/108 PASS w 91,275 s po rozdzieleniu zasobów offline i family. W tym 17 NavigationTest i 10 ProfileRemovalTest. Łącznie 29 testów JVM, 108 Android debug i 4 Android family w dwóch seriach, bez doliczania powtórzeń. Dodatkowo pakiet lokalnych emulatorów Firebase PASS. Testy family użyły jednego testowego projektu Spark, czas całej serii testów nie jest pomiarem parowania telefonów.
