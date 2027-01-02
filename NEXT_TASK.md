@@ -1,16 +1,12 @@
 # Kontynuacja GO-DEV
 
-C19. Przejście przez interfejs kreatora oraz pobranie danych, zmian i konfliktów na emulatorach PASS. Wdrożono reguły Spark dla family/current, nie wprowadzono przykładowej rodziny do projektu. Przygotować APK 0.10.
+## C20 • 0.10.0-dev (11)
 
-C18. Kreator internetowy i jawne podłączenie rodziny z 0.9 gotowe do prób integracyjnych. Zweryfikować nową wersję przed wydaniem APK.
+[Instrukcja 0.10](TESTY_QR.md). APK TEG-0.10.0-dev-11-30259487.apk w folderze TEG - testy 0.10.0 na pulpicie oraz w android/physical poza Git. Zgodny pakiet i certyfikat 0.9. Używać wyłącznie fikcyjnych danych.
 
-C17. Dane family/current w jednym projekcie, próba Android z emulatorami PASS. Następny krok to podłączenie kreatora.
+Stan aplikacji w 55aa829. Sprawdź HEAD i zdalne dev/functional-mvp, bez scalania z main. Odczyt rodziny z użyciem hasła testowego rodzica w istniejącym projekcie. Test utworzenia rodziny wykonany na emulatorach, rzeczywistego rekordu rodziny na Spark nie zajmowano. Odbiór według TESTY_QR.md. Sprawdzić telefony oraz ponowienie po przerwaniu połączenia. Bez nowego projektu i bez rozliczeń. Docelowo rozwiązać AR-09, walidację operacji finansowych, rozmiar danych, konflikty i pozostałe role. Zachować DEC-038–041.
 
-C16. Automatyczne utworzenie danych jednej rodziny w kreatorze w zatwierdzonym projekcie. Testy reguł PASS. AR-09, tworzenie nowych projektów i rozliczenia poza zakresem próby.
-
-Aplikacja f618391. Końcowa regresja 29 JVM, 108 Android debug i 4 Android family PASS. Stan pracy na dev/functional-mvp wskazuje HEAD. Następna weryfikacja według TESTY_QR.md.
-
-C14. Wersja rodzic i dziecko z finansami. Wymiana, wpłata, wypłata i historia ostatnich 30 wniosków tych typów w projekcji. Rozliczenia i kursy sprawdza istniejąca domena. Kolejne próby trwałości i izolacji ekranu.
+## Historia
 
 ## C15 • checkpoint testów fizycznych
 

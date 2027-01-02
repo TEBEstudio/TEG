@@ -1,5 +1,7 @@
 # Backlog dla Codexa (P)
 
+C19. Utworzenie wspólnego stanu i odczyt danych rodziny w przygotowanym środowisku testowym PASS na emulatorach. Do wykonania próba telefonów, scenariusz aktualizacji 0.9, bezpieczne rozstrzyganie konfliktów i walidacja operacji w usłudze. Automatyzacja własnego projektu rodziny AR-09 nadal otwarta. Bez wspólnego projektu produkcyjnego dla różnych rodzin.
+
 C15. Weryfikacja restartu i odłączenia Android–Spark PASS. Pakiet [prób rodzinnych](../TESTY_QR.md) gotowy. Testy na fizycznych telefonach, pomiar czasu i AR-09 pozostają otwarte. Pozostałe moduły dziecka i drugi rodzic na kolejnym urządzeniu według NEXT_TASK.md.
 
 C13, DEC-041. QR-01–03 częściowo wdrożone w family. Wspólny pakiet i pierwsza próba Android–Spark z fikcyjnym rodzicem i dzieckiem. Pozostają testy aparatów, czasu, restartów, limitów i pełnego zakresu ról. AR-09 otwarte. Jednorazowe uruchomienie Authentication w konsoli dotyczy tylko autoryzowanego projektu testowego.

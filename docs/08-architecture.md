@@ -1,4 +1,12 @@
 # Architektura TEG — decyzja po ankiecie nr 5
+
+## C16–C19 • wariant próbny współdzielonych danych
+
+P. DEC-041 zezwala na jeden wcześniej przygotowany projekt Spark. Kreator zapisuje pojedynczy rekord family/current z mapami nazwanych pól wierszy i listą powiązań. Weryfikuje tożsamość rodzica, zapisuje przy warunku nieistnienia dokumentu i otwiera bazę po odczycie zwrotnym. Dotychczasowa rodzina lokalna 0.9 wymaga jawnego podłączenia. Nie zastępuje innej rodziny. Zasady dostępu uniemożliwiają podmianę rodziny, zmianę wcześniejszych zdarzeń i nadpisanie nowszej rewizji. Urządzenia dziecka pozostają przy ograniczonych widokach i kolejce. Potwierdzenie komendy zmieniającej dane, widok dziecka oraz zmianę danych rodziny można zapisać jednym zatwierdzeniem Firestore.
+
+Na pierwszym planie klient sprawdza metadane. Nowszy stan pobiera wyłącznie przy niezmienionej lokalnej wersji, z kontrolą sumy, rodziny i transakcją SQLite. Przy równoczesnych zmianach lub lokalnych zdjęciach wymagających zachowania zatrzymuje zastępowanie danych. W teście używać jednego aktywnego rodzica. Ograniczenia próby obejmują jeden dokument, maksymalnie 750 000 bajtów reprezentacji zapisu, lokalną obsługę decyzji przed synchronizacją, brak automatycznego rozwiązywania konfliktów. Pełne AR-11 wymaga serwerowej walidacji operacji finansowych i potwierdzania krytycznych zmian online.
+
+AR-09 pozostaje otwarte. [Publiczna metoda inicjalizacji Auth](https://docs.cloud.google.com/identity-platform/docs/reference/rest/v2/projects.identityPlatform/initializeAuth) wymaga rozliczeń. [Bezpłatna pula Firestore](https://firebase.google.com/docs/firestore/pricing) obejmuje jedną bazę na projekt. Wersja 0.10 nie uruchamia tej metody, nie włącza rozliczeń i nie tworzy kolejnych projektów.
 Status: 54 decyzje U z 2026-12-28. P = szczegóły projektowe do zatwierdzenia/prototypu. Firestore warunkowy; brak implementacji. Niniejsza wersja zastępuje wcześniejsze rozważania P2P, wspólnego pliku i nieustalonego frameworka; historia w Git.
 ## Wymagania U
 | ID | Decyzja |

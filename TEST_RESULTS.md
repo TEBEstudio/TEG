@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C20 • kandydat 0.10.0-dev (11)
+
+Regresja 108/108 Android debug na API 36 PASS (151,845 s), 26 JVM debug i 3 JVM pairing PASS. Dwa nowe testy Android family z lokalnymi usługami opisano w C19. Testy reguł w pakiecie test-pairing.ps1 PASS. APK internetowa ma zgodny identyfikator i podpis 0.9. SHA-256 30259487CA93D738873B564C2619AD1A5517ACFBAE74651D4F8A7B6A6135EFC7. Aktualizacja z 0.9 na 0.10 na TEGDB16 PASS. Oba uruchomienia pokazały tę samą fikcyjną rodzinę i dziecko. Test lokalnej rodziny na AVD, bez publikowania jej w chmurze. Fizyczna próba przez Internet od formularza do dostępu na telefonie dziecka NOT RUN. Nie utworzono dodatkowego projektu ani danych rodziny na Spark.
+
 C19. CloudFamilyTest rozszerzony o kolejne pobrania celu i zdarzenia z zachowaniem historii oraz konflikt dwóch zmian PASS (9,79 s). CloudWizardTest po zamknięciu komunikatu systemowego AVD o braku odpowiedzi interfejsu PASS (12,385 s). Pierwsza próba zatrzymała się na zasłoniętym ekranie. Android API 36 + emulatory Auth i Firestore. Test używa ekranu logowania, formularza i zatwierdzenia, potem wywołuje model rodzica i klienta dziecka. Dziecko rozpoczyna zadanie, dane rodziny i powiązanie zgodne z urządzeniem. Próby na Spark bez zapisu rodziny. Odczyt rodzica 404 (pusto), z maską pól 404, bez tożsamości 403. Weryfikacja braku rozliczeń i wdrożenie reguł PASS.
 
 C18. assembleFamily i assembleFamilyAndroidTest w konfiguracji emulatora 0.10.0 (11) PASS. Weryfikacja Spark i wyłączonych rozliczeń PASS. Nie zajęto pustego miejsca na rodzinę testową.

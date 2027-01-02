@@ -1,12 +1,15 @@
-# TEG 0.9.0-dev (10) • próba rodzica i dziecka
+# TEG 0.10.0-dev (11) • próba rodzica i dziecka
 
-Wyłącznie fikcyjne dane. Jeden projekt Spark i jeden główny rodzic testowy. Nie udostępniaj APK, hasła ani kodów QR publicznie. Użyj tego samego pliku APK na obu telefonach z Androidem 10 lub nowszym. Ikona **TEG 0.9 TEST**. Możesz zachować lokalną wersję 0.8.0. Jej rodzina i dane nie przechodzą do testu.
+Wyłącznie fikcyjne dane. Jeden projekt Spark i jeden główny rodzic testowy. Nie udostępniaj APK, hasła ani kodów QR publicznie. Użyj tego samego pliku APK na obu telefonach z Androidem 10 lub nowszym. Ikona **TEG 0.10 TEST**. Możesz zachować lokalną wersję 0.8.0. Jej rodzina i dane nie przechodzą do testu.
 
 ## Przygotowanie rodzica
 
-1. Na telefonie rodzica wybierz **Załóż rodzinę testową**. Podaj fikcyjne nazwy, dodaj dwoje dzieci, np. A i B. Ustaw kurs wymiany i dodaj proste zadanie bez wymaganego zdjęcia.
-2. W sekcji **Rodzina** znajdź kartę A i wybierz **Urządzenia dziecka**. W pierwszej próbie potrzebne jest hasło testowego rodzica. To osobne hasło dla jednego projektu próbnego. Nie wpisuj hasła Google.
-3. Hasło jest zaszyfrowane na komputerze właściciela konta Windows. Przed próbą możesz je wyświetlić w prywatnym oknie PowerShell na tym komputerze. Zamknij okno po przepisaniu hasła. Nie wysyłaj go na telefon dziecka.
+Zainstaluj tę samą wersję 0.10 na obu telefonach. Jeśli masz 0.9, wybierz aktualizację bez odinstalowywania. Nie kasuj danych.
+
+1. Na czystej instalacji wybierz **Załóż lub otwórz rodzinę** i wpisz hasło testowego rodzica. Wybierz **Sprawdź rodzinę**. Jeżeli baza jest pusta, uzupełnij formularz i zatwierdź. Po udanym zapisie aplikacja odczyta rodzinę z serwera. Jeśli rodzina już istnieje, wybierz **Otwórz istniejącą rodzinę** na pustej instalacji założyciela. To odzyskanie danych tego samego rodzica, bez tworzenia drugiej roli. Podczas testu używaj jednego aktywnego telefonu założyciela.
+2. Jeśli masz lokalną rodzinę w 0.9, wejdź jako rodzic na ekran główny lub w **Rodzina**. Wybierz **Połącz tę rodzinę** tylko dla fikcyjnych danych. Do projektu trafią dane i historia bez zdjęć. W razie wykrycia innej rodziny aplikacja zatrzyma zapis. Nie zastępuj ani nie usuwaj istniejących danych.
+3. Dodaj dwoje fikcyjnych dzieci A i B, kurs oraz zadanie bez wymaganego zdjęcia. Wybierz **Synchronizuj teraz** i sprawdź czas ostatniej kontroli. W sekcji **Rodzina** znajdź kartę A i wybierz **Urządzenia dziecka**.
+4. Użyj hasła testowego rodzica z próby 0.9. Nie wpisuj hasła Google. Hasło jest zaszyfrowane na komputerze właściciela konta Windows. Przed próbą możesz je wyświetlić w prywatnym oknie PowerShell na tym komputerze. Zamknij okno po przepisaniu hasła. Nie wysyłaj go na telefon dziecka.
 
 ```powershell
 (Import-Clixml -LiteralPath "$env:LOCALAPPDATA\TEG-QR-Dev\owner.xml").GetNetworkCredential().Password
@@ -29,6 +32,6 @@ Ten etap przygotowania konta dotyczy wersji testowej. Parowanie odbywa się mię
 
 Podczas testów pozostaw aplikacje otwarte. Odświeżanie działa na pierwszym planie, zwykle co 18 s, oraz na żądanie. Po zamknięciu aplikacji rodzica dziecko może wysłać jedno zgłoszenie do kolejki. Dalsza obsługa czeka na ponowne otwarcie aplikacji rodzica. Wynik może wymagać dwóch cykli. Przy równoczesnych zmianach nieaktualny wniosek może zostać odrzucony. Sprawdź stan przed ponowieniem.
 
-Księga i pełna historia pozostają na telefonie rodzica. Dziecko ma własne zadania, saldo, środki dostępne, cele i 30 ostatnich wniosków wymiany, wpłaty i wypłaty. Drugi rodzic na osobnym urządzeniu, przesyłanie zdjęć, pełny zakres pozostałych modułów i ciągła praca w tle nie są objęte tym pakietem. Odłączenie odbiera dostęp przy następnym sprawdzeniu. Nie usuwa wpisów z księgi ani komentarzy.
+Wspólna baza powstaje w przygotowanym projekcie Spark. Rodzic przechowuje także lokalne dane. Po zmianach sprawdź wynik synchronizacji. Ostatnie sprawdzenie nie potwierdza późniejszych operacji. Po utracie sieci nie odinstalowuj aplikacji. Jeśli dwie instalacje zmieniły ten sam stan, synchronizacja zatrzyma się, pozostawiając obie wersje do rozstrzygnięcia. Test ma limit rozmiaru pojedynczego zapisu danych rodziny 750 000 bajtów. W razie przekroczenia zobaczysz komunikat. Zdjęcia i lokalne kopie nie są przesyłane. Dziecko ma własne zadania, saldo, środki dostępne, cele i 30 ostatnich wniosków wymiany, wpłaty i wypłaty. Drugi rodzic na osobnym urządzeniu, przesyłanie zdjęć, pełny zakres pozostałych modułów i ciągła praca w tle nie są objęte tym pakietem. Odłączenie odbiera dostęp przy następnym sprawdzeniu. Nie usuwa wpisów z księgi ani komentarzy.
 
 W zgłoszeniu podaj model, Android, rolę, krok, oczekiwany i rzeczywisty wynik. Nie załączaj kodów QR, hasła ani danych osób.

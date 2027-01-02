@@ -1,5 +1,15 @@
 # Stan MVP
 
+## 0.10.0-dev (11) • wspólne dane jednej rodziny próbnej
+
+[Instrukcja 0.10](TESTY_QR.md). APK TEG-0.10.0-dev-11-30259487.apk w folderze TEG - testy 0.10.0 na pulpicie oraz w android/physical poza Git. Zgodny pakiet i certyfikat 0.9. Używać wyłącznie fikcyjnych danych.
+
+Po uwierzytelnieniu testowego założyciela kreator sprawdza istniejącą rodzinę, zakłada dane w pustym projekcie i otwiera je po zwrotnym odczycie. W przypadku aktualizacji rodzic jawnie podłącza istniejącą rodzinę lokalną. Działa pobranie danych na pustej instalacji założyciela. Przy braku lokalnych zmian aplikacja pobiera nowszy stan. Przy konflikcie pozostawia obie wersje i zatrzymuje synchronizację. Zachowane granice dostępu dziecka. Zdjęcia, sekrety i lokalne kopie nie są przesyłane.
+
+Próba nie tworzy nowego projektu ani nowej fizycznej instancji Firestore. Używa przygotowanego zgodnie z DEC-041 jednego projektu Spark. Wersja testowa ma ograniczony rozmiar danych, obsługuje jednego aktywnego założyciela i wymaga otwartej aplikacji do obsługi zgłoszeń. AR-09 i docelowa walidacja operacji finansowych przez usługę pozostają otwarte. Brak GO-RELEASE.
+
+## Historia poprzednich prób
+
 Pakiet do prób fizycznych 0.9.0-dev (10) gotowy na pulpicie. Checkpoint aplikacji f618391. 29 JVM, 108 Android lokalnie i 4 Android family PASS. Odbiór fizyczny i GO-RELEASE pozostają otwarte.
 
 ## 0.9.0-dev (10) • próba Android i Spark
