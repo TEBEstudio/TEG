@@ -112,6 +112,41 @@ service cloud.firestore {
       allow delete: if owner() && get(device(resource.data.uid)).data.active == true
         && getAfter(device(resource.data.uid)).data.active == false;
     }
+    // Parent owns the projection. No client can read an unfiltered family document.
+    function member(id, uid) {
+      return anonymous() && request.auth.uid == uid && canRead(id, get(device(uid)).data);
+    }
+    function projection(id) {
+      return /databases/$(database)/documents/children/$(id)/view/current;
+    }
+    match /children/{id}/view/current {
+      allow get: if owner() || member(id, request.auth.uid);
+      allow create, update: if owner() && activeChild(id)
+        && request.resource.data.keys().hasOnly(['stamp','body'])
+        && codeOk(request.resource.data.stamp) && request.resource.data.body is string
+        && request.resource.data.body.size() <= 150000;
+    }
+    // A single outstanding command per device. The owner performs the domain operation
+    // using the current SQLite state. Child devices never post money, rewards or decisions.
+    function proposed(id, uid) {
+      let d = request.resource.data;
+      return member(id, uid) && d.keys().hasOnly(['nonce','stamp','action','task','note','status'])
+        && codeOk(d.nonce) && d.status == 'PENDING'
+        && d.stamp == get(projection(id)).data.stamp
+        && d.action in ['START','SUBMIT','WITHDRAW']
+        && d.task is string && d.task.size() > 0 && d.task.size() <= 100
+        && d.note is string && d.note.size() <= 1000 && (d.action == 'SUBMIT' || d.note == '');
+    }
+    match /children/{id}/commands/{uid} {
+      allow get: if owner() || member(id, uid);
+      allow create: if proposed(id, uid);
+      allow update: if resource.data.status != 'PENDING' && proposed(id, uid)
+        && request.resource.data.nonce != resource.data.nonce;
+      allow update: if owner() && resource.data.status == 'PENDING'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['APPLIED','REFUSED'];
+      allow delete: if owner() && !getAfter(device(uid)).data.active;
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }

@@ -23,7 +23,7 @@ android {
     }
     sourceSets {
         debug.java.srcDir 'src/sharedPairing/java'
-        pairing.java.srcDir 'src/sharedPairing/java'
+        pairing.java.srcDirs 'src/sharedPairing/java', 'src/deviceShared/java'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

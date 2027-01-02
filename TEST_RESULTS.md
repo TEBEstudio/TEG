@@ -1,5 +1,9 @@
 # Wyniki lokalne
 
+## C9 — dostęp do danych i kolejka urządzeń
+
+`test-pairing.ps1` PASS. Dodatkowe 3 grupy emulatorów Auth/Firestore. Dostęp dwóch urządzeń tego samego dziecka, izolacja rodzeństwa, zakaz zapisu salda i nagrody przez dziecko, wyłącznie własne polecenie, odmowa drugiego oczekującego zapisu, ponowienia i nieaktualnego widoku. Odłączenie jednego urządzenia nie blokuje drugiego. Wyłączenie dziecka odbiera dostęp obu.
+
 ## C8 — czas usługi
 
 `pwsh -NoProfile -File scripts/test-pairing.ps1 -Jdk <JBR>` PASS po pozostawieniu Java 25 dla CLI Firebase. 26 JVM, 15 dotychczasowych grup i nowa kontrola czasu. Wymagany znacznik REQUEST_TIME, odrzucenie daty z klienta i zmiany czasu po zapisie. Po 300 sekundach od wystawienia reguła odmawia, anulowanie, zużycie, dwie równoczesne próby i wyłączenie konta objęte zestawem.
