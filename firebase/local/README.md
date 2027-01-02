@@ -1,6 +1,6 @@
 # Etap C — lokalne testy parowania dziecka
 
-Propozycja techniczna dla FR-FAM-13/14/17/19/21 i AR-14/17/18. Wykorzystuje wcześniejsze próby P0-02 i P0-03. Katalog służy wyłącznie do testów lokalnych. Nie wdrażać tych reguł do działającej rodziny.
+Propozycja techniczna dla FR-FAM-13/14/17/19/21 i AR-14/17/18. Wykorzystuje wcześniejsze próby P0-02 i P0-03. Skrypty testowe łączą się z emulatorami. Reguły są także używane w jednym projekcie testowym DEC-041. Nie wdrażać tych reguł do działającej rodziny.
 
 Osobny wariant Android C6 korzysta z tych usług przez adb reverse. Zobacz [próbę na dwóch telefonach](../../TESTY_USB.md). Wariant pairing ma uprawnienie INTERNET i łączy się z usługami lokalnymi. Do powtórzenia testu UI służy `scripts/start-pairing.ps1 -EmulatorTest` na uruchomionych AVD TEGC6Owner i TEGC6Child.
 
@@ -38,3 +38,14 @@ Wariant roboczy `TEG1.<projekt>.<profil>.<miejsce>.<kod>` służy do wpisania lu
 ## Granice dowodu
 
 Właściciel testowy jest przygotowany z góry. Otwarte pozostają bezpieczne utworzenie projektu i właściciela, osobne sesje dorosłych, ograniczanie prób, ochrona lokalnego cache, faktyczny skaner QR i próba na dwóch fizycznych telefonach. Emulator nie potwierdza G02 ani G14. Brak kont chmurowych, wdrożenia i zmian uprawnień sieciowych lokalnej bety.
+
+## Baza rodziny 0.10
+
+Na pustym AVD TEGDB16 (emulator-5564) z zainstalowanymi APK family i familyAndroidTest skompilowanymi z -PtegDeviceTests, bez tegSparkClient, wykonaj w tym katalogu
+
+```powershell
+firebase.cmd emulators:exec --project demo-teg-stage-c --only auth,firestore 'node android-family.mjs'
+firebase.cmd emulators:exec --project demo-teg-stage-c --only auth,firestore 'node android-family.mjs wizard'
+```
+
+Pierwszy scenariusz używa dwóch baz w pamięci, drugi zapisuje fikcyjną rodzinę w pustej instalacji. Każdy uruchamia nową parę emulatorów usług. Stałe identyfikatory AVD i projektu zabezpieczają przed wykonaniem na telefonie.

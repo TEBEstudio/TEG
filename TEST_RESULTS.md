@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+C19. CloudFamilyTest rozszerzony o kolejne pobrania celu i zdarzenia z zachowaniem historii oraz konflikt dwóch zmian PASS (9,79 s). CloudWizardTest po zamknięciu komunikatu systemowego AVD o braku odpowiedzi interfejsu PASS (12,385 s). Pierwsza próba zatrzymała się na zasłoniętym ekranie. Android API 36 + emulatory Auth i Firestore. Test używa ekranu logowania, formularza i zatwierdzenia, potem wywołuje model rodzica i klienta dziecka. Dziecko rozpoczyna zadanie, dane rodziny i powiązanie zgodne z urządzeniem. Próby na Spark bez zapisu rodziny. Odczyt rodzica 404 (pusto), z maską pól 404, bez tożsamości 403. Weryfikacja braku rozliczeń i wdrożenie reguł PASS.
+
 C18. assembleFamily i assembleFamilyAndroidTest w konfiguracji emulatora 0.10.0 (11) PASS. Weryfikacja Spark i wyłączonych rozliczeń PASS. Nie zajęto pustego miejsca na rodzinę testową.
 
 C17. CloudFamilyTest na TEGDB16 z emulatorami Auth i Firestore PASS. Utworzenie z potwierdzeniem odczytu, ponowne otwarcie w pustej bazie, identyczność danych łącznie z komentarzem i 5 pkt, odmowa drugiego utworzenia i zapisu ze starej rewizji, izolacja od dziecka. W pierwszej próbie adapter ADB zatrzymał się na dodatkowym znaku CR, poprawiono odczyt nazwy AVD.

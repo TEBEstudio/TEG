@@ -16,7 +16,7 @@ try {
   for (const port of ['18080','19099']) adb(['reverse','tcp:'+port,'tcp:'+port]);
   adb(['shell','run-as',pkg,'mkdir','-p','files']);
   adb(['shell','-T','run-as',pkg,'sh','-c',"'cat > files/emulator-owner'"],password);
-  const output = adb(['shell','am','instrument','-w','-e','class','pl.tebestudio.teg.CloudFamilyTest',
+  const output = adb(['shell','am','instrument','-w','-e','class',process.argv[2] === 'wizard' ? 'pl.tebestudio.teg.CloudWizardTest' : 'pl.tebestudio.teg.CloudFamilyTest',
     pkg+'.test/androidx.test.runner.AndroidJUnitRunner']);
   console.log(output);
   assert.match(output,/OK \(1 test\)/);

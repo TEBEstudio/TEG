@@ -153,7 +153,7 @@ internal class CloudFamily(private val context: Context, private val store: Demo
 
     // The local checkpoint advances only after acknowledgement. On a lost response compare
     // both the pending digest and the previous revision before accepting another write.
-    fun publish(session: Session, links: Set<String>, vararg together: JSONObject) {
+    fun publish(session: Session, links: Set<String>, vararg together: JSONObject, device: DeviceSession? = null) {
         val id = family
         if (connected && prefs.getString("family",null) != id) throw DifferentFamily()
         val data = store.archiveData(DemoProfile.PARENT)
@@ -161,11 +161,28 @@ internal class CloudFamily(private val context: Context, private val store: Demo
         val prior = prefs.getString("digest",null)
         val pending = prefs.getString("pending",null)
         val last = prefs.getInt("revision",0)
-        if (prior == hash && pending == null && together.isEmpty()) return
         val remote = PairingLab.document(session,PATH + "?mask.fieldPaths=id&mask.fieldPaths=digest&mask.fieldPaths=revision")
         if (remote != null && remote.field("id") != id) throw DifferentFamily()
         val version = remote?.getJSONObject("revision")?.getInt("integerValue") ?: 0
         val seen = remote?.field("digest")
+        if (seen == hash && version == last && prior == hash && pending == null && together.isEmpty()) return
+        if (device != null && together.isEmpty() && version > last && seen != hash && prior == hash && pending == null) {
+            val doc = requireNotNull(existing(session))
+            if (doc.field("uid") != session.uid || doc.field("id") != id) throw DifferentFamily()
+            val (bytes,newLinks) = FamilyRows(store).decode(doc)
+            val remoteHash = fingerprint(bytes,newLinks)
+            val remoteRevision = doc.getJSONObject("revision").getInt("integerValue")
+            require(doc.field("digest") == remoteHash && remoteRevision >= version)
+            try {
+                store.transaction { db ->
+                    store.installRecords(DemoProfile.PARENT,bytes,db.archivePolicy().family,data)
+                    require(newLinks.all { link -> store.children().any { it.active && it.id == link.localId() } })
+                }
+            } catch (_: IllegalArgumentException) { throw FamilyConflict() }
+            device.replaceLinks(newLinks)
+            confirmed(id,remoteHash,remoteRevision)
+            return
+        }
         if (seen == hash) {
             confirmed(id,hash,version)
             if (together.isNotEmpty()) PairingLab.commit(session,*together)

@@ -82,10 +82,20 @@ internal fun DemoStore.archiveData(actor: DemoProfile): ByteArray {
     }
 }
 
-internal fun DemoStore.restoreData(actor: DemoProfile, data: ByteArray, family: String) {
+internal fun DemoStore.restoreData(actor: DemoProfile, data: ByteArray, family: String) =
+    installRecords(actor,data,family,null)
+
+// For an online refresh the caller must supply the exact last acknowledged local state.
+// Check it again inside the write transaction, retaining the existing ledger rows.
+internal fun DemoStore.installRecords(actor: DemoProfile, data: ByteArray, family: String, expected: ByteArray?) {
     require(actor == DemoProfile.PARENT && data.size <= MAX_BYTES)
     transaction { db ->
-        require(db.settings() == null && children().isEmpty())
+        if (expected == null) require(db.settings() == null && children().isEmpty())
+        else {
+            require(db.archivePolicy().family == family && db.snapshot().contentEquals(expected))
+            require(db.rawQuery("SELECT 1 FROM work_photos WHERE jpeg IS NOT NULL OR submission IS NULL LIMIT 1",null)
+                .use { !it.moveToFirst() })
+        }
         val sourceSchema = JsonReader(data.inputStream().reader(Charsets.UTF_8)).use { json ->
             json.beginObject()
             require(json.nextName() == "format" && json.nextInt() == FORMAT)
@@ -98,7 +108,10 @@ internal fun DemoStore.restoreData(actor: DemoProfile, data: ByteArray, family: 
             for (table in db.archiveTables(schema)) {
                 require(json.nextName() == table)
                 val columns = db.columns(table)
-                db.delete(table, null, null)
+                var keep = 0
+                if (table == "events" && expected != null) {
+                    keep = db.rawQuery("SELECT count(*) FROM events",null).use { it.moveToFirst(); it.getInt(0) }
+                } else db.delete(table, null, null)
                 val sql = "INSERT INTO $table(${columns.joinToString()}) VALUES(${columns.joinToString { "?" }})"
                 db.compileStatement(sql).use { stmt ->
                     json.beginArray()
@@ -111,7 +124,7 @@ internal fun DemoStore.restoreData(actor: DemoProfile, data: ByteArray, family: 
                             else -> error("type")
                         }
                         json.endArray()
-                        stmt.executeInsert()
+                        if (keep > 0) keep-- else stmt.executeInsert()
                     }
                     json.endArray()
                 }

@@ -129,7 +129,7 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
             val session = device.active()
             if (device.isChild) view = childView(session,device.child)
             else {
-                if (cloud.connected) cloud.publish(session,device.links)
+                if (cloud.connected) cloud.publish(session,device.links,device = device)
                 refreshCode(session)
                 var failed = false
                 for (id in device.links) {

@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+C19. Przejście przez interfejs kreatora oraz pobranie danych, zmian i konfliktów na emulatorach PASS. Wdrożono reguły Spark dla family/current, nie wprowadzono przykładowej rodziny do projektu. Przygotować APK 0.10.
+
 C18. Kreator internetowy i jawne podłączenie rodziny z 0.9 gotowe do prób integracyjnych. Zweryfikować nową wersję przed wydaniem APK.
 
 C17. Dane family/current w jednym projekcie, próba Android z emulatorami PASS. Następny krok to podłączenie kreatora.

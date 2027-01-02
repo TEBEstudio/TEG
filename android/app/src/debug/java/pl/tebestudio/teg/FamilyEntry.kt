@@ -44,7 +44,7 @@ internal fun LocalWorkspace(store: DemoStore) {
 
 @Composable
 private fun FamilyHome(store: DemoStore, settings: FamilySettings) {
-    var roster by remember(store) { mutableStateOf(store.children()) }
+    var roster by remember(store,DeviceRevision.current) { mutableStateOf(store.children()) }
     var owner by rememberSaveable { mutableStateOf(roster.isEmpty()) }
     var reviewer by rememberSaveable { mutableStateOf(false) }
     var login by rememberSaveable { mutableStateOf<Long?>(null) }
