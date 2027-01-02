@@ -1,5 +1,9 @@
 # AGENTS.md — instrukcje dla Codexa i współpracowników
 
+## DEC-041 — zgoda Google i test Spark (U, 2027-01-02)
+
+Zgoda w oficjalnym interfejsie Google dopuszczona wyłącznie podczas zakładania rodziny, bez ręcznego konfigurowania projektu przez rodzinę. Parowanie dziecka wyłącznie QR. Właściciel zezwolił na jeden izolowany projekt testowy Firebase Spark na swoim koncie, tylko fikcyjne dane, bez rozliczeń. Brak zgody na kolejne projekty, Blaze lub rzeczywiste dane.
+
 ## DEC-040 — kontynuacja MVP wielu użytkowników (U, 2027-01-02)
 
 Właściciel potwierdził poprawne działanie przetestowanych funkcji 0.8.0 i polecił kontynuację prac nad wieloma użytkownikami. Warunek wznowienia integracji z DEC-038 spełniony. Nie oznacza to udokumentowania 20/20 prób ani GO-RELEASE. Sugestie dotyczące nawigacji i czytelności rozpatrzyć po sprawdzeniu wszystkich funkcji, w tym parowania oraz dostępu na wszystkich urządzeniach rodziny. Zachować DEC-039, odrębną bazę rodziny, 0 zł i ograniczenia GO-DEV.

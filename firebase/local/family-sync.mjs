@@ -47,3 +47,14 @@ assert.equal((await read(two,view(child))).status,200);
 await ok(parent,patch(profile(child),{active:false}));
 assert.equal((await read(two,view(child))).status,403);
 console.log('PASS stale state, replay, revocation and disabled profile');
+
+const qr = ticket(other,'3'), client = await identity();
+const invitation = issue(qr);
+invitation.update.fields.qrOnly={booleanValue:true};
+await ok(parent,invitation);
+const writes = claim(client,qr,other);
+await deny(client,...writes);
+delete writes[1].update.fields.name;
+await ok(client,...writes);
+assert.equal((await read(client,profile(other))).status,200);
+console.log('PASS QR-only device linked without disclosing or typing a name');

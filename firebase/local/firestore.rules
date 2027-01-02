@@ -70,12 +70,13 @@ service cloud.firestore {
     }
     match /invites/{code} {
       allow create: if owner() && codeOk(code)
-        && request.resource.data.keys().hasOnly(['child','slot','status','issuedAt','generation'])
+        && request.resource.data.keys().hasOnly(['child','slot','status','issuedAt','generation','qrOnly'])
         && request.resource.data.status == 'OPEN' && activeChild(request.resource.data.child)
         && request.resource.data.generation is int
         && request.resource.data.generation == get(profile(request.resource.data.child)).data.get('generation',0)
         && slotOk(request.resource.data.slot)
         && !exists(slot(request.resource.data.child,request.resource.data.slot))
+        && request.resource.data.get('qrOnly', false) is bool
         && request.resource.data.issuedAt == request.time;
       allow update: if resource.data.status == 'OPEN' && (
         (owner() && request.resource.data.status == 'REVOKED'
@@ -90,7 +91,8 @@ service cloud.firestore {
     function newDevice(d, uid) {
       return d.keys().hasOnly(['child','slot','code','name','active']) && d.active == true
         && codeOk(d.code) && slotOk(d.slot) && activeChild(d.child)
-        && d.name == get(profile(d.child)).data.name
+        && (get(invite(d.code)).data.get('qrOnly', false)
+          ? !('name' in d) : d.name == get(profile(d.child)).data.name)
         && consumed(d.code,uid,d.child,d.slot) && occupied(d.child,d.slot,uid);
     }
     match /devices/{uid} {

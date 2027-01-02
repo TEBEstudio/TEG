@@ -14,6 +14,12 @@ android {
         versionName '0.8.0-dev'
     }
     buildTypes {
+        family {
+            initWith debug
+            applicationIdSuffix '.familydev'
+            versionNameSuffix '-multi'
+            matchingFallbacks = ['debug']
+        }
         pairing {
             initWith debug
             applicationIdSuffix '.pairing'
@@ -22,7 +28,9 @@ android {
         }
     }
     sourceSets {
-        debug.java.srcDir 'src/sharedPairing/java'
+        debug.java.srcDirs 'src/sharedPairing/java', 'src/offline/java'
+        family.java.srcDirs 'src/debug/java', 'src/sharedPairing/java', 'src/deviceShared/java', 'src/family/java'
+        family.res.srcDirs 'src/debug/res', 'src/family/res'
         pairing.java.srcDirs 'src/sharedPairing/java', 'src/deviceShared/java'
     }
     compileOptions {
@@ -35,6 +43,9 @@ android {
         buildConfig true
     }
     composeOptions { kotlinCompilerExtensionVersion '1.5.15' }
+}
+configurations {
+    familyImplementation.extendsFrom(debugImplementation, pairingImplementation)
 }
 dependencies {
     pairingImplementation 'com.google.zxing:core:3.5.3'

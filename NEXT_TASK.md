@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+C10. DEC-041. Jeden projekt Spark utworzony, rozliczenia wyłączone. Zintegrować wspólną aplikację, sesje i kolejkę z lokalną bazą. Nie traktować środowiska próbnego jako automatycznego zakładania niezależnych rodzin.
+
 Obowiązują DEC-034, DEC-038, DEC-039 i DEC-040. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
 
 ## Stan

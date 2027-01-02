@@ -47,7 +47,7 @@ internal fun InvitationImage(invitation: ChildInvitation) {
 }
 
 @Composable
-internal fun ScanInvitation(enabled: Boolean, onRead: (String) -> Unit) {
+internal fun ScanInvitation(enabled: Boolean, accepts: (String) -> Boolean = { InvitationQr.parse(it) != null }, onRead: (String) -> Unit) {
     val context = LocalContext.current
     var scanning by remember { mutableStateOf(false) }
     var error by remember { mutableIntStateOf(0) }
@@ -71,7 +71,7 @@ internal fun ScanInvitation(enabled: Boolean, onRead: (String) -> Unit) {
                     scanning = false
                     when {
                         result == null -> error = R.string.qr_unavailable
-                        InvitationQr.parse(result) == null -> error = R.string.qr_invalid
+                        !accepts(result) -> error = R.string.qr_invalid
                         else -> onRead(result)
                     }
                 }

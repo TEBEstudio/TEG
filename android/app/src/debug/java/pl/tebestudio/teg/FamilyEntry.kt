@@ -18,8 +18,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.*
 
+internal val DeviceActions = staticCompositionLocalOf<@Composable (Child) -> Unit> { {} }
+internal val DeviceRevision = compositionLocalOf { 0 }
+
 @Composable
-fun FamilyEntry() = PracticeTheme {
+internal fun LocalFamilyEntry() = PracticeTheme {
     val context = LocalContext.current
     val store = remember(context) { DemoStore(context) }
     DisposableEffect(store) { onDispose { store.close() } }
@@ -69,6 +72,7 @@ private fun FamilyHome(store: DemoStore, settings: FamilySettings) {
 @Composable
 private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoProfile,
                       roster: List<Child>, refresh: () -> Unit, exit: () -> Unit) {
+    val synced = DeviceRevision.current
     val parent = actor == DemoProfile.PARENT
     val reviewer = actor == DemoProfile.SECOND
     var page by rememberSaveable { mutableStateOf(when {
@@ -85,7 +89,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoPro
     var refreshCount by remember { mutableIntStateOf(0) }
     val id = actor.childId ?: selected
     val calendar = remember(store,page,refreshCount) { requireNotNull(store.calendar()) }
-    val bell = remember(store,page,refreshCount,roster) { mutableIntStateOf(
+    val bell = remember(store,page,refreshCount,roster,synced) { mutableIntStateOf(
         if (reviewer) 0 else store.inbox(actor).items.count { !it.read }) }
     // A tab can be tapped before the profile selection has recomposed the screen.
     fun open(value: Page, who: Long? = actor.childId ?: selected) {
@@ -149,7 +153,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoPro
                         }
                         page == Page.REPORT && !reviewer -> ReportPanel(actor,id,store,month)
                         parent && (page == Page.HOME || page == Page.QUEUE || id == null) -> {
-                            val board = remember(roster,refreshCount) { store.overview(actor) }
+                            val board = remember(roster,refreshCount,synced) { store.overview(actor) }
                             if (page == Page.QUEUE) filters.SaveableStateProvider("queue") {
                                 FamilyReviews(board) {
                                     target = it.id
@@ -182,7 +186,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoPro
                             }
                         }
                         id != null -> {
-                            var account by remember(store,id) { mutableStateOf(store.read(id)) }
+                            var account by remember(store,id,synced) { mutableStateOf(store.read(id)) }
                             val state = account
                             fun update(write: () -> DemoAccounts) {
                                 try {
@@ -260,6 +264,7 @@ private fun FamilyProfiles(store: DemoStore, roster: List<Child>, refresh: () ->
             Column(Modifier.padding(12.dp)) {
                 Button(onClick = { select(child.id) }) { Text(child.displayName()) }
                 ChildEditor(child,save)
+                DeviceActions.current(child)
                 var confirm by remember { mutableStateOf(false) }
                 if (confirm) AlertDialog(
                     onDismissRequest = { confirm = false },

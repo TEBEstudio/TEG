@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+C10. Kompilacja assembleDebug, assembleFamily i testPairingUnitTest PASS. Pakiet test-pairing.ps1 PASS, 26 testów JVM i 20 grup emulatorów. Nowy tryb zaproszenia QR nie wymaga wpisywania imienia. Brak odbioru na urządzeniach.
+
 ## C9 — dostęp do danych i kolejka urządzeń
 
 `test-pairing.ps1` PASS. Dodatkowe 3 grupy emulatorów Auth/Firestore. Dostęp dwóch urządzeń tego samego dziecka, izolacja rodzeństwa, zakaz zapisu salda i nagrody przez dziecko, wyłącznie własne polecenie, odmowa drugiego oczekującego zapisu, ponowienia i nieaktualnego widoku. Odłączenie jednego urządzenia nie blokuje drugiego. Wyłączenie dziecka odbiera dostęp obu.

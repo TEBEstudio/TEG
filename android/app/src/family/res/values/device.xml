@@ -1,0 +1,12 @@
+<resources>
+    <string name="lab_back">Back</string>
+    <string name="qr_image">Single-use QR code for Alfa</string>
+    <string name="qr_scan">Scan QR code</string>
+    <string name="qr_permission">Camera permission denied. Enter the code manually or allow access in app settings.</string>
+    <string name="qr_unavailable">Camera unavailable. Enter the code manually.</string>
+    <string name="qr_invalid">Wrong QR code for this test. Scan the code on the parent screen.</string>
+    <string name="qr_aim">Fit the entire parent QR code in the frame</string>
+    <string name="qr_scanned">Code scanned. Tap Connect to verify the invitation.</string>
+    <string name="qr_until">Valid until %1$s</string>
+    <string name="qr_expired">Invitation timed out. Refresh the list or revoke this code.</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="lab_back">Wróć</string>
+    <string name="qr_image">Jednorazowy kod QR dla profilu Alfa</string>
+    <string name="qr_scan">Zeskanuj kod QR</string>
+    <string name="qr_permission">Brak zgody na aparat. Wpisz kod ręcznie lub zezwól na dostęp w ustawieniach aplikacji.</string>
+    <string name="qr_unavailable">Aparat niedostępny. Wpisz kod ręcznie.</string>
+    <string name="qr_invalid">To nie jest zaproszenie do tej próby. Zeskanuj kod z ekranu rodzica.</string>
+    <string name="qr_aim">Skieruj aparat na cały kod QR rodzica</string>
+    <string name="qr_scanned">Odczytano kod. Wybierz „Połącz”, aby sprawdzić zaproszenie.</string>
+    <string name="qr_until">Ważne do %1$s</string>
+    <string name="qr_expired">Upłynął czas zaproszenia. Odśwież listę lub unieważnij kod.</string>
+</resources>
