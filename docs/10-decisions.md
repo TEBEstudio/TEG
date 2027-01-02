@@ -1,5 +1,9 @@
 # Rejestr decyzji
 
+### Doprecyzowanie DEC-041 (U, 2027-01-02)
+
+Wyjątek dla jednego projektu testowego. Właściciel zatwierdził Get started w konsoli Authentication, logowanie anonimowe oraz e-mail i hasło, rejestrację klienta Android z publicznym kluczem klienta, Firestore Standard w Warszawie z regułami dostępu, fikcyjne konta, lokalny DPAPI dla hasła testowego rodzica i testy internetowe. Bez rozliczeń. Nie rozszerzać na inne rodziny.
+
 ## DEC-041 — zgoda Google i test Spark (U, 2027-01-02)
 
 Zgoda w oficjalnym interfejsie Google dopuszczona wyłącznie podczas zakładania rodziny, bez ręcznego konfigurowania projektu przez rodzinę. Parowanie dziecka wyłącznie QR. Właściciel zezwolił na jeden izolowany projekt testowy Firebase Spark na swoim koncie, tylko fikcyjne dane, bez rozliczeń. Brak zgody na kolejne projekty, Blaze lub rzeczywiste dane.

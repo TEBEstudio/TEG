@@ -12,7 +12,7 @@ internal data class BackupInfo(val time: Long, val bytes: Long)
 internal data class RestoredChild(val id: Long, val points: Long, val minor: Long, val pending: Int)
 internal data class BackupStatus(val copies: List<BackupInfo>, val created: Boolean, val overLimit: Boolean)
 
-private fun deviceKey(alias: String, create: Boolean): SecretKey {
+internal fun deviceKey(alias: String, create: Boolean): SecretKey {
     val provider = "AndroidKeyStore"
     val store = KeyStore.getInstance(provider).apply { load(null) }
     (store.getKey(alias, null) as? SecretKey)?.let { return it }

@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application' version '8.7.3'
     id 'org.jetbrains.kotlin.android' version '1.9.25'
 }
+def clientFile = providers.gradleProperty("tegSparkClient").orNull
+def clientKey = clientFile ? file(clientFile).getText('UTF-8').trim() : ''
+if (clientFile && !(clientKey ==~ /AIza[A-Za-z0-9_-]{35}/)) throw new GradleException("Invalid test client")
 android {
     namespace 'pl.tebestudio.teg'
     compileSdk 35
@@ -17,12 +20,15 @@ android {
         family {
             initWith debug
             applicationIdSuffix '.familydev'
+            buildConfigField 'String', 'TEG_CLIENT', groovy.json.JsonOutput.toJson(clientKey)
+            resValue 'string', 'device_app_name', 'TEG 0.9 TEST'
             versionNameSuffix '-multi'
             matchingFallbacks = ['debug']
         }
         pairing {
             initWith debug
             applicationIdSuffix '.pairing'
+            buildConfigField 'String', 'TEG_CLIENT', '""'
             versionNameSuffix '-C7'
             matchingFallbacks = ['debug']
         }
@@ -43,6 +49,14 @@ android {
         buildConfig true
     }
     composeOptions { kotlinCompilerExtensionVersion '1.5.15' }
+}
+android.applicationVariants.all { variant ->
+    if (variant.buildType.name == 'family') {
+        variant.outputs.all {
+            versionCodeOverride = 10
+            versionNameOverride = clientFile ? '0.9.0-dev' : '0.9.0-emulator'
+        }
+    }
 }
 configurations {
     familyImplementation.extendsFrom(debugImplementation, pairingImplementation)

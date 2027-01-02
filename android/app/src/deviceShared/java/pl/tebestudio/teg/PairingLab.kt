@@ -10,11 +10,14 @@ import java.time.Instant
 
 // Test transport only. No project, hostname or credential is taken from a scanned URI.
 internal object PairingLab {
-    const val PROJECT = "demo-teg-stage-c"
+    private val internet = BuildConfig.TEG_CLIENT.isNotEmpty()
+    val PROJECT = if (internet) "teg-dev-qr-7f2c91" else "demo-teg-stage-c"
+    private val key = BuildConfig.TEG_CLIENT.ifEmpty { "demo-key" }
+    private val authRoot = if (internet) "https://" else "http://127.0.0.1:19099/"
     const val CHILD = "lab-alfa"
-    private const val ROOT = "projects/$PROJECT/databases/(default)/documents"
-    private const val DB = "http://127.0.0.1:18080/v1/$ROOT"
-    private const val AUTH = "http://127.0.0.1:19099/identitytoolkit.googleapis.com/v1/accounts:"
+    private val ROOT = "projects/$PROJECT/databases/(default)/documents"
+    private val DB = if (internet) "https://firestore.googleapis.com/v1/$ROOT" else "http://127.0.0.1:18080/v1/$ROOT"
+    private val AUTH = "${authRoot}identitytoolkit.googleapis.com/v1/accounts:"
     private val id = Regex("[a-zA-Z0-9_-]{1,128}")
 
     class Session(val uid: String, val token: String, val refresh: String)
@@ -22,7 +25,7 @@ internal object PairingLab {
     class Slot(val number: Int, val uid: String, val code: String)
     class Account(val generation: Int, val slots: List<Slot>)
 
-    private fun request(url: String, session: Session? = null, data: JSONObject? = null): JSONObject {
+    private fun request(url: String, session: Session? = null, data: JSONObject? = null, form: String? = null): JSONObject {
         val conn = URL(url).openConnection(Proxy.NO_PROXY) as HttpURLConnection
         try {
             conn.instanceFollowRedirects = false
@@ -30,11 +33,11 @@ internal object PairingLab {
             conn.connectTimeout = 5000
             conn.readTimeout = 10000
             if (session != null) conn.setRequestProperty("Authorization","Bearer ${session.token}")
-            if (data != null) {
+            if (data != null || form != null) {
                 conn.requestMethod = "POST"
                 conn.doOutput = true
-                conn.setRequestProperty("Content-Type","application/json")
-                conn.outputStream.use { it.write(data.toString().toByteArray()) }
+                conn.setRequestProperty("Content-Type",if (form == null) "application/json" else "application/x-www-form-urlencoded")
+                conn.outputStream.use { it.write((form ?: data.toString()).toByteArray()) }
             }
             when (conn.responseCode) {
                 200 -> return JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
@@ -47,7 +50,7 @@ internal object PairingLab {
     }
 
     private fun auth(action: String, data: JSONObject): Session {
-        val r = request("$AUTH$action?key=demo-key",data = data.put("returnSecureToken",true))
+        val r = request("$AUTH$action?key=$key",data = data.put("returnSecureToken",true))
         val uid = r.getString("localId")
         if (!id.matches(uid)) throw Denied()
         return Session(uid,r.getString("idToken"),r.getString("refreshToken"))
@@ -57,8 +60,8 @@ internal object PairingLab {
         .put("email","owner@example.invalid").put("password",password))
 
     fun renew(uid: String, refresh: String): Session {
-        val r = request("http://127.0.0.1:19099/securetoken.googleapis.com/v1/token?key=demo-key",
-            data = JSONObject().put("grant_type","refresh_token").put("refresh_token",refresh))
+        val r = request("${authRoot}securetoken.googleapis.com/v1/token?key=$key",
+            form = "grant_type=refresh_token&refresh_token=" + java.net.URLEncoder.encode(refresh,"UTF-8"))
         if (r.getString("user_id") != uid || !id.matches(uid)) throw Denied()
         return Session(uid,r.getString("id_token"),r.getString("refresh_token"))
     }
