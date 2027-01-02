@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+C18. Kreator internetowy i jawne podłączenie rodziny z 0.9 gotowe do prób integracyjnych. Zweryfikować nową wersję przed wydaniem APK.
+
 C17. Dane family/current w jednym projekcie, próba Android z emulatorami PASS. Następny krok to podłączenie kreatora.
 
 C16. Automatyczne utworzenie danych jednej rodziny w kreatorze w zatwierdzonym projekcie. Testy reguł PASS. AR-09, tworzenie nowych projektów i rozliczenia poza zakresem próby.

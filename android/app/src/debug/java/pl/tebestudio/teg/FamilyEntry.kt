@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.*
 
 internal val DeviceActions = staticCompositionLocalOf<@Composable (Child) -> Boolean> { { true } }
+internal val FamilyConnection = staticCompositionLocalOf<@Composable () -> Unit> { {} }
 internal val DeviceRevision = compositionLocalOf { 0 }
 
 @Composable
@@ -132,6 +133,7 @@ private fun Workspace(store: DemoStore, settings: FamilySettings, actor: DemoPro
                     else -> stringResource(R.string.child)
                 }
                 Text(stringResource(R.string.nav_role,settings.name,role),style = MaterialTheme.typography.labelLarge)
+                if (parent && (page == Page.FAMILY || page == Page.HOME)) FamilyConnection.current()
                 if (parent) key(roster.map { it.id }) { BackupPanel(store,page == Page.MORE) }
                 // A review changes target. The queue must keep the same saveable state keys on return.
                 key(page,id,month) {

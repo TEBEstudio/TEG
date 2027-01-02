@@ -8,8 +8,8 @@
     <string name="qr_aim">Fit the entire QR code in the frame</string>
     <string name="device_denied">Access denied. Check the invitation or test password.</string>
     <string name="device_error">Could not confirm sync. Check your connection and try again.</string>
-    <string name="device_warning">TEG 0.9 • Internet test with fictional data only. Keep the parent app open for sync.</string>
-    <string name="device_parent">Set up a test family</string>
+    <string name="device_warning">TEG 0.10 • Internet test with fictional data only. Keep the parent app open for sync.</string>
+    <string name="device_parent">Create or open a family</string>
     <string name="device_join">Join as a child</string>
     <string name="device_panel">Child devices</string>
     <string name="device_password">Parent test password</string>
@@ -32,4 +32,16 @@
     <string name="device_goals">Savings goals</string>
     <string name="device_progress">%1$s of %2$s</string>
     <string name="device_linked">Sharing is on. Disconnect devices and end sharing before deactivation.</string>
+    <string name="cloud_heading">Shared family data</string>
+    <string name="cloud_check">Check family</string>
+    <string name="cloud_found">An existing family was found. Load its current records and device links on this empty installation. Use one owner phone at a time.</string>
+    <string name="cloud_open">Open existing family</string>
+    <string name="cloud_create">Create shared family</string>
+    <string name="cloud_explain">Enter the test owner password. When you confirm the form, TEG will create the family data in the test project. Children join by QR only.</string>
+    <string name="cloud_status">Shared family • Last check %1$s</string>
+    <string name="cloud_connect">Connect this family</string>
+    <string name="cloud_migrate">This family is local. Connecting uploads its records and history to the test project, without photos. Only use fictional data. An existing family cannot be replaced.</string>
+    <string name="cloud_conflict">Another install changed the records. Sync stopped to protect both versions. Keep local data.</string>
+    <string name="cloud_other">This project already contains a different family. Local data was kept.</string>
+    <string name="cloud_limit">The test family has reached the size limit. Sync stopped. Local data was kept.</string>
 </resources>

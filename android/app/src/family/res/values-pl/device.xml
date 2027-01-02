@@ -8,8 +8,8 @@
     <string name="qr_aim">Skieruj aparat na cały kod QR rodzica</string>
     <string name="device_denied">Odmowa dostępu. Sprawdź zaproszenie lub hasło testowe.</string>
     <string name="device_error">Nie udało się potwierdzić synchronizacji. Sprawdź internet i spróbuj ponownie.</string>
-    <string name="device_warning">TEG 0.9 • Test internetowy wyłącznie na fikcyjnych danych. Do synchronizacji pozostaw otwartą aplikację rodzica.</string>
-    <string name="device_parent">Załóż rodzinę testową</string>
+    <string name="device_warning">TEG 0.10 • Test internetowy wyłącznie na fikcyjnych danych. Do synchronizacji pozostaw otwartą aplikację rodzica.</string>
+    <string name="device_parent">Załóż lub otwórz rodzinę</string>
     <string name="device_join">Dołącz jako dziecko</string>
     <string name="device_panel">Urządzenia dziecka</string>
     <string name="device_password">Hasło testowe rodzica</string>
@@ -32,4 +32,16 @@
     <string name="device_goals">Cele oszczędnościowe</string>
     <string name="device_progress">%1$s z %2$s</string>
     <string name="device_linked">Udostępnianie włączone. Przed dezaktywacją odłącz urządzenia i zakończ udostępnianie.</string>
+    <string name="cloud_heading">Wspólne dane rodziny</string>
+    <string name="cloud_check">Sprawdź rodzinę</string>
+    <string name="cloud_found">Rodzina już istnieje. Pobierz jej dane i powiązania urządzeń na tę pustą instalację. Korzystaj z jednego telefonu założyciela naraz.</string>
+    <string name="cloud_open">Otwórz istniejącą rodzinę</string>
+    <string name="cloud_create">Utwórz wspólną rodzinę</string>
+    <string name="cloud_explain">Wpisz hasło testowego rodzica. Po zatwierdzeniu formularza TEG utworzy dane rodziny w projekcie testowym. Dzieci dołączają tylko przez QR.</string>
+    <string name="cloud_status">Wspólna rodzina • Ostatnie sprawdzenie %1$s</string>
+    <string name="cloud_connect">Połącz tę rodzinę</string>
+    <string name="cloud_migrate">Ta rodzina jest lokalna. Połączenie zapisze jej dane i historię bez zdjęć w projekcie testowym. Używaj tylko fikcyjnych danych. Istniejącej rodziny nie można zastąpić.</string>
+    <string name="cloud_conflict">Inna instalacja zmieniła dane. Synchronizację zatrzymano dla ochrony obu wersji. Zachowaj lokalne dane.</string>
+    <string name="cloud_other">Projekt zawiera już inną rodzinę. Dane lokalne zostały zachowane.</string>
+    <string name="cloud_limit">Rodzina osiągnęła limit rozmiaru próby. Synchronizacja zatrzymana. Dane lokalne zostały zachowane.</string>
 </resources>

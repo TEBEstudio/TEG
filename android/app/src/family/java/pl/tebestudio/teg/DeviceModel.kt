@@ -11,9 +11,19 @@ import java.time.Instant
 internal class DeviceModel(app: Application) : AndroidViewModel(app) {
     val store = DemoStore(app)
     private val device = DeviceSession(app)
-    private val sync = FamilySync(store)
+    private val cloud = CloudFamily(app,store)
+    private val sync = FamilySync(store) { session, writes ->
+        if (cloud.connected) cloud.publish(session,device.links,*writes)
+        else PairingLab.commit(session,*writes)
+    }
+    var shared by mutableStateOf(cloud.connected)
+    var ready by mutableStateOf(!device.isChild && store.family() != null)
+    var existing by mutableStateOf(false)
+    private var bootstrap: Session? = null
+    var authenticated by mutableStateOf(false)
+    var lastSync by mutableLongStateOf(0L)
     var childMode by mutableStateOf(device.isChild)
-    var started by mutableStateOf(!childMode && store.family() != null)
+    var started by mutableStateOf(ready)
     var busy by mutableStateOf(false)
     var error by mutableIntStateOf(0)
     var revision by mutableIntStateOf(0)
@@ -35,14 +45,66 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: Exception) {
                 if (device.isChild) view = null
-                error = if (e is PairingLab.Denied) R.string.device_denied else R.string.device_error
+                error = when (e) {
+                    is PairingLab.Denied -> R.string.device_denied
+                    is DifferentFamily -> R.string.cloud_other
+                    is FamilyConflict -> R.string.cloud_conflict
+                    is FamilyCapacity -> R.string.cloud_limit
+                    else -> R.string.device_error
+                }
             } finally {
                 childMode = device.isChild
                 signedIn = device.registered
                 linked = device.links
+                shared = cloud.connected
                 busy = false
             }
         }
+    }
+
+    fun leaveSetup() {
+        if (busy) return
+        bootstrap = null
+        authenticated = false
+        started = false
+        error = 0
+    }
+
+    fun identify(password: String) = work {
+        check(!device.isChild && !ready && store.family() == null)
+        val session = PairingLab.owner(password)
+        existing = cloud.existing(session) != null
+        bootstrap = session
+        authenticated = true
+    }
+
+    fun openFamily(settings: FamilySettings?) = work {
+        check(authenticated && !device.isChild && store.family() == null && !ready)
+        val session = requireNotNull(bootstrap)
+        try {
+            if (settings == null) {
+                check(existing)
+                cloud.restore(session,requireNotNull(cloud.existing(session)),device)
+            } else {
+                check(!existing && settings.valid)
+                cloud.create(session,settings,device)
+            }
+        } catch (e: Exception) {
+            authenticated = false
+            throw e
+        }
+        device.save(session)
+        bootstrap = null
+        lastSync = System.currentTimeMillis()
+        ready = true
+    }
+
+    fun connectLocal(password: String) = work {
+        check(ready && !device.isChild && !cloud.connected)
+        val session = if (password.isEmpty()) device.active() else PairingLab.owner(password)
+        cloud.publish(session,device.links)
+        device.save(session)
+        lastSync = System.currentTimeMillis()
     }
 
     private fun refreshCode(session: Session) {
@@ -62,11 +124,12 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun refresh() {
-        if (!device.registered || (!childMode && device.links.isEmpty())) return
+        if (!device.registered || (!childMode && (!ready || (!shared && device.links.isEmpty())))) return
         work {
             val session = device.active()
             if (device.isChild) view = childView(session,device.child)
             else {
+                if (cloud.connected) cloud.publish(session,device.links)
                 refreshCode(session)
                 var failed = false
                 for (id in device.links) {
@@ -76,6 +139,7 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
                 }
                 revision++
                 if (failed) throw java.io.IOException()
+                if (cloud.connected) lastSync = System.currentTimeMillis()
             }
         }
     }
@@ -108,9 +172,10 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun issue(child: Child, password: String) = work {
-        check(!device.isChild && child.active && store.children().contains(child))
-        val session = if (password.isNotEmpty()) PairingLab.owner(password) else device.active()
+    fun issue(child: Child) = work {
+        check(cloud.connected && !device.isChild && child.active && store.children().contains(child))
+        val session = device.active()
+        cloud.publish(session,device.links)
         val previous = device.links.singleOrNull { it.localId() == child.id }
         val id = previous ?: freshId() + "_" + child.id
         val path = "children/$id"
@@ -118,6 +183,7 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
             PairingLab.commit(session,PairingLab.write(path,PairingLab.fields("name" to "TEST", "active" to true)))
             device.save(session)
             device.track(id,true)
+            cloud.publish(session,device.links)
         }
         refreshCode(session)
         check(invite == null)
@@ -153,6 +219,7 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
             PairingLab.commit(session,PairingLab.write(path,PairingLab.fields("active" to false),true))
         }
         device.track(id,false)
+        if (cloud.connected) cloud.publish(session,device.links)
         accounts = accounts - id
     }
 

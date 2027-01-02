@@ -1,7 +1,7 @@
 <resources>
     <string name="family_summary">%1$s · %2$s · test rodzinny</string>
-    <string name="local_notice">Wyłącznie fikcyjne dane. Wybierz Rodzina i Urządzenia dziecka, aby udostępnić wybrany profil w testowym projekcie internetowym.</string>
+    <string name="local_notice">Po zatwierdzeniu TEG utworzy wspólną bazę danych w projekcie testowym. Wpisuj wyłącznie fikcyjne dane.</string>
     <string name="nav_local">Test rodzinny · QR</string>
     <string name="nav_offline">Test QR</string>
-    <string name="nav_help_device">Rodzic przechowuje rodzinę lokalnie i udostępnia wybrany profil przez internet. Otwórz aplikację rodzica, aby obsłużyć zgłoszenia. Zakończ udostępnianie przed odinstalowaniem aplikacji. Odinstalowanie usuwa rodzinę i lokalne kopie.</string>
+    <string name="nav_help_device">Dane połączonej rodziny trafiają do projektu testowego. Zdjęcia zostają na telefonie. Dziecko ma dostęp tylko do własnego profilu. Otwórz aplikację rodzica, aby obsłużyć zgłoszenia.</string>
 </resources>

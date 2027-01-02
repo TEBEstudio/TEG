@@ -1,7 +1,6 @@
 package pl.tebestudio.teg
 
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,7 +9,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -38,10 +36,11 @@ fun FamilyEntry() = PracticeTheme {
     }
     when {
         model.childMode || !model.started -> DeviceHome(model)
+        !model.ready -> OnlineSetup(model)
         else -> {
-            BackHandler(enabled = model.store.family() == null) { model.started = false }
             CompositionLocalProvider(
                 DeviceRevision provides model.revision,
+                FamilyConnection provides { FamilyStatus(model) },
                 DeviceActions provides { child -> DevicePanel(model,child) }
             ) { LocalWorkspace(model.store) }
         }
@@ -78,7 +77,6 @@ private fun DevicePanel(model: DeviceModel, child: Child): Boolean {
     val id = model.linked.singleOrNull { it.localId() == child.id }
     val qr = model.invite
     var expanded by remember { mutableStateOf(false) }
-    var password by remember { mutableStateOf("") }
     OutlinedButton(onClick = { expanded = !expanded }) { Text(stringResource(R.string.device_panel)) }
     if (id != null) Text(stringResource(R.string.device_linked),style = MaterialTheme.typography.bodySmall)
     if (expanded || (id != null && qr?.child == id)) {
@@ -99,14 +97,10 @@ private fun DevicePanel(model: DeviceModel, child: Child): Boolean {
                 InvitationImage(qr)
             } else Text(stringResource(R.string.device_expired))
             Button(enabled = !model.busy,onClick = model::cancelCode) { Text(stringResource(R.string.device_cancel)) }
-        } else if (qr == null && slots.orEmpty().size < 5) {
-            if (!model.signedIn) OutlinedTextField(password,{ password = it.trim() },
-                singleLine = true,visualTransformation = PasswordVisualTransformation(),
-                label = { Text(stringResource(R.string.device_password)) })
-            Button(enabled = !model.busy && (model.signedIn || password.isNotBlank()),onClick = {
-                model.issue(child,password)
-                password = ""
-            }) { Text(stringResource(R.string.device_issue)) }
+        } else if (model.shared && qr == null && slots.orEmpty().size < 5) {
+            Button(enabled = !model.busy,onClick = { model.issue(child) }) {
+                Text(stringResource(R.string.device_issue))
+            }
         }
         if (id != null) {
             for (slot in slots.orEmpty()) key(slot.uid) {

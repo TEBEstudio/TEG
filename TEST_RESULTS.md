@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+C18. assembleFamily i assembleFamilyAndroidTest w konfiguracji emulatora 0.10.0 (11) PASS. Weryfikacja Spark i wyłączonych rozliczeń PASS. Nie zajęto pustego miejsca na rodzinę testową.
+
 C17. CloudFamilyTest na TEGDB16 z emulatorami Auth i Firestore PASS. Utworzenie z potwierdzeniem odczytu, ponowne otwarcie w pustej bazie, identyczność danych łącznie z komentarzem i 5 pkt, odmowa drugiego utworzenia i zapisu ze starej rewizji, izolacja od dziecka. W pierwszej próbie adapter ADB zatrzymał się na dodatkowym znaku CR, poprawiono odczyt nazwy AVD.
 
 C16. test-pairing.ps1 PASS po poprawieniu błędu składni w pierwszej wersji reguł. Rodzina wyłącznie w family/current. Zakaz odczytu przez dziecko i innego właściciela, zmiany UUID, cofnięcia lub przeskoku wersji, usunięcia i zmiany istniejących wpisów księgi.

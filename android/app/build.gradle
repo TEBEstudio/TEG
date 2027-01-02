@@ -22,7 +22,7 @@ android {
             initWith debug
             applicationIdSuffix '.familydev'
             buildConfigField 'String', 'TEG_CLIENT', groovy.json.JsonOutput.toJson(clientKey)
-            resValue 'string', 'device_app_name', 'TEG 0.9 TEST'
+            resValue 'string', 'device_app_name', 'TEG 0.10 TEST'
             versionNameSuffix '-multi'
             matchingFallbacks = ['debug']
         }
@@ -55,8 +55,8 @@ android {
 android.applicationVariants.all { variant ->
     if (variant.buildType.name == 'family') {
         variant.outputs.all {
-            versionCodeOverride = 10
-            versionNameOverride = clientFile ? '0.9.0-dev' : '0.9.0-emulator'
+            versionCodeOverride = 11
+            versionNameOverride = clientFile ? '0.10.0-dev' : '0.10.0-emulator'
         }
     }
 }

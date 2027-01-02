@@ -60,7 +60,8 @@ fun TestVersion() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun FamilySetup(repository: FamilyRepository, onReady: (FamilySettings) -> Unit) {
+fun FamilySetup(repository: FamilyRepository, online: ((FamilySettings) -> Unit)? = null,
+                busy: Boolean = false, heading: Int = R.string.local_family, onReady: (FamilySettings) -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
     var owner by rememberSaveable { mutableStateOf("") }
     var code by rememberSaveable { mutableStateOf("PLN") }
@@ -71,7 +72,7 @@ fun FamilySetup(repository: FamilyRepository, onReady: (FamilySettings) -> Unit)
         Column(Modifier.widthIn(max = 540.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Image(painterResource(R.drawable.brand), stringResource(R.string.app_name), Modifier.height(72.dp).align(Alignment.CenterHorizontally))
-            Text(stringResource(R.string.local_family), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(heading), style = MaterialTheme.typography.headlineSmall)
             TestVersion()
             Text(stringResource(R.string.local_notice))
             for (family in listOf(true,false)) {
@@ -105,12 +106,14 @@ fun FamilySetup(repository: FamilyRepository, onReady: (FamilySettings) -> Unit)
                 Text(stringResource(R.string.b_device_zone))
             }
             if (failed) Text(stringResource(R.string.b_setup_error), color = MaterialTheme.colorScheme.error)
-            Button(modifier = Modifier.fillMaxWidth(),enabled = settings.valid, onClick = {
+            Button(modifier = Modifier.fillMaxWidth(),enabled = settings.valid && !busy, onClick = {
+                if (online != null) { online(settings); return@Button }
                 try {
                     if (repository.createFamily(DemoProfile.PARENT, settings)) onReady(requireNotNull(repository.family()))
                     else failed = true
                 } catch (_: SQLiteException) { failed = true }
             }) { Text(stringResource(R.string.confirm_zone)) }
+            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         }
     }
 }

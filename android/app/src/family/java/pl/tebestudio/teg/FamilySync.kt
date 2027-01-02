@@ -88,7 +88,10 @@ internal fun DemoAccounts.shared(currency: String): SharedView {
     return SharedView(stamp,body)
 }
 
-internal class FamilySync(private val store: DemoStore) {
+internal class FamilySync(
+    private val store: DemoStore,
+    private val publish: (Session, Array<JSONObject>) -> Unit = { session, writes -> commit(session,*writes) }
+) {
     fun snapshot(id: String) = store.read(id.localId()).shared(requireNotNull(store.family()).currency)
 
     // Keep the last receipt per device inside the same SQLite transaction as the event.
@@ -145,11 +148,11 @@ internal class FamilySync(private val store: DemoStore) {
             if (cmd.field("status") != "PENDING") continue
             val result = if (apply(id,slot.uid,cmd)) "APPLIED" else "REFUSED"
             val view = snapshot(id)
-            commit(session, write(queue,fields("status" to result),true),view.update(id))
+            publish(session,arrayOf(write(queue,fields("status" to result),true),view.update(id)))
             stamp = view.stamp
         }
         val latest = snapshot(id)
-        if (latest.stamp != stamp) commit(session,latest.update(id))
+        if (latest.stamp != stamp) publish(session,arrayOf(latest.update(id)))
         return account
     }
 }
