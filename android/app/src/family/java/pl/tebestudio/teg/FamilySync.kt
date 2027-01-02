@@ -31,6 +31,12 @@ internal fun sendCommand(session: Session, id: String, stamp: String, task: Stri
         "stamp" to stamp, "nonce" to freshId(), "task" to task, "action" to action, "note" to note)))
 }
 
+internal fun sendRequest(session: Session, id: String, stamp: String, kind: Kind, units: Long, note: String) {
+    require(kind in listOf(Kind.EXCHANGE,Kind.DEPOSIT,Kind.WITHDRAWAL) && units in 1..MAX_OPERATION)
+    commit(session, write("children/$id/commands/${session.uid}", fields("status" to "PENDING",
+        "stamp" to stamp, "nonce" to freshId(), "action" to kind.name, "units" to units.toInt(), "note" to note)))
+}
+
 private fun DemoAccounts.actions(task: DemoTask): List<String> {
     val run = work.open(task)
     val state = family.state(task)
@@ -64,6 +70,19 @@ internal fun DemoAccounts.shared(currency: String): SharedView {
     val body = JSONObject().put("name",child.name).put("currency",currency)
         .put("version",version).put("revision",revision).put("points",points).put("minor",minor)
         .put("available",available).put("tasks",tasks).put("goals",targets)
+    body.put("availablePoints",availablePoints)
+    policies.effective?.let { body.put("packetPoints",it.points).put("packetMinor",it.minor) }
+    val bank = JSONArray()
+    requests.asSequence().filter { it.kind in listOf(Kind.DEPOSIT,Kind.WITHDRAWAL,Kind.EXCHANGE) }
+        .sortedByDescending { it.id }.take(30).forEach { request ->
+            val item = JSONObject().put("kind",request.kind.name).put("stage",request.stage.name)
+                .put("amount",request.amount)
+            request.quote?.let {
+                item.put("count",it.count).put("points",it.rate.points).put("minor",it.rate.minor)
+            }
+            bank.put(item)
+        }
+    body.put("requests",bank)
     val digest = MessageDigest.getInstance("SHA-256").digest(body.toString().toByteArray())
     val stamp = digest.take(16).joinToString("") { (it.toInt() and 255).toString(16).padStart(2,'0') }
     return SharedView(stamp,body)
@@ -81,19 +100,36 @@ internal class FamilySync(private val store: DemoStore) {
             if (it.moveToFirst()) return@transaction it.getInt(0) == 1
         }
         val state = store.read(id.localId())
-        val task = DemoTask.valueOf(cmd.field("task"))
+        val actor = DemoProfile.child(state.child.id)
         val action = cmd.field("action")
         val note = cmd.field("note")
-        val valid = state.shared(requireNotNull(store.family()).currency).stamp == cmd.field("stamp") &&
-            (task in state.work.rules || task in DemoTask.values()) && action in state.actions(task) &&
-            (note.isEmpty() || (action == "SUBMIT" && validText(note,1000)))
-        val applied = valid && store.act(DemoProfile.child(state.child.id),task,state,
-            if (action == "WITHDRAW") Review.CANCEL else Review.APPROVE,note).family.state(task) ==
-            when (action) {
-                "START" -> TaskState.ACTIVE
-                "SUBMIT" -> TaskState.SUBMITTED
-                else -> TaskState.CANCELLED
+        val current = state.shared(requireNotNull(store.family()).currency).stamp == cmd.field("stamp")
+        val applied = when {
+            !current -> false
+            cmd.has("units") -> {
+                val units = cmd.getJSONObject("units").getLong("integerValue")
+                val kind = Kind.valueOf(action)
+                val result = when (kind) {
+                    Kind.EXCHANGE -> store.exchange(actor,state,units)
+                    Kind.DEPOSIT, Kind.WITHDRAWAL -> store.cash(actor,state,kind,units,note)
+                    else -> state
+                }
+                result.requests.any { r -> r.kind == kind && r.stage == Stage.PENDING &&
+                    state.requests.none { it.id == r.id } }
             }
+            else -> {
+                val task = DemoTask.valueOf(cmd.field("task"))
+                val valid = (task in state.work.rules || task in DemoTask.values()) &&
+                    action in state.actions(task) && (note.isEmpty() || (action == "SUBMIT" && validText(note,1000)))
+                valid && store.act(actor,task,state,
+                    if (action == "WITHDRAW") Review.CANCEL else Review.APPROVE,note).family.state(task) ==
+                    when (action) {
+                        "START" -> TaskState.ACTIVE
+                        "SUBMIT" -> TaskState.SUBMITTED
+                        else -> TaskState.CANCELLED
+                    }
+            }
+        }
         db.execSQL("INSERT OR REPLACE INTO device_receipts VALUES(?,?,?)",
             arrayOf(uid,nonce,if (applied) 1 else 0))
         applied

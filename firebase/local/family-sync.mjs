@@ -60,3 +60,17 @@ delete writes[1].update.fields.name;
 await ok(client,...writes);
 assert.equal((await read(client,profile(other))).status,200);
 console.log('PASS QR-only device linked without disclosing or typing a name');
+
+const bank = {nonce:nonce(),stamp:next.stamp,action:'DEPOSIT',units:300,note:'Test',status:'PENDING'};
+const path = profile(other)+'/commands/'+client.uid;
+await ok(parent,create(view(other),next));
+for (const invalid of [{units:0},{units:10000001},{note:''},{task:'PLANTS'},{action:'POSTED'},{stage:'POSTED'},
+    {action:'EXCHANGE',note:'',units:10001},{action:'EXCHANGE',note:'',rate:1}]) {
+  await deny(client,create(path,{...bank,...invalid}));
+}
+for (const action of ['DEPOSIT','WITHDRAWAL','EXCHANGE']) {
+  await ok(client,create(path,{...bank,action,nonce:nonce(),note:action==='DEPOSIT'?'Test':''}));
+  await deny(client,patch(path,{status:'APPLIED'}));
+  await ok(parent,patch(path,{status:'REFUSED'}));
+}
+console.log('PASS child bank requests are bounded and cannot set rates, decisions or ledger data');

@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+C14. Wersja rodzic i dziecko z finansami. Wymiana, wpłata, wypłata i historia ostatnich 30 wniosków tych typów w projekcji. Rozliczenia i kursy sprawdza istniejąca domena. Kolejne próby trwałości i izolacji ekranu.
+
 C13. Jedna testowa APK family dla rodzica i dziecka. Działa warstwa Android z projektem testowym. Weryfikować trwałość po restarcie i działanie ekranów, rozszerzać dostęp do finansów bez przenoszenia decyzji na dziecko. Zachować izolację od 0.8.0.
 
 C12. Projekcja danych wyłącznie jednego dziecka i kolejka działań zadaniowych w wariancie family. Potwierdzenie SQLite poza kopią zapasową. Do weryfikacji pełny przepływ na Androidzie.

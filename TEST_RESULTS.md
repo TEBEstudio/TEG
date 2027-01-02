@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+C14. Pakiet test-pairing.ps1 PASS z dodatkową grupą ograniczeń finansowych. Android API 36 DeviceFlowTest 2/2 PASS na Spark. Odtworzenie zaszyfrowanej sesji w nowym obiekcie, przyznanie 10 pkt przez rodzica, wymiana 3 pakietów po 2 pkt na 300 gr po zmianie kursu, odmowa zbyt wysokiej wypłaty, wpłata oczekująca, rezerwacja wypłaty i odłączenie. Niezależny odczyt potwierdził 3 wnioski w wyłączonym profilu testowym oraz brak rozliczeń.
+
 C13. Android API 36, TEGQR9, app-family 0.9.0-dev (10). DeviceFlowTest 2/2 PASS w tym Spark przez Internet, 9,388 s dla zestawu. Izolacja projekcji, QR w pamięci ZXing, anulowanie, zużycie, odmowa drugiemu UID, odnowienie tokenu, zadanie START i SUBMIT, brak wypłaty przed decyzją, ponowna synchronizacja i odłączenie. Nie jest to pomiar czasu parowania telefonów.
 
 C12. Testy JVM i pełen zestaw test-pairing.ps1 PASS. Odczyt zaproszenia przez rodzica dozwolony, przez dziecko zabroniony. Reguły wdrożone do jednego projektu Spark. Kompilacja warstwy FamilySync PASS.

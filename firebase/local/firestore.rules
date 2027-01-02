@@ -131,14 +131,24 @@ service cloud.firestore {
     }
     // A single outstanding command per device. The owner performs the domain operation
     // using the current SQLite state. Child devices never post money, rewards or decisions.
+    function bankRequest(d) {
+      return !('task' in d) && d.units is int && d.units > 0
+        && ((d.action == 'EXCHANGE' && d.units <= 10000 && d.note == '')
+          || (d.action in ['DEPOSIT','WITHDRAWAL'] && d.units <= 10000000
+            && (d.action != 'DEPOSIT' || d.note.size() > 0)));
+    }
+    function workRequest(d) {
+      return !('units' in d) && d.action in ['START','SUBMIT','WITHDRAW']
+        && d.task is string && d.task.size() > 0 && d.task.size() <= 100
+        && (d.action == 'SUBMIT' || d.note == '');
+    }
     function proposed(id, uid) {
       let d = request.resource.data;
-      return member(id, uid) && d.keys().hasOnly(['nonce','stamp','action','task','note','status'])
+      return member(id, uid) && d.keys().hasOnly(['nonce','stamp','action','task','units','note','status'])
         && codeOk(d.nonce) && d.status == 'PENDING'
         && d.stamp == get(projection(id)).data.stamp
-        && d.action in ['START','SUBMIT','WITHDRAW']
-        && d.task is string && d.task.size() > 0 && d.task.size() <= 100
-        && d.note is string && d.note.size() <= 1000 && (d.action == 'SUBMIT' || d.note == '');
+        && d.note is string && d.note.size() <= 1000
+        && (('task' in d && workRequest(d)) || ('units' in d && bankRequest(d)));
     }
     match /children/{id}/commands/{uid} {
       allow get: if owner() || member(id, uid);

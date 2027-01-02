@@ -131,6 +131,7 @@ private fun ChildScreen(model: DeviceModel, view: SharedView) {
         Text(stringResource(R.string.balances,body.getLong("points"),money(body.getLong("minor"))),
             style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.device_status,money(body.getLong("available"))))
+        ChildBank(model,view)
         val goals = body.getJSONArray("goals")
         if (goals.length() > 0) Text(stringResource(R.string.device_goals), style = MaterialTheme.typography.titleMedium)
         for (i in 0 until goals.length()) {

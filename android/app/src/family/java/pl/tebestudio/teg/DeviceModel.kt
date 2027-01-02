@@ -98,6 +98,16 @@ internal class DeviceModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun request(kind: Kind, units: Long, note: String) {
+        val current = view ?: return
+        if (!childMode || current.status == "PENDING") return
+        work {
+            val session = device.active()
+            sendRequest(session,device.child,current.stamp,kind,units,note)
+            view = childView(session,device.child)
+        }
+    }
+
     fun issue(child: Child, password: String) = work {
         check(!device.isChild && child.active && store.children().contains(child))
         val session = if (password.isNotEmpty()) PairingLab.owner(password) else device.active()
