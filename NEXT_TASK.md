@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+C17. Dane family/current w jednym projekcie, próba Android z emulatorami PASS. Następny krok to podłączenie kreatora.
+
 C16. Automatyczne utworzenie danych jednej rodziny w kreatorze w zatwierdzonym projekcie. Testy reguł PASS. AR-09, tworzenie nowych projektów i rozliczenia poza zakresem próby.
 
 Aplikacja f618391. Końcowa regresja 29 JVM, 108 Android debug i 4 Android family PASS. Stan pracy na dev/functional-mvp wskazuje HEAD. Następna weryfikacja według TESTY_QR.md.

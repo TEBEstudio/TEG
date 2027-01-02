@@ -24,7 +24,7 @@ private fun SQLiteDatabase.tables() = buildList {
     }
 }
 
-private fun SQLiteDatabase.columns(table: String) = buildList {
+internal fun SQLiteDatabase.columns(table: String) = buildList {
     rawQuery("PRAGMA table_info($table)", null).use {
         while (it.moveToNext()) add(it.getString(1))
     }
@@ -42,7 +42,7 @@ private class BoundedBytes : ByteArrayOutputStream() {
 }
 
 // Columns and table names come only from the installed schema. Image bytes and drafts stay on the device.
-private fun SQLiteDatabase.archiveTables(schema: Int) = tables().filterNot {
+internal fun SQLiteDatabase.archiveTables(schema: Int) = tables().filterNot {
     (schema == 22 && it in setOf("notice_marks","notice_settings")) || (schema < 24 && it == "removed_profiles")
 }
 

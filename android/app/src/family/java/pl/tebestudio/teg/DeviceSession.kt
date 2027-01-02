@@ -17,6 +17,10 @@ internal class DeviceSession(context: Context) {
     val registered get() = prefs.contains("session")
     val links get() = prefs.getStringSet("links", emptySet()).orEmpty().toSet()
 
+    fun replaceLinks(ids: Set<String>) {
+        check(!isChild && prefs.edit().putStringSet("links",ids).commit())
+    }
+
     fun track(id: String, enabled: Boolean) {
         check(!isChild)
         check(prefs.edit().putStringSet("links",if (enabled) links + id else links - id).commit())
