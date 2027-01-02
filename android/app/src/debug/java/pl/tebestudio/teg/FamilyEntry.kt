@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.*
 
-internal val DeviceActions = staticCompositionLocalOf<@Composable (Child) -> Unit> { {} }
+internal val DeviceActions = staticCompositionLocalOf<@Composable (Child) -> Boolean> { { true } }
 internal val DeviceRevision = compositionLocalOf { 0 }
 
 @Composable
@@ -26,6 +26,11 @@ internal fun LocalFamilyEntry() = PracticeTheme {
     val context = LocalContext.current
     val store = remember(context) { DemoStore(context) }
     DisposableEffect(store) { onDispose { store.close() } }
+    LocalWorkspace(store)
+}
+
+@Composable
+internal fun LocalWorkspace(store: DemoStore) {
     var family by remember(store) { mutableStateOf(store.family()) }
     val settings = family
     if (settings == null) {
@@ -264,7 +269,7 @@ private fun FamilyProfiles(store: DemoStore, roster: List<Child>, refresh: () ->
             Column(Modifier.padding(12.dp)) {
                 Button(onClick = { select(child.id) }) { Text(child.displayName()) }
                 ChildEditor(child,save)
-                DeviceActions.current(child)
+                val mayDisable = DeviceActions.current(child)
                 var confirm by remember { mutableStateOf(false) }
                 if (confirm) AlertDialog(
                     onDismissRequest = { confirm = false },
@@ -274,7 +279,7 @@ private fun FamilyProfiles(store: DemoStore, roster: List<Child>, refresh: () ->
                         Text(stringResource(R.string.deactivate))
                     } },
                     dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } })
-                TextButton(onClick = { if (child.active) confirm = true else save(child.copy(active = true)) }) {
+                TextButton(enabled = mayDisable, onClick = { if (child.active) confirm = true else save(child.copy(active = true)) }) {
                     Text(stringResource(if (child.active) R.string.deactivate else R.string.reactivate))
                 }
                 if (!child.active) ProfileRemoval(store,child) {

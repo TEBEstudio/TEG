@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+C12. Projekcja danych wyłącznie jednego dziecka i kolejka działań zadaniowych w wariancie family. Potwierdzenie SQLite poza kopią zapasową. Do weryfikacji pełny przepływ na Androidzie.
+
 C11. Projekt testowy z Authentication, Firestore i regułami. Tylko jeden. Parametr tegSparkClient przyjmuje ścieżkę do lokalnego pliku z publicznym kluczem klienta, bez niego wyłącznie emulatory. Sesje urządzeń poza archiwum rodziny.
 
 C10. DEC-041. Jeden projekt Spark utworzony, rozliczenia wyłączone. Zintegrować wspólną aplikację, sesje i kolejkę z lokalną bazą. Nie traktować środowiska próbnego jako automatycznego zakładania niezależnych rodzin.

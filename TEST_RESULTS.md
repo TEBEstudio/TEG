@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+C12. Testy JVM i pełen zestaw test-pairing.ps1 PASS. Odczyt zaproszenia przez rodzica dozwolony, przez dziecko zabroniony. Reguły wdrożone do jednego projektu Spark. Kompilacja warstwy FamilySync PASS.
+
 C11. Spark, billingEnabled=false, Firestore Standard freeTier=true, europe-central2. Wdrożenie reguł i logowanie fikcyjnego rodzica PASS. Kompilacja assembleFamily z testowym klientem i testPairingUnitTest po pełnym przebudowaniu PASS. Pierwsza kompilacja przyrostowa zgłosiła brak InvitationQr w prototypie.
 
 C10. Kompilacja assembleDebug, assembleFamily i testPairingUnitTest PASS. Pakiet test-pairing.ps1 PASS, 26 testów JVM i 20 grup emulatorów. Nowy tryb zaproszenia QR nie wymaga wpisywania imienia. Brak odbioru na urządzeniach.

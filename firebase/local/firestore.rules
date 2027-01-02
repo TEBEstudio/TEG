@@ -1,5 +1,5 @@
 rules_version = '2';
-// Stage C proposal. Emulator only. One independent database per family.
+// Stage C proposal. Emulator and isolated Spark test only. One independent database per family.
 service cloud.firestore {
   match /databases/{database}/documents {
     function profile(id) { return /databases/$(database)/documents/children/$(id); }
@@ -69,6 +69,7 @@ service cloud.firestore {
       return !exists(slot(id,n)) && getAfter(slot(id,n)).data.uid == uid;
     }
     match /invites/{code} {
+      allow get: if owner();
       allow create: if owner() && codeOk(code)
         && request.resource.data.keys().hasOnly(['child','slot','status','issuedAt','generation','qrOnly'])
         && request.resource.data.status == 'OPEN' && activeChild(request.resource.data.child)

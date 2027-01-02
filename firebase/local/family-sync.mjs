@@ -52,6 +52,8 @@ const qr = ticket(other,'3'), client = await identity();
 const invitation = issue(qr);
 invitation.update.fields.qrOnly={booleanValue:true};
 await ok(parent,invitation);
+assert.equal((await read(parent,'invites/'+qr.code)).status,200);
+assert.equal((await read(client,'invites/'+qr.code)).status,403);
 const writes = claim(client,qr,other);
 await deny(client,...writes);
 delete writes[1].update.fields.name;

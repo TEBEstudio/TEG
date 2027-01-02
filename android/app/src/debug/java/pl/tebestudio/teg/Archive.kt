@@ -19,7 +19,7 @@ private const val FORMAT = 1
 
 private fun SQLiteDatabase.tables() = buildList {
     rawQuery("""SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'
-        AND name!='android_metadata' ORDER BY name""", null).use {
+        AND name NOT IN ('android_metadata','device_receipts') ORDER BY name""", null).use {
         while (it.moveToNext()) add(it.getString(0))
     }
 }

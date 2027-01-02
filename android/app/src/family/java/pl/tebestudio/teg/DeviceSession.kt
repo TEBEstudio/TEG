@@ -22,6 +22,20 @@ internal class DeviceSession(context: Context) {
         check(prefs.edit().putStringSet("links",if (enabled) links + id else links - id).commit())
     }
 
+    fun pending(): ChildInvitation? {
+        val raw = prefs.getString("pending",null) ?: return null
+        val plain = codec(false).open(Base64.decode(raw,Base64.NO_WRAP))
+        return requireNotNull(ChildInvitation.parse(String(plain,Charsets.UTF_8),PairingLab.PROJECT))
+    }
+
+    fun pending(invite: ChildInvitation?) {
+        check(!isChild)
+        val encoded = invite?.let {
+            Base64.encodeToString(codec(true).seal(it.payload().toByteArray()),Base64.NO_WRAP)
+        }
+        check(prefs.edit().putString("pending",encoded).commit())
+    }
+
     private fun codec(create: Boolean) = ArchiveCodec(deviceKey(alias, create), alias)
 
     fun save(session: Session, profile: String? = null): Session {
