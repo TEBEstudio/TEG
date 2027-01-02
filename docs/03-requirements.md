@@ -1,5 +1,9 @@
 # Wymagania funkcjonalne TEG
 
+## DEC-041 • przygotowanie rodziny i test usługi
+
+U. Podczas zakładania rodziny właściciel może raz wyrazić zgodę na oficjalnym ekranie Google. Nie wymagać od rodziny zakładania i konfigurowania projektu. Na telefonie dziecka wystarcza QR. Uzgodniony wyjątek dotyczy tylko jednego testowego projektu Spark z fikcyjnymi kontami, bez rozliczeń. Kryterium AR-09 pozostaje otwarte.
+
 Status: robocza specyfikacja SRS, 2026-12-28. U = ustalone w rozmowie; P = propozycja projektowa do przeglądu. Nie rozpoczynać implementacji przed zatwierdzeniem specyfikacji i architektury.
 
 ## Zakres i role

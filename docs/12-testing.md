@@ -1,4 +1,8 @@
 # Strategia testów
+
+## Etap C • DEC-041
+
+[Próby rodzinne](../TESTY_QR.md) obejmują test w różnych sieciach, ważność według czasu usługi, odwołanie, odtworzenie po restarcie i zakres ekranu dziecka. Przy odbiorze oddzielić od testów serwisowych, logowania fikcyjnego rodzica oraz odczytu QR w pamięci. Wyniki automatyczne w [TEST_RESULTS](../TEST_RESULTS.md). Nie zaliczać AR-09 na podstawie przygotowanego projektu.
 Status: plan, testy jeszcze niewykonane. U = oczekiwane wymaganie, P = proponowana kontrola do zatwierdzenia.
 ## DEC-038 — dodatkowe próby, wszystkie NOT RUN do odbioru
 
