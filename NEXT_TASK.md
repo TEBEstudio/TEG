@@ -1,5 +1,7 @@
 # Kontynuacja GO-DEV
 
+C13. Jedna testowa APK family dla rodzica i dziecka. Działa warstwa Android z projektem testowym. Weryfikować trwałość po restarcie i działanie ekranów, rozszerzać dostęp do finansów bez przenoszenia decyzji na dziecko. Zachować izolację od 0.8.0.
+
 C12. Projekcja danych wyłącznie jednego dziecka i kolejka działań zadaniowych w wariancie family. Potwierdzenie SQLite poza kopią zapasową. Do weryfikacji pełny przepływ na Androidzie.
 
 C11. Projekt testowy z Authentication, Firestore i regułami. Tylko jeden. Parametr tegSparkClient przyjmuje ścieżkę do lokalnego pliku z publicznym kluczem klienta, bez niego wyłącznie emulatory. Sesje urządzeń poza archiwum rodziny.

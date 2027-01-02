@@ -8,6 +8,7 @@ if (clientFile && !(clientKey ==~ /AIza[A-Za-z0-9_-]{35}/)) throw new GradleExce
 android {
     namespace 'pl.tebestudio.teg'
     compileSdk 35
+    if (providers.gradleProperty("tegDeviceTests").isPresent()) testBuildType 'family'
     defaultConfig {
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         applicationId 'pl.tebestudio.teg'

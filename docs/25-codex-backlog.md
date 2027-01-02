@@ -1,4 +1,6 @@
 # Backlog dla Codexa (P)
+
+C13, DEC-041. QR-01–03 częściowo wdrożone w family. Wspólny pakiet i pierwsza próba Android–Spark z fikcyjnym rodzicem i dzieckiem. Pozostają testy aparatów, czasu, restartów, limitów i pełnego zakresu ról. AR-09 otwarte. Jednorazowe uruchomienie Authentication w konsoli dotyczy tylko autoryzowanego projektu testowego.
 ## Kolejność DEC-038 w ramach GO-DEV
 
 1. B-01. Wyłączyć demonstrację poza testami, zachować istniejącą rodzinę.

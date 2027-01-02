@@ -1,5 +1,7 @@
 # Wyniki lokalne
 
+C13. Android API 36, TEGQR9, app-family 0.9.0-dev (10). DeviceFlowTest 2/2 PASS w tym Spark przez Internet, 9,388 s dla zestawu. Izolacja projekcji, QR w pamięci ZXing, anulowanie, zużycie, odmowa drugiemu UID, odnowienie tokenu, zadanie START i SUBMIT, brak wypłaty przed decyzją, ponowna synchronizacja i odłączenie. Nie jest to pomiar czasu parowania telefonów.
+
 C12. Testy JVM i pełen zestaw test-pairing.ps1 PASS. Odczyt zaproszenia przez rodzica dozwolony, przez dziecko zabroniony. Reguły wdrożone do jednego projektu Spark. Kompilacja warstwy FamilySync PASS.
 
 C11. Spark, billingEnabled=false, Firestore Standard freeTier=true, europe-central2. Wdrożenie reguł i logowanie fikcyjnego rodzica PASS. Kompilacja assembleFamily z testowym klientem i testPairingUnitTest po pełnym przebudowaniu PASS. Pierwsza kompilacja przyrostowa zgłosiła brak InvitationQr w prototypie.

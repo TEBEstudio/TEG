@@ -18,7 +18,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-private fun TaskState.label() = when (this) {
+internal fun TaskState.label() = when (this) {
     TaskState.ACTIVE -> R.string.active
     TaskState.AVAILABLE -> R.string.available
     TaskState.RETURNED -> R.string.returned
