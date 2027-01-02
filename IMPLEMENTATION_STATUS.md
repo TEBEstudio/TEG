@@ -1,5 +1,7 @@
 # Stan MVP
 
+DEC-040. Testowane funkcje 0.8.0 działają według właściciela. Wznowiono etap wielu użytkowników. Brak pełnego protokołu 20 prób.
+
 TEG 0.8.0-dev (9), lokalna beta rodzica do odbioru. [Instrukcja](TESTY_TELEFON.md) i [lista 20 scenariuszy](BETA_PARENT.md). Regresja 134/134 PASS (26 JVM, 108 Android API 36, w tym 17 NavigationTest i 10 ProfileRemovalTest). SQLite v24. Aktualizacja z 0.7.0 z istniejącą rodziną lokalną i starszą bazą demo PASS. Brak wejścia do demo. Przełączanie profili w rodzinie lokalnej zachowane. Usuwanie wyłącznie nieaktywnych profili bez historii wymaga potwierdzenia blokadą telefonu. Fizyczna próba 0.8.0 i odbiór właściciela NOT RUN. Lokalny pakiet poza Git `android/physical/TEG-0.8.0-dev-9-A255599A.apk`.
 
 DEC-038. B-01 dostęp do demonstracji usunięty. B-02 według DEC-039 tylko bez historii. SQLite v24. B-03 regresja i odbiór rozszerzonej bety. C6/C7 wyłącznie deweloperskie. Kamień milowy QR-01–03 przez Internet NOT RUN.

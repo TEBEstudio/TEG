@@ -3,9 +3,11 @@
 
 1. B-01. Wyłączyć demonstrację poza testami, zachować istniejącą rodzinę.
 2. B-02. Usuwanie wyłącznie konta dziecka bez historii według DEC-039, AC-FAM-20 i testy integralności.
-3. B-03. Regresja i stabilizacja wszystkich 20 scenariuszy BETA_PARENT.md. Wymagany odbiór tej wersji przez właściciela.
+3. B-03. Regresja i stabilizacja wszystkich 20 scenariuszy BETA_PARENT.md. DEC-040 potwierdza przejście do prac wielourządzeniowych.
 4. Po odbiorze zweryfikować automatyczne przygotowanie infrastruktury AR-09 bez billing, izolację i uprawnienia. Ewentualny konflikt do decyzji. Bez tworzenia zasobów chmurowych bez zgody.
 5. Kamień milowy QR-01–03 w jednej aplikacji. Prosty skan przez Internet, ważność 300 s, cel <60 s, trwałe sesje, synchronizacja, odłączanie, ograniczenie funkcji dziecka. Próby USB i oddzielny prototyp nie spełniają odbioru.
+
+6. Po pełnych testach rodzinnych wrócić do sugestii nawigacji i czytelności.
 
 ## Plan bazowy i zależności
 | ID | Zadanie | Wymagania | Obszar/pliki | Odbiór | Zależności |

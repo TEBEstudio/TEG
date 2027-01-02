@@ -1,6 +1,6 @@
 # Beta rodzica na jednym urządzeniu
 
-DEC-038/039, GO-DEV. Odbiór rozszerzonej bety 0.8.0 pozostaje otwarty. Zakres obejmuje testy lokalne na fikcyjnych danych. **DEC-037 dotyczy poprzedniej bety. Udokumentowane pełne próby ręczne 0/20**. Każdy wiersz wymaga sprawdzenia całego scenariusza w jednej wersji APK. PASS oznacza potwierdzony scenariusz, FAIL oznacza próbę z błędem, NOT RUN oznacza brak pełnego przebiegu. Testy częściowe w [TEST_RESULTS.md](TEST_RESULTS.md) dostarczają oddzielnych dowodów. Ten licznik jest niezależny od 35 etapów MVP, AC i G01–14.
+DEC-038/039, GO-DEV. DEC-040. Potwierdzono poprawne działanie sprawdzonych funkcji i wznowiono integrację. Zakres obejmuje testy lokalne na fikcyjnych danych. **DEC-037 dotyczy poprzedniej bety. Udokumentowane pełne próby ręczne 0/20**. Każdy wiersz wymaga sprawdzenia całego scenariusza w jednej wersji APK. PASS oznacza potwierdzony scenariusz, FAIL oznacza próbę z błędem, NOT RUN oznacza brak pełnego przebiegu. Testy częściowe w [TEST_RESULTS.md](TEST_RESULTS.md) dostarczają oddzielnych dowodów. Ten licznik jest niezależny od 35 etapów MVP, AC i G01–14.
 
 | ID | Scenariusz do wykonania przez właściciela | Odbiór |
 |---|---|---|
@@ -56,7 +56,7 @@ Poniższe dowody są częściowe. Ostatnia kolumna wskazuje, na co zwrócić szc
 
 ## Integracje etapu C
 
-Etap C wstrzymany do odbioru rozszerzonej bety. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
+Etap C wznowiony zgodnie z DEC-040. Odrębnych dowodów wymagają niezależna baza rodziny, uwierzytelnianie i parowanie, zdalne odwołanie sesji, zaufany czas i autoryzacja obliczeń, synchronizacja, prywatny Drive i powiadomienia między urządzeniami. Lokalna symulacja nie potwierdza tych właściwości ani GO-RELEASE.
 
 ## Dowody częściowe
 

@@ -1,5 +1,9 @@
 # Rejestr decyzji
 
+## DEC-040 — kontynuacja MVP wielu użytkowników (U, 2027-01-02)
+
+Właściciel potwierdził poprawne działanie przetestowanych funkcji 0.8.0 i polecił kontynuację prac nad wieloma użytkownikami. Warunek wznowienia integracji z DEC-038 spełniony. Nie oznacza to udokumentowania 20/20 prób ani GO-RELEASE. Sugestie dotyczące nawigacji i czytelności rozpatrzyć po sprawdzeniu wszystkich funkcji, w tym parowania oraz dostępu na wszystkich urządzeniach rodziny. Zachować DEC-039, odrębną bazę rodziny, 0 zł i ograniczenia GO-DEV.
+
 ## DEC-039 — usuwanie tylko profili bez historii (U, 2027-01-02)
 
 Właściciel ograniczył usuwanie do profili bez historii. DEC-039 uściśla DEC-038 i AC-FAM-20. Zerowy stan rachunków nie wystarcza. Nawet zamknięta lub odrzucona sprawa, rozliczony przelew, wykonanie bez nagrody czy komentarz chronią profil przed usunięciem. Dla profili z historią pozostają dezaktywacja i reaktywacja. DEC-036 bez zmian.

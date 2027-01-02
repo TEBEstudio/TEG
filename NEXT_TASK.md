@@ -1,10 +1,10 @@
 # Kontynuacja GO-DEV
 
-Obowiązują DEC-034, DEC-038 i DEC-039. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
+Obowiązują DEC-034, DEC-038, DEC-039 i DEC-040. Gałąź `dev/functional-mvp`, bez scalania z main. Aktualny checkpoint wskazuje `git rev-parse HEAD`. Sprawdź zdalną gałąź przed wznowieniem.
 
 ## Stan
 
-B-01, B-02 i automatyczna regresja B-03 zakończone. Priorytetem są wyniki prób na telefonie, stabilizacja i odbiór rozszerzonej bety rodzica. Następny kamień milowy po odbiorze to QR-01–03 w jednej aplikacji TEG według docs/25-codex-backlog.md. TEG Połączenia to wyłącznie prototyp. Nie przekazywać pakietu USB jako rozwiązania dla rodziny.
+DEC-040. Po 8fe0474 wznowiono QR-01–03 i MVP wielu użytkowników. Zachować bieżącą nawigację. Przed przekazaniem wymagane próby izolacji kont, trwałości połączeń, synchronizacji i dostępu na wszystkich urządzeniach. 0.8.0 pozostaje lokalnym punktem odniesienia.
 
 ## Ostatni pakiet lokalny
 
@@ -98,4 +98,4 @@ Dostępna aktualizacja z 0.7.0 do 0.8.0 i próba podstawowa według [TESTY_TELEF
 
 Od wersji v9 SQLite zawiera harmonogram stref. Na karcie Więcej właściciel może zmienić lub anulować plan.
 
-W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Integracja wstrzymana według DEC-038. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.
+W raportach rodzinnych eliminować przelewy wewnętrzne z sum zewnętrznych (BR6-69) i wyodrębnić korekty z odniesieniem do oryginału. Uzupełniać [listę odbiorową](BETA_PARENT.md) w każdym pakiecie. Integracja wznowiona według DEC-040. Zdalna autoryzacja, zaufany czas, G01–14, pełny odbiór AC i GO-RELEASE pozostają otwarte.
